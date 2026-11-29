@@ -19,13 +19,19 @@
 | `d9_dependency_surface.py` | 공통 OCR 코드가 쓰는 manifest 밖 이름과 그 정의를 두 저장소에서 AST로 비교 | [08 §2-1](../08-limitations-and-decisions.md) D9 |
 
 ```bash
-# 예: 1쪽 글자층 초본 완결성 말뭉치를 만들고 두 사업에서 돌리기 (onit/ 은 네 저장소를 받은 폴더)
-cd onit/26-2-savings-officer && source .venv/bin/activate
-python ../26-2-capstone/handoff/verification/gen_onepage.py /tmp/onit-onepage
-mkdir -p /tmp/onit-work && cd /tmp/onit-work && zsh ~/onit/26-2-capstone/handoff/verification/run_corpus.sh onepage ~/onit /tmp/onit-onepage
-python ~/onit/26-2-capstone/handoff/verification/summ.py results/onepage   # 표시된 줄은 08 §2의 알려진 경계(정책 결정 사항)와 맞아야 한다
+# 예: 1쪽 글자층 초본 완결성 말뭉치를 만들고 두 사업에서 돌리기. 네 저장소를 나란히 받은 폴더에서 시작한다(06 §1).
+ONIT=$(pwd)                                   # 26-2-savings-officer, 26-2-youth, 26-2-capstone 이 들어 있는 폴더
+WORK=$(mktemp -d)                             # 말뭉치·결과를 둘 곳
+cd "$ONIT/26-2-savings-officer" && source .venv/bin/activate
+python "$ONIT/26-2-capstone/handoff/verification/gen_onepage.py" "$WORK/onepage"
+cd "$WORK" && zsh "$ONIT/26-2-capstone/handoff/verification/run_corpus.sh" onepage "$ONIT" "$WORK/onepage"
+python "$ONIT/26-2-capstone/handoff/verification/summ.py" results/onepage
+# 기대(11-30 main): flagged rows 8 — C4, C5, F2, F3, F5, R1, R2, R3 이 두 사업 모두 WRONG PASS.
+#   C4·C5(잘린 줄 + 끝 표시 없음), F2·F3·F5(쪽표기 없는 3쪽 중 첫 쪽), R1~R3(이력 줄을 지운 글자층) — 08 §2의 '쪽표기도 끝 표시도 없는 1쪽',
+#   '글자층을 편집해 이력 줄·쪽표기·끝 표시를 지운 초본' 줄(정책 결정 D3, 진위 문제). 이 밖의 줄이 표시되면 판독이 바뀐 것이다.
 # D9 의존 범위
-python ~/onit/26-2-capstone/handoff/verification/d9_dependency_surface.py ~/onit/26-2-savings-officer ~/onit/26-2-youth
+python "$ONIT/26-2-capstone/handoff/verification/d9_dependency_surface.py" "$ONIT/26-2-savings-officer" "$ONIT/26-2-youth"
+# 표의 23줄 가운데 '직접 쓰는 이름'이 빈 4줄(사업 블록만 쓰는 모듈)과 manifest가 이미 사업별로 빼 둔 localocr·pdftext를 빼면 08 §2-1의 17개다.
 ```
 
 주의:

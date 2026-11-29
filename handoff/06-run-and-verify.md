@@ -82,21 +82,33 @@ python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
 **신청 한 건을 직접 올려 담당자 화면에서 보기 (두배적금, 실제 OCR)**
 
 1. 업로드할 합성 파일을 만든다(officer 루트, venv 활성):
-   `python ../26-2-capstone/handoff/verification/make_upload_set.py /tmp/onit-upload` → `초본-글자층.pdf`(기대 PASS), `초본-스캔.png`(기대 확인필요).
-   신원은 가상인 **김전북 / 1999-01-01**. `demo/fixtures`의 `make_samples` PDF는 시드 도구용 한 줄 파일이라 업로드 표본으로 쓰지 않는다.
-2. 신청자 화면(5173)에서 데모 본인인증에 같은 이름·생년월일을 넣는다. 화면을 여는 것만으로 초안 신청이 하나 생긴다(시험 중 초안이 쌓이면
-   `python -m demo.backend.reset`으로 합성 환경 전체를 지운다).
-3. 서식 1~5를 채운다. 제출하려면 서식1의 **전북 최종 전입일·현 직장 입사일**, **근로 형태**, 서식5 **서명**이 있어야 한다.
-4. 초본 칸에 위 파일을 올린다. 신청자에게는 판정 대신 '업로드됨'만 보인다. 나머지 칸도 채워 **제출**한다.
-5. 담당자 화면(5174) 목록에는 **제출된 신청만** 보인다. 상세에서 서류별 사유·원본 보기를 확인한다. 실제 OCR로 읽었는지는 화면에 나오지 않으므로
-   `GET /api/officer/applications/<id>`의 `documents[].ocr_engine`을 본다(`own` = PP-OCRv5 ONNX, `pdftext` = 글자층 — [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
-   스캔 초본은 신뢰도 0.4 + 확인필요(스캔 안전장치)가 정상이다.
+   - 초본: `python ../26-2-capstone/handoff/verification/make_upload_set.py /tmp/onit-upload` → `초본-글자층.pdf`(기대 **PASS**, 신뢰도 0.95),
+     `초본-스캔.png`(기대 **확인필요**, 신뢰도 0.4 — 사유 `ISSUE_DATE_MISSING`·`LOW_OCR_CONFIDENCE`·`PAGES_UNREADABLE`·`ADDRESS_HISTORY_INCOMPLETE`:
+     스캔 안전장치와, 200dpi 작은 글자의 발급일·이력 줄을 OCR이 다 읽지 못한 것이 함께 나온 결과다). 신원은 가상인 **김전북 / 1999-01-01**.
+   - 나머지 칸(건강보험료 납부확인서·자격확인서·자격득실확인서·근로확인서류): `python -m demo.fixtures.make_samples`가 만드는
+     `demo/fixtures/samples/S2_*_적합.pdf`(Git에 없음, 이 명령으로 생성)를 올리면 된다. 실제 OCR에서는 **확인필요가 정상**이고 제출을 막지 않는다.
+2. 신청자 화면(5173)에서 데모 본인인증: 이름·생년월일(위 신원), 휴대폰, 서약 체크, 서명. 화면을 여는 것만으로 초안 신청이 하나 생긴다
+   (시험 중 초안이 쌓이면 `python -m demo.backend.reset`으로 합성 환경 전체를 지운다).
+3. 서식을 채운다. 제출에 꼭 필요한 것: **서식2(참여 신청서)**의 '기간 산정에 쓰는 날짜'(전북 최종 전입일·현 직장 입사일, 달력에서 연→월→일)와
+   근로 형태, **서식5** 동의·서명. 서식 입력은 원본 PDF 위에 겹쳐 보인다.
+4. 서류 업로드 화면에서 **근로유형**(직장가입자 등)을 먼저 고른다(근로확인서류 칸이 정해진다). 칸마다 **서류에 적힌 발급일**을 먼저 넣어야 파일 선택이
+   켜진다. 신청자에게는 판정 대신 '업로드됨'만 보인다. 모든 칸을 채워 **제출**한다.
+5. 담당자 화면(5174) 목록에는 **제출된 신청만** 보인다. 상세에서 서류별 사유·원본 보기를 확인한다. 어떤 판독기가 읽었는지는 화면에 나오지 않으므로
+   담당자 API로 본다(숫자 id는 담당자 화면 주소 `/officer/review/<id>`의 숫자, 신청번호 `DS-…`가 아니다. 제출 전 초안은 404):
+
+   ```bash
+   curl -s -c /tmp/onit-cj -H 'Content-Type: application/json' -d '{"password":"<.env의 OFFICER_PASSWORD>"}' http://127.0.0.1:8000/api/officer/login
+   curl -s -b /tmp/onit-cj http://127.0.0.1:8000/api/officer/applications/<숫자 id> \
+     | python -c "import json,sys; [print(d['slot_key'], d['ocr_tier'], d['ocr_engine'], d['status'], d['ocr_confidence']) for d in json.load(sys.stdin)['documents']]"
+   ```
+
+   `localocr own` = 서버 안 PP-OCRv5 ONNX, `pdftext pdftext` = 글자층(OCR 없음, [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
 
 **youth**
 
 API `--port 8010`, 화면 `VITE_API_TARGET=http://127.0.0.1:8010 npm run dev -- --port 5183 --strictPort`(<http://localhost:5183>).
 `python -m demo.backend.tools.seed_application`은 본인인증된 초안의 2단계(자가진단·서식·동의·서명)만 채웁니다. 담당자 화면에서
-보려면 그 신청을 화면에서 서류 업로드·제출까지 진행합니다(합성 초본은 `make_samples`가 만든 PDF나 시험 표본을 씁니다).
+보려면 그 신청을 화면에서 서류 업로드·제출까지 진행합니다(합성 초본은 위 `make_upload_set.py`로 만든 파일을 씁니다. youth 업로드 흐름은 11-30 독립 재검수에서 따라 하지 않았다).
 범용 사업은 담당자 화면에서 공고문·서식 초안을 확인·게시한 뒤 신청합니다
 ([youth demo/README](https://github.com/zohijin-k/26-2-youth/blob/main/demo/README.md)).
 

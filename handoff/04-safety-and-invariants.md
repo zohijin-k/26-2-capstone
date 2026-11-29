@@ -4,6 +4,7 @@
 
 각 안전장치는 **실제로 재현한 결함** 때문에 들어왔습니다. 단순해 보인다는 이유로 지우거나 완화하면 그 결함이 돌아옵니다.
 고치기 전에 해당 행의 spec(왜·실측 근거)과 코드 주석(불변식), 시험을 먼저 봅니다. 공통 OCR(◆)은 officer·youth를 함께 바꾸고 manifest를 다시 씁니다.
+번호: S = 판독, E = 실행·자원, I = 데이터 무결성, B = 사업 정책 분리(08의 D1–D10 결정 사항, 09의 R1–R12 전달 항목과 다른 번호입니다).
 
 spec 링크의 기준은 officer `.trellis/spec/backend/`입니다(공통 spec은 youth에도 같은 내용). 시험은 `demo/backend/tests/` 기준입니다.
 
@@ -23,26 +24,26 @@ spec 링크의 기준은 officer `.trellis/spec/backend/`입니다(공통 spec�
 
 | # | 안전장치 | 막는 사고 | 불변식 | 코드 | 시험 | spec |
 |---|---|---|---|---|---|---|
-| R1 ◆ | **판독 별도 프로세스 격리** | 11-28: 판독이 GIL을 쥐어 서버 전체가 16~17초 멈춤, 실행 중 판독을 멈출 수 없음 | 업로드 파일을 여는 코드는 작업 프로세스에서(알려진 예외: youth 영수증·통장 사본의 형식 확인 — 열기·쪽 수만, spec ocr-execution '남은 제약'). 시한(390초)을 넘기거나 죽으면 '읽지 못함 → 담당자 확인'(일부만 읽은 결과·부적합 없음) | `ocr_gate.py`, `ocr_worker.py` | `test_ocr_isolation` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
-| R2 ◆ | **CPU·메모리·쪽 수 한도** | 11-27: 수십 KB 파일(1억 화소 그림, 수백 쪽)이 수 GB·수 분 사용, 20쪽 렌더링 +425MB | 한도를 넘으면 **일부만 읽지 않는다** — 전체를 담당자 확인(`RESOURCE_LIMIT`), 다음 계층으로 넘기지 않음. 값을 바꾸면 실측 다시 | `engine_v2/pipeline/limits.py` | `test_ocr_resource_guard` | [ocr-resource-limits](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-resource-limits.md) |
-| R3 ◆ | **판독 차례·대기열·요청 취소** | 11-28: 판독이 이벤트 루프를 막아 모든 요청이 멈추고 의도치 않은 503 | 프로세스당 판독 1건, 대기 8건, 대기 90초. 판독은 DB 쓰기 예약 밖. 시작 전 끊긴 요청은 읽지도 저장하지도 않음 | `ocr_gate.py` | `test_ocr_gate` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
+| E1 ◆ | **판독 별도 프로세스 격리** | 11-28: 판독이 GIL을 쥐어 서버 전체가 16~17초 멈춤, 실행 중 판독을 멈출 수 없음 | 업로드 파일을 여는 코드는 작업 프로세스에서(알려진 예외: youth 영수증·통장 사본의 형식 확인 — 열기·쪽 수만, spec ocr-execution '남은 제약'). 시한(390초)을 넘기거나 죽으면 '읽지 못함 → 담당자 확인'(일부만 읽은 결과·부적합 없음) | `ocr_gate.py`, `ocr_worker.py` | `test_ocr_isolation` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
+| E2 ◆ | **CPU·메모리·쪽 수 한도** | 11-27: 수십 KB 파일(1억 화소 그림, 수백 쪽)이 수 GB·수 분 사용, 20쪽 렌더링 +425MB | 한도를 넘으면 **일부만 읽지 않는다** — 전체를 담당자 확인(`RESOURCE_LIMIT`), 다음 계층으로 넘기지 않음. 값을 바꾸면 실측 다시 | `engine_v2/pipeline/limits.py` | `test_ocr_resource_guard` | [ocr-resource-limits](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-resource-limits.md) |
+| E3 ◆ | **판독 차례·대기열·요청 취소** | 11-28: 판독이 이벤트 루프를 막아 모든 요청이 멈추고 의도치 않은 503 | 프로세스당 판독 1건, 대기 8건, 대기 90초. 판독은 DB 쓰기 예약 밖. 시작 전 끊긴 요청은 읽지도 저장하지도 않음 | `ocr_gate.py` | `test_ocr_gate` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
 
 ## 3. 데이터 무결성 안전장치
 
 | # | 안전장치 | 막는 사고 | 불변식 | 코드 | 시험 | spec |
 |---|---|---|---|---|---|---|
-| D1 | **업로드 도착 순서 보호** | 11-28·11-29 실서버: 늦게 끝난 옛 업로드가 새 업로드를 덮음(프로세스 사이 포함) | 같은 신청의 쓰기는 도착 순서대로. 교체는 새 행 먼저, 새 번호 | `application_writes.py`, `api/documents.py` | `test_application_write_order`, `test_upload_replacement_ids` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
-| D2 ◆ | **저널 기반 장애 복구** | 11-28: 판독·저장 중 강제 종료가 고아 파일·사라진 원본을 남김 | 저널 기록(fsync 안 함 — 의도) → 원본 파일 fsync → 같은 트랜잭션의 마지막 일로 저널 삭제 → 커밋. 저널 삭제를 커밋 뒤로 옮기지 않는다(옮기면 복구가 교체된 원본을 지울 수 있다). 기동 시 복구. 판단할 수 없으면 지우지 않고 남김 | `upload_journal.py` | `test_upload_journal` | [upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md) |
-| D3 | **담당자 Review CAS** | 11-23: 오래 연 화면·다른 담당자의 저장이 최신 판단을 말없이 덮어씀 | 모든 결정은 본 revision과 함께, 같을 때만 +1. revision은 서버만 올림(428/422/409) | `review_revision.py`, `api/officer.py`(결정·일괄 결정 API), youth `api/generic_officer.py` | `test_review_revision`, `test_review_bulk_revision_contract`, `test_review_write_guard`, `test_integrity_closure` | [docs/review-revision.md](https://github.com/zohijin-k/26-2-savings-officer/blob/main/docs/review-revision.md) |
-| D4 | **문서 번호 재사용·권한 재확인** | 11-29 실서버: rowid 재사용으로 검사와 조회 사이에 다른 신청자의 원본이 나갈 수 있음 | 번호로 다시 찾는 모든 경로는 같은 조회 안에서 소유 재확인(`AUTHORIZED_APPLICATION`을 남기지 않으면 재확인이 꺼진다) | `api/files.py`, `applicant_access.py`, `models.py` | `test_file_owner_recheck` | [upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md) |
-| D5 | **제출 뒤 불변·저장 경로 비노출** | 제출한 신청의 서류를 바꾸는 쓰기 경로(무결성 정리, review-integrity), 오류 문구(`판독실패`)에 서버 저장 경로가 섞여 나가던 응답(11-28 이전 행은 응답에서 지움) | API 409 + DB 트리거, 응답에 저장 경로 없음 | `models.py`, `api/*` | `test_submitted_document_immutability`, `test_storage_path_exposure` | [stored-path-exposure](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/stored-path-exposure.md) |
+| I1 | **업로드 도착 순서 보호** | 11-28·11-29 실서버: 늦게 끝난 옛 업로드가 새 업로드를 덮음(프로세스 사이 포함) | 같은 신청의 쓰기는 도착 순서대로. 교체는 새 행 먼저, 새 번호 | `application_writes.py`, `api/documents.py` | `test_application_write_order`, `test_upload_replacement_ids` | [ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md) |
+| I2 ◆ | **저널 기반 장애 복구** | 11-28: 판독·저장 중 강제 종료가 고아 파일·사라진 원본을 남김 | 저널 기록(fsync 안 함 — 의도) → 원본 파일 fsync → 같은 트랜잭션의 마지막 일로 저널 삭제 → 커밋. 저널 삭제를 커밋 뒤로 옮기지 않는다(옮기면 복구가 교체된 원본을 지울 수 있다). 기동 시 복구. 판단할 수 없으면 지우지 않고 남김 | `upload_journal.py` | `test_upload_journal` | [upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md) |
+| I3 | **담당자 Review CAS** | 11-23: 오래 연 화면·다른 담당자의 저장이 최신 판단을 말없이 덮어씀 | 모든 결정은 본 revision과 함께, 같을 때만 +1. revision은 서버만 올림(428/422/409) | `review_revision.py`, `api/officer.py`(결정·일괄 결정 API), youth `api/generic_officer.py` | `test_review_revision`, `test_review_bulk_revision_contract`, `test_review_write_guard`, `test_integrity_closure` | [docs/review-revision.md](https://github.com/zohijin-k/26-2-savings-officer/blob/main/docs/review-revision.md) |
+| I4 | **문서 번호 재사용·권한 재확인** | 11-29 실서버: rowid 재사용으로 검사와 조회 사이에 다른 신청자의 원본이 나갈 수 있음 | 번호로 다시 찾는 모든 경로는 같은 조회 안에서 소유 재확인(`AUTHORIZED_APPLICATION`을 남기지 않으면 재확인이 꺼진다) | `api/files.py`, `applicant_access.py`, `models.py` | `test_file_owner_recheck` | [upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md) |
+| I5 | **제출 뒤 불변·저장 경로 비노출** | 제출한 신청의 서류를 바꾸는 쓰기 경로(무결성 정리, review-integrity), 오류 문구(`판독실패`)에 서버 저장 경로가 섞여 나가던 응답(11-28 이전 행은 응답에서 지움) | API 409 + DB 트리거, 응답에 저장 경로 없음 | `models.py`, `api/*` | `test_submitted_document_immutability`, `test_storage_path_exposure` | [stored-path-exposure](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/stored-path-exposure.md) |
 
 ## 4. 정책 분리
 
 | # | 안전장치 | 불변식 | 근거 |
 |---|---|---|---|
-| P1 | **두배적금·youth 정책 분리** | 공통 OCR은 같게(manifest), 사업별 Document AI·규칙은 따로. 한쪽 규칙을 다른 쪽에 일괄 복사하지 않는다 | `engine_v2/tools/common_ocr_parity.py`(`MIXED`의 제외 블록), [03](03-program-policies.md) |
-| P2 | **youth 결제영수증 원본 수동 검토** | 영수증 칸은 판독·자동 PASS/FAIL 없음, 원본 보관 + `RECEIPT_MANUAL_REVIEW` | youth `receipt_review.py`, `test_receipt_manual_review`, `test_ocr_gate_bypass` |
+| B1 | **두배적금·youth 정책 분리** | 공통 OCR은 같게(manifest), 사업별 Document AI·규칙은 따로. 한쪽 규칙을 다른 쪽에 일괄 복사하지 않는다 | `engine_v2/tools/common_ocr_parity.py`(`MIXED`의 제외 블록), [03](03-program-policies.md) |
+| B2 | **youth 결제영수증 원본 수동 검토** | 영수증 칸은 판독·자동 PASS/FAIL 없음, 원본 보관 + `RECEIPT_MANUAL_REVIEW` | youth `receipt_review.py`, `test_receipt_manual_review`, `test_ocr_gate_bypass` |
 
 ## 5. 고칠 때의 공통 규칙
 
