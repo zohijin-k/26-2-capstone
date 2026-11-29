@@ -1,5 +1,7 @@
 # 전북 청년정책 신청서류 검토 시스템
 
+> **인수인계: [handoff/README.md](handoff/README.md)에서 시작하세요.** 저장소 4개의 역할, 기준 버전·모델 해시, 아키텍처, 안전장치, 실행·검증, 남은 제한과 전달 자료 목록을 한곳에 정리했습니다.
+
 ## 1. 프로젝트 소개
 
 전북 청년정책의 신청·서식 작성·서류 확인·담당자 심사를 돕는 학생 팀 개발 결과물입니다. 두배적금과 청년 취업지원패키지의 서로 다른 업무 규칙을 유지하면서 문서 인식·정보 추출·명시적 규칙 판정과 담당자 검토를 연결합니다.
@@ -28,7 +30,7 @@ flowchart LR
 두배적금 연결 실행은 officer 백엔드 하나를 사용합니다. applicant 보존 백엔드와 capstone 보존 백엔드를 같은 인증 서비스로 취급하지 않습니다. youth는 독립 백엔드·DB입니다. 위 포트는 README 개발 예시이며 실운영 구성 승인이 아닙니다.
 ## 5. OCR·Document AI 작동 구조
 
-최신 개발 저장소의 `demo/backend`가 업로드·보존·체크리스트·제출·심사를 담당합니다. `engine_v2`는 OCR·분류·문서별 필드/좌표/신뢰도 추출, `engine`과 백엔드 규칙은 판정에 사용됩니다. 일반 OCR 체인은 fixture → 조건부 JBAI → LocalOcr → PDF text → 상용 스텁입니다. Upstage는 완성된 상용 연동이 아닙니다. own은 로컬 기본 선택이며 모델은 별도 설치·고정 해시 검증 대상입니다. 기본 선택에서 모델이 없으면 easyocr를 선택하지만 기본 requirements에 easyocr가 설치되는 것은 아닙니다. 명시한 own 오류는 다른 엔진으로 대체하지 않습니다.
+최신 개발 저장소의 `demo/backend`가 업로드·보존·체크리스트·제출·심사를 담당합니다. `engine_v2`는 OCR·분류·문서별 필드/좌표/신뢰도 추출, `engine`과 백엔드 규칙은 판정에 사용됩니다. 일반 OCR 체인은 fixture → 조건부 JBAI → LocalOcr → PDF text → 상용 스텁입니다. fixture 계층은 서버 실행에서 항상 꺼져 있어 업로드는 실제 판독을 거칩니다. 판독은 전용 작업 프로세스에서 한 건씩 돌고 작업량 한도·스캔 초본 자동 PASS 제한·글자층과 화면 일치 확인 같은 안전장치를 거칩니다([판독 구조](handoff/02-ocr-and-document-ai.md), [안전장치](handoff/04-safety-and-invariants.md)). Upstage는 완성된 상용 연동이 아닙니다. own은 로컬 기본 선택이며 모델은 별도 설치·고정 해시 검증 대상입니다. 기본 선택에서 모델이 없으면 easyocr를 선택하지만 기본 requirements에 easyocr가 설치되는 것은 아닙니다. 명시한 own 오류는 다른 엔진으로 대체하지 않습니다.
 
 두배적금 신청자에게는 `UPLOADED`/`REUPLOAD_REQUIRED`와 허용된 재업로드 사유만 투영합니다. 내부 `PASS`/`FAIL`/`NEEDS_REVIEW`, 점수·OCR 신뢰도·담당자 이유는 별개입니다. 서버가 submit에서도 기존 차단 조건을 재검사합니다. officer는 신청 소유자 쿠키와 담당자 로그인 세션을 구분하며 원본과 담당자 작성 PDF 접근을 보호합니다.
 
@@ -68,7 +70,7 @@ React·TypeScript·Vite 프런트, FastAPI·SQLModel·SQLite 백엔드, PDF.js �
 [`package-lock.json`](demo/frontend/package-lock.json)의 실제 잠금 버전은 React **19.3.0**, Vite **8.3.0**, TypeScript **6.0.3**, pdfjs-dist **5.7.284**입니다. Python 잠금은 FastAPI **0.162.2**, uvicorn **0.54.0**, SQLModel **0.0.44**, ONNX Runtime **1.31.1**, pytest **9.2.0** 등 55개 패키지를 포함합니다. [hash lock](demo/backend/locks/macos-arm64-py314.txt)과 [재현 범위](demo/backend/locks/README.md)를 확인하세요. 이 macOS 전용 lock을 다른 OS에 적용하거나 기존 requirements의 하한을 지원 보장으로 해석하지 않습니다. 프런트 package `0.0.0`·API 선언 `0.1.0`은 제품 릴리스 번호가 아닙니다.
 ## 10. 개발 및 검증 결과
 
-다음은 **이전 기술 PR HEAD의 전체 시험**과 **해당 코드 main의 선택된 핵심 시험** 기록입니다. 이번 README 작업에서 전체 suite를 새로 실행했다고 주장하지 않습니다. 검증 HEAD와 코드 main의 실행 코드·기존 시험·프런트 tree 동일성(추가 lock 제외)을 확인해 연결했습니다.
+다음은 11-23 기준 **이전 기술 PR HEAD의 전체 시험**과 **해당 코드 main의 선택된 핵심 시험** 기록입니다. 현재 기준 버전·전체 시험 수는 [handoff 기준 버전](handoff/README.md#3-기준-버전-이-문서를-쓴-시점의-main)을 보세요. 이번 README 작업에서 전체 suite를 새로 실행했다고 주장하지 않습니다. 검증 HEAD와 코드 main의 실행 코드·기존 시험·프런트 tree 동일성(추가 lock 제외)을 확인해 연결했습니다.
 
 | 저장소 | 기술 PR | 기존 전체 Python 통과 | 기존 프런트 통과 | 코드 main 핵심 통과 |
 |---|---|---:|---:|---:|
@@ -145,7 +147,7 @@ git ls-remote origin refs/heads/main
 - [applicant 프런트](https://github.com/zohijin-k/26-2-savings-applicant#readme): `demo/frontend`의 `npm ci`, `npm run dev -- --port 5173 --strictPort`; officer 프런트는 5174입니다.
 - [youth 독립 실행](https://github.com/zohijin-k/26-2-youth#readme): API 8010, `VITE_API_TARGET=http://127.0.0.1:8010`의 프런트 5183입니다.
 
-실제 API 저장소의 `.env`에 `OFFICER_PASSWORD`·`OFFICER_SESSION_SECRET`을 설정하고 uvicorn `--env-file .env`로 읽습니다. youth 예제에 빠진 두 키는 로컬 `.env`에 추가합니다. 키가 없으면 담당자 API가 503으로 차단됩니다. 프런트에 비밀값을 넣지 않습니다. 합성 로컬 실행은 `JBAI_API_KEY`를 비우고 `JBAI_ALLOW_REAL_DOCS=false`, `PROGRAM_LLM_ENABLED=false`, youth `LLM_PROVIDER=none`을 유지합니다. JBAI OCR은 키·허용 플래그를 켜면 이미지 외부 전송이 가능하며 예제의 기존 문구가 기관 승인을 대신하지 않습니다. 담당자 요약과 공고문 제안은 판정과 별개인 선택 기능입니다.
+실제 API 저장소의 `.env`에 `OFFICER_PASSWORD`·`OFFICER_SESSION_SECRET`을 설정하고 uvicorn `--env-file .env`로 읽습니다. youth 예제에도 두 키가 있습니다(11-30). 키가 없으면 담당자 API가 503으로 차단됩니다. 프런트에 비밀값을 넣지 않습니다. 합성 로컬 실행은 `JBAI_API_KEY`를 비우고 `JBAI_ALLOW_REAL_DOCS=false`, `PROGRAM_LLM_ENABLED=false`, youth `LLM_PROVIDER=none`을 유지합니다. JBAI OCR은 키·허용 플래그를 켜면 이미지 외부 전송이 가능하며 예제의 기존 문구가 기관 승인을 대신하지 않습니다. 담당자 요약과 공고문 제안은 판정과 별개인 선택 기능입니다.
 
 [보존 코드 개발 문서](docs/DEVELOPMENT.md)·[사용 문서](docs/USER_GUIDE.md)·[엔진 문서](engine_v2/README.md)는 이 저장소의 과거 코드 범위입니다. 최신 기능·실행·시험은 위 개발 저장소 README를 우선 대조하세요.
 
@@ -176,7 +178,7 @@ cd ../..
 JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m uvicorn demo.backend.main:app --env-file .env --reload --host 127.0.0.1 --port 8000
 ```
 
-다른 터미널의 `demo/frontend`에서 `npm run dev -- --port 5173 --strictPort`를 실행합니다. <http://localhost:5173>과 <http://localhost:8000/docs>를 사용합니다. 이 보존 백엔드에 officer/youth 최신 인증·수동 영수증 정책이 모두 존재한다고 가정하지 않습니다.
+다른 터미널의 `demo/frontend`에서 `npm run dev -- --port 5173 --strictPort`를 실행합니다. <http://localhost:5173>과 <http://localhost:8000/docs>를 사용합니다. 이 보존 백엔드에는 **담당자 인증이 없고**(`/api/officer/*`), 시연 고정 판독이 파일 이름만으로 결과를 내며, 11-26 이후 안전장치가 없습니다. 합성 데이터로 로컬에서 코드를 연구할 때만 쓰고 다른 사람이 접근할 수 있는 곳에서 실행하지 않습니다.
 
 모델은 `python -m engine_v2.tools.fetch_own_models`로 별도 다운로드하고 `python -c "from engine_v2.tools.fetch_own_models import verify_models; verify_models()"`로 검증합니다. [`fetch_own_models.py`](engine_v2/tools/fetch_own_models.py)의 고정 SHA-256은 다음과 같습니다.
 
@@ -211,7 +213,7 @@ NODE_TESTS
 
 ## 12. 미해결 정책·권리·기술적 제한
 
-[youth 정책표](https://github.com/zohijin-k/26-2-youth/blob/main/docs/phase7-policy-decisions.md)의 **P1–P19는 미결이며 현재 youth 판정을 유지**합니다. 낮은 화질·불확실한 항목 부재·발급일·납부금액·주소이력·사업장·동의 mark·읍면동·thread·preload 정책을 일괄 확정하지 않습니다. P11–P13의 추출/검토 사유 결합도 유지합니다. 확정된 P20 영수증 수동 검토만 별도 범위입니다.
+[youth 정책표](https://github.com/zohijin-k/26-2-youth/blob/main/docs/phase7-policy-decisions.md)는 11-23 기준입니다. 그 뒤 11-27 공통 OCR 동기화로 OCR 기술에 속하는 P7·P13·P14·P18·P19는 youth에도 같은 코드로 들어갔고, 나머지 사업 판정 정책 행은 **미결이며 현재 youth 판정을 유지**합니다([정책 비교](handoff/03-program-policies.md)). 낮은 화질·불확실한 항목 부재·발급일·납부금액·주소이력·사업장·동의 mark·읍면동·thread·preload 정책을 일괄 확정하지 않습니다. P11–P13의 추출/검토 사유 결합도 유지합니다. 확정된 P20 영수증 수동 검토만 별도 범위입니다.
 
 README 미결 8건(O13·Y8·O14·Y6·Y7·P8·X3·X7)을 임의로 승인하지 않습니다. Python 지원 하한·Pretendard GOV 고지·환경 예제·외부 전송 안내·신청자 문서의 담당자 설명·과거 clone 주소·easyocr 대체 표현은 현재 코드 사실과 정책 결정을 구분해 설명합니다. 하위 문서와 원본 Trellis는 이 README 수정으로 일괄 갱신하지 않습니다.
 
