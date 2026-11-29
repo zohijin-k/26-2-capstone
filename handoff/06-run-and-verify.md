@@ -7,8 +7,11 @@
 
 ## 1. 설치 (officer 예시, youth도 같음)
 
+네 저장소를 **같은 상위 폴더에 나란히** 받습니다(공통 OCR 비교 `--compare ../26-2-youth`, 검증 스크립트가 이 배치를 가정합니다).
+
 ```bash
-git clone https://github.com/zohijin-k/26-2-savings-officer.git
+mkdir onit && cd onit
+for r in 26-2-savings-officer 26-2-youth 26-2-savings-applicant 26-2-capstone; do git clone https://github.com/zohijin-k/$r.git; done
 cd 26-2-savings-officer
 python3.14 -m venv .venv && source .venv/bin/activate
 python -m pip install --require-hashes --only-binary=:all: -r demo/backend/locks/macos-arm64-py314.txt
@@ -38,7 +41,7 @@ hash lock은 macOS arm64 전용입니다. 다른 OS에서는 `demo/backend/requi
 
 ```bash
 python -m engine_v2.tools.fetch_own_models          # engine_v2/models/own/ 에 3개 파일, 고정 URL·SHA-256 검증
-python -c "from engine_v2.tools.fetch_own_models import verify_models; verify_models()"
+python -c "from engine_v2.tools.fetch_own_models import verify_models; verify_models()"   # 성공하면 아무것도 출력하지 않는다
 shasum -a 256 engine_v2/models/own/*                # 아래 값과 같아야 한다
 python -m engine_v2.tools.common_ocr_parity --check # COMMON_OCR_MATCHES_MANIFEST
 ```
@@ -70,11 +73,24 @@ python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
 
 - 담당자 화면 <http://localhost:5174> — `.env`의 `OFFICER_PASSWORD`로 로그인. 신청자 화면 <http://localhost:5173>(본인인증은 데모).
   두 화면은 같은 호스트명(`localhost`)으로 엽니다(쿠키). API 문서 <http://localhost:8000/docs>.
-- 확인: `curl -s http://127.0.0.1:8000/api/health` → `"status": "ok"`, `ocr.worker`가 `idle`(모델 로딩 중엔 `starting`).
+- 확인: `curl -s http://127.0.0.1:8000/api/health` → `"status": "ok"`, `ocr.worker`가 `idle`(첫 기동 때 모델을 불러오는 약 40초 동안은 `starting`).
 - 시드 도구는 생성한 합성 PDF와 시험용 고정 판독을 그 도구 안에서만 씁니다. 서버의 판독은 항상 실제 OCR입니다
   (시연 파일 이름을 바꾸거나 다른 파일을 올리면 실제 판독 결과가 나옵니다).
 - 전체 초기화(합성 환경만): `python -m demo.backend.reset` — 확인(`y`)을 묻고 `demo/demo.db`·`demo/storage/`를 지웁니다
   (업로드 복구 저널 폴더 `demo/storage.upload-journal/`은 지우지 않음).
+
+**신청 한 건을 직접 올려 담당자 화면에서 보기 (두배적금, 실제 OCR)**
+
+1. 업로드할 합성 파일을 만든다(officer 루트, venv 활성):
+   `python ../26-2-capstone/handoff/verification/make_upload_set.py /tmp/onit-upload` → `초본-글자층.pdf`(기대 PASS), `초본-스캔.png`(기대 확인필요).
+   신원은 가상인 **김전북 / 1999-01-01**. `demo/fixtures`의 `make_samples` PDF는 시드 도구용 한 줄 파일이라 업로드 표본으로 쓰지 않는다.
+2. 신청자 화면(5173)에서 데모 본인인증에 같은 이름·생년월일을 넣는다. 화면을 여는 것만으로 초안 신청이 하나 생긴다(시험 중 초안이 쌓이면
+   `python -m demo.backend.reset`으로 합성 환경 전체를 지운다).
+3. 서식 1~5를 채운다. 제출하려면 서식1의 **전북 최종 전입일·현 직장 입사일**, **근로 형태**, 서식5 **서명**이 있어야 한다.
+4. 초본 칸에 위 파일을 올린다. 신청자에게는 판정 대신 '업로드됨'만 보인다. 나머지 칸도 채워 **제출**한다.
+5. 담당자 화면(5174) 목록에는 **제출된 신청만** 보인다. 상세에서 서류별 사유·원본 보기를 확인한다. 실제 OCR로 읽었는지는 화면에 나오지 않으므로
+   `GET /api/officer/applications/<id>`의 `documents[].ocr_engine`을 본다(`own` = PP-OCRv5 ONNX, `pdftext` = 글자층 — [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
+   스캔 초본은 신뢰도 0.4 + 확인필요(스캔 안전장치)가 정상이다.
 
 **youth**
 
@@ -88,8 +104,8 @@ API `--port 8010`, 화면 `VITE_API_TARGET=http://127.0.0.1:8010 npm run dev -- 
 
 | 단계 | 명령 (저장소 루트, venv 활성) | 기대 |
 |---|---|---|
-| CI 필수 시험(OCR 없이) | `CI_SYNTHETIC_ROOT=$(mktemp -d) PYTHONPATH=.github/ci/safety:. ENGINE_V2_OCR=off python .github/ci/backend.py` | 실패 0. 네트워크·임시 폴더 밖 SQLite를 막은 상태로 돈다 |
-| 전체 pytest | `JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m pytest -q -p no:cacheprovider` | 기준 main, own 모델 있음·합성 글꼴 없음에서 officer `5,663 passed / 5 skipped / 0 failed`, youth `4,326 passed / 5 skipped / 0 failed` |
+| CI 필수 시험(OCR 없이) | `CI_SYNTHETIC_ROOT=$(mktemp -d) PYTHONPATH=.github/ci/safety:. ENGINE_V2_OCR=off python .github/ci/backend.py` | 실패 0. 네트워크·임시 폴더 밖 SQLite를 막은 상태로 돈다. skip 2건은 그 저장소에 해당 기능이 없는 시험(`test_storage_path_exposure`: query-string 검색·사업 작업공간). |
+| 전체 pytest | `JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m pytest -q -p no:cacheprovider` | 기준 main, own 모델 있음·합성 글꼴 없음에서 officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` |
 | 공통 OCR 일치 | `python -m engine_v2.tools.common_ocr_parity --compare ../26-2-youth` | `COMMON_OCR_IDENTICAL` |
 | 프런트(officer·youth) | `cd demo/frontend && node node_modules/typescript/bin/tsc -b && npm run build && npm run lint && node ../../.github/ci/frontend.mjs` | 실패 0 |
 | 프런트(applicant, CI 없음) | `cd demo/frontend && npm run lint && npm run build && node --test tests/*.test.ts src/forms/*.test.ts` | 실패 0 (11-30 main: node 시험 106개 통과) |

@@ -11,6 +11,7 @@ curl -s http://127.0.0.1:8000/api/health    # youth는 8010
 ```
 
 `{"status": "ok", "ocr": {...}}`. 문서·경로 정보는 싣지 않고 개수와 상태 이름만 있습니다(`ocr_gate.status`).
+서버를 처음 띄우면 작업 프로세스가 모델을 불러오는 동안 `ocr.worker`가 `starting`입니다(검증 기기에서 약 40초). 그 뒤 `idle`.
 
 | 필드 | 뜻 | 볼 때 |
 |---|---|---|
@@ -53,8 +54,9 @@ curl -s http://127.0.0.1:8000/api/health    # youth는 8010
 예외 문장은 서류 내용이 섞일 수 있어 남기지 않습니다(클래스 이름만).
 
 서류 판정 사유 코드(`doc_check`의 `PASS/FAIL/NEEDS_REVIEW` 근거, 예: `LOW_OCR_CONFIDENCE`, `ADDRESS_HISTORY_INCOMPLETE`,
-`PAGES_INCOMPLETE`, `DOCUMENT_ISSUED_TOO_EARLY`)는 담당자 화면에서 한국어 문구로 묶여 보입니다:
-`demo/backend/review_reasons.py`의 `CATEGORIES`·문구 표, 규칙: [officer-reason-projection](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/officer-reason-projection.md).
+`PAGES_INCOMPLETE`, `DOCUMENT_ISSUED_TOO_EARLY`)는 담당자 화면에서 한국어 문구로 묶여 보입니다. `demo/backend/review_reasons.py`에서
+코드 → 분류는 `_CODE_CATEGORY`(표에 없는 코드는 `other`), 분류 → 화면 제목·순서는 `CATEGORIES`입니다(`CATEGORIES`를 코드로 찾으면 나오지 않습니다).
+규칙: [officer-reason-projection](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/officer-reason-projection.md).
 
 ## 4. 강제 종료 뒤 복구
 
