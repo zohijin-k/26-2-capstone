@@ -11,8 +11,8 @@
 |---|---|---|---|
 | 1 | FixtureOcr | 합성 시험이 명시적으로 켤 때만 | 서버에서는 **항상 꺼짐**. 환경변수로 켤 수 없음. 꺼진 프로세스에 fixture 결과가 나오면 버리고 `FIXTURE_DISABLED` |
 | 2 | JbaiOcr (전북AI) | `JBAI_API_KEY`와 `JBAI_ALLOW_REAL_DOCS`가 모두 켜졌을 때, 판독기가 있는 서류의 글자층 없는 파일 | 문서 이미지를 외부로 보냄. 기본 꺼짐. 실패하면 사유를 남기고 다음 계층 |
-| 3 | LocalOcr (engine_v2) | 이미지·스캔 PDF 전부, 그리고 글자층 PDF 중 초본·건강보험(납부·득실·자격 통지)·4대보험·사업자등록증명·일용근로내역·취업지원 추가서류 | 서버 안에서 PP-OCRv5 ONNX로 판독(외부 전송 없음) |
-| 4 | PdfTextOcr | 그 밖의 글자층 PDF | **첫 쪽 글자층만** 읽음. 그래서 초본은 여기로 가지 않게 막혀 있음 |
+| 3 | LocalOcr (engine_v2) | 이미지·스캔 PDF 전부, 그리고 글자층 PDF 중 초본·건강보험(납부·득실·자격 통지)·4대보험·사업자등록증명·일용근로내역·취업지원 추가서류 | 이미지·스캔은 서버 안에서 PP-OCRv5 ONNX로 판독(외부 전송 없음, 결과 `ocr_engine=own`). 그림 없는 글자층 PDF는 OCR 없이 글자층을 읽는다(`ocr_engine=pdftext`) |
+| 4 | PdfTextOcr | 그 밖의 글자층 PDF | **첫 쪽 글자층만** 읽음. 초본은 첫 쪽만으로 판정되지 않게 막혀 있다: 그림 없는 글자층 초본은 LocalOcr가 모든 쪽 쪽표기를 확인한 뒤 PdfText의 첫 쪽 판독(필드)에 쪽표기를 붙여 돌려주므로 API에는 `ocr_tier=pdftext`로 보인다. 그림 섞인 초본은 렌더링 OCR(`localocr/own`) |
 | 5 | UpstageOcr | — | 스텁(실제 연동 아님) |
 
 모든 계층이 실패하면 신뢰도 0의 '판독실패' 결과 → 담당자 확인. 계층 하나가 예외를 내면 다음 계층으로 넘어가므로,
@@ -20,6 +20,7 @@
 
 판독이 끝난 뒤 `read_document`가 모든 결과에 공통으로 하는 일: 머리표만 있는 값 제거, 필수 항목 보강, 파일 근거(원본 화소·해상도)
 붙이기, 주민번호 마스킹, 그리고 **글자층 글자가 실제 화면에 보이는지 확인**(11-29, 보이지 않으면 신뢰도 0.4 → 담당자 확인).
+보이는 다른 글자와 겹치게 숨긴 글자·글자 대응을 바꾼 PDF는 이 확인으로 잡히지 않습니다([08 §2-2](08-limitations-and-decisions.md#2-2-화면과-글자층이-다른-초본-d10--결정-기록)).
 
 ## 2. PDF를 어떻게 읽는가 (글자층·스캔·혼합)
 
@@ -86,5 +87,9 @@ officer·youth 각각의 `document-form-contracts.md`, `failure-filtering.md`, `
 
 ## 6. 담당자에게 보이는 판독 정보
 
-담당자 상세 화면은 서류마다 판독 계층·엔진, **대체 사유**(`ocr_fallback_reason`), 화질 메모, 필드, 사유를 보여 줍니다.
+담당자 상세 화면은 서류마다 **대체 사유**(`ocr_fallback_reason`, 있을 때만), 화질 메모, 필드, 사유를 보여 줍니다. 판독 계층·엔진은
+두배적금·취업지원패키지 상세 화면에 **보이지 않습니다**(youth 범용 사업 상세만 '판독 방식'으로 보임). 어떤 판독기가 읽었는지는 담당자 API로
+확인합니다: `GET /api/officer/applications/<id>`(youth는 `/api/officer/…` 같은 구조)의 `documents[].ocr_tier`·`ocr_engine` —
+`localocr`/`own` = 서버 안 PP-OCRv5 ONNX, `pdftext`/`pdftext` 또는 `localocr`/`pdftext` = 글자층을 그대로 읽음(OCR 없음),
+`fixture`는 서버에서 나오면 안 됩니다(`FIXTURE_DISABLED`).
 신청자에게는 내부 판정·신뢰도·대체 사유를 보이지 않습니다. 사유 코드 사전은 [07 §3](07-diagnostics-and-recovery.md#3-대체-사유-코드-사전).

@@ -7,6 +7,17 @@
 이 시스템은 학교 캡스톤디자인 과제의 결과물입니다. 운영 배포·운영 DB·실서류 정확도 보정은 이 인수인계 범위가 아닙니다
 ([남은 제한](08-limitations-and-decisions.md)).
 
+## 0. 지금 상태 (2026-11-30)
+
+| 표시 | 상태 |
+|---|---|
+| `TECHNICAL_HANDOFF_READY` | 기술 문서·실행·회귀 재현을 공개 자료만으로 독립 재검수했다([06](06-run-and-verify.md), 근거는 [09](09-delivery-and-receipt.md)) |
+| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스, 기관 서식·로고 재사용 허락이 미확정([10](10-rights-and-licences.md)) |
+| `DELIVERY_PENDING` | 기관에 자료를 실제로 건네지 않았다(R1–R12 모두 미수령) |
+| `RECEIVED_AND_CONFIRMED` | 해당 없음 — 기관 담당자의 수령 확인이 있을 때만 쓴다 |
+
+운영 배포·운영 DB는 이 결과물에 없습니다(`PRODUCTION_NOT_READY`).
+
 ## 1. 먼저 읽을 순서 (약 1시간)
 
 | 순서 | 문서 | 알게 되는 것 |
@@ -20,7 +31,10 @@
 | 7 | [06 실행과 검증](06-run-and-verify.md) | 설치, 모델 내려받기·해시 확인, 합성 데모, 전체 회귀 |
 | 8 | [07 진단과 복구](07-diagnostics-and-recovery.md) | 상태 확인, 사유 코드 사전, 강제 종료 뒤 복구 |
 | 9 | [08 남은 제한과 정책 결정](08-limitations-and-decisions.md) | 시스템이 보증하지 않는 것, 결정이 필요한 것 |
-| 10 | [09 전달 자료와 수령 체크리스트](09-delivery-and-receipt.md) | 무엇을 어디서 받는지, 무엇이 아직 없는지 |
+| 10 | [09 전달 자료와 수령 체크리스트](09-delivery-and-receipt.md) | 무엇을 어디서 받는지, 무엇이 아직 없는지(R1–R12) |
+| 11 | [10 라이선스와 전달 권리](10-rights-and-licences.md) | 프로젝트·의존성·모델·서식의 이용 조건과 미확정 사항 |
+| 12 | [11 코드·폴더 지도](11-code-and-folder-map.md) | 무엇이 현재 코드·시험·보존본·생성물·기록인지 |
+| 참고 | [verification/](verification/README.md) | 합성 검증 말뭉치 생성기·실제 OCR 실행기(재현용) |
 
 ## 2. 저장소 4개
 
@@ -42,15 +56,15 @@ capstone 루트의 `demo/`·`engine*/`·`docs/`는 **분리 전(2026-11 초) 코
 
 | 항목 | 값 |
 |---|---|
-| officer main | `90fefb9eb054fc6627a0efae498709f3ec4c34b2` |
-| youth main | `b96094537d20d036659885e09fa643002631c607` |
-| applicant main | `abf8a983fc38184ba789124b097f39efbd7347b8` |
-| 공통 OCR manifest (`engine_v2/common_ocr_manifest.json`, officer = youth) | sha256 `7f1be1f79bedf30fd77ad599ff3103cbe113b174bed7098b711887f1c7e97546` |
+| officer main | `b0aaa52d8e7b6ac9e9428892237a8d44d320212b` |
+| youth main | `42644f37bc1c1a2ed458b6f5963c964bda579a44` |
+| applicant main | `a4fb1c59a9bcd321744e285111f1014e3b01088c` |
+| 공통 OCR manifest (`engine_v2/common_ocr_manifest.json`, officer = youth) | sha256 `d9971e171828adf8c93aa39f89ef1e55fed99e6296d39648958198dc39cc1391` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 전체 pytest (위 main 코드, own 모델 있음·합성 글꼴 없음 → 글꼴 시험 3건과 저장소별 해당 없음 2건 skip) | officer `5,663 passed / 5 skipped / 0 failed`, youth `4,326 passed / 5 skipped / 0 failed` |
+| 전체 pytest (위 main 코드, own 모델 있음·합성 글꼴 없음 → 글꼴 시험 3건과 저장소별 해당 없음 2건 skip) | officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` (11-30, 회전 쪽 수정 head에서 측정 — 그 뒤 병합은 주석·문서만이고 코드 AST 동일) |
 
 현재 main은 저장소마다 `git ls-remote origin refs/heads/main`으로 다시 확인합니다. 모델 해시는 세 곳이 같아야 합니다:
 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, manifest의 `models`, 내려받은 파일([06 §2](06-run-and-verify.md#2-ocr-모델-내려받기와-해시-확인)).
