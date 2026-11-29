@@ -76,7 +76,7 @@ python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
 - 확인: `curl -s http://127.0.0.1:8000/api/health` → `"status": "ok"`, `ocr.worker`가 `idle`(첫 기동 때 모델을 불러오는 약 40초 동안은 `starting`).
 - 시드 도구는 생성한 합성 PDF와 시험용 고정 판독을 그 도구 안에서만 씁니다. 서버의 판독은 항상 실제 OCR입니다
   (시연 파일 이름을 바꾸거나 다른 파일을 올리면 실제 판독 결과가 나옵니다).
-- 전체 초기화(합성 환경만): `python -m demo.backend.reset` — 확인(`y`)을 묻고 `demo/demo.db`·`demo/storage/`를 지웁니다
+- 전체 초기화(합성 환경만): `python -m demo.backend.reset` — 확인(`y`)을 묻고(스크립트에서는 `--yes`) `demo/demo.db`·`demo/storage/`를 지웁니다
   (업로드 복구 저널 폴더 `demo/storage.upload-journal/`은 지우지 않음).
 
 **신청 한 건을 직접 올려 담당자 화면에서 보기 (두배적금, 실제 OCR)**
@@ -88,7 +88,7 @@ python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
    - 나머지 칸(건강보험료 납부확인서·자격확인서·자격득실확인서·근로확인서류): `python -m demo.fixtures.make_samples`가 만드는
      `demo/fixtures/samples/S2_*_적합.pdf`(Git에 없음, 이 명령으로 생성)를 올리면 된다. 실제 OCR에서는 **확인필요가 정상**이고 제출을 막지 않는다.
 2. 신청자 화면(5173)에서 데모 본인인증: 이름·생년월일(위 신원), 휴대폰, 서약 체크, 서명. 화면을 여는 것만으로 초안 신청이 하나 생긴다
-   (시험 중 초안이 쌓이면 `python -m demo.backend.reset`으로 합성 환경 전체를 지운다).
+   (시험 중 초안이 쌓이면 `python -m demo.backend.reset`으로 합성 환경 전체를 지운다 — 터미널이 없는 스크립트에서는 `--yes`).
 3. 서식을 채운다. 제출에 꼭 필요한 것: **서식2(참여 신청서)**의 '기간 산정에 쓰는 날짜'(전북 최종 전입일·현 직장 입사일, 달력에서 연→월→일)와
    근로 형태, **서식5** 동의·서명. 서식 입력은 원본 PDF 위에 겹쳐 보인다.
 4. 서류 업로드 화면에서 **근로유형**(직장가입자 등)을 먼저 고른다(근로확인서류 칸이 정해진다). 칸마다 **서류에 적힌 발급일**을 먼저 넣어야 파일 선택이
@@ -102,7 +102,7 @@ python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
      | python -c "import json,sys; [print(d['slot_key'], d['ocr_tier'], d['ocr_engine'], d['status'], d['ocr_confidence']) for d in json.load(sys.stdin)['documents']]"
    ```
 
-   `localocr own` = 서버 안 PP-OCRv5 ONNX, `pdftext pdftext` = 글자층(OCR 없음, [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
+   `localocr own` = 서버 안 PP-OCRv5 ONNX, `pdftext pdftext` 또는 `localocr pdftext` = 글자층(OCR 없음, [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
 
 **youth**
 
@@ -116,8 +116,8 @@ API `--port 8010`, 화면 `VITE_API_TARGET=http://127.0.0.1:8010 npm run dev -- 
 
 | 단계 | 명령 (저장소 루트, venv 활성) | 기대 |
 |---|---|---|
-| CI 필수 시험(OCR 없이) | `CI_SYNTHETIC_ROOT=$(mktemp -d) PYTHONPATH=.github/ci/safety:. ENGINE_V2_OCR=off python .github/ci/backend.py` | 실패 0. 네트워크·임시 폴더 밖 SQLite를 막은 상태로 돈다. skip 2건은 그 저장소에 해당 기능이 없는 시험(`test_storage_path_exposure`: query-string 검색·사업 작업공간). |
-| 전체 pytest | `JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m pytest -q -p no:cacheprovider` | 기준 main, own 모델 있음·합성 글꼴 없음에서 officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` |
+| CI 필수 시험(OCR 없이) | `R=$(mktemp -d); CI_SYNTHETIC_ROOT=$R PYTHONPATH=.github/ci/safety:. ENGINE_V2_OCR=off python .github/ci/backend.py; rm -rf "$R"` (한 번에 1.4~1.8GB를 남기므로 지운다) | 실패 0. 네트워크·임시 폴더 밖 SQLite를 막은 상태로 돈다. skip 2건은 그 저장소에 해당 기능이 없는 시험(`test_storage_path_exposure`: query-string 검색·사업 작업공간). |
+| 전체 pytest | `B=$(mktemp -d); JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m pytest -q -p no:cacheprovider --basetemp="$B"; rm -rf "$B"` (시험 임시 파일이 약 12GB — 디스크 여유를 먼저 본다) | 기준 main, own 모델 있음·합성 글꼴 없음에서 officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` |
 | 공통 OCR 일치 | `python -m engine_v2.tools.common_ocr_parity --compare ../26-2-youth` | `COMMON_OCR_IDENTICAL` |
 | 프런트(officer·youth) | `cd demo/frontend && node node_modules/typescript/bin/tsc -b && npm run build && npm run lint && node ../../.github/ci/frontend.mjs` | 실패 0 |
 | 프런트(applicant, CI 없음) | `cd demo/frontend && npm run lint && npm run build && node --test tests/*.test.ts src/forms/*.test.ts` | 실패 0 (11-30 main: node 시험 106개 통과) |

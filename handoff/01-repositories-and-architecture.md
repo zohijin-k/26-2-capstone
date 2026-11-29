@@ -75,7 +75,7 @@ sequenceDiagram
 | `engine_v2/models/own/` | OCR 모델 3개(별도 내려받기, 해시 고정) |
 | 임시 폴더 `jeonbuk-ocr-reads-<사용자>`, `jeonbuk-application-writes-<사용자>` | 같은 호스트의 여러 서버 프로세스 사이 판독 수·도착 순서 잠금 |
 
-초기화: `python -m demo.backend.reset`은 DB와 저장소를 지웁니다(합성 환경에서만). 담당자 시연 데이터만 지우려면
+초기화: `python -m demo.backend.reset`은 확인(`y`)을 물은 뒤 DB와 저장소를 지웁니다(합성 환경에서만, 스크립트에서는 `--yes`). 담당자 시연 데이터만 지우려면
 `python -m demo.backend.tools.seed_officer_demo --clean`(officer).
 
 ## 5. 저장소 사이의 코드 관계

@@ -21,7 +21,7 @@
 ```bash
 # 예: 1쪽 글자층 초본 완결성 말뭉치를 만들고 두 사업에서 돌리기. 네 저장소를 나란히 받은 폴더에서 시작한다(06 §1).
 ONIT=$(pwd)                                   # 26-2-savings-officer, 26-2-youth, 26-2-capstone 이 들어 있는 폴더
-WORK=$(mktemp -d)                             # 말뭉치·결과를 둘 곳
+WORK="$ONIT/verification-work"; mkdir -p "$WORK"   # 말뭉치·결과(결과에 이 기기 경로가 들어간다). 다 보면 rm -rf "$WORK"
 cd "$ONIT/26-2-savings-officer" && source .venv/bin/activate
 python "$ONIT/26-2-capstone/handoff/verification/gen_onepage.py" "$WORK/onepage"
 cd "$WORK" && zsh "$ONIT/26-2-capstone/handoff/verification/run_corpus.sh" onepage "$ONIT" "$WORK/onepage"
