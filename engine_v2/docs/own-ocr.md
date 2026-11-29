@@ -1,3 +1,5 @@
+> **보관 문서 — 분리 전(2026-11 초) 코드의 설명입니다.** 최신 판독 순서·안전장치·실행 방법과 다를 수 있습니다. 현재 동작은 [인수인계 안내](../../handoff/README.md)와 officer·youth 저장소를 기준으로 보세요.
+
 제작 과정은 [own-ocr-history.md](own-ocr-history.md) 참고
 # 자체 OCR 1단계
 

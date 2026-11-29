@@ -1,5 +1,10 @@
 # Backend Development Guidelines
 
+> **Archive note (2026-11-30):** this capstone repository holds the pre-split code. Its specs stop at 11-18.
+> The current backend specs (OCR execution, resource limits, upload recovery, common OCR parity, scanned/text-layer
+> 초본 completeness, text-layer visibility) live in `26-2-savings-officer` and `26-2-youth` under `.trellis/spec/backend/`.
+> Human handoff guide: `handoff/README.md`.
+
 > Best practices for backend development in this project.
 
 ---
