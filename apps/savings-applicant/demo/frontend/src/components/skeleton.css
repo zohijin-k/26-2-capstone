@@ -1,0 +1,50 @@
+/* 불러오는 동안의 자리 표시. 옅은 회색 위로 더 옅은 빛이 지나간다. */
+
+.skeleton__line,
+.skeleton__block {
+  display: block;
+  background-color: var(--gray-10);
+  background-image: linear-gradient(
+    90deg,
+    var(--gray-10) 0%,
+    var(--gray-10) 30%,
+    var(--gray-5) 50%,
+    var(--gray-10) 70%,
+    var(--gray-10) 100%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  animation: skeleton-shimmer 1.4s linear infinite;
+}
+
+.skeleton__line {
+  width: var(--skeleton-width, 100%);
+  height: 14px;
+  border-radius: var(--radius-pill);
+}
+
+.skeleton__block {
+  width: 100%;
+  min-height: var(--control-md);
+  border-radius: var(--radius-8);
+}
+
+.skeleton__card {
+  min-width: 0;
+  padding: var(--sp-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+  background: var(--color-surface);
+}
+
+@keyframes skeleton-shimmer {
+  to { background-position: 0% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton__line,
+  .skeleton__block {
+    animation: none;
+    background-image: none;
+  }
+}
