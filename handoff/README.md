@@ -57,7 +57,9 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 바이트 단위로 똑같이 갖고, 사업별 Document AI 판정 규칙은 따로 갖습니다. 공통 부분은 manifest로 지켜집니다
 ([02 §4](02-ocr-and-document-ai.md#4-공통-ocr-일치-검사-manifest)).
 
-## 3. 기준 버전 (통합 시점)
+## 3. 기준 버전 (이 문서를 쓴 시점의 main)
+
+통합 저장소가 원본 저장소에서 가져온 시점의 값입니다.
 
 | 항목 | 값 |
 |---|---|
