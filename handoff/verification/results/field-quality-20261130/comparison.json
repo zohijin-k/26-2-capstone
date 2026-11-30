@@ -1,0 +1,1388 @@
+{
+  "regression28": {
+    "savings-officer": {
+      "before": {
+        "exact_fields": {
+          "성명": [
+            8,
+            16
+          ],
+          "생년월일": [
+            8,
+            15
+          ],
+          "발급일": [
+            6,
+            8
+          ],
+          "결제금액": [
+            4,
+            5
+          ],
+          "결제일": [
+            3,
+            4
+          ],
+          "상호": [
+            4,
+            5
+          ],
+          "회사명": [
+            5,
+            5
+          ],
+          "면접일": [
+            4,
+            4
+          ],
+          "확인일": [
+            5,
+            5
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            3,
+            6
+          ],
+          "생년월일": [
+            3,
+            6
+          ],
+          "발급일": [
+            3,
+            4
+          ],
+          "결제금액": [
+            2,
+            2
+          ],
+          "결제일": [
+            2,
+            2
+          ],
+          "상호": [
+            2,
+            2
+          ],
+          "회사명": [
+            2,
+            2
+          ],
+          "면접일": [
+            2,
+            2
+          ],
+          "확인일": [
+            2,
+            2
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 12,
+          "FAIL": 4,
+          "NOT_ASSESSED": 12
+        },
+        "document_groups": {
+          "suitable": 8,
+          "incomplete": 9,
+          "unsuitable": 5,
+          "unreadable": 6
+        },
+        "normal_auto_pass": [
+          0,
+          4
+        ],
+        "false_pass": [
+          0,
+          12
+        ],
+        "false_fail": [
+          0,
+          4
+        ],
+        "errors": 0
+      },
+      "after": {
+        "exact_fields": {
+          "성명": [
+            8,
+            16
+          ],
+          "생년월일": [
+            8,
+            15
+          ],
+          "발급일": [
+            8,
+            8
+          ],
+          "결제금액": [
+            4,
+            5
+          ],
+          "결제일": [
+            3,
+            4
+          ],
+          "상호": [
+            4,
+            5
+          ],
+          "회사명": [
+            5,
+            5
+          ],
+          "면접일": [
+            4,
+            4
+          ],
+          "확인일": [
+            5,
+            5
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            3,
+            6
+          ],
+          "생년월일": [
+            3,
+            6
+          ],
+          "발급일": [
+            4,
+            4
+          ],
+          "결제금액": [
+            2,
+            2
+          ],
+          "결제일": [
+            2,
+            2
+          ],
+          "상호": [
+            2,
+            2
+          ],
+          "회사명": [
+            2,
+            2
+          ],
+          "면접일": [
+            2,
+            2
+          ],
+          "확인일": [
+            2,
+            2
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 12,
+          "FAIL": 4,
+          "NOT_ASSESSED": 12
+        },
+        "document_groups": {
+          "suitable": 8,
+          "incomplete": 9,
+          "unsuitable": 5,
+          "unreadable": 6
+        },
+        "normal_auto_pass": [
+          0,
+          4
+        ],
+        "false_pass": [
+          0,
+          12
+        ],
+        "false_fail": [
+          0,
+          4
+        ],
+        "errors": 0
+      },
+      "changes": [
+        {
+          "id": "resident-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "4/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":1819,\"height\":2573}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "6/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":1819,\"height\":2573}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "resident-lowres",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "4/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":595,\"height\":842}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "6/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":595,\"height\":842}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "LOW_IMAGE_QUALITY"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "LOW_IMAGE_QUALITY"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "resident-mixed-incomplete",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0, \"blank_pages\": 1}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "2/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, name_consistent, birth_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":1,\"width\":595,\"height\":842}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0, \"blank_pages\": 1}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "3/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, issue_date_consistent, name_consistent, birth_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":1,\"width\":595,\"height\":842}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "LOW_IMAGE_QUALITY"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "LOW_IMAGE_QUALITY"
+              ]
+            ]
+          }
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "resident-missing",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "receipt-missing",
+          "field": "결제일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "interview-missing",
+          "field": "면접일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "qualification-missing",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        }
+      ],
+      "input_gold_sha256": "e2beb809fd84bb8da41190d3029ce62ea89f1c4db96abec105890aa2f34cab1d",
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "results_sha256": {
+        "before-savings-officer-regression28.jsonl": "02ecda012b21ca3324bb7f684c2a25158ea9a123e13d44dcd94ccd36c9a17945",
+        "after-savings-officer-regression28.jsonl": "2f41fc0084a5e9f416359b0b990c23ebfe33a680197a41e159f45ce0ab5ce790"
+      }
+    },
+    "youth": {
+      "before": {
+        "exact_fields": {
+          "성명": [
+            8,
+            16
+          ],
+          "생년월일": [
+            8,
+            15
+          ],
+          "발급일": [
+            6,
+            8
+          ],
+          "결제금액": [
+            4,
+            5
+          ],
+          "결제일": [
+            3,
+            4
+          ],
+          "상호": [
+            4,
+            5
+          ],
+          "회사명": [
+            5,
+            5
+          ],
+          "면접일": [
+            4,
+            4
+          ],
+          "확인일": [
+            5,
+            5
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            3,
+            6
+          ],
+          "생년월일": [
+            3,
+            6
+          ],
+          "발급일": [
+            3,
+            4
+          ],
+          "결제금액": [
+            2,
+            2
+          ],
+          "결제일": [
+            2,
+            2
+          ],
+          "상호": [
+            2,
+            2
+          ],
+          "회사명": [
+            2,
+            2
+          ],
+          "면접일": [
+            2,
+            2
+          ],
+          "확인일": [
+            2,
+            2
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 15,
+          "FAIL": 7,
+          "NOT_ASSESSED": 6
+        },
+        "document_groups": {
+          "suitable": 8,
+          "incomplete": 9,
+          "unsuitable": 5,
+          "unreadable": 6
+        },
+        "normal_auto_pass": [
+          0,
+          6
+        ],
+        "false_pass": [
+          0,
+          16
+        ],
+        "false_fail": [
+          0,
+          6
+        ],
+        "errors": 0
+      },
+      "after": {
+        "exact_fields": {
+          "성명": [
+            8,
+            16
+          ],
+          "생년월일": [
+            8,
+            15
+          ],
+          "발급일": [
+            8,
+            8
+          ],
+          "결제금액": [
+            4,
+            5
+          ],
+          "결제일": [
+            3,
+            4
+          ],
+          "상호": [
+            4,
+            5
+          ],
+          "회사명": [
+            5,
+            5
+          ],
+          "면접일": [
+            4,
+            4
+          ],
+          "확인일": [
+            5,
+            5
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            3,
+            6
+          ],
+          "생년월일": [
+            3,
+            6
+          ],
+          "발급일": [
+            4,
+            4
+          ],
+          "결제금액": [
+            2,
+            2
+          ],
+          "결제일": [
+            2,
+            2
+          ],
+          "상호": [
+            2,
+            2
+          ],
+          "회사명": [
+            2,
+            2
+          ],
+          "면접일": [
+            2,
+            2
+          ],
+          "확인일": [
+            2,
+            2
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 15,
+          "FAIL": 7,
+          "NOT_ASSESSED": 6
+        },
+        "document_groups": {
+          "suitable": 8,
+          "incomplete": 9,
+          "unsuitable": 5,
+          "unreadable": 6
+        },
+        "normal_auto_pass": [
+          0,
+          6
+        ],
+        "false_pass": [
+          0,
+          16
+        ],
+        "false_fail": [
+          0,
+          6
+        ],
+        "errors": 0
+      },
+      "changes": [
+        {
+          "id": "resident-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "4/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":1819,\"height\":2573}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "6/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":1819,\"height\":2573}]"
+              }
+            ]
+          }
+        },
+        {
+          "id": "resident-lowres",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "4/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":595,\"height\":842}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "6/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":0,\"width\":595,\"height\":842}]"
+              }
+            ]
+          }
+        },
+        {
+          "id": "resident-mixed-incomplete",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0, \"blank_pages\": 1}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "2/8 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, name_consistent, birth_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":1,\"width\":595,\"height\":842}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0, \"blank_pages\": 1}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-03-16",
+                "성명": "이가상",
+                "생년월일": "1998-05-17",
+                "초본신청인성명": "이가상",
+                "초본신청인생년월일": "1998-05-17",
+                "주소이력끝근거": "이력 없음",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+                "판독검증": "3/10 통과",
+                "판독검증실패": "pages_complete, doc_no_consistent, issue_date_consistent, name_consistent, birth_consistent, history_numbers_sequential, history_tables_readable",
+                "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+                "원본이미지크기": "[{\"page\":1,\"width\":595,\"height\":842}]"
+              }
+            ]
+          }
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "resident-missing",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "receipt-missing",
+          "field": "결제일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "interview-missing",
+          "field": "면접일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "qualification-missing",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        }
+      ],
+      "input_gold_sha256": "e2beb809fd84bb8da41190d3029ce62ea89f1c4db96abec105890aa2f34cab1d",
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "results_sha256": {
+        "before-youth-regression28.jsonl": "43c3b189a74ea869f63dd16c9bb20c9a5e0cd62ae489e58ad56f0670a3ca9a71",
+        "after-youth-regression28.jsonl": "e666ddb0143a6064cdc9ca55af4dd2741511efed5b1f4c5ad0288dd96b6ff74c"
+      }
+    }
+  },
+  "independent18": {
+    "savings-officer": {
+      "before": {
+        "exact_fields": {
+          "성명": [
+            11,
+            18
+          ],
+          "생년월일": [
+            11,
+            17
+          ],
+          "발급일": [
+            9,
+            13
+          ],
+          "초본신청인성명": [
+            1,
+            1
+          ],
+          "초본신청인생년월일": [
+            1,
+            1
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            6,
+            12
+          ],
+          "생년월일": [
+            6,
+            12
+          ],
+          "발급일": [
+            8,
+            12
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 16,
+          "PASS": 2
+        },
+        "document_groups": {
+          "suitable": 12,
+          "incomplete": 5,
+          "unsuitable": 1
+        },
+        "normal_auto_pass": [
+          2,
+          12
+        ],
+        "false_pass": [
+          0,
+          6
+        ],
+        "false_fail": [
+          0,
+          12
+        ],
+        "errors": 0
+      },
+      "after": {
+        "exact_fields": {
+          "성명": [
+            11,
+            18
+          ],
+          "생년월일": [
+            11,
+            17
+          ],
+          "발급일": [
+            12,
+            13
+          ],
+          "초본신청인성명": [
+            1,
+            1
+          ],
+          "초본신청인생년월일": [
+            1,
+            1
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            6,
+            12
+          ],
+          "생년월일": [
+            6,
+            12
+          ],
+          "발급일": [
+            11,
+            12
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 16,
+          "PASS": 2
+        },
+        "document_groups": {
+          "suitable": 12,
+          "incomplete": 5,
+          "unsuitable": 1
+        },
+        "normal_auto_pass": [
+          2,
+          12
+        ],
+        "false_pass": [
+          0,
+          6
+        ],
+        "false_fail": [
+          0,
+          12
+        ],
+        "errors": 0
+      },
+      "changes": [
+        {
+          "id": "r-footer-iso-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "r-left-dots-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "r-split-slash-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ],
+            "findings": [
+              [
+                "ISSUE_DATE_MISSING",
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ],
+              [
+                "LOW_OCR_CONFIDENCE",
+                "PAGES_UNREADABLE",
+                "ADDRESS_HISTORY_INCOMPLETE",
+                "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+              ]
+            ]
+          }
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "r-no-issue",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-two-issues",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-invalid-issue",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-prose",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        }
+      ],
+      "input_gold_sha256": "da048f5d73a11574aafae74c1947f96fabaec059dc9b26338a07649c4f3e18a4",
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "results_sha256": {
+        "before-savings-officer-independent18.jsonl": "d963564ec4125cf7ae893bcc58f843b2c6404266314a94884a7769741d3e5ab1",
+        "after-savings-officer-independent18.jsonl": "ee43f534bfb05a893fa956f61ca79cca1d25e27f7a74d634b61e30632486af87"
+      }
+    },
+    "youth": {
+      "before": {
+        "exact_fields": {
+          "성명": [
+            11,
+            18
+          ],
+          "생년월일": [
+            11,
+            17
+          ],
+          "발급일": [
+            9,
+            13
+          ],
+          "초본신청인성명": [
+            1,
+            1
+          ],
+          "초본신청인생년월일": [
+            1,
+            1
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            6,
+            12
+          ],
+          "생년월일": [
+            6,
+            12
+          ],
+          "발급일": [
+            8,
+            12
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 14,
+          "NOT_ASSESSED": 4
+        },
+        "document_groups": {
+          "suitable": 12,
+          "incomplete": 5,
+          "unsuitable": 1
+        },
+        "normal_auto_pass": [
+          0,
+          8
+        ],
+        "false_pass": [
+          0,
+          6
+        ],
+        "false_fail": [
+          0,
+          8
+        ],
+        "errors": 0
+      },
+      "after": {
+        "exact_fields": {
+          "성명": [
+            11,
+            18
+          ],
+          "생년월일": [
+            11,
+            17
+          ],
+          "발급일": [
+            12,
+            13
+          ],
+          "초본신청인성명": [
+            1,
+            1
+          ],
+          "초본신청인생년월일": [
+            1,
+            1
+          ]
+        },
+        "normal_exact_fields": {
+          "성명": [
+            6,
+            12
+          ],
+          "생년월일": [
+            6,
+            12
+          ],
+          "발급일": [
+            11,
+            12
+          ]
+        },
+        "status_distribution": {
+          "NEEDS_REVIEW": 14,
+          "NOT_ASSESSED": 4
+        },
+        "document_groups": {
+          "suitable": 12,
+          "incomplete": 5,
+          "unsuitable": 1
+        },
+        "normal_auto_pass": [
+          0,
+          8
+        ],
+        "false_pass": [
+          0,
+          6
+        ],
+        "false_fail": [
+          0,
+          8
+        ],
+        "errors": 0
+      },
+      "changes": [
+        {
+          "id": "r-footer-iso-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ]
+          }
+        },
+        {
+          "id": "r-left-dots-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ]
+          }
+        },
+        {
+          "id": "r-split-slash-scan",
+          "differences": {
+            "fields": [
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "7/7 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              },
+              {
+                "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.992886483669281}",
+                "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+                "발급일": "2026-04-09",
+                "성명": "정합성",
+                "생년월일": "1997-08-23",
+                "초본신청인성명": "정합성",
+                "초본신청인생년월일": "1997-08-23",
+                "주소이력건수": "2",
+                "전입일": "불확실",
+                "현주소시도": "불확실",
+                "주소변동내역": "불확실",
+                "주소이력끝근거": "이하 여백 (1쪽)",
+                "주소이력상태": "불확실",
+                "주소이력불확실사유": "SCAN_UNVERIFIED",
+                "판독검증": "9/9 통과",
+                "원본이미지크기": "[{\"page\":0,\"width\":1809,\"height\":2567}]"
+              }
+            ]
+          }
+        }
+      ],
+      "negative_controls": [
+        {
+          "id": "r-no-issue",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-two-issues",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-invalid-issue",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        },
+        {
+          "id": "r-prose",
+          "field": "발급일",
+          "before": null,
+          "after": null
+        }
+      ],
+      "input_gold_sha256": "da048f5d73a11574aafae74c1947f96fabaec059dc9b26338a07649c4f3e18a4",
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "results_sha256": {
+        "before-youth-independent18.jsonl": "bc3d52147400f8fceec7dd2f08cbdc5741aff1c704eae1e64bac6a9aabb408b1",
+        "after-youth-independent18.jsonl": "3d070fb370d5943358d2b39cbe07ff714caadc7e3330bfd7911127908ddff5ff"
+      }
+    }
+  }
+}

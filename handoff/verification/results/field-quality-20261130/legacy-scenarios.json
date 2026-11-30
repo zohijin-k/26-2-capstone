@@ -1,0 +1,453 @@
+{
+  "base_main": "323fa009edecd2de25fce16df81400c3c34485e8",
+  "current_code": "1cc175479359cb51d8c58929fdfb201ff9dea4cd",
+  "modules": 36,
+  "exit_zero": 20,
+  "exit_nonzero": 16,
+  "new_failures": 0,
+  "protocol": "same 36 modules, isolated synthetic temporary DB/storage, same models/fonts, baseline source exported directly from the starting main; counts and assertion failure labels identical",
+  "rows": [
+    {
+      "app": "savings-officer",
+      "module": "run_p11_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 38 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p12_subsidy_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 36 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p13_household_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p14_pdf_forms_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "AssertionError: 서식2: 페이지 제목 불일치"
+      ],
+      "same_layout_diagnostics_after_clone_path_normalization": true,
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p15_jbai_scenarios",
+      "exit": 1,
+      "counts": "통과 130 / 실패 1",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 로컬 OCR 결과로 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p16_job_docs_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "IndexError: list index out of range"
+      ],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p17_own_scenarios",
+      "exit": 0,
+      "counts": "통과 76 / 실패 0 / SKIP 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "exit": 1,
+      "counts": "통과 182 / 실패 3",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 쪽 원판정 보존 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p19_nhis_history_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p20_nhis_continuation_scenarios",
+      "exit": 0,
+      "counts": "통과 7 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p2_scenarios",
+      "exit": 1,
+      "counts": "통과 52 / 실패 1",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p3_scenarios",
+      "exit": 0,
+      "counts": "통과 185 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p4_scenarios",
+      "exit": 0,
+      "counts": "통과 205 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p5_scenarios",
+      "exit": 0,
+      "counts": "통과 161 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p6_scenarios",
+      "exit": 0,
+      "counts": "통과 279 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p7_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+      ],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p8_localocr_scenarios",
+      "exit": 1,
+      "counts": "통과 85 / 실패 4",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p9_identity_scenarios",
+      "exit": 1,
+      "counts": "통과 116 / 실패 2",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 본인 초본 → 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p11_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 38 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p12_subsidy_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 40 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p13_household_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p14_pdf_forms_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "AssertionError: 서식2: 페이지 제목 불일치"
+      ],
+      "same_layout_diagnostics_after_clone_path_normalization": true,
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p15_jbai_scenarios",
+      "exit": 1,
+      "counts": "통과 128 / 실패 1",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 로컬 OCR 결과로 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p16_job_docs_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "IndexError: list index out of range"
+      ],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p17_own_scenarios",
+      "exit": 0,
+      "counts": "통과 75 / 실패 0 / SKIP 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "exit": 1,
+      "counts": "통과 179 / 실패 3",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 쪽 API 판정 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p19_nhis_history_scenarios",
+      "exit": 0,
+      "counts": "통과 24 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p20_nhis_continuation_scenarios",
+      "exit": 0,
+      "counts": "통과 7 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p2_scenarios",
+      "exit": 1,
+      "counts": "통과 52 / 실패 1",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p3_scenarios",
+      "exit": 0,
+      "counts": "통과 186 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p4_scenarios",
+      "exit": 0,
+      "counts": "통과 199 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p5_scenarios",
+      "exit": 0,
+      "counts": "통과 155 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p6_scenarios",
+      "exit": 0,
+      "counts": "통과 271 / 실패 0",
+      "baseline_exit": 0,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p7_scenarios",
+      "exit": 1,
+      "counts": null,
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [],
+      "exception_messages": [
+        "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+      ],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p8_localocr_scenarios",
+      "exit": 1,
+      "counts": "통과 85 / 실패 4",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    },
+    {
+      "app": "youth",
+      "module": "run_p9_identity_scenarios",
+      "exit": 1,
+      "counts": "통과 96 / 실패 2",
+      "baseline_exit": 1,
+      "same_counts_and_failure_labels": true,
+      "failure_labels": [
+        "  [FAIL] 본인 초본 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "exception_messages": [],
+      "same_exception_messages": true
+    }
+  ]
+}

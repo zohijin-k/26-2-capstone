@@ -9,6 +9,8 @@ import { selectOfficerDocument } from './list-model.ts'
 import { useReviewDraft } from './useReviewDraft.ts'
 import { reviewSaveError } from './review-save.ts'
 import ReviewSaveStatus from './ReviewSaveStatus.tsx'
+import { ocrFieldCaution } from './ocr-field-caution.ts'
+import './ocr-field-caution.css'
 import { tiebreakParts } from './tiebreak.ts'
 import { primaryReason, reasonView, type ReasonLike } from './reason-view.ts'
 
@@ -91,6 +93,7 @@ export default function ReviewDetail({ role, applicationId, documentId, slotKey,
     leftRef.current?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     selectOriginal(doc.document_id, doc.slot_key)
   }
+  const fieldCaution = activeDoc ? ocrFieldCaution(activeDoc.ocr_fallback_reason, activeDoc.ocr_confidence) : null
   const tiebreak = detail ? tiebreakParts(detail.score_sheet) : null
   // 담당자가 먼저 볼 사유와 그 서류. 사유 순서·우선순위는 백엔드(review_reasons)가 정한다.
   const primary = detail ? primaryReason(detail.ai.reasons) : null
@@ -197,12 +200,13 @@ export default function ReviewDetail({ role, applicationId, documentId, slotKey,
               </li>)}</ul> : <p className="muted">이 서류에 저장된 확인 사유가 없습니다.</p>}
               {activeDoc.ocr_quality_note && <p className="ocr-note">{activeDoc.ocr_quality_note}</p>}
               {activeDoc.ocr_fallback_reason && <p className="ocr-note">{activeDoc.ocr_fallback_reason}</p>}
+              {fieldCaution && <p className="ocr-field-caution" role="note" data-ocr-field-caution>{fieldCaution}</p>}
               <dl className="fields">{Object.entries(activeDoc.extracted).map(([key, value]) => {
                 const view = formatField(key, value)
                 if (view.kind === 'hidden') return null
                 const label = fieldLabel(key)
                 return <div key={key}>
-                  <dt>{label}</dt><dd><FieldValue view={view} />{activeDoc.bboxes[key] && <button type="button" className="btn btn--sm" onClick={() => setFocus({ documentId: activeDoc.document_id, bbox: activeDoc.bboxes[key], label, scoreKey: null })}>원본 위치</button>}</dd>
+                  <dt>{label}</dt><dd><FieldValue view={view} />{fieldCaution && <small className="ocr-field-tag">미확인 보조값</small>}{activeDoc.bboxes[key] && <button type="button" className="btn btn--sm" onClick={() => setFocus({ documentId: activeDoc.document_id, bbox: activeDoc.bboxes[key], label, scoreKey: null })}>원본 위치</button>}</dd>
                 </div>
               })}</dl>
             </> : <p className="muted">{activeForm ? '작성서식의 입력 내용은 원본 열람 영역의 PDF에서 확인해 주세요.' : '원본 없는 항목의 기존 저장 사유는 위 신청 전체 사유에서 확인할 수 있습니다.'}</p>}

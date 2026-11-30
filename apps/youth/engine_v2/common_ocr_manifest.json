@@ -10,7 +10,7 @@
   "demo/backend/ocr_worker.py": "2a00533766fe37e9289ba58f3d151e711084b7c21d689c18e998b04b22c0bb31",
   "demo/backend/upload_journal.py": "3fc5f6787ab18f31ee6783b51718c66bda1b233f7130cb78a87ff2575a9026db",
   "engine_v2/extractors/address_dates.py": "1862c246f3a6399f76d9ea4f738ac92efff9d099cff67b484a0a8fbf66921f23",
-  "engine_v2/extractors/resident_abstract.py": "ec31a279e0d8e0855159d7466739a40b9613eb917e5a5f72f5e39c83fbee21cc",
+  "engine_v2/extractors/resident_abstract.py": "8baebc4a09d566b1c06e81b77c58441bd1c3ff376bccb88fe7fe642a324d5268",
   "engine_v2/pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "engine_v2/pipeline/field_safety.py": "489a6acde66fb57f26f95771cdb5792939af82f18b03d284b03ae04f56a7ae6e",
   "engine_v2/pipeline/jbai_ocr.py": "d717b6b1bdaa2d6e4fbfa91c2fc41718dfa908b3324406470bcfd4148fabec43",

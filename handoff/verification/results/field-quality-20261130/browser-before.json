@@ -1,0 +1,90 @@
+[
+  {
+    "app": "savings-officer",
+    "width": 360,
+    "hidden": true,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "savings-officer",
+    "width": 1440,
+    "hidden": true,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "savings-officer",
+    "width": 360,
+    "hidden": false,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "savings-officer",
+    "width": 1440,
+    "hidden": false,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "youth",
+    "width": 360,
+    "hidden": true,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "youth",
+    "width": 1440,
+    "hidden": true,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "youth",
+    "width": 360,
+    "hidden": false,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  },
+  {
+    "app": "youth",
+    "width": 1440,
+    "hidden": false,
+    "caution_count": 0,
+    "marker_count": 0,
+    "no_horizontal_overflow": true,
+    "original_bytes_equal": true,
+    "status_review_visible": true,
+    "errors": []
+  }
+]
