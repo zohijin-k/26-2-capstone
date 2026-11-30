@@ -15,6 +15,7 @@ from .models import Document
 from .ocr.base import BBox, OcrResult
 from .rules.doc_check import CheckFinding, CheckResult, check_document
 from .rules.doc_types import DocType
+from .rules.ocr_trust import unverified_ocr
 from .rules.identity import Identity
 from .rules.required_docs import DocRequirement, find_slot
 from .receipt_review import is_receipt, validate_original, assessment as receipt_assessment
@@ -173,7 +174,10 @@ def assess_nhis_identity(
     nhis_types = {str(DocType.NHIS_PAYMENT), str(DocType.NHIS_QUALIFICATION)}
     rows = [d for d in all_rows if d.doc_type in nhis_types]
     assessments: list[tuple[Document, CheckResult]] = []
-    related = [(d.doc_type or "", (d.ocr_json or {}).get("fields") or {}) for d in rows]
+    # Exclude unverified supporting fields without changing the stored extraction.
+    related = [(d.doc_type or "", (d.ocr_json or {}).get("fields") or {}) for d in rows
+               if not unverified_ocr((d.ocr_json or {}).get("confidence"),
+                                     (d.ocr_json or {}).get("fallback_reason"))]
     for row in rows:
         req = find_slot(checklist, row.slot_key)
         if req is None:
@@ -206,6 +210,7 @@ def assess_nhis_identity(
             is_screen_capture=bool(raw.get("is_screen_capture")),
             page_count=int(raw.get("page_count") or 1),
             tier=str(raw.get("tier") or "none"),
+            fallback_reason=str(raw.get("fallback_reason") or ""),
             classification_evidence=str(raw.get("classification_evidence") or ""),
             classification_confidence=float(raw.get("classification_confidence") or 0.0),
         )

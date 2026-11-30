@@ -82,7 +82,7 @@ python -m demo.backend.upload_journal --apply    # 실제 정리 (서버를 끈 
 
 | 증상 | 먼저 볼 것 |
 |---|---|
-| 모든 초본이 확인필요 | 스캔·이미지 초본이면 정상(스캔 안전장치 Phase 1). 글자층 초본이면 대체 사유(`TEXT_RASTER_CONTENT`, `TEXT_NOT_SHOWN`) |
+| 초본이 적합 대신 확인필요 | 실제 판독 초본은 D10 보류(`RESIDENT_ABSTRACT_MANUAL_REVIEW`)가 정상. 스캔 완결성·글자 가시성 등 다른 사유도 함께 확인. 독립적으로 확정된 부적합은 FAIL 유지 |
 | 모든 서류가 '자동 판독이 되지 않아' | `ENGINE_V2_OCR`, 모델 파일·해시(`verify_models`), `/api/health`의 `worker` |
 | 판독이 느림 | 문서 쪽 수, `ocr.reading_seconds`, CPU 코어 수(스레드 자동 결정) |
 | youth 영수증이 확인필요 | 정상(수동 검토 정책) |

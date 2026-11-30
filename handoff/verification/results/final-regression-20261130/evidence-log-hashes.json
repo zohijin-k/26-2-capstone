@@ -1,0 +1,66 @@
+{
+  "runtime_commit": "6ba557d7ae0b10a1e1e6f003786d1ff12b7d7113",
+  "records": {
+    "smoke-contract-before.log": {
+      "sha256": "21417b2bb87175dacbf50203f07f0653480cac9e15783dcdac983adea16ce3a9",
+      "local_path": ".run/logs/smoke-contract-before.log"
+    },
+    "smoke-contract-after.log": {
+      "sha256": "6159da08f33816ec75025913aa500ef84b71ec944432bca13f45b0f3ff6e6fe7",
+      "local_path": ".run/logs/smoke-contract-after.log"
+    },
+    "api-e2e-final.log": {
+      "sha256": "e6ecf73181d0def86a15c2266857ee91050e15aac6583a7c997dba30c7524290",
+      "local_path": ".run/logs/api-e2e-final.log"
+    },
+    "browser-code-final.log": {
+      "sha256": "1af056f8a233ca1032a6488e5da42807eec184ad61cc6c01c72fcb0da6cb1d39",
+      "local_path": ".run/logs/browser-code-final.log"
+    },
+    "models-final.log": {
+      "sha256": "1b5adf62c02eb370561845a6259870aa51c903bf89f4a17537aa1ae08267636c",
+      "local_path": ".run/logs/models-final.log"
+    },
+    "uncertain-baseline-officer.log": {
+      "sha256": "4b354d5c60081e75175291acc2ae7b8a965f4c10f1ed30fdf26b82a5364866d0",
+      "local_path": ".run/uncertain-baseline-officer.log"
+    },
+    "uncertain-baseline-youth.log": {
+      "sha256": "e67921c28119a787a42d802c93688159a47790cf9b19a72df5c71d816b0f4944",
+      "local_path": ".run/uncertain-baseline-youth.log"
+    },
+    "income-dependency-before.log": {
+      "sha256": "78f2ced789de6952e151c1232c7ce579f0365840a080501a87fafdfb7fdf81a7",
+      "local_path": ".run/income-dependency-before.log"
+    },
+    "uncertain-related-officer.log": {
+      "sha256": "2f32d60b7b3c9f9861b86179dd146b4dc7eb9df6c7b8818f488c49146413e99e",
+      "local_path": ".run/uncertain-related-officer.log"
+    },
+    "uncertain-related-youth.log": {
+      "sha256": "d5471f55e9d7b3e639f1ff34a41a38b87be8ff10e9036c60d8d373d1dcd5dbcc",
+      "local_path": ".run/uncertain-related-youth.log"
+    },
+    "test-all-final.log": {
+      "sha256": "4915da251114d62fd9c9c95eddf8a26ab1e28020eb7d64dc79031e135b38e9b5",
+      "local_path": ".run/logs/test-all-final.log"
+    },
+    "root-tests-final.log": {
+      "sha256": "553453ff64a4568f071d97e540062eaadb0ef523e0b03f15a0bd89b0d4b458a3",
+      "local_path": ".run/logs/root-tests-final.log"
+    },
+    "full-youth.log": {
+      "sha256": "9236485f0e6d64efa26ed51f4ab1dfb9b5c4eddf3326632db2b97830f022ecff",
+      "local_path": ".run/logs/full-youth.log"
+    },
+    "ci-sources-initial.log": {
+      "sha256": "812b874b96873a10ba79a9272dd7ccf400e35dc562c95027370cbe8dffde3e04",
+      "local_path": ".run/logs/ci-sources-initial.log"
+    },
+    "full-final-savings-officer.log": {
+      "sha256": "2f00cbea47e38c065d8392244d938377eefbf000a7c50b59d1dde513d2a23500",
+      "local_path": ".run/logs/full-final-savings-officer.log"
+    }
+  },
+  "note": "Local synthetic evidence retained; hashes are not a claim of delivery or independent real-document accuracy."
+}

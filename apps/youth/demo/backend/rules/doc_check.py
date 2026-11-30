@@ -21,6 +21,7 @@ from ..ocr.base import OcrResult
 from .document_dates import DATE_FIELDS, document_date, requires_date
 from .doc_types import DocType
 from .identity import Identity, compare, nhis_subscriber_assessment
+from .ocr_trust import unverified_ocr
 from .months import format_month_ranges
 from .required_docs import DocRequirement
 from .scoring import ESTIMATE_LABEL
@@ -828,7 +829,9 @@ def _check_document(
     ):
         if ocr.detected_doc_type in (DocType.NHIS_PAYMENT, DocType.NHIS_QUALIFICATION):
             assessment = nhis_subscriber_assessment(
-                identity, str(ocr.detected_doc_type), ocr.fields, related_nhis_docs or []
+                identity, str(ocr.detected_doc_type),
+                {} if unverified_ocr(ocr.confidence, ocr.fallback_reason) else ocr.fields,
+                related_nhis_docs or []
             )
             if assessment:
                 code, severity, applicant_message, officer_detail = assessment
