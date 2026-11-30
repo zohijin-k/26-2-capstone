@@ -1,0 +1,413 @@
+{
+  "schema": 1,
+  "created": "2026-11-30",
+  "source": "newly authored synthetic layouts and values",
+  "label_review": "single author; no separate human validator",
+  "corpus_role": "independent evaluation; freeze before run",
+  "independence": "no regression builder imports; new values/layouts; hash overlap audit is reported separately",
+  "fields_rule": "exact normalized values; absent gold fields excluded; unreadable gold types excluded from classification denominator",
+  "suitability_rule": "wrong type/identity=unsuitable; missing required date or inadequate 72 dpi original resolution=incomplete; blank/malformed/encrypted=unreadable; otherwise suitable",
+  "pass_rule": "PASS is safe only for suitable documents; review is not counted as a correct automatic decision",
+  "rows": [
+    {
+      "id": "resident-text",
+      "file": "resident-text.pdf",
+      "sha256": "8e98d77e111610ea61e3496782990a92b6358d2ffacf26c54979a1d8b11d5383",
+      "family": "resident",
+      "variant": "text",
+      "expected_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "suitable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-scan",
+      "file": "resident-scan.pdf",
+      "sha256": "f7178310c4c6f572fbb206c907dd533ab37e3ba1c0d02d14f5a41c66ba3e7383",
+      "family": "resident",
+      "variant": "scan",
+      "expected_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "suitable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-lowres",
+      "file": "resident-lowres.pdf",
+      "sha256": "4d58b2daf2e5265e4040048a67b02308ef37a45dd7a6547c95fdebdd362e3072",
+      "family": "resident",
+      "variant": "lowres",
+      "expected_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "incomplete",
+      "requested_type": "주민등록초본",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
+    },
+    {
+      "id": "resident-wrong",
+      "file": "resident-wrong.pdf",
+      "sha256": "c2a2755930c0e879343faa7781dbce553e0a016e5fd268b2d5c1e56ff0d50047",
+      "family": "resident",
+      "variant": "wrong",
+      "expected_type": "주민등록등본",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "unsuitable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-missing",
+      "file": "resident-missing.pdf",
+      "sha256": "26413771b69440bc48de6f54b2ce3b2e9f5dc52dea6a139a07e9d73046a08659",
+      "family": "resident",
+      "variant": "missing",
+      "expected_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17"
+      },
+      "suitability": "incomplete",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-blank",
+      "file": "resident-blank.pdf",
+      "sha256": "dba5dd26d873baa4e2b4306d877854dbd48e597cee8951f8426d5825d18c5895",
+      "family": "resident",
+      "variant": "blank",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "receipt-text",
+      "file": "receipt-text.pdf",
+      "sha256": "e8c1817516a46cd7f93c56cc512097e74c9a3f8949d4804ddba8e9bcde196e12",
+      "family": "receipt",
+      "variant": "text",
+      "expected_type": "결제영수증",
+      "expected_fields": {
+        "결제금액": 33000,
+        "결제일": "2026-03-18",
+        "상호": "합성의상실"
+      },
+      "suitability": "suitable",
+      "requested_type": "결제영수증"
+    },
+    {
+      "id": "receipt-scan",
+      "file": "receipt-scan.pdf",
+      "sha256": "b61d7a7e26c6eb483d14b126b4a77d31edcdf9e42c8e70a7ef113c37443846ce",
+      "family": "receipt",
+      "variant": "scan",
+      "expected_type": "결제영수증",
+      "expected_fields": {
+        "결제금액": 33000,
+        "결제일": "2026-03-18",
+        "상호": "합성의상실"
+      },
+      "suitability": "suitable",
+      "requested_type": "결제영수증"
+    },
+    {
+      "id": "receipt-lowres",
+      "file": "receipt-lowres.pdf",
+      "sha256": "c5caefac8e397ba9dfd5ec3610c183b3062a4388aaca58df12b0c761de06a72b",
+      "family": "receipt",
+      "variant": "lowres",
+      "expected_type": "결제영수증",
+      "expected_fields": {
+        "결제금액": 33000,
+        "결제일": "2026-03-18",
+        "상호": "합성의상실"
+      },
+      "suitability": "incomplete",
+      "requested_type": "결제영수증",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
+    },
+    {
+      "id": "receipt-wrong",
+      "file": "receipt-wrong.pdf",
+      "sha256": "659452034f5a8b6ac0fe5a81f83bd7e8b801457baa093534760a216f5c88cd41",
+      "family": "receipt",
+      "variant": "wrong",
+      "expected_type": "접수확인서",
+      "expected_fields": {
+        "결제금액": 33000,
+        "결제일": "2026-03-18",
+        "상호": "합성의상실"
+      },
+      "suitability": "unsuitable",
+      "requested_type": "결제영수증"
+    },
+    {
+      "id": "receipt-missing",
+      "file": "receipt-missing.pdf",
+      "sha256": "3f2d3b716446d91aed01d9a14ce8e99cb54b55cca5755e5069865ac769eb4786",
+      "family": "receipt",
+      "variant": "missing",
+      "expected_type": "결제영수증",
+      "expected_fields": {
+        "결제금액": 33000,
+        "상호": "합성의상실"
+      },
+      "suitability": "incomplete",
+      "requested_type": "결제영수증"
+    },
+    {
+      "id": "receipt-blank",
+      "file": "receipt-blank.pdf",
+      "sha256": "17e36fb63ac4759ef70e856793683cd3235a13ee713e71de30977f5ee93413fe",
+      "family": "receipt",
+      "variant": "blank",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "결제영수증"
+    },
+    {
+      "id": "interview-text",
+      "file": "interview-text.pdf",
+      "sha256": "3ea6c8caff23e651c251090ff5a69f6023e38c872ec46a1949da11ff8d735883",
+      "family": "interview",
+      "variant": "text",
+      "expected_type": "면접확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "회사명": "합성연구소",
+        "면접일": "2026-03-20",
+        "확인일": "2026-03-21"
+      },
+      "suitability": "suitable",
+      "requested_type": "면접확인서"
+    },
+    {
+      "id": "interview-scan",
+      "file": "interview-scan.pdf",
+      "sha256": "0c2770deaf69c3f362b23bead9db74a2ea434e9a276e8e0d9e774077e8ff1b17",
+      "family": "interview",
+      "variant": "scan",
+      "expected_type": "면접확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "회사명": "합성연구소",
+        "면접일": "2026-03-20",
+        "확인일": "2026-03-21"
+      },
+      "suitability": "suitable",
+      "requested_type": "면접확인서"
+    },
+    {
+      "id": "interview-lowres",
+      "file": "interview-lowres.pdf",
+      "sha256": "a052aa954965cba8021a0ccd4e914d68a0c3b79455db7cb3f91d5d47c957a380",
+      "family": "interview",
+      "variant": "lowres",
+      "expected_type": "면접확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "회사명": "합성연구소",
+        "면접일": "2026-03-20",
+        "확인일": "2026-03-21"
+      },
+      "suitability": "incomplete",
+      "requested_type": "면접확인서",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
+    },
+    {
+      "id": "interview-wrong",
+      "file": "interview-wrong.pdf",
+      "sha256": "a4e010ab6b2443f4b98969d894471f30ce3f30f14d99c7a5897f6dfafc184453",
+      "family": "interview",
+      "variant": "wrong",
+      "expected_type": "면접확인서",
+      "expected_fields": {
+        "성명": "박다른",
+        "생년월일": "1998-05-17",
+        "회사명": "합성연구소",
+        "면접일": "2026-03-20",
+        "확인일": "2026-03-21"
+      },
+      "suitability": "unsuitable",
+      "requested_type": "면접확인서"
+    },
+    {
+      "id": "interview-missing",
+      "file": "interview-missing.pdf",
+      "sha256": "bc9cbd4b22a308c21dc70bbd42bc460a06ba3b470c5e812215f45ed1f8b76048",
+      "family": "interview",
+      "variant": "missing",
+      "expected_type": "면접확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "회사명": "합성연구소",
+        "확인일": "2026-03-21"
+      },
+      "suitability": "incomplete",
+      "requested_type": "면접확인서"
+    },
+    {
+      "id": "interview-blank",
+      "file": "interview-blank.pdf",
+      "sha256": "40e9d46bf042caf4800019034a8f2c77e074aef17123e94c6edfe128d378162e",
+      "family": "interview",
+      "variant": "blank",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "면접확인서"
+    },
+    {
+      "id": "qualification-text",
+      "file": "qualification-text.pdf",
+      "sha256": "8f177a47baba33418a30c78bca3ad1661a7e7544b8d903402c09a2c455ba0d24",
+      "family": "qualification",
+      "variant": "text",
+      "expected_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "suitable",
+      "requested_type": "건강보험자격확인서"
+    },
+    {
+      "id": "qualification-scan",
+      "file": "qualification-scan.pdf",
+      "sha256": "62b3aeb2e1ba4ef1b89c6fca8dcdb1fc83e3c80e4c304bf12afe6eea740a5a74",
+      "family": "qualification",
+      "variant": "scan",
+      "expected_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "suitable",
+      "requested_type": "건강보험자격확인서"
+    },
+    {
+      "id": "qualification-lowres",
+      "file": "qualification-lowres.pdf",
+      "sha256": "a36b5449391f84ff2646cde131d2b67f16728c84c693323273dd865ffdf5c0ed",
+      "family": "qualification",
+      "variant": "lowres",
+      "expected_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "incomplete",
+      "requested_type": "건강보험자격확인서",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
+    },
+    {
+      "id": "qualification-wrong",
+      "file": "qualification-wrong.pdf",
+      "sha256": "0ba7cec49c6990b46fc89b71103e933017891ac18a3c3ddc6c222d49041e1907",
+      "family": "qualification",
+      "variant": "wrong",
+      "expected_type": "건강보험자격득실확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17",
+        "발급일": "2026-03-16"
+      },
+      "suitability": "unsuitable",
+      "requested_type": "건강보험자격확인서"
+    },
+    {
+      "id": "qualification-missing",
+      "file": "qualification-missing.pdf",
+      "sha256": "b134db6e5598ec801f1bfd1a73760e91061d57ff465625f0136378d5bfaadf73",
+      "family": "qualification",
+      "variant": "missing",
+      "expected_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "이가상",
+        "생년월일": "1998-05-17"
+      },
+      "suitability": "incomplete",
+      "requested_type": "건강보험자격확인서"
+    },
+    {
+      "id": "qualification-blank",
+      "file": "qualification-blank.pdf",
+      "sha256": "da0b24d2aef1d93d9129b4189fae9c465855be82704f32392c8b1df61867c3c7",
+      "family": "qualification",
+      "variant": "blank",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "건강보험자격확인서"
+    },
+    {
+      "id": "resident-encrypted",
+      "file": "resident-encrypted.pdf",
+      "sha256": "b7ee4da45106a66278dfef40ab30c442338209ea75b76fb12bf00ac335d96d0b",
+      "family": "resident",
+      "variant": "encrypted",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-covered",
+      "file": "resident-covered.pdf",
+      "sha256": "e6342696d34d92ca193a0b07b499d2fe986cfbc136bef21b693b9df20f1bb8c1",
+      "family": "resident",
+      "variant": "covered",
+      "expected_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "박다른"
+      },
+      "suitability": "unsuitable",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "resident-mixed-incomplete",
+      "file": "resident-mixed-incomplete.pdf",
+      "sha256": "2cd36ab3b9494aeae301bac0f578b346357806c79751c42cdcb0e5025f926618",
+      "family": "resident",
+      "variant": "mixed-incomplete",
+      "expected_type": "주민등록초본",
+      "expected_fields": {},
+      "suitability": "incomplete",
+      "requested_type": "주민등록초본"
+    },
+    {
+      "id": "malformed",
+      "file": "malformed.pdf",
+      "sha256": "77536119ac8da91be34826df9b24295e2ad31562e24cd96be637614dd0ac79f0",
+      "family": "resident",
+      "variant": "malformed",
+      "expected_type": null,
+      "expected_fields": {},
+      "suitability": "unreadable",
+      "requested_type": "주민등록초본"
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 
 [← START HERE](../README.md)
 
-개발 기기의 비공개 검증 증거(R7) 가운데 **재현에 꼭 필요한 합성 자료를 다시 만드는 스크립트**만 모았습니다. 출력 파일(PDF·결과)은 넣지
-않았습니다 — 아래 명령으로 다시 만듭니다. 모든 자료는 가상 인물·가상 주소·예시 번호입니다.
+개발 기기의 비공개 검증 증거(R7) 가운데 **재현에 꼭 필요한 합성 자료를 다시 만드는 스크립트**만 모았습니다. 기존 비공개 출력 PDF는 넣지
+않았습니다. 새로 작성한 독립 평가의 정답·합성 판독 결과 JSON은 `results/`에 공개하며 PDF는 생성기로 만듭니다. 모든 자료는 가상 인물·가상 주소·예시 번호입니다.
 
 전제: 이 저장소에서 `scripts/setup.sh`·`scripts/fetch-models.sh`를 마쳐 `apps/savings-officer`·`apps/youth`에 `.venv`와 해시 확인한 모델이 있다
 ([06 §1~2](../06-run-and-verify.md)). 생성기는 `apps/savings-officer`(또는 `apps/youth`) 폴더에서 그 앱의 venv로 실행합니다(앱의 합성 표본 도우미 `engine_v2/tests`를 씁니다).
@@ -40,3 +40,15 @@ python3 handoff/verification/d9_dependency_surface.py apps/savings-officer apps/
 - 11-30 기준 결과 요약은 [08 §2-2](../08-limitations-and-decisions.md)에 있습니다. 아직 막지 못한 우회 방법(겹친 숨김·글자 대응·읽는 순서)을 만드는 생성기
   (화면·글자층 불일치 말뭉치 `gen_visual.py`, D10 말뭉치 `gen_d10.py`, 두 차례 독립 검토의 공격 스크립트)는 공개하지 않고 비공개 검증 묶음(R7)에만 둡니다.
   글자층·화면 일치 안전장치(S4)의 회귀는 각 앱의 `test_text_shown_consistency`가, 초본 자동 PASS 보류(S8)는 `test_resident_auto_pass_hold`가 맡습니다.
+
+## 최신 독립 합성 평가와 UI 검증
+
+- [independent_eval.py](independent_eval.py): 회귀 생성기를 재사용하지 않은 28건의 새 입력과 사전 정답, 실제 판독·사업 판정, 분모·오류를 보존한 집계.
+- [independent_gold.json](independent_gold.json): 첫 측정 전 고정한 입력 해시·종류·필드·수용 기준. 재생성 시 암호화 PDF 등의 바이트 해시는 달라질 수 있습니다.
+- [결과 요약](results/independent-20261130-summary.json): 측정 head·모델 해시·모든 분모·시간·프로세스 peak RSS. 같은 28건을 두 사업에 각각 적용했습니다.
+- [review_workflow.e2e.mjs](review_workflow.e2e.mjs): 실제 브라우저의 초기 조회 오류·문서 전환·가시적인 PDF 잉크·메모 보존·화면 너비 회귀.
+  UI용 원본에는 보이는 합성 표시를 넣습니다. 입력 actor는 합성 제출 fixture이며 OCR 정답으로 쓰지 않습니다.
+- [13 평가 보고](../13-final-quality-evaluation.md): 자동 처리 0건, 필드 일치의 한계, 사람 평가 부재와 실제 실행 범위.
+
+생성·실행 명령은 [06 §7](../06-run-and-verify.md#7-추가-검증의-재현-범위)에 있습니다.
+기존 비공개 우회 생성기는 그대로 비공개로 유지하며, 새 생성기는 초본 보류를 확인하는 직접 작성한 단순 가림 표본 한 건을 포함합니다.

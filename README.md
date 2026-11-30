@@ -1,11 +1,13 @@
-# 전북 청년정책 신청서류 검토 시스템 (온잇 ON:IT)
+# 전북 청년정책 신청서류 검토 시스템
+
+개발 팀: **온잇(ON:IT)**. 온잇은 팀 이름입니다.
 
 > **이 저장소 하나로 전체 시스템을 받습니다.** 두배적금(신청자·담당자)과 청년 취업지원패키지·범용 청년사업(youth)의 실행 코드가
 > 모두 `apps/` 아래에 있습니다. 다른 저장소를 더 받을 필요가 없습니다. 인수인계 문서는 [handoff/README.md](handoff/README.md)에서 시작하세요.
 
 전북대학교 캡스톤디자인 교과목에서 전북특별자치도청과 협력해 수행한 학생 팀 프로젝트입니다. 신청자의 서식 작성·서류 업로드와
 담당자의 원본·판독 근거 검토를 OCR·Document AI와 명시적 규칙으로 연결합니다. 도청 공식 운영 시스템으로 배포되었거나 운영 승인을
-받은 서비스가 아닙니다(`PRODUCTION_NOT_READY`). 업무 시간 절감률이나 실서류 전체 정확도를 입증했다고 주장하지 않습니다.
+받은 서비스가 아닙니다. 업무 시간 절감률이나 실서류 전체 정확도를 입증했다고 주장하지 않습니다.
 최종 전달 대상: 청년허브센터.
 
 ## 1. 폴더 구조
@@ -18,7 +20,7 @@
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–12, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서 01–14, 검증 말뭉치 생성기·실행기(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -39,14 +41,15 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 
 - 담당자 비밀번호: 각 앱의 `.env` `OFFICER_PASSWORD`(setup.sh가 임의 값으로 만든다, 저장소에 올리지 않음).
 - 합성 데이터만 씁니다. 실서류·주민번호·운영 DB를 넣지 않습니다. 외부 전송(전북AI OCR·LLM)은 scripts가 항상 끕니다.
-- 다른 OS: 해시 잠금이 macOS arm64 전용이라 `ONIT_UNLOCKED=1 scripts/setup.sh`(잠금 없는 설치, 미검증)만 있습니다.
+- 다른 OS: 해시 잠금은 macOS arm64 전용입니다. `ONIT_UNLOCKED=1 scripts/setup.sh`는 잠금 없는 설치입니다. Linux 핵심 경로의 별도 검증 범위는 [최종 평가](handoff/13-final-quality-evaluation.md)에 기록합니다.
 - 자세한 절차·기대 결과·문제 해결: [handoff/06 실행과 검증](handoff/06-run-and-verify.md).
 
 ## 3. 출처 (통합 전 저장소)
 
 `apps/`의 세 앱은 각 원본 저장소의 검증된 main을 가져온 것입니다. 가져온 트리 = 원본 SHA의 트리에서 **권리 미확정 파일만 뺀 것**이고
 (뺀 파일의 경로·blob id는 [apps/SOURCES.json](apps/SOURCES.json) `excluded` — 이 기록만으로 원본 트리 해시를 오프라인으로 다시 만들어 맞춰 본다),
-그 뒤 바뀐 파일은 `post_import_changes`에 적은 합성 대체본·경로 표기·문서뿐입니다(`python3 scripts/check_sources.py`가 매번 확인 — CI 첫 작업).
+통합 직후의 수정은 `post_import_changes`에 기록되어 있습니다. 이후의 기능·시험·문서 수정은 현재 main의 개발 이력으로 구분합니다
+(`python3 scripts/check_sources.py`가 출처·통합 수정·현재 공통 OCR 일치를 확인 — CI 첫 작업).
 
 | 앱 | 원본 저장소 | 원본 SHA | 비고 |
 |---|---|---|---|
@@ -57,7 +60,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `f1b33958e3b42dacd4bc8c6f22911eb1897bf5e74321faf57e7c3cc4fe925292`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)와 그 이력·PR은 그대로 남아 있습니다.
-앞으로의 개발 기준을 이 통합 저장소로 할지, 원본 저장소를 보관(archive)할지는 기관·팀 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
+**현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
 통합 직전 capstone 상태는 브랜치 `preserve/capstone-pre-monorepo-20261130`(`82c774d`)에, 그 이전 기록은 태그 `archive/*`에 있습니다.
 
 ## 4. 안전장치 요약
@@ -70,7 +73,11 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 ## 5. 권리·라이선스
 
 프로젝트 라이선스는 **정해지지 않았습니다**(LICENSE 파일 없음). PyMuPDF(AGPL-3.0/상용 이중), OCR 가중치 표기 등은 미확정입니다.
-**권리가 확인되지 않은 자료는 이 저장소에 넣지 않았습니다**: 공고문 유래 서식 PDF·HWP 원본·기관 로고(R6)와 youth 작업 기록 화면 캡처(R9)는
-원본 저장소에 그대로 있고(삭제·이력 변경 없음) 이 저장소의 작업 트리에는 없습니다(통합 전 이력·대체된 브랜치에 남은 사본은 [handoff/10 '이력 상태'](handoff/10-rights-and-licences.md)). 이 저장소의 서식 PDF·로고는 같은 크기의 **합성 대체본**입니다(`scripts/make_synthetic_assets.py`).
+**현재 main의 작업 트리에는 R6·R9 원본을 포함하지 않습니다.** 서식 PDF·로고는 직접 만든 합성 대체본입니다(`scripts/make_synthetic_assets.py`).
+통합 전 이력·보존 브랜치·미병합 PR #44와 확인된 공개 포크에는 원본이 남아 있습니다. 원본 세 저장소도 보존했습니다.
+현재 파일과 과거 공개 참조를 구분한 [파일별 감사](handoff/14-public-materials-audit.md)를 확인하세요.
 원본 제공 여부는 기관 권리 확인 뒤 정합니다 — [handoff/10](handoff/10-rights-and-licences.md), 결정 목록 [handoff/12](handoff/12-institution-decisions.md).
 OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
+
+최신 합성 성능·안전성·사용성 검증: [최종 품질 평가와 인수인계](handoff/13-final-quality-evaluation.md).
+권리 자료의 파일별 공개 범위: [R6·R9 감사](handoff/14-public-materials-audit.md).

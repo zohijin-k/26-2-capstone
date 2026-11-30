@@ -12,11 +12,11 @@
 | 표시 | 상태 |
 |---|---|
 | `TECHNICAL_HANDOFF_READY` | 이 저장소 하나만 받은 새 개발자 환경에서 설치·모델·실행·업로드·실제 ONNX 판독·회귀를 독립 재현했다([06](06-run-and-verify.md), 근거 [09](09-delivery-and-receipt.md)) |
-| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스가 미확정. 기관 서식·로고(R6)·youth 화면 캡처(R9)는 이 저장소에 넣지 않고(합성 대체본 사용) 기관 권리 확인 후 별도 제공 여부를 정한다([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
+| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스가 미확정. 현재 main 작업 트리에서는 기관 서식·로고(R6)·youth 캡처(R9) 원본을 제외하고 합성 대체본을 쓴다. 과거 공개 참조에는 원본이 남아 있으며 기관 권리 확인 후 제공 여부를 정한다([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
 | `DELIVERY_PENDING` | 기관에 자료를 실제로 건네지 않았다(R1–R12 모두 미수령) |
 | `RECEIVED_AND_CONFIRMED` | 해당 없음 — 기관 담당자의 수령 확인이 있을 때만 쓴다 |
 
-운영 배포·운영 DB는 이 결과물에 없습니다(`PRODUCTION_NOT_READY`). 주민등록초본 자동 적합은 임시 기술 조치로 보류 중입니다(D10, [04 S8](04-safety-and-invariants.md)).
+운영 배포·운영 DB는 이 결과물에 없습니다. 주민등록초본 자동 적합은 임시 기술 조치로 보류 중입니다(D10, [04 S8](04-safety-and-invariants.md)).
 
 ## 1. 먼저 읽을 순서 (약 1시간)
 
@@ -73,7 +73,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 전체 pytest (통합 저장소, own 모델 있음·합성 글꼴 없음) | `savings-officer` **5,690 passed / 7 skipped / 0 failed**, `youth` **4,354 passed / 6 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음). skip = 앱마다 기존 5건(합성 글꼴 3, 해당 없음 2) + 원본 기관 서식(R6)이 있어야 하는 시험 officer 2·youth 1(합성 대체본이면 건너뜀, 사유 표시) |
+| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-11-30) | `savings-officer` **5,700 passed / 2 skipped / 0 failed**, `youth` **4,363 passed / 2 skipped / 0 failed**. skip은 각 앱에 없는 기능이며 R6 서식 의존 skip은 0건. 버전·범위는 [13](13-final-quality-evaluation.md) |
 
 모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
 내려받은 파일(`scripts/verify-models.sh`).
@@ -109,3 +109,9 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 - **코드 주석·docstring**: 각 안전장치의 동작·도입 결함·불변식·관련 시험. 주석의 'capstone handoff/0N'은 이 폴더를 가리킵니다.
 - **각 앱 README·`docs/`**: 원본 저장소 시절의 그 앱 안내(맨 위에 통합 안내를 붙였다). 설치·실행은 루트 README·`scripts/`가 기준입니다.
 - 검증 증거(실서버 시나리오·real-ONNX 말뭉치·브라우저 E2E 기록)는 공개 저장소 밖에 있습니다([09](09-delivery-and-receipt.md)).
+
+## 7. 최신 품질 평가와 공개 자료 감사
+
+[13 최종 품질 평가](13-final-quality-evaluation.md)는 새 합성 평가셋의 정답·분모·자동 처리율, 실제 실행 범위와 남은 한계를 함께 기록합니다.
+[14 공개 자료 감사](14-public-materials-audit.md)는 PR #44·보존 브랜치·원본·확인 가능한 포크의 R6·R9를 파일별로 추적합니다.
+현재 개발 기준은 통합 capstone main이며, 위 §3의 원본 SHA는 출처를 고정한 값입니다.

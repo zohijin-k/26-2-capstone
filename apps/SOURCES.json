@@ -1,7 +1,7 @@
 {
  "schema": 2,
  "integrated_at": "2026-11-30",
- "note": "apps/<name> = source repository tree at source_sha minus the 'excluded' rights-unconfirmed files (R6 institution forms/original HWP/logos, R9 youth task screenshots), which were never added to this repository's history. The originals remain in the source repositories; providing them is an institution decision (handoff/12). Verified offline by scripts/check_sources.py.",
+ "note": "apps/<name> = source repository tree at source_sha minus the recorded rights-unconfirmed R6/R9 entries. The clean integration excludes those originals, but older capstone history, preserve branches and closed PR44 retain public originals; see handoff/14-public-materials-audit.md. Current main uses authored synthetic stand-ins. Source provenance is verified offline by scripts/check_sources.py; later commits are normal monorepo development.",
  "apps": {
   "savings-officer": {
    "source_repository": "https://github.com/zohijin-k/26-2-savings-officer",

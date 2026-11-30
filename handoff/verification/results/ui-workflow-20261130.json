@@ -1,0 +1,80 @@
+{
+  "protocol": "scripted synthetic UI checks; includes deliberate document switches; no human review, time-saving or minimum-click claim",
+  "chromium": "158.0.8127.37",
+  "rows": [
+    {
+      "app": "savings-officer",
+      "width": 360,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1185,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "savings-officer",
+      "width": 768,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1185,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "savings-officer",
+      "width": 1440,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1185,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "youth",
+      "width": 360,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1175,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "youth",
+      "width": 768,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1175,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "youth",
+      "width": 1440,
+      "application_id": 3,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1175,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    }
+  ],
+  "fixture_source": "synthetic submission states with visible authored PDF markers; not OCR gold",
+  "render_assertion": "fresh original HTTP response, nonwhite canvas pixels, no viewer/page errors"
+}

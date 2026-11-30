@@ -65,7 +65,7 @@
 
 | # | 무엇을 | 정확한 위치 | 형식 | 공개 GitHub / 별도 비공개 | 실제 존재 | 해시·버전 | 전달 가능 | 기관 확인 필요 | 아직 전달하지 않은 이유 | 수령 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R1 | 통합 저장소 하나(코드·시험·문서·이력, 11-30부터 실행 코드 전체) + 원본 세 저장소(통합 전 이력·PR) | github.com/zohijin-k/26-2-capstone (main). 원본: -savings-officer, -savings-applicant, -youth | GitHub 소유권 이전 또는 기관 조직으로 fork + 관리 권한 | 공개 GitHub | 있음 | 원본 SHA는 `apps/SOURCES.json`, 통합 main SHA는 [README §3](README.md) | 기술적으로 가능 | 기관 GitHub 조직·관리자, 개발 기준 저장소(D13) | 기관 계정 미정, 권리 결정(R2) 전 | ☐ |
+| R1 | 통합 저장소 하나(코드·시험·문서·이력, 11-30부터 실행 코드 전체) + 원본 세 저장소(통합 전 이력·PR) | github.com/zohijin-k/26-2-capstone (main). 원본: -savings-officer, -savings-applicant, -youth | GitHub 소유권 이전 또는 기관 조직으로 fork + 관리 권한 | 공개 GitHub | 있음 | 원본 SHA는 `apps/SOURCES.json`, 검증 버전·PR 기록은 [13](13-final-quality-evaluation.md). 수령 시 PR 병합 commit과 `git rev-parse HEAD`를 대조 | 기술적으로 가능 | 기관 GitHub 조직·관리자, 개발 기준 저장소(D13) | 기관 계정 미정, 권리 결정(R2) 전 | ☐ |
 | R2 | 프로젝트 라이선스·권리 결정 | — | 결정 문서 | — | 없음(결정 전) | — | 해당 없음 | 팀원·학교·도청·허브센터 | 결정 주체 미정 | ☐ |
 | R3 | PyMuPDF 사용 방침 | — | 결정 문서(AGPL 준수/상용/교체) | — | 없음(결정 전) | PyMuPDF 2.1 | 해당 없음 | 기관(법무·정보화) | 결정 전 | ☐ |
 | R4 | OCR 모델 3개 오프라인 사본 + upstream LICENSE | 공개 주소(`fetch_own_models.ASSETS`), 개발 기기의 받은 사본 | 파일 3개 + `SHA256SUMS` + Apache-2.0 사본 | 별도(파일), 주소·해시는 공개 | 있음(개발 기기) | det `4d97c44a…`(4,819,576B), rec `cd6e2ea5…`(13,488,748B), dict `a88071c6…`(47,451B) | 가능(가중치 라이선스 표기 확인 후) | 폐쇄망 여부, 가중치 라이선스 확인 | 전달 매체 미정. 인터넷이 되면 `fetch_own_models`로 직접 받으면 된다 | ☐ |

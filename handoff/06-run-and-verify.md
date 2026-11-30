@@ -137,11 +137,14 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | 신청자 공용 디자인 | youth와 savings-applicant 신청자 화면의 공용 디자인 파일이 같은지(`sync-shared-styles.mjs --check`) | `공용 파일이 모두 같습니다.` |
 | 합성 대체 자료 | `make_synthetic_assets.py --check` — 서식 PDF 8종×3앱의 쪽 수·크기·합성 표시, 합성 로고 크기 | `SYNTHETIC_ASSETS_OK` |
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
-| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,690 passed / 7 skipped / 0 failed**, `youth` **4,354 passed / 6 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음). skip = 앱마다 기존 5건(합성 글꼴 3, 해당 없음 2) + 원본 기관 서식(R6)이 있어야 하는 시험 officer 2·youth 1(합성 대체본이면 건너뜀, 사유 표시) |
+| 전체 pytest (`--full`, 모델·합성 글꼴 있음) | 앱 하나씩, 중복 잠금·디스크 보호(시작 20GB, 중단 6GB), 종료 시 임시 폴더 정리 | officer **5,700 passed / 2 skipped**, youth **4,363 passed / 2 skipped**, 실패 0. 버전·한계는 [13](13-final-quality-evaluation.md) |
 
-- 전체 pytest의 skip 5건: 합성 글꼴이 없어 건너뛰는 글꼴 시험 3건(`.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`로 받으면 실행 — 출처·조건 확인 후)과
-  앱별 해당 없음 2건. 그리고 원본 기관 서식의 인쇄 내용을 전제로 하는 시험(officer `test_make_job_docs`·`test_classify_recovery_diag` 동의 칸, youth `test_make_job_docs`)은
-  서식이 합성 대체본이면 "원본 기관 서식(R6) 필요"로 건너뜁니다(원본을 같은 경로에 두면 다시 돈다 — 통합 전 원본으로는 통과했다). 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
+- 통합 당시 결과와 최신 결과를 구분합니다. 최신 전체 시험·skip 수와 버전은 [13 최종 평가](13-final-quality-evaluation.md)에 기록합니다.
+  R6 때문에 건너뛰던 officer 2건·youth 1건은 직접 작성한 합성 fixture로 복원했습니다. 원본 기관 서식은 필요하지 않습니다.
+  합성 글꼴 시험 3건씩도 실행하려면 각 앱 폴더에서 `.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`를 실행해 고정 해시와 고지를 확인합니다.
+  모델·글꼴이 없어서 건너뛴 시험을 통과로 세지 않습니다. 해당 사업에 없는 기능 2건씩은 사유를 표시해 skip합니다.
+- 전체 시험은 루트 `.run/full-pytest.lock`으로 중복 실행을 거부합니다. 중단하면 자식과 해당 실행의 임시 폴더를 정리합니다.
+  잠금이 남으면 `pid`와 실행 여부부터 확인하며, 다른 검증의 임시 폴더를 추측해 삭제하지 않습니다.
 - 11-30 교훈: 전체 pytest 한 번이 시험 임시 폴더에 약 12GB(youth 7.5GB)를 남겨 디스크가 가득 찼습니다. `scripts/full_pytest.sh`를 쓰고, 직접 돌릴 때도
   `--basetemp`를 알려진 폴더에 두고 끝나면 지웁니다. 전체 pytest는 한 번에 하나만.
 - GitHub Actions(`.github/workflows/monorepo-ci.yml`): PR·main 푸시마다 출처·공통 OCR·안전 검사, 두 백엔드 CI 필수 시험, 세 프런트. 각 앱의
@@ -170,3 +173,30 @@ real PP-OCRv5 ONNX 말뭉치 비교(독립 검토 반례 포함), 실서버 동�
 출처 검사는 **통합 시점만** 확인합니다: 가져온 트리 = 원본 SHA 트리, 그리고 가져온 커밋부터 `apps/SOURCES.json`의
 `post_import_changes.commit`(통합 때의 경로·주석 수정 커밋)까지 바뀐 파일이 기록된 목록뿐이고 Python 코드는 AST가 같다는 것. 그 뒤의 `apps/*` 변경은
 정상 개발로 보고 막지 않습니다(바뀐 파일 수만 알려 줍니다). 공통 OCR 일치·모델 고정값 검사는 계속 적용됩니다.
+
+## 7. 추가 검증의 재현 범위
+
+최신 결과·분모·실행 버전은 [13](13-final-quality-evaluation.md)을 봅니다. 새 평가 입력은 같은 저장소에서 생성합니다.
+
+```bash
+apps/savings-officer/.venv/bin/python handoff/verification/independent_eval.py generate --out .run/independent-new
+apps/savings-officer/.venv/bin/python handoff/verification/independent_eval.py run --app savings-officer --corpus .run/independent-new --output .run/independent-officer-new.jsonl
+apps/youth/.venv/bin/python handoff/verification/independent_eval.py run --app youth --corpus .run/independent-new --output .run/independent-youth-new.jsonl
+python3 handoff/verification/independent_eval.py summarize .run/independent-officer-new.jsonl .run/independent-youth-new.jsonl
+python3 scripts/check_handoff_links.py
+python3 -m unittest discover -s scripts/tests -v
+```
+
+평가 출력은 덮어쓰지 않습니다. 입력 경로도 새 폴더를 요구합니다. 재생성한 암호화 PDF는 암호화 난수 등으로 파일 해시가 달라질 수 있으므로,
+새 실행의 `gold.json`·해시·소스 버전을 함께 보관합니다. 측정된 원본 인스턴스의 해시는 공개 정답 목록에 남아 있습니다.
+판정 개선에 이 표본을 사용하면 이후에는 독립 평가셋으로 부르지 말고 새 표본을 고정해야 합니다.
+
+Linux에서는 `git`, `zsh`, Python, 필요한 공유 라이브러리와 해시 잠금이 없는 별도 설치가 필요합니다. 이번 검증은 Linux arm64의 Python 핵심 경로와
+ONNX이며 Linux 전체 개발환경·프런트·배포 승인이 아닙니다. 프로세스 종료 시험을 컨테이너에서 실행하면 `docker run --init`처럼 자식을 수거하는
+init가 필요합니다. init 없는 컨테이너에서 이미 종료된 좀비가 `kill(pid, 0)`에 보이는 것을 살아 있는 OCR 작업자로 오인하지 않습니다.
+원래 강제 종료 시험은 수정하지 않고 init 환경에서 통과했습니다.
+
+브라우저 검증 도구는 [review_workflow.e2e.mjs](verification/review_workflow.e2e.mjs)입니다. Playwright와 Chromium을 별도 검증 폴더에 준비하고,
+`UI_E2E_ACTORS` JSON에 합성 제출 건의 `app`, `port`, `application_id`, `original_document_id`를 지정합니다.
+`PLAYWRIGHT_MODULE`은 Playwright의 `index.mjs`, `CHROMIUM_EXECUTABLE`은 브라우저 실행 파일의 절대 경로입니다.
+`E2E_OUTPUT_DIR`은 비공개 결과 폴더입니다. 로컬 `.env`의 합성 담당자 자격값만 읽으며, 처리 결과를 저장하지 않습니다.

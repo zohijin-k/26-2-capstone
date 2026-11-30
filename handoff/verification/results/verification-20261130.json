@@ -1,0 +1,79 @@
+{
+  "start_main": "fd841504405a87671662ecf697b0ddb86fb639a8",
+  "local_full_code_head": "567b7d2f0d9784933f77db3fdbe9639c6ebef42c",
+  "evaluation_head": "10d7fd7f4264bb8c320d99bbcf9e617e33e13eab",
+  "linux_head": "cfd19f0a334094150fbcf522cc043bf1546d631a",
+  "linux_core_ci": {
+    "savings-officer": {
+      "passed": 921,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 935,
+      "skipped": 2
+    },
+    "actual_onnx": "PASS"
+  },
+  "original_sources": {
+    "savings-officer": "39bdb38ed08f13b35393a18f9a822dc9c84e3ae2",
+    "savings-applicant": "a4fb1c59a9bcd321744e285111f1014e3b01088c",
+    "youth": "7ddf281a4f5b03443dc1f96ddf5011133a1f956c"
+  },
+  "claims": {
+    "human_review_time_savings": "NOT_MEASURED",
+    "real_document_accuracy": "NOT_MEASURED",
+    "institution_receipt": "NOT_PERFORMED",
+    "linux_full_pytest": "NOT_RUN",
+    "linux_browser_e2e": "NOT_RUN"
+  },
+  "full_test_disk_guard": {
+    "start_min_gib": 20,
+    "monitor_min_gib": 6,
+    "duplicate_execution": "REFUSED"
+  },
+  "macos_full_pytest": {
+    "savings-officer": {
+      "passed": 5700,
+      "skipped": 2,
+      "failed": 0,
+      "seconds": 318.98
+    },
+    "youth": {
+      "passed": 4363,
+      "skipped": 2,
+      "failed": 0,
+      "seconds": 300.27
+    }
+  },
+  "flake_repeats": {
+    "savings-officer": {
+      "passed": 30,
+      "failed": 0
+    },
+    "youth": {
+      "passed": 30,
+      "failed": 0
+    }
+  },
+  "ui_e2e": {
+    "passed": 6,
+    "failed": 0,
+    "visible_ink": true
+  },
+  "frontend_native": {
+    "savings-officer": {
+      "node_passed": 75,
+      "failed": 0
+    },
+    "youth": {
+      "node_passed": 151,
+      "failed": 0
+    },
+    "savings-applicant": {
+      "node_passed": 106,
+      "failed": 0
+    },
+    "types_build_lint": "PASS",
+    "note": "PDF resource notice test requires localhost sockets; reran officer Node tests with permission after sandbox EPERM"
+  }
+}

@@ -33,6 +33,10 @@ jobs:
           python-version: '3.14'
       - name: Provenance, common OCR parity, model pins, sibling-clone and safety scan
         run: python scripts/check_sources.py
+      - name: Living documentation links and evaluation metric denominators
+        run: |
+          python scripts/check_handoff_links.py
+          python -m unittest discover -s scripts/tests -v
   backend:
     name: ${{ matrix.app }} / backend (CI required tests)
     runs-on: ubuntu-latest

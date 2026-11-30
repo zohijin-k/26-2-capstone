@@ -41,10 +41,10 @@
 |---|---|---|---|
 | 글꼴 서브셋 | 각 앱 `apps/*/demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
 | 수요기관 서식·공고 유래 자료 | 원본: 원본 세 저장소의 `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽 8개)·`templates/hwp/*.hwp`(원본 HWP 2개). **통합 저장소의 작업 트리에는 넣지 않았다**(`apps/SOURCES.json` `excluded`, 이력 상태는 아래 표). 통합 저장소의 `apps/*/demo/fixtures/templates/*.pdf`는 같은 쪽 수·크기에 팀이 만든 좌표(`form_coords/*.json`)의 칸만 그린 **합성 대체본**(`scripts/make_synthetic_assets.py`, "합성 서식 — 공식 서식 아님" 표시) | `cut_templates.py`가 읽는 공고문 PDF 판은 어디에도 없다. HWP 내려받기는 파일이 없으면 화면에서 숨겨진다 | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
-| 기관 로고 | 원본: 원본 저장소의 `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`, youth `jbyouthhub-logo.png`) | 사용 조건 기록 없음. **통합 저장소에는 넣지 않았다**. 화면이 쓰는 `jb-logo.png`·`jbyouthhub-logo.png`는 같은 픽셀 크기의 합성 로고("ON:IT 합성 로고"), `jb-banner.png`는 코드가 쓰지 않아 대체본 없음 | 사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
-| youth 작업 기록 화면 캡처 | 원본 youth 저장소 `.trellis/tasks/**` PNG 210개(약 28.8MB) | 원본 저장소에 공개 상태로 남아 있다(지우거나 이력을 바꾸지 않았다). 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음. **통합 저장소에는 넣지 않았다**(작업 기록 문서의 그림 링크만 깨진다, 실행·시험과 무관) | 유지·삭제·비공개 이전 — **기관 권리 확인 후 별도 제공 여부 결정**(R9) |
+| 기관 로고 | 원본: 원본 저장소의 `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`, youth `jbyouthhub-logo.png`) | 사용 조건 기록 없음. **현재 main 작업 트리에는 원본이 없다**. 화면이 쓰는 `jb-logo.png`·`jbyouthhub-logo.png`는 같은 픽셀 크기의 합성 로고("ON:IT 합성 로고"), `jb-banner.png`는 코드가 쓰지 않아 대체본 없음 | 사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
+| youth 작업 기록 화면 캡처 | 원본 youth 저장소 `.trellis/tasks/**` PNG 210개(약 28.8MB) | 원본 저장소에 공개 상태로 남아 있다(지우거나 이력을 바꾸지 않았다). 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음. **현재 main 작업 트리에는 원본이 없다**(작업 기록 문서의 그림 링크만 깨진다, 실행·시험과 무관) | 유지·삭제·비공개 이전 — **기관 권리 확인 후 별도 제공 여부 결정**(R9) |
 | 합성 시험 자료·fixture | `engine_v2/tests/`, `demo/backend/tests/`, `demo/fixtures/` | 가상 인물·예시 번호로 팀이 만든 자료(11-29 전수 검색에서 실서류·실개인정보 없음) | 프로젝트 라이선스(§1)를 따른다 |
-| 검증 스크립트 | `handoff/verification/`, `scripts/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
+| 검증 스크립트 | `handoff/verification/`, `scripts/` | 직접 만든 합성 생성기·실행기. 기존 비공개 PDF·원문 로그는 미포함이며 이번 새 합성 정답·결과 JSON은 `handoff/verification/results/`에 공개 | 프로젝트 라이선스(§1)를 따른다 |
 
 ### 권리 미확정 자료(R6·R9)의 이력 상태 (2026-11-30, 정확히)
 
@@ -69,9 +69,12 @@
 1. 프로젝트 라이선스와 결과물 귀속(팀원·학교·수요기관) — R2
 2. PyMuPDF 사용 방침(AGPL 준수 / 상용 / 교체) — R3
 3. PP-OCRv5 가중치의 라이선스 표기 직접 확인과 오프라인 사본 동봉 문서 — R4
-4. 공고문 유래 서식·HWP 원본·로고 재사용 허락 — R6 (통합 저장소에는 없음, 합성 대체본 사용)
-5. youth 화면 캡처 처리 — R9 (통합 저장소에는 없음)
+4. 공고문 유래 서식·HWP 원본·로고 재사용 허락 — R6 (현재 main 작업 트리에는 원본 없음, 과거 공개 참조에는 남음)
+5. youth 화면 캡처 처리 — R9 (현재 main 작업 트리에는 원본 없음, 과거 공개 참조에는 남음)
 6. 글꼴 서브셋의 OFL 예약 이름 조건
 7. onnxruntime 원격 측정 처리(운영 외부 통신 정책) — D8과 함께
 
 권리 확인과 무관하게 기술 문서·시험·실행 절차는 공개 저장소에서 그대로 쓸 수 있습니다(이 허브 06·07).
+
+최신 파일별 공개 위치와 확인 가능한 포크는 [14 감사](14-public-materials-audit.md)와 [목록](audit/rights-inventory-20261130.json)을 확인합니다.
+현재 작업 트리의 제외 상태를 과거 Git 공개 이력의 부재로 설명하지 않습니다.
