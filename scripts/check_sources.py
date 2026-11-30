@@ -9,7 +9,8 @@ usage: python3 scripts/check_sources.py [--models-only]
    None of the excluded blobs (apps and legacy) is present in the current tree.
 2. Between the import commit and the recorded integration edit commit (post_import_changes.commit), files under
    apps/<name> changed only where SOURCES.json lists them, and every changed Python file is AST-identical after removing
-   docstrings (comment/doc edits only). Later edits are normal development and only counted.
+   docstrings (comment/doc edits only) except the listed test adaptations (test files only, each with its reason).
+   Later edits are normal development and only counted.
 3. Common OCR: apps/savings-officer and apps/youth are COMMON_OCR_IDENTICAL and each matches its own manifest.
 4. Model pins: each app's fetch_own_models.ASSETS, each manifest's models and SOURCES.json models are the same SHA-256.
 5. No official script or living doc needs a sibling clone (../26-2-*).
@@ -125,8 +126,12 @@ def provenance_check() -> None:
         unexpected = [path for path in changed if path not in allowed]
         check(not unexpected, f"{name}: integration-time edits ({len(changed)} files) are exactly the listed path/doc edits"
               " and synthetic stand-ins" + (f" (unlisted: {unexpected[:5]})" if unexpected else ""))
+        adapted = post.get("test_adaptations", {})
         for path in changed:
             if not path.endswith(".py"):
+                continue
+            if path in adapted:
+                check("/tests/" in path, f"{path}: recorded test adaptation — {adapted[path]}")
                 continue
             before, after = git("show", f"{commit}:{path}"), git("show", f"{end}:{path}")
             check(strip_docstrings(ast.parse(before)) == strip_docstrings(ast.parse(after)),

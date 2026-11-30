@@ -6,6 +6,16 @@ import pytest
 
 from engine_v2.tools import classify_recovery_diag as tool
 
+
+def _synthetic_template(name: str) -> bool:
+    """2026-11-30 통합 저장소: 원본 기관 서식(R6, 권리 미확정)은 넣지 않고 합성 대체본(scripts/make_synthetic_assets.py)만 둔다.
+    원본 서식의 인쇄 내용(글자·칸 잉크)을 전제로 하는 시험은 합성 대체본이면 건너뛴다 — 기관이 원본을 제공해 같은 경로에 두면 다시 돈다."""
+    from pathlib import Path
+    import pymupdf
+    path = Path(__file__).resolve().parents[2] / "demo" / "fixtures" / "templates" / name
+    with pymupdf.open(path) as document:
+        return "합성 서식" in (document.metadata.get("subject") or "")
+
 SENTINEL = 'secret'
 PAYMENT_TITLE = ('건강보험료', '납부확인서')
 INSURANCE_TITLE = ('4대', '사회보험', '확인용', '가입자', '가입내역', '확인서')
@@ -414,6 +424,8 @@ def _consent_pdf(path, *, mark=None, raster_dpi=None, shift_pt=0):
     return path
 
 
+@pytest.mark.skipif(_synthetic_template("서식5.pdf"),
+                    reason="원본 서식5의 인쇄된 동의 칸 잉크 비율을 전제로 한다 — 원본 기관 서식(R6) 필요")
 def test_consent_stage_reproduces_production_and_flags_print_differences(tmp_path):
     from demo.backend.ocr.admin_consent_scan import inspect_admin_consent_scan
     vector = _consent_pdf(tmp_path / 'vector.pdf', mark='agree.동의함')
