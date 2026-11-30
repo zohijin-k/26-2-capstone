@@ -1,16 +1,18 @@
 # 두배적금 신청자 프런트엔드
 
+> **통합 저장소 안의 `apps/savings-applicant`입니다(2026-11-30).** 실행하는 것은 `demo/frontend`(신청자 화면)뿐이며 `apps/savings-officer` API에 연결합니다 — 루트 [README](../../README.md)와 `scripts/run-savings.sh`. 원본 SHA는 [apps/SOURCES.json](../SOURCES.json)에 있습니다.
+
 이 프로젝트는 **전북대학교 캡스톤디자인 교과목에서 전북특별자치도청과 협력하여 수행한 학생 팀 프로젝트**입니다. 학교 수업의 일부로 실제 행정 업무의 기술적 개선을 탐구한 결과물이며, 도청 공식 운영 시스템으로 배포되었거나 운영 승인을 받은 서비스라는 뜻은 아닙니다.
 
 본인인증 데모 → 원본 서식 작성·서명 → 서류 업로드·제출 → 접수증·마이페이지를 제공하는 신청자 전용 화면입니다. 실제 본인인증 서비스는 연결되지 않았습니다. 담당자 목록과 심사는 [officer](https://github.com/zohijin-k/26-2-savings-officer)에서 엽니다.
 
-> **인수인계 시작점: [26-2-capstone handoff](https://github.com/zohijin-k/26-2-capstone/blob/main/handoff/README.md).** 저장소 4개의 역할, 기준 버전, 아키텍처, 안전장치, 실행·검증, 남은 제한을 정리했습니다.
+> **인수인계 시작점: [26-2-capstone handoff](../../handoff/README.md).** 저장소 4개의 역할, 기준 버전, 아키텍처, 안전장치, 실행·검증, 남은 제한을 정리했습니다.
 
 ## 저장소 역할과 연결 실행
 
 | 저장소 | 현재 역할 |
 |---|---|
-| [capstone](https://github.com/zohijin-k/26-2-capstone) | 전체 안내·분리 전 코드와 이력 보관 |
+| [capstone](../../README.md) | 전체 안내·분리 전 코드와 이력 보관 |
 | [officer](https://github.com/zohijin-k/26-2-savings-officer) | 두배적금 공용 백엔드 + 담당자 프런트 |
 | [applicant](https://github.com/zohijin-k/26-2-savings-applicant) | 두배적금 신청자 프런트 |
 | [youth](https://github.com/zohijin-k/26-2-youth) | 취업지원패키지·범용 청년사업의 독립 백엔드 + 신청자·담당자 프런트 |
@@ -110,14 +112,14 @@ Phase 8 [#17](https://github.com/zohijin-k/26-2-savings-applicant/pull/17)의 �
 
 ## 버전과 release-manifest
 
-11-23 README 정리 직전 확인한 코드 main은 [`a3baa5efe948800568c645c7736f2839f2af3e07`](https://github.com/zohijin-k/26-2-savings-applicant/commit/a3baa5efe948800568c645c7736f2839f2af3e07)입니다. 문서 전용 병합 이후의 현재 main SHA는 [GitHub main 조회](https://api.github.com/repos/zohijin-k/26-2-savings-applicant/commits/main) 또는 아래 명령으로 확인합니다. 문서 커밋 SHA와 코드 검증 기준 SHA를 혼동하지 않습니다. 그 뒤 프런트 변경 PR #21, #22, #24–#26(11-24~11-26)이 병합됐습니다. 현재 기준 버전은 [인수인계 안내](https://github.com/zohijin-k/26-2-capstone/blob/main/handoff/README.md#3-기준-버전-이-문서를-쓴-시점의-main)를 봅니다.
+11-23 README 정리 직전 확인한 코드 main은 [`a3baa5efe948800568c645c7736f2839f2af3e07`](https://github.com/zohijin-k/26-2-savings-applicant/commit/a3baa5efe948800568c645c7736f2839f2af3e07)입니다. 문서 전용 병합 이후의 현재 main SHA는 [GitHub main 조회](https://api.github.com/repos/zohijin-k/26-2-savings-applicant/commits/main) 또는 아래 명령으로 확인합니다. 문서 커밋 SHA와 코드 검증 기준 SHA를 혼동하지 않습니다. 그 뒤 프런트 변경 PR #21, #22, #24–#26(11-24~11-26)이 병합됐습니다. 현재 기준 버전은 [인수인계 안내](../../handoff/README.md#3-기준-버전-이-문서를-쓴-시점의-main)를 봅니다.
 
 ```bash
 git rev-parse HEAD
 git ls-remote origin refs/heads/main
 ```
 
-[전체 release-manifest](https://github.com/zohijin-k/26-2-capstone#release-manifest)는 네 코드 기준 SHA와 검증 범위를 연결합니다. 전체 내부 `release-manifest.final.json`과 증거·소스 아카이브는 비공개로 보존하며 공개 링크를 만들지 않습니다.
+[전체 release-manifest](https://github.com/zohijin-k/26-2-capstone/blob/preserve/capstone-pre-monorepo-20261130/README.md#release-manifest)는 네 코드 기준 SHA와 검증 범위를 연결합니다. 전체 내부 `release-manifest.final.json`과 증거·소스 아카이브는 비공개로 보존하며 공개 링크를 만들지 않습니다.
 ## 개인정보·권리·검증 한계
 
 시험에는 합성 정보와 임시 DB·저장소만 사용합니다. 실서류·주민번호·OCR 원문·환경변수·쿠키·DB·업로드·모델·비공개 증거와 소스 스냅샷을 Git/PR에 올리지 않습니다. 마스킹이 원본 파일을 익명화한다는 뜻은 아닙니다. 실제 외부 OCR/LLM 호출과 실서류 정확도·신뢰도 보정, 최종 SHA 전체 브라우저 흐름, 다중 worker 세션·잠금은 이번 문서 검증으로 승인하지 않습니다.

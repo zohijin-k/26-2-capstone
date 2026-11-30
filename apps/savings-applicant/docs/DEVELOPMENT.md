@@ -110,7 +110,7 @@ npm run dev
 
 ```bash
 # 터미널 1 — 담당자 저장소 루트 (.env에 OFFICER_PASSWORD, OFFICER_SESSION_SECRET을 채워 둔다)
-cd ../26-2-savings-officer
+cd ../savings-officer
 python -m uvicorn demo.backend.main:app --env-file .env --reload --port 8000
 ```
 
@@ -122,7 +122,7 @@ npm run dev
 
 ```bash
 # 터미널 3 — 담당자 저장소
-cd ../26-2-savings-officer/demo/frontend
+cd ../savings-officer/demo/frontend
 npm run dev -- --port 5174
 ```
 

@@ -109,7 +109,7 @@ python -m uvicorn demo.backend.main:app --env-file .env --reload --port 8000
 
 ```bash
 # 터미널 2 — 신청자 저장소
-cd ../26-2-savings-applicant/demo/frontend
+cd ../savings-applicant/demo/frontend
 npm run dev
 ```
 
