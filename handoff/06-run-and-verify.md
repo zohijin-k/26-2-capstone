@@ -134,6 +134,7 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | 출처·공통 OCR·안전 검사 | `python3 scripts/check_sources.py` — 앱 트리 = 원본 SHA 트리 − 권리 미확정 파일(오프라인 해시 증명, +기록된 합성 대체본·문서 수정만), 뺀 파일이 트리에 없음, 두 앱 공통 OCR `--check`·`--compare`, 모델 고정값, 형제 저장소 경로 없음, 추적 파일 안전 검사 | `SOURCES_OK` |
 | CI 필수 백엔드 시험 ×2 | 각 앱에서 `.github/ci/backend.py`(네트워크·임시 폴더 밖 SQLite 차단, `ENGINE_V2_OCR=off`). 임시 폴더는 `.run/` 안에 만들고 바로 지운다(한 번에 1.4~1.8GB) | 실패 0 |
 | 프런트 ×3 | officer·youth: `tsc -b`·`build`·`lint`·`.github/ci/frontend.mjs`, applicant: `lint`·`build`·`node --test` | 실패 0 |
+| 신청자 공용 디자인 | youth와 savings-applicant 신청자 화면의 공용 디자인 파일이 같은지(`sync-shared-styles.mjs --check`) | `공용 파일이 모두 같습니다.` |
 | 합성 대체 자료 | `make_synthetic_assets.py --check` — 서식 PDF 8종×3앱의 쪽 수·크기·합성 표시, 합성 로고 크기 | `SYNTHETIC_ASSETS_OK` |
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
 | 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,690 passed / 7 skipped / 0 failed**, `youth` **4,354 passed / 6 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음). skip = 앱마다 기존 5건(합성 글꼴 3, 해당 없음 2) + 원본 기관 서식(R6)이 있어야 하는 시험 officer 2·youth 1(합성 대체본이면 건너뜀, 사유 표시) |

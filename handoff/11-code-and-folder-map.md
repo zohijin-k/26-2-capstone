@@ -27,10 +27,10 @@
 | `demo/frontend/tests/` | TEST | `.github/ci/frontend.mjs` |
 | `demo/frontend/package-lock.json` | GENERATED | `npm install` |
 | `demo/frontend/src/assets/fonts/` | CURRENT | 글꼴 서브셋 + OFL. 서브셋 생성 스크립트 없음 |
-| `demo/frontend/src/assets/brand/` | GENERATED | 통합 저장소: 합성 로고(`scripts/make_synthetic_assets.py`). 원본 기관 로고는 원본 저장소에만(R6). `jb-banner.png`는 CSS 주석에만 나와 대체본 없음 |
+| `demo/frontend/src/assets/brand/` | GENERATED | 통합 저장소: 합성 로고(`scripts/make_synthetic_assets.py`). 원본 기관 로고는 원본 저장소에(R6). `jb-banner.png`는 CSS 주석에만 나와 대체본 없음 |
 | `demo/fixtures/*.py` | CURRENT | 서식 좌표·잘라 내기·합성 표본 생성기 |
-| `demo/fixtures/templates/*.pdf`, `form_coords/*.json` | GENERATED | 통합 저장소의 서식 PDF는 합성 대체본(`scripts/make_synthetic_assets.py`). 원본 서식 PDF는 원본 저장소에만(R6, 입력 공고문 PDF가 없어 `cut_templates`로 다시 만들 수도 없음). 좌표는 `python -m demo.fixtures.build_form_coords`(원본 서식이 있어야 다시 만들 수 있음) |
-| `demo/fixtures/templates/hwp/` | KEEP_UNRESOLVED | 통합 저장소에는 `manifest.json`만 있고 HWP 원본은 없다(원본 저장소에만, R6). 없으면 HWP 내려받기가 숨겨진다 |
+| `demo/fixtures/templates/*.pdf`, `form_coords/*.json` | GENERATED | 통합 저장소의 서식 PDF는 합성 대체본(`scripts/make_synthetic_assets.py`). 원본 서식 PDF는 원본 저장소에(R6, 입력 공고문 PDF가 없어 `cut_templates`로 다시 만들 수도 없음). 좌표는 `python -m demo.fixtures.build_form_coords`(원본 서식이 있어야 다시 만들 수 있음) |
+| `demo/fixtures/templates/hwp/` | KEEP_UNRESOLVED | 통합 저장소에는 `manifest.json`만 있고 HWP 원본은 없다(원본 저장소에, R6). 없으면 HWP 내려받기가 숨겨진다 |
 | `demo/fixtures/expected/` | TEST | 시나리오 기대값 |
 | `engine/` | CURRENT | v1 판정 엔진, `engine_adapter.py`가 import |
 | `engine_v2/` (pipeline, extractors, rules, schemas) | CURRENT | OCR·Document AI |
@@ -46,7 +46,7 @@
 | `docs/scenario-stabilization.md` | EVIDENCE | 11-23 안정화 기록 |
 | `.github/` | CURRENT | CI |
 | `.trellis/spec/` | CURRENT | 설계 문서(사람이 읽는다) |
-| `.trellis/tasks/`, `.trellis/workspace/` | EVIDENCE | 작업 기록. youth 화면 캡처 210개(R9)는 통합 저장소에 넣지 않음(원본 youth 저장소에만) |
+| `.trellis/tasks/`, `.trellis/workspace/` | EVIDENCE | 작업 기록. youth 화면 캡처 210개(R9)는 통합 저장소에 넣지 않음(원본 youth 저장소에) |
 | `.claude/`, `.trellis/{scripts,agents,workflow.md,config.yaml}`, `AGENTS.md` | GENERATED | Trellis 0.6.17 템플릿(네 저장소 같음), `trellis update` |
 
 ## 2. `apps/savings-applicant` (원본 `26-2-savings-applicant`)
@@ -60,7 +60,7 @@
 | `.trellis/spec/backend/` | HISTORICAL | 보존 백엔드 설명. 현재 백엔드 spec은 officer |
 | `.trellis/spec/frontend/` | CURRENT | 신청자 화면 spec |
 | `dashboard/` | HISTORICAL | 보존 백엔드 `reset.py`의 표지 — 유지 |
-| `demo/frontend/src/assets/brand/` | GENERATED | 합성 로고(원본은 원본 저장소에만, R6) |
+| `demo/frontend/src/assets/brand/` | GENERATED | 합성 로고(원본은 원본 저장소에, R6) |
 
 ## 3. 저장소 루트 (통합 저장소 `26-2-capstone`)
 

@@ -195,5 +195,6 @@ if __name__ == "__main__":
         parity_check()
         sibling_check()
         security_check()
-    print("SOURCES_OK" if not failures else f"SOURCES_FAILED ({len(failures)})")
+    ok_label, bad_label = ("MODEL_PINS_OK", "MODEL_PINS_FAILED") if "--models-only" in sys.argv else ("SOURCES_OK", "SOURCES_FAILED")
+    print(ok_label if not failures else f"{bad_label} ({len(failures)})")
     raise SystemExit(1 if failures else 0)

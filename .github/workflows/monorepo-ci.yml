@@ -101,3 +101,6 @@ jobs:
           npm run lint
           npm run build
           node --test tests/*.test.ts src/forms/*.test.ts
+      - name: Shared applicant design files identical (youth ↔ savings-applicant)
+        working-directory: apps/youth/demo/frontend
+        run: node scripts/sync-shared-styles.mjs --check ../../../savings-applicant/demo/frontend

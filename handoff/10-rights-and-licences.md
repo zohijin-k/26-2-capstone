@@ -40,11 +40,21 @@
 | 자료 | 위치 | 확인한 사실 | 정할 것 |
 |---|---|---|---|
 | 글꼴 서브셋 | 각 앱 `apps/*/demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
-| 수요기관 서식·공고 유래 자료 | 원본: 원본 세 저장소의 `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽 8개)·`templates/hwp/*.hwp`(원본 HWP 2개). **통합 저장소에는 넣지 않았다**(이력에도 없음, `apps/SOURCES.json` `excluded`). 통합 저장소의 `apps/*/demo/fixtures/templates/*.pdf`는 같은 쪽 수·크기에 팀이 만든 좌표(`form_coords/*.json`)의 칸만 그린 **합성 대체본**(`scripts/make_synthetic_assets.py`, "합성 서식 — 공식 서식 아님" 표시) | `cut_templates.py`가 읽는 공고문 PDF 판은 어디에도 없다. HWP 내려받기는 파일이 없으면 화면에서 숨겨진다 | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
+| 수요기관 서식·공고 유래 자료 | 원본: 원본 세 저장소의 `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽 8개)·`templates/hwp/*.hwp`(원본 HWP 2개). **통합 저장소의 작업 트리에는 넣지 않았다**(`apps/SOURCES.json` `excluded`, 이력 상태는 아래 표). 통합 저장소의 `apps/*/demo/fixtures/templates/*.pdf`는 같은 쪽 수·크기에 팀이 만든 좌표(`form_coords/*.json`)의 칸만 그린 **합성 대체본**(`scripts/make_synthetic_assets.py`, "합성 서식 — 공식 서식 아님" 표시) | `cut_templates.py`가 읽는 공고문 PDF 판은 어디에도 없다. HWP 내려받기는 파일이 없으면 화면에서 숨겨진다 | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
 | 기관 로고 | 원본: 원본 저장소의 `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`, youth `jbyouthhub-logo.png`) | 사용 조건 기록 없음. **통합 저장소에는 넣지 않았다**. 화면이 쓰는 `jb-logo.png`·`jbyouthhub-logo.png`는 같은 픽셀 크기의 합성 로고("ON:IT 합성 로고"), `jb-banner.png`는 코드가 쓰지 않아 대체본 없음 | 사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
 | youth 작업 기록 화면 캡처 | 원본 youth 저장소 `.trellis/tasks/**` PNG 210개(약 28.8MB) | 원본 저장소에 공개 상태로 남아 있다(지우거나 이력을 바꾸지 않았다). 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음. **통합 저장소에는 넣지 않았다**(작업 기록 문서의 그림 링크만 깨진다, 실행·시험과 무관) | 유지·삭제·비공개 이전 — **기관 권리 확인 후 별도 제공 여부 결정**(R9) |
 | 합성 시험 자료·fixture | `engine_v2/tests/`, `demo/backend/tests/`, `demo/fixtures/` | 가상 인물·예시 번호로 팀이 만든 자료(11-29 전수 검색에서 실서류·실개인정보 없음) | 프로젝트 라이선스(§1)를 따른다 |
 | 검증 스크립트 | `handoff/verification/`, `scripts/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
+
+### 권리 미확정 자료(R6·R9)의 이력 상태 (2026-11-30, 정확히)
+
+| 위치 | R6·R9 파일 |
+|---|---|
+| 지금 main의 작업 트리(`apps/`, `legacy/` 포함) | **없음** — `scripts/check_sources.py`가 매번 확인(제외한 blob 162개 중 현재 트리에 있는 것 0) |
+| 통합 PR(#45)이 새로 더한 커밋 | **없음** — 새 커밋이 들여온 제외 blob 0 |
+| 통합 **전** capstone 이력(옛 main 커밋, 태그 `archive/*`, 브랜치 `preserve/capstone-pre-monorepo-20261130`) | R6 10개 — 루트 `demo/fixtures/templates/`의 서식 PDF 8개·HWP 2개. 분리 전부터 있던 것이며, 이력 재작성 금지에 따라 그대로 둠 |
+| 대체된 브랜치 `feat/monorepo-20261130`과 PR #44(11-30에 올렸다가 병합하지 않음) | **R6·R9 전부**(제외 blob 162개: 서식 PDF·HWP·로고, youth 화면 캡처 210개) — 이 공개 저장소에 남아 있다. 브랜치 삭제 여부는 소유자 결정(D14). GitHub는 브랜치를 지워도 PR 참조(`refs/pull/44/head`)를 남기므로 완전히 없애려면 GitHub 지원 요청이 필요하다 |
+| 원본 세 저장소 | R6·R9 원본 그대로(삭제·이력 변경 없음) |
 
 ## 5. 저장소 밖 자료
 

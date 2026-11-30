@@ -14,6 +14,7 @@ ci_backend() {
   local rc=$?; rm -rf "${tmp:?}"; return $rc   # 한 번에 1.4~1.8GB를 남기므로 바로 지운다
 }
 frontend_ci() { (cd "$1/demo/frontend" && node node_modules/typescript/bin/tsc -b && npm run build && npm run lint && node ../../.github/ci/frontend.mjs); }
+shared_styles() { (cd "$YOUTH/demo/frontend" && node scripts/sync-shared-styles.mjs --check ../../../savings-applicant/demo/frontend); }
 applicant_frontend() { (cd "$APPLICANT/demo/frontend" && npm run lint && npm run build && node --test tests/*.test.ts src/forms/*.test.ts); }
 step "출처·공통 OCR·모델 고정값 (check_sources.py)" python3 "$ROOT/scripts/check_sources.py"
 step "합성 대체 서식·로고 (make_synthetic_assets.py --check)" "$OFFICER/.venv/bin/python" "$ROOT/scripts/make_synthetic_assets.py" --check
@@ -22,6 +23,7 @@ step "youth CI 필수 백엔드 시험" ci_backend "$YOUTH"
 step "savings-officer 프런트" frontend_ci "$OFFICER"
 step "youth 프런트" frontend_ci "$YOUTH"
 step "savings-applicant 프런트" applicant_frontend
+step "신청자 화면 공용 디자인 파일 일치 (youth ↔ savings-applicant)" shared_styles
 [[ " $* " = *" --onnx "* ]] && step "실제 ONNX 판독 (onnx_smoke.sh)" "$ROOT/scripts/onnx_smoke.sh"
 [[ " $* " = *" --full "* ]] && step "전체 pytest (full_pytest.sh all)" "$ROOT/scripts/full_pytest.sh" all
 print "\n=== 요약"; print -l $results
