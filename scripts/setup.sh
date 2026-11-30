@@ -32,4 +32,4 @@ for app in "$OFFICER" "$YOUTH" "$APPLICANT"; do
   print "== ${app:t}: npm ci"
   (cd "$app/demo/frontend" && npm ci --no-audit --no-fund --loglevel=error)
 done
-print "설치 끝. 다음: scripts/fetch-models.sh (OCR 모델) → scripts/verify.sh"
+print "설치 끝. 다음: scripts/fetch-models.sh (OCR 모델, 끝나면 해시 확인까지 한다) → scripts/test-all.sh"

@@ -70,7 +70,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 전체 pytest (통합 저장소, own 모델 있음·합성 글꼴 없음) | @@PYTEST_EXPECT@@ |
+| 전체 pytest (통합 저장소, own 모델 있음·합성 글꼴 없음) | `savings-officer` **5,692 passed / 5 skipped / 0 failed**, `youth` **4,355 passed / 5 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음) |
 
 모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
 내려받은 파일(`scripts/verify-models.sh`).

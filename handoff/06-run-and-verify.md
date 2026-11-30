@@ -131,7 +131,7 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | CI 필수 백엔드 시험 ×2 | 각 앱에서 `.github/ci/backend.py`(네트워크·임시 폴더 밖 SQLite 차단, `ENGINE_V2_OCR=off`). 임시 폴더는 `.run/` 안에 만들고 바로 지운다(한 번에 1.4~1.8GB) | 실패 0 |
 | 프런트 ×3 | officer·youth: `tsc -b`·`build`·`lint`·`.github/ci/frontend.mjs`, applicant: `lint`·`build`·`node --test` | 실패 0 |
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
-| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | @@PYTEST_EXPECT@@ |
+| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,692 passed / 5 skipped / 0 failed**, `youth` **4,355 passed / 5 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음) |
 
 - 전체 pytest의 skip 5건: 합성 글꼴이 없어 건너뛰는 글꼴 시험 3건(`.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`로 받으면 실행 — 출처·조건 확인 후)과
   앱별 해당 없음 2건. 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
