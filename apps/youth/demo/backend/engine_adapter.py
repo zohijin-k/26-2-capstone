@@ -216,6 +216,22 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
         doc_type = row.get("doc_type") or row.get("expected_doc_type") or ""
         confidence = float(row.get("confidence") or 0.0)
         req = by_slot.get(row.get("slot_key"))
+        from .rules.manual_evidence import requires_manual_evidence
+        evidence_review = requires_manual_evidence(doc_type, row.get("ocr_tier"))
+        from .rules.job_pages import JOB_TYPES, incomplete_job_pages
+        if doc_type in JOB_TYPES:
+            fields = row.get("fields") or {}
+            failed = set(fields.get("판독검증실패", "").replace(" ", "").split(","))
+            evidence_review |= incomplete_job_pages(fields, row.get("page_count") or 1)
+            if doc_type in {DocType.EXAM_CONFIRMATION, DocType.EXAM_TRANSCRIPT}:
+                evidence_review |= not fields.get("성명") or bool(failed & {
+                    "exam_date_ambiguous", "exam_date_invalid", "issue_date_ambiguous", "issue_date_invalid"})
+        if (req is not None and req.doc_type is DocType.INTERVIEW_CONFIRMATION
+                and doc_type == str(DocType.INTERVIEW_CONFIRMATION)):
+            from .rules.interview_evidence import review_fields
+            # Reuse must not trust the historical cached PASS from the former
+            # missing-interview-date counterexample. Preserve stored snapshots.
+            evidence_review |= bool(review_fields(row.get("fields") or {}))
         # A generated electronic consent is dated by its authenticated consent event,
         # not a printed issue label. Uploaded paper consent still uses observed fields.
         electronic_consent = req is not None and not req.upload and req.slot_key == "admin_info_consent"
@@ -241,6 +257,7 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
                 has_signature=row.get("has_signature"),
                 issue_date=issue_date,
                 slot_key=row.get("slot_key"),
+                required_evidence_review=evidence_review,
                 declared_issue_date=row.get("declared_issue_date"),
                 extracted_fields=dict(row.get("fields") or {}),
                 is_encrypted_or_corrupted=bool(row.get("is_encrypted")),

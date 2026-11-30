@@ -1055,6 +1055,17 @@ def _from_job_doc(ex, pages, classification_evidence: str = "",
     issue = next((ex.fields[name] for name in _JOB_ISSUE_FIELDS.get(v2type, ()) if name in ex.fields), None)
     if v2type == "interview_confirm" and "발급일" in ex.fields:
         confidence = min(confidence, ex.fields["발급일"].confidence)
+    # Optional identity is still decision evidence when present. A low-confidence
+    # birth field must not become a certain identity FAIL or downstream fact just
+    # because it is outside _JOB_REQUIRED (test_job_evidence_trust).
+    for name in ("성명", "생년월일"):
+        if name in ex.fields:
+            confidence = min(confidence, ex.fields[name].confidence)
+    confidence = min(confidence, _identity_source_confidence(ex, pages))
+    from .file_evidence import independent_page_markers
+    markers = independent_page_markers(pages)
+    if markers is not None:
+        fields["추가서류쪽표기자료"] = json.dumps(markers)
     detected = detected_override or next((demo for demo, (_, value) in _JOB_DOCS.items() if value == v2type), None)
     return OcrResult(
         detected_doc_type=detected,

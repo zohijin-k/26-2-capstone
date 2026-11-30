@@ -66,6 +66,7 @@ class Document:
     is_encrypted_or_corrupted: bool = False
 
     slot_key: Optional[str] = None  # Repeated document types retain their own policy/date basis.
+    required_evidence_review: bool = False  # Review missing proof without weakening independently read FAIL.
 
 
 @dataclass

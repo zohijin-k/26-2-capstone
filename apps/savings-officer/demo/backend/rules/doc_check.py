@@ -1043,6 +1043,15 @@ def _check_document(
                    "(GAP 머리글 줄 사이에 빠진 줄, BOTH 빠진 줄과 알려진 이름으로 완성되지 않은 머리글 조각).",
         ))
 
+    from .manual_evidence import requires_manual_evidence
+    if req.accepts(ocr.detected_doc_type) and requires_manual_evidence(ocr.detected_doc_type, ocr.tier):
+        findings.append(CheckFinding(
+            "MANUAL_EVIDENCE_REVIEW",
+            f"'{req.label}'의 필수 증빙 내용은 담당자가 원본에서 확인합니다.",
+            severity="NEEDS_REVIEW",
+            detail="현재 자동 판독은 이 증빙의 필수 내용을 검증하지 않습니다. 제목·발급일만으로 적합 처리하지 않습니다.",
+        ))
+
     if nhis_review_needed:
         # Incomplete or mismatching identity cannot establish this applicant's
         # eligibility. Retain legacy finding codes while sending them for review.

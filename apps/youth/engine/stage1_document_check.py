@@ -73,7 +73,7 @@ def check_single_document(doc: Document, spec) -> list[Finding]:
                        declared=doc.declared_issue_date.isoformat(), actual=doc.issue_date.isoformat()),
                 doc_type=spec.doc_type))
 
-    if doc.ocr_confidence < config.OCR_CONFIDENCE_THRESHOLD:
+    if doc.ocr_confidence < config.OCR_CONFIDENCE_THRESHOLD or doc.required_evidence_review:
         findings.append(Finding(ReasonCode.LOW_OCR_CONFIDENCE,
                                  render(ReasonCode.LOW_OCR_CONFIDENCE, doc_type=spec.doc_type),
                                  doc_type=spec.doc_type))
