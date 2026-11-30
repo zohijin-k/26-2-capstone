@@ -33,6 +33,13 @@ jobs:
           python-version: '3.14'
       - name: Provenance, common OCR parity, model pins, sibling-clone and safety scan
         run: python scripts/check_sources.py
+      - name: Install corpus shell regression dependency
+        # The corpus failure-propagation regression executes the real zsh runner.
+        # ubuntu-latest does not provide zsh; never skip this safety regression.
+        # Install it explicitly before running the repository-owned tests.
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends zsh
       - name: Living documentation links and evaluation metric denominators
         run: |
           python scripts/check_handoff_links.py
