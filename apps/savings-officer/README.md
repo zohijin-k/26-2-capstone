@@ -2,7 +2,7 @@
 
 > **통합 저장소 안의 `apps/savings-officer`입니다(2026-11-30).** 설치·모델·실행·시험은 저장소 루트 [README](../../README.md)와 `scripts/`를 쓰세요. 아래 내용은 원본 저장소 `26-2-savings-officer` 시절의 안내이며 원본 SHA는 [apps/SOURCES.json](../SOURCES.json)에 있습니다. 권리가 확인되지 않은 자료(공고문 유래 서식 PDF·HWP 원본·기관 로고, youth 작업 기록 화면 캡처)는 넣지 않았고, 서식 PDF·로고는 **합성 대체본**입니다(`scripts/make_synthetic_assets.py`, [handoff/10](../../handoff/10-rights-and-licences.md)).
 
-> **인수인계 시작점: [26-2-capstone handoff](../../handoff/README.md).** 저장소 4개의 역할, 기준 버전·모델 해시, 아키텍처, 판독 안전장치와 그 이유, 실행·검증, 진단·복구, 남은 제한을 정리했습니다. 이 저장소의 안전장치 상세 설계는 `.trellis/spec/backend/`에 있습니다.
+> **인수인계 시작점: [26-2-capstone handoff](../../handoff/README.md).** 통합 저장소 구조(`apps/` 세 앱)와 원본 저장소의 역할, 기준 버전·모델 해시, 아키텍처, 판독 안전장치와 그 이유, 실행·검증, 진단·복구, 남은 제한을 정리했습니다. 이 저장소의 안전장치 상세 설계는 `.trellis/spec/backend/`에 있습니다.
 
 이 프로젝트는 **전북대학교 캡스톤디자인 교과목에서 전북특별자치도청과 협력하여 수행한 학생 팀 프로젝트**입니다. 학교 수업의 일부로 실제 행정 업무의 기술적 개선을 탐구한 결과물이며, 도청 공식 운영 시스템으로 배포되었거나 운영 승인을 받은 서비스라는 뜻은 아닙니다.
 

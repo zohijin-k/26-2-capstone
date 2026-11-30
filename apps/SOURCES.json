@@ -86,8 +86,8 @@
     }
    ],
    "post_import_changes": {
-    "commit": "b778e3a3ef76da55c67fc53f3f30a748aba8d7e4",
-    "kind": "synthetic stand-ins for excluded forms/logos + path/link/doc edits",
+    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/savings-officer/.trellis/spec/backend/unified-backend.md",
      "apps/savings-officer/README.md",
@@ -101,8 +101,14 @@
      "apps/savings-officer/demo/fixtures/templates/서식4.pdf",
      "apps/savings-officer/demo/fixtures/templates/서식5.pdf",
      "apps/savings-officer/demo/frontend/src/assets/brand/jb-logo.png",
-     "apps/savings-officer/docs/DEVELOPMENT.md"
-    ]
+     "apps/savings-officer/docs/DEVELOPMENT.md",
+     "apps/savings-officer/engine_v2/tests/test_classify_recovery_diag.py",
+     "apps/savings-officer/engine_v2/tests/test_make_job_docs.py"
+    ],
+    "test_adaptations": {
+     "apps/savings-officer/engine_v2/tests/test_classify_recovery_diag.py": "skip only with the synthetic 서식5 (needs the official form's printed box ink, R6)",
+     "apps/savings-officer/engine_v2/tests/test_make_job_docs.py": "skip only with the synthetic interview template (needs the official form's printed labels, R6)"
+    }
    },
    "official_run_path": "demo/backend (API 8000) + demo/frontend (officer UI 5174)"
   },
@@ -189,8 +195,8 @@
     }
    ],
    "post_import_changes": {
-    "commit": "b778e3a3ef76da55c67fc53f3f30a748aba8d7e4",
-    "kind": "synthetic stand-ins for excluded forms/logos + path/link/doc edits",
+    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/savings-applicant/.trellis/spec/frontend/shared-design-rules.md",
      "apps/savings-applicant/README.md",
@@ -204,7 +210,8 @@
      "apps/savings-applicant/demo/fixtures/templates/서식5.pdf",
      "apps/savings-applicant/demo/frontend/src/assets/brand/jb-logo.png",
      "apps/savings-applicant/docs/DEVELOPMENT.md"
-    ]
+    ],
+    "test_adaptations": {}
    },
    "official_run_path": "demo/frontend only (applicant UI 5173 → apps/savings-officer API). demo/backend is a preserved pre-split copy: do not run"
   },
@@ -1545,11 +1552,12 @@
     }
    ],
    "post_import_changes": {
-    "commit": "b778e3a3ef76da55c67fc53f3f30a748aba8d7e4",
-    "kind": "synthetic stand-ins for excluded forms/logos + path/link/doc edits",
+    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/youth/.trellis/spec/frontend/shared-design-rules.md",
      "apps/youth/README.md",
+     "apps/youth/demo/backend/tests/test_security_access.py",
      "apps/youth/demo/fixtures/templates/job_application.pdf",
      "apps/youth/demo/fixtures/templates/job_consent.pdf",
      "apps/youth/demo/fixtures/templates/job_interview_confirmation.pdf",
@@ -1558,8 +1566,13 @@
      "apps/youth/demo/fixtures/templates/서식3.pdf",
      "apps/youth/demo/fixtures/templates/서식4.pdf",
      "apps/youth/demo/fixtures/templates/서식5.pdf",
-     "apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png"
-    ]
+     "apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png",
+     "apps/youth/engine_v2/tests/test_make_job_docs.py"
+    ],
+    "test_adaptations": {
+     "apps/youth/demo/backend/tests/test_security_access.py": "public-asset access test serves manifest-named synthetic HWP placeholders from tmp (original HWP excluded, R6)",
+     "apps/youth/engine_v2/tests/test_make_job_docs.py": "skip only with the synthetic interview template (needs the official form's printed labels, R6)"
+    }
    },
    "official_run_path": "demo/backend (API 8010) + demo/frontend (UI 5183)"
   }

@@ -83,7 +83,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 1. `scripts/setup.sh` → `scripts/fetch-models.sh` → `scripts/verify-models.sh` ([06 §1~2](06-run-and-verify.md)).
 2. `python3 scripts/check_sources.py`가 `SOURCES_OK`(출처·공통 OCR 일치·모델 고정값)를 내는지 본다.
 3. `scripts/test-all.sh --onnx`(CI 필수 시험·프런트·실제 ONNX) → [06 §4](06-run-and-verify.md#4-회귀-시험).
-4. `scripts/run-savings.sh`·`scripts/run-youth.sh`로 띄우고 `scripts/e2e_smoke.py`, 이어서 화면에서 신청 한 건을 따라 한다 → [06 §3](06-run-and-verify.md#3-합성-데이터로-실행).
+4. `scripts/run-savings.sh`·`scripts/run-youth.sh`로 띄우고 `apps/savings-officer/.venv/bin/python scripts/e2e_smoke.py`, 이어서 화면에서 신청 한 건을 따라 한다 → [06 §3](06-run-and-verify.md#3-합성-데이터로-실행).
 5. [04 안전장치](04-safety-and-invariants.md)의 표를 읽고, 고칠 일이 생기면 해당 행의 spec과 시험부터 본다. 기관 결정 대기 항목은 [12](12-institution-decisions.md).
 
 ## 5. 자주 나오는 말

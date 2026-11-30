@@ -164,7 +164,7 @@ def parity_check() -> None:
 def sibling_check() -> None:
     pattern = re.compile(r"\.\./26-2-(savings-officer|savings-applicant|youth|capstone)\b")
     living = [*ROOT.glob("scripts/*"), ROOT / "README.md", *ROOT.glob("handoff/*.md"), *ROOT.glob("handoff/verification/*"),
-              *ROOT.glob(".github/workflows/*")]
+              *ROOT.glob(".github/workflows/*"), *ROOT.glob("apps/*/README.md"), *ROOT.glob("apps/*/docs/*.md")]
     hits = [str(path.relative_to(ROOT)) for path in living if path.is_file() and pattern.search(path.read_text(errors="ignore"))]
     check(not hits, "official scripts/docs need no sibling clone (../26-2-*)" + (f" — {hits}" if hits else ""))
 
