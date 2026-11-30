@@ -1,0 +1,300 @@
+{
+  "form_no": "서식3",
+  "title": "개인정보 수집 및 이용 동의서",
+  "template": "templates/서식3.pdf",
+  "public_form": "서식3",
+  "internal_form": "서식3",
+  "source": {
+    "file": "2026_두배적금_공고문.pdf",
+    "pages": [
+      {
+        "page": 13,
+        "title": "서식3 개인정보 수집 및 이용 동의서"
+      }
+    ]
+  },
+  "generated_by": "demo/fixtures/build_form_coords.py",
+  "note": "좌표는 공식 원본 PDF 문자 위치와 벡터 표 선에서 추출했습니다.",
+  "fields": {
+    "consent.privacy.동의함": {
+      "type": "check",
+      "page": 0,
+      "x": 348.17,
+      "y": 493.14,
+      "size": 10.79,
+      "box": [
+        348.17,
+        483.88,
+        357.55,
+        494.66
+      ],
+      "label_box": [
+        361.48,
+        483.88,
+        391.39,
+        494.66
+      ],
+      "label": "동의함",
+      "cell_box": [
+        56.61,
+        481.03,
+        538.27,
+        497.7
+      ],
+      "click_box": [
+        348.17,
+        483.88,
+        391.39,
+        494.66
+      ],
+      "choice_box": [
+        345.67,
+        481.38,
+        393.89,
+        497.16
+      ],
+      "choice_group_box": [
+        345.67,
+        481.38,
+        500.19,
+        497.16
+      ]
+    },
+    "consent.privacy.동의하지 않음": {
+      "type": "check",
+      "page": 0,
+      "x": 420.97,
+      "y": 493.14,
+      "size": 10.79,
+      "box": [
+        420.97,
+        483.88,
+        430.35,
+        494.66
+      ],
+      "label_box": [
+        434.28,
+        483.88,
+        497.69,
+        494.66
+      ],
+      "label": "동의하지 않음",
+      "cell_box": [
+        56.61,
+        481.03,
+        538.27,
+        497.7
+      ],
+      "click_box": [
+        420.97,
+        483.88,
+        497.69,
+        494.66
+      ],
+      "choice_box": [
+        418.47,
+        481.38,
+        500.19,
+        497.16
+      ],
+      "choice_group_box": [
+        345.67,
+        481.38,
+        500.19,
+        497.16
+      ]
+    },
+    "consent.uniqueId.동의함": {
+      "type": "check",
+      "page": 0,
+      "x": 337.38,
+      "y": 597.31,
+      "size": 10.79,
+      "box": [
+        337.38,
+        588.04,
+        346.76,
+        598.83
+      ],
+      "label_box": [
+        350.69,
+        588.04,
+        380.6,
+        598.83
+      ],
+      "label": "동의함",
+      "cell_box": [
+        56.61,
+        585.08,
+        538.27,
+        601.74
+      ],
+      "click_box": [
+        337.38,
+        588.04,
+        380.6,
+        598.83
+      ],
+      "choice_box": [
+        334.88,
+        585.54,
+        383.1,
+        601.33
+      ],
+      "choice_group_box": [
+        334.88,
+        585.54,
+        496.59,
+        601.33
+      ]
+    },
+    "consent.uniqueId.동의하지 않음": {
+      "type": "check",
+      "page": 0,
+      "x": 417.37,
+      "y": 597.31,
+      "size": 10.79,
+      "box": [
+        417.37,
+        588.04,
+        426.76,
+        598.83
+      ],
+      "label_box": [
+        430.69,
+        588.04,
+        494.09,
+        598.83
+      ],
+      "label": "동의하지 않음",
+      "cell_box": [
+        56.61,
+        585.08,
+        538.27,
+        601.74
+      ],
+      "click_box": [
+        417.37,
+        588.04,
+        494.09,
+        598.83
+      ],
+      "choice_box": [
+        414.87,
+        585.54,
+        496.59,
+        601.33
+      ],
+      "choice_group_box": [
+        334.88,
+        585.54,
+        496.59,
+        601.33
+      ]
+    },
+    "consent.form3.year": {
+      "type": "text",
+      "page": 0,
+      "x": 397.92,
+      "y": 740.07,
+      "size": 10.0,
+      "align": "left",
+      "font_family": "sans",
+      "box": [
+        397.92,
+        728.07,
+        407.74,
+        743.59
+      ],
+      "anchor": "20",
+      "mode": "after",
+      "format": "yy",
+      "auto_date": true,
+      "date_part": "year",
+      "date_reference": {
+        "size": 10.79,
+        "baseline": 740.07,
+        "character": "년",
+        "render_size_scale": 1.1,
+        "render_baseline": 740.79,
+        "font_family": "sans",
+        "glyph_box": [
+          408.74,
+          730.81,
+          419.29,
+          741.59
+        ]
+      }
+    },
+    "consent.form3.month": {
+      "type": "text",
+      "page": 0,
+      "x": 422.29,
+      "y": 740.07,
+      "size": 10.0,
+      "align": "center",
+      "font_family": "sans",
+      "box": [
+        422.29,
+        728.07,
+        441.32,
+        743.59
+      ],
+      "anchor": "년",
+      "mode": "after",
+      "format": "none",
+      "auto_date": true,
+      "date_part": "month",
+      "date_reference": {
+        "size": 10.79,
+        "baseline": 740.07,
+        "character": "월",
+        "render_size_scale": 1.1,
+        "render_baseline": 740.79,
+        "font_family": "sans",
+        "glyph_box": [
+          442.32,
+          730.81,
+          452.87,
+          741.59
+        ]
+      }
+    },
+    "consent.form3.day": {
+      "type": "text",
+      "page": 0,
+      "x": 455.87,
+      "y": 740.07,
+      "size": 10.0,
+      "align": "center",
+      "font_family": "sans",
+      "box": [
+        455.87,
+        728.07,
+        474.9,
+        743.59
+      ],
+      "anchor": "년 월",
+      "mode": "after",
+      "format": "none",
+      "auto_date": true,
+      "date_part": "day",
+      "date_reference": {
+        "size": 10.79,
+        "baseline": 740.07,
+        "character": "일",
+        "render_size_scale": 1.1,
+        "render_baseline": 740.79,
+        "font_family": "sans",
+        "glyph_box": [
+          475.9,
+          730.81,
+          486.46,
+          741.59
+        ]
+      }
+    }
+  },
+  "masks": [],
+  "requirements": []
+}
