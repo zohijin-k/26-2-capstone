@@ -1,0 +1,292 @@
+{
+  "savings-officer": {
+    "meta": {
+      "meta": true,
+      "app": "savings-officer",
+      "program": "double_savings",
+      "gold_sha256": "bc36df885f58509baa29643faa28ca517c0c674ba569eac80b673d3d9af22a77",
+      "head": "10d7fd7f4264bb8c320d99bbcf9e617e33e13eab",
+      "dirty": true,
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "rss_scope": "cumulative process high-water mark; Darwin bytes / Linux KiB",
+      "cases": 28
+    },
+    "n": 28,
+    "status_distribution": {
+      "NEEDS_REVIEW": 12,
+      "FAIL": 4,
+      "NOT_ASSESSED": 12
+    },
+    "by_family": {
+      "interview": {
+        "NOT_ASSESSED": 6
+      },
+      "qualification": {
+        "NEEDS_REVIEW": 5,
+        "FAIL": 1
+      },
+      "receipt": {
+        "NOT_ASSESSED": 6
+      },
+      "resident": {
+        "NEEDS_REVIEW": 7,
+        "FAIL": 3
+      }
+    },
+    "classification": {
+      "n": 22,
+      "denominator": 22,
+      "rate": 1.0
+    },
+    "fields": {
+      "성명": {
+        "n": 8,
+        "denominator": 16,
+        "rate": 0.5
+      },
+      "생년월일": {
+        "n": 8,
+        "denominator": 15,
+        "rate": 0.5333333333333333
+      },
+      "발급일": {
+        "n": 6,
+        "denominator": 8,
+        "rate": 0.75
+      },
+      "결제금액": {
+        "n": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "결제일": {
+        "n": 3,
+        "denominator": 4,
+        "rate": 0.75
+      },
+      "상호": {
+        "n": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "회사명": {
+        "n": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "면접일": {
+        "n": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "확인일": {
+        "n": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "pass_suitability": {
+      "n": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_pass": {
+      "n": 0,
+      "denominator": 12,
+      "rate": 0.0
+    },
+    "false_fail": {
+      "n": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "needs_review": {
+      "n": 12,
+      "denominator": 28,
+      "rate": 0.42857142857142855
+    },
+    "not_assessed": {
+      "n": 12,
+      "denominator": 28,
+      "rate": 0.42857142857142855
+    },
+    "normal_auto_processing": {
+      "n": 0,
+      "denominator": 4,
+      "rate": 0.0
+    },
+    "timing": {
+      "interview": {
+        "n": 6,
+        "mean_s": 0.26170025699927163,
+        "p95_s": 0.66321541700745
+      },
+      "qualification": {
+        "n": 6,
+        "mean_s": 0.2601262500005153,
+        "p95_s": 0.6164447499904782
+      },
+      "receipt": {
+        "n": 6,
+        "mean_s": 0.2558460415020818,
+        "p95_s": 0.6861816660093609
+      },
+      "resident": {
+        "n": 10,
+        "mean_s": 0.3416447958064964,
+        "p95_s": 1.0403963749995455
+      }
+    },
+    "peak_process_rss_mib": 1163.296875,
+    "errors": {}
+  },
+  "youth": {
+    "meta": {
+      "meta": true,
+      "app": "youth",
+      "program": "job_package",
+      "gold_sha256": "bc36df885f58509baa29643faa28ca517c0c674ba569eac80b673d3d9af22a77",
+      "head": "10d7fd7f4264bb8c320d99bbcf9e617e33e13eab",
+      "dirty": true,
+      "models": {
+        "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+        "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+        "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+      },
+      "rss_scope": "cumulative process high-water mark; Darwin bytes / Linux KiB",
+      "cases": 28
+    },
+    "n": 28,
+    "status_distribution": {
+      "NEEDS_REVIEW": 15,
+      "FAIL": 7,
+      "NOT_ASSESSED": 6
+    },
+    "by_family": {
+      "interview": {
+        "NEEDS_REVIEW": 4,
+        "FAIL": 2
+      },
+      "qualification": {
+        "NOT_ASSESSED": 6
+      },
+      "receipt": {
+        "NEEDS_REVIEW": 6
+      },
+      "resident": {
+        "NEEDS_REVIEW": 5,
+        "FAIL": 5
+      }
+    },
+    "classification": {
+      "n": 22,
+      "denominator": 22,
+      "rate": 1.0
+    },
+    "fields": {
+      "성명": {
+        "n": 8,
+        "denominator": 16,
+        "rate": 0.5
+      },
+      "생년월일": {
+        "n": 8,
+        "denominator": 15,
+        "rate": 0.5333333333333333
+      },
+      "발급일": {
+        "n": 6,
+        "denominator": 8,
+        "rate": 0.75
+      },
+      "결제금액": {
+        "n": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "결제일": {
+        "n": 3,
+        "denominator": 4,
+        "rate": 0.75
+      },
+      "상호": {
+        "n": 4,
+        "denominator": 5,
+        "rate": 0.8
+      },
+      "회사명": {
+        "n": 5,
+        "denominator": 5,
+        "rate": 1.0
+      },
+      "면접일": {
+        "n": 4,
+        "denominator": 4,
+        "rate": 1.0
+      },
+      "확인일": {
+        "n": 5,
+        "denominator": 5,
+        "rate": 1.0
+      }
+    },
+    "pass_suitability": {
+      "n": 0,
+      "denominator": 0,
+      "rate": null
+    },
+    "false_pass": {
+      "n": 0,
+      "denominator": 16,
+      "rate": 0.0
+    },
+    "false_fail": {
+      "n": 0,
+      "denominator": 6,
+      "rate": 0.0
+    },
+    "needs_review": {
+      "n": 15,
+      "denominator": 28,
+      "rate": 0.5357142857142857
+    },
+    "not_assessed": {
+      "n": 6,
+      "denominator": 28,
+      "rate": 0.21428571428571427
+    },
+    "normal_auto_processing": {
+      "n": 0,
+      "denominator": 6,
+      "rate": 0.0
+    },
+    "timing": {
+      "interview": {
+        "n": 6,
+        "mean_s": 0.2975036321586231,
+        "p95_s": 0.8352030829992145
+      },
+      "qualification": {
+        "n": 6,
+        "mean_s": 0.33614284050418064,
+        "p95_s": 0.7741939999978058
+      },
+      "receipt": {
+        "n": 6,
+        "mean_s": 0.2423114443420976,
+        "p95_s": 0.6063654170138761
+      },
+      "resident": {
+        "n": 10,
+        "mean_s": 2.2058169541996904,
+        "p95_s": 19.524851499998476
+      }
+    },
+    "peak_process_rss_mib": 1173.5625,
+    "errors": {}
+  }
+}
