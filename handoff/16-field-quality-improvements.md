@@ -132,5 +132,12 @@ scripts/test-all.sh --onnx
 전체 pytest는 앱별로 직렬 실행했다. 여유 공간을 위해 pytest 자체의 성공 임시 폴더 즉시 정리를 사용하고 6GiB 중단 한도를 유지했다.
 제품의 자원 제한은 바꾸지 않았다. officer 프런트의 첫 실행은 localhost 테스트 서버가 sandbox EPERM으로 막혀 1건 실패했고,
 코드 변경 없이 허용된 환경에서 프런트 전체를 다시 실행해 77건 모두 통과했다.
-원격 CI의 최종 결과와 PR 링크는 병합 검증 기록을 따른다.
+코드 커밋 `1cc175479359cb51d8c58929fdfb201ff9dea4cd`의 [원격 CI 6개 체크](https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209)가 모두 SUCCESS다.
+[PR #48](https://github.com/zohijin-k/26-2-capstone/pull/48)의 최종 문서 커밋도 같은 필수 CI를 통과한 뒤 병합한다.
+
+추가로 기존 수동 시나리오 18개 모듈×두 앱=36개를 현재 코드와 시작 main `323fa009`에서 각각 실행했다.
+**두 버전 모두 종료 0인 모듈 20개, 종료 1인 모듈 16개이며 신규 실패는 0개**다. 통과/실패 집계·실패 라벨·예외 메시지가 같고,
+서식 검사의 전체 진단도 clone 경로만 정규화하면 같다([전수 기록](verification/results/field-quality-20261130/legacy-scenarios.json)).
+P2/P8/P9/P15/P18의 초본 PASS 기대는 현재 D10 보류와 맞지 않고, P7/P14/P16은 제외된 기관 서식의 제목·좌표·앵커를 전제로 한다.
+이 수동 모듈 전체가 통과했다고 주장하지 않는다. 기대값 완화·기관 서식 복원은 하지 않았다. 현재 pytest/필수 CI와 이 과거 수동 검사의 범위를 구분한다.
 권리·라이선스·기관 수령 상태는 기존 R1–R12, `RIGHTS_REVIEW_PENDING`·`DELIVERY_PENDING` 그대로다. Git 이력 재작성은 하지 않았다.

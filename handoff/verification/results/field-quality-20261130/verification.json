@@ -70,7 +70,45 @@
     },
     "method": "all pytest tests, native tmp_path_retention_policy=failed; explicit basetemp cleaned afterward, 6GiB disk reserve; no product/test expectation weakening"
   },
-  "remote_ci": "Required before merge; final PR checks will record the exact head and result.",
+  "remote_ci": {
+    "tested_code_commit": "1cc175479359cb51d8c58929fdfb201ff9dea4cd",
+    "url": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209",
+    "conclusion": "SUCCESS",
+    "checks": [
+      {
+        "name": "sources / common OCR / safety scan",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760809289"
+      },
+      {
+        "name": "savings-officer / backend (CI required tests)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760808745"
+      },
+      {
+        "name": "youth / backend (CI required tests)",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760809218"
+      },
+      {
+        "name": "savings-officer / frontend",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760809250"
+      },
+      {
+        "name": "youth / frontend",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760809271"
+      },
+      {
+        "name": "savings-applicant / frontend",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209/job/141760809247"
+      }
+    ],
+    "pr": "https://github.com/zohijin-k/26-2-capstone/pull/48",
+    "final_documentation_commit": "Final PR head must independently pass the same required checks before merge."
+  },
   "root_tests_passed": 7,
   "backend_required_local": {
     "savings-officer": {
@@ -82,5 +120,13 @@
       "skipped": 2
     },
     "note": "new engine label file separately passed and is included in final PR CI selection"
+  },
+  "legacy_scenarios": {
+    "modules": 36,
+    "baseline_and_after_exit_zero": 20,
+    "baseline_and_after_exit_nonzero": 16,
+    "new_failures": 0,
+    "details": "legacy-scenarios.json",
+    "causes": "P2/P8/P9/P15/P18 expect pre-hold resident PASS; P7/P14/P16 require excluded institution-template layout/anchors. No expectation weakening or institution asset restoration."
   }
 }
