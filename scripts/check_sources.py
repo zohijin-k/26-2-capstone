@@ -34,7 +34,9 @@ failures: list[str] = []
 
 
 def git(*args: str) -> str:
-    return subprocess.run(["git", "-C", str(ROOT), *args], check=True, capture_output=True, text=True).stdout.strip()
+    # core.quotepath=false: 한글 경로를 \NNN 이스케이프 없이 그대로 받는다(기본 설정의 git은 따옴표·8진수로 바꿔 목록과 어긋난다).
+    return subprocess.run(["git", "-c", "core.quotepath=false", "-C", str(ROOT), *args], check=True, capture_output=True,
+                          text=True).stdout.strip()
 
 
 def check(ok: bool, label: str) -> None:
