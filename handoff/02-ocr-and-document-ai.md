@@ -27,10 +27,10 @@
 | 입력 | 읽는 방법 | 자동 PASS 가능? |
 |---|---|---|
 | 이미지(JPG/PNG), 글자층 없는 PDF(스캔·브라우저 인쇄) | 쪽 그림 → OCR | 초본은 **불가**(스캔 안전장치 Phase 1). 다른 서류는 서류별 검증을 통과하면 가능 |
-| 그림 없는 글자층 초본 | PdfText 판독 + 모든 쪽 글자층 쪽표기(`n/N`, 띄어 쓴 `1 / 3` 포함) 검사 | 가능(쪽 누락·중복이 없고, 보이지 않는 글자가 없을 때) |
+| 그림 없는 글자층 초본 | PdfText 판독 + 모든 쪽 글자층 쪽표기(`n/N`, 띄어 쓴 `1 / 3` 포함) 검사 | **불가 — D10 보류**. 구조가 정상이어도 담당자 확인 |
 | 글자층 초본인데 그림·숨은 글자층(렌더 모드 3)·잘려 안 보이는 글자·빈 쪽이 하나라도 있음 | 300dpi 렌더링 → 모든 쪽 OCR(`RENDER_RETRY:TEXT_RASTER_CONTENT`), 신뢰도 0.4 이하 | 불가 |
 | 판독기가 받은 글자 자리에 아무 글자 잉크도 보이지 않음(흰 글자·덮개·투명도 0·아주 작은 글자·바탕색과 같은 색·클립만 하는 글자·글자 모양이 빠진 재저장본) | 판독값 유지, 신뢰도 0.4(`TEXT_NOT_SHOWN`) | 불가 |
-| 숨긴 글자를 보이는 다른 글자와 겹치게 짜 맞춘 PDF, 유니코드 대응(ToUnicode)을 바꾼 PDF | 글자층 판독 | **가능 — 남은 한계**([08](08-limitations-and-decisions.md)) |
+| 숨긴 글자를 보이는 다른 글자와 겹치게 짜 맞춘 PDF, 유니코드 대응(ToUnicode)을 바꾼 PDF | 글자층 판독. 화면과의 의미 일치는 보증 못 함 | 초본은 **불가 — D10 보류**. 그 밖의 글자층 서류는 가능성이 남음(D10-b, [08](08-limitations-and-decisions.md)) |
 | 암호 PDF | 열지 않음 → '미비' 안내 | 불가 |
 
 상세: [resident-scan-completeness](../apps/savings-officer/.trellis/spec/backend/resident-scan-completeness.md)
@@ -76,7 +76,7 @@ cd apps/savings-officer && .venv/bin/python -m engine_v2.tools.common_ocr_parity
 | 사업자등록증명 `BIZ_REG_PROOF` | `business_registration.py` | 상호·개업일 등 | |
 | 일용근로내역서 `DAILY_WORK_RECORD` | `daily_work_record.py` | 근로 내역 | |
 | 결제영수증·응시확인서·성적표·면접확인서 | `receipt.py`, `exam_docs.py`, `interview_confirmation.py` | 금액·결제일, 성명·응시일 등 | youth 결제영수증은 이 추출기를 **쓰지 않음**(수동 검토, [03](03-program-policies.md)) |
-| 그 밖 | PdfText 정규식 / OCR 텍스트 | 발급일 등 | 서류 내부 검증 없음 → 신뢰도 0.8 상한(엔진 임계값 0.85 아래) |
+| 그 밖 | PdfText 정규식 / OCR 텍스트 | 발급일 등 | LocalOcr 일반 OCR 경로는 신뢰도 .8 상한. PdfText는 종류·날짜·글자 수 기반 별도 신뢰도(최대 1.0)이며 완전한 구조 지원을 뜻하지 않음 |
 
 추출 결과(`OcrResult`: 서류 종류·필드·좌표·신뢰도·대체 사유)는 `rules/doc_check.py`가 슬롯 기대 서류·발급일 기준·본인 일치·
 쪽 완결성 등으로 판정하고(사유 코드), 신청 단계에서는 `engine/`이 자격·소득 기준을 봅니다. 서류 계약의 상세와 사업별 차이:
@@ -87,9 +87,29 @@ officer·youth 각각의 `document-form-contracts.md`, `failure-filtering.md`, `
 
 ## 6. 담당자에게 보이는 판독 정보
 
-담당자 상세 화면은 서류마다 **대체 사유**(`ocr_fallback_reason`, 있을 때만), 화질 메모, 필드, 사유를 보여 줍니다. 판독 계층·엔진은
-두배적금·취업지원패키지 상세 화면에 **보이지 않습니다**(youth 범용 사업 상세만 '판독 방식'으로 보임). 어떤 판독기가 읽었는지는 담당자 API로
-확인합니다: `GET /api/officer/applications/<id>`(youth는 `/api/officer/…` 같은 구조)의 `documents[].ocr_tier`·`ocr_engine` —
+담당자 상세 화면은 서류마다 **대체 사유**(`ocr_fallback_reason`, 있을 때만), 화질 메모, 필드, 사유를 보여 줍니다. 두배적금 상세 화면은 판독 계층·엔진을 따로 표시하지 않고, youth 취업지원패키지 상세 화면은 신뢰도 옆 계층과 판독 엔진을 표시합니다.
+youth 범용 사업 상세도 판독 방식을 표시합니다. 담당자 API에서는 다음 값으로 확인합니다: `GET /api/officer/applications/<id>`(youth는 `/api/officer/…` 같은 구조)의 `documents[].ocr_tier`·`ocr_engine` —
 `localocr`/`own` = 서버 안 PP-OCRv5 ONNX, `pdftext`/`pdftext` 또는 `localocr`/`pdftext` = 글자층을 그대로 읽음(OCR 없음),
 `fixture`는 서버에서 나오면 안 됩니다(`FIXTURE_DISABLED`).
 신청자에게는 내부 판정·신뢰도·대체 사유를 보이지 않습니다. 사유 코드 사전은 [07 §3](07-diagnostics-and-recovery.md#3-대체-사유-코드-사전).
+
+## 7. 자격확인 서식별 필드 지원 계약
+
+`NHIS_QUALIFICATION`으로 분류됐다는 사실이 모든 서식의 신원을 읽었다는 뜻은 아닙니다. 아래는 두 앱의 현재 구현 경계입니다.
+
+| 필드 / 출처 | 자격확인(통보)서 전용 경로 | 일반 자격확인서 기존 경로 |
+|---|---|---|
+| 선택 | `is_notification`: 제목 `자격확인(통보)서` 또는 통보번호+자격확인내역. 손상된 통보서도 전용 검증을 유지 | 통보서 단서 없는 글자층 PDF → `PdfTextOcr`; 스캔 → `LocalOcr._generic`(신뢰도 상한 .8) |
+| `성명` | 가입자 표의 성명 값 셀(`person_table_header`) | **미지원**. 화면에 인쇄된 이름이 있어도 일반 이름 정규식으로 추출하지 않음 |
+| `생년월일` | 같은 가입자 표 주민등록번호 값 셀에서 산출. 뒷자리 마스킹 유지 | **미지원**. 다른 날짜·가구원 값에서 채우지 않음 |
+| `발급일` | 확인문과 발급기관 사이의 유일한 날짜(`confirmation_issue_date`) | 명시적 발급일/발행일/교부일 라벨 뒤 날짜(`pdftext.extract_issue_date`). 라벨 없는 날짜 미지원 |
+| `자격확인요청일` | 해당 라벨의 날짜. 발급일과 별개 | 별도 추출 미지원 |
+| `가구원목록` / `가구원수` | 가입자와 첫 가구원 일치·완전한 표/끝 표시·단일 쪽 등 구조 검증을 모두 통과할 때만 목록과 수 | 목록 미지원. 명시적 `가구원수 n` 표기만 읽음(완전한 표를 읽은 수라는 보증 없음) |
+| 통보번호 / 유효기한 | 내부 구조 검증·메타데이터. 공개 추출 필드/발급일/자격 판정으로 대입하지 않음 | 미지원 |
+
+전용 경로도 단일 쪽 구조·필수 셀·날짜 검증에 실패하면 확인필요입니다. 지원은 각 필드의 성공을 보장하지 않습니다.
+신청서의 본인, 초본의 대상자(`성명/생년월일`), 첫 쪽 신청인(`초본신청인성명/초본신청인생년월일`),
+통보서의 가입자·가구원은 서로 다른 역할입니다. 빈 대상자/가입자 필드를 신청인 값으로 복사하지 않습니다.
+화면은 실제 `extracted` 항목만 표시하며 미지원 이름·생일을 읽은 것으로 채우지 않습니다. 두배적금의 가입자/피부양자 대조와 youth의 사업 적용 정책은 유지합니다.
+근거: 각 앱 `ocr/localocr.py`, `ocr/pdftext.py`, `engine_v2/extractors/nhis_qualification.py`,
+`demo/backend/tests/test_nhis_qualification.py`, [16 개선 보고](16-field-quality-improvements.md). 미확인 보조값의 후속 사용 경계는 [17 감사](17-final-regression-audit.md).

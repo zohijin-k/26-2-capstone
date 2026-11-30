@@ -60,14 +60,14 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 
 ## 3. 기준 버전 (이 문서를 쓴 시점의 main)
 
-통합 저장소가 원본 저장소에서 가져온 시점의 값입니다.
+앱 원본 SHA는 통합 시점의 출처이며, 공통 OCR manifest는 현재 코드의 값입니다. 이후 검증 버전·변경 범위는 [17 최종 회귀 감사](17-final-regression-audit.md)에 별도로 기록합니다.
 
 | 항목 | 값 |
 |---|---|
 | `apps/savings-officer` ← 26-2-savings-officer | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` (main after PR #65 (D10 초본 auto-PASS hold)) |
 | `apps/savings-applicant` ← 26-2-savings-applicant | `a4fb1c59a9bcd321744e285111f1014e3b01088c` (main after PR #28 (unchanged in this integration)) |
 | `apps/youth` ← 26-2-youth | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` (main after PR #62 (D10 초본 auto-PASS hold)) |
-| 공통 OCR manifest (두 앱 같은 파일) | sha256 `d685ead0744febbd1eafdefec9ba3bc5989ddd6d7d82a9d7a85321fcc50201cd` |
+| 공통 OCR manifest (두 앱 같은 파일) | sha256 `e99bee9c6896892c6d4de64922d062a696d5698e8a14288241d7fa3e1011c033` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
@@ -119,3 +119,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 필드별 오류 원인·정상 문서 정확도·보조 효율의 한계: [15 필드 전수 분석](15-field-error-analysis.md).
 
 후속 개선과 별도 독립 표본·담당자 화면 검증: [16 필드 품질 개선](16-field-quality-improvements.md).
+
+최종 회귀 체계·과거 실패 16개 분류·미확인 보조값 후속 사용 감사: [17 최종 회귀 감사](17-final-regression-audit.md).

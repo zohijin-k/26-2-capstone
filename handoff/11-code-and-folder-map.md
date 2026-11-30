@@ -37,7 +37,7 @@
 | `engine_v2/classifier/` | CURRENT | 오프라인 분류 실험(서버 경로 아님) |
 | `engine_v2/common_ocr_manifest.json` | GENERATED | `python -m engine_v2.tools.common_ocr_parity --write`(두 저장소) |
 | `engine_v2/tools/` | CURRENT | 측정·진단 명령 |
-| `engine_v2/tests/` | TEST | **CI 밖** — 전체 pytest로만 돈다 |
+| `engine_v2/tests/` | TEST | 전체는 `full_pytest.sh`. 일부 합성 안전성 시험은 `.github/ci/backend.py`에서 필수 실행 |
 | `tools/legacy_audit/` | KEEP_UNRESOLVED | 과거 위험 감사 시제품(합성 전용), 참조 0 |
 | `dashboard/` | HISTORICAL | 옛 화면. **옮기거나 지우지 않는다**: `demo/backend/reset.py`의 `REPO_MARKERS`가 저장소 루트 표지로 쓴다(초기화가 저장소를 지우지 않게 하는 안전장치, 시험 없음) |
 | `demo_run.py` | HISTORICAL | v1 단독 예제 |
@@ -55,7 +55,7 @@
 |---|---|---|
 | `demo/frontend/` | CURRENT | **실행하는 유일한 부분**: 신청자 화면 5173 → officer API 8000 |
 | `demo/frontend/scripts/` | CURRENT | youth가 원본인 공유 스타일 스크립트의 사본 |
-| `demo/frontend/tests/`, `src/**/*.test.ts` | TEST | `node --test`(이 저장소에는 CI 없음) |
+| `demo/frontend/tests/`, `src/**/*.test.ts` | TEST | 루트 통합 CI의 applicant-frontend 작업이 `node --test` 실행 |
 | `demo/backend/`, `demo/fixtures/`, `demo/form_numbers.py`, `engine/`, `engine_v2/`, `demo_run.py` | HISTORICAL | 분리 당시 보존 사본. **실행 금지**(담당자 인증 없음, 파일 이름만 보는 fixture, 11-26 이후 안전장치 없음) |
 | `.trellis/spec/backend/` | HISTORICAL | 보존 백엔드 설명. 현재 백엔드 spec은 officer |
 | `.trellis/spec/frontend/` | CURRENT | 신청자 화면 spec |

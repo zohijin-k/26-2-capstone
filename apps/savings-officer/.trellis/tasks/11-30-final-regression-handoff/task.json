@@ -1,0 +1,7 @@
+{
+  "name": "final-regression-handoff",
+  "status": "in_progress",
+  "branch": "fix/final-regression-handoff-20261130",
+  "base_branch": "main",
+  "authorization": "User explicitly authorized investigation, minimal fixes, isolated PR, independent verification, CI and merge."
+}

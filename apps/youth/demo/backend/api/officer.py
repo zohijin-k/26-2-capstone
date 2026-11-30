@@ -42,6 +42,8 @@ from ..models import (
     Review,
     get_session,
 )
+from ..rules.ocr_trust import project_score_uncertainty
+
 from ..rules.facts import extract_region, extract_town
 from ..rules.age_eligibility import assess_age
 from ..rules.doc_types import DocType
@@ -850,6 +852,7 @@ def _eligibility(entry: Entry, items: dict[str, dict[str, Any]]) -> list[dict[st
                 "key": "income",
                 "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
                 "ok": score.get("income_status") == "MET",
+                **({"unverified_ocr_source": True} if items.get("income", {}).get("unverified_ocr_source") else {}),
                 "basis": items.get("income", {}).get("basis", "소득을 확인할 수 없습니다."),
             }
         )
@@ -990,6 +993,7 @@ def review_detail(application_id: int, role: str = Query(ROLE_PROVINCE)) -> dict
     documents = [_document_view(d, labels) for d in list_documents(application_id)]
 
     score = mask_data(review.score_json or {}) if review else {}
+    score = project_score_uncertainty(score, documents)
     items = {i["key"]: i for i in score.get("items", [])}
 
     # 심사표 항목 → 좌측에서 열어야 할 서류. 클릭 한 번에 원본으로 가기 위한 연결이다.

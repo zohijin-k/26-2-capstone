@@ -1,0 +1,297 @@
+{
+  "starting_main": "df86779ee88e23c260c82019b747c9e49c839179",
+  "modules": 36,
+  "exit_zero": 20,
+  "exit_nonzero": 16,
+  "new_failure_labels": 0,
+  "rows": [
+    {
+      "app": "savings-officer",
+      "module": "run_p11_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 38 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "ef97272da4a3c8b6702ef264c95d56239758a97bd5caacae3db769de36b80dbb"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p12_subsidy_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 36 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "49371d401c93cbca8fe53927ba4ebdc2a2dd7ba397c3899edd9ce5f8314ab3ff"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p13_household_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "00d283b5c8cc7a83ab0c7502b293d0a532075e8304479c2b5d1948d7c8f2398c"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p14_pdf_forms_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "ba8a3beaf28a72a9dbe13ed6cda0de2f96db39a040960270bd5fbdf4e876f005"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p15_jbai_scenarios",
+      "exit": 1,
+      "counts": "통과 130 / 실패 1",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "47f7e3a3bff162efbd0b020f2ff585f6f82d18b4b22701211593f362a799066e"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p16_job_docs_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "d0f822b5ac991a9cb3f58ee98cbd3df03bbbb820a694a3bf21d0d085271ac4af"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p17_own_scenarios",
+      "exit": 0,
+      "counts": "통과 76 / 실패 0 / SKIP 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "d1ad32c5446df016b4d3eacd099d0c21db0fc0932ce1bbe46805fce7bbf7f26f"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "exit": 1,
+      "counts": "통과 182 / 실패 3",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "c5ae1fe61cdf832c0549466c8a53645a6360fa6ba7de5109c032f5ff7a9008ca"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p19_nhis_history_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "8a5566e3f890d0e2bd938f854dbf6d42e9b8de0ec585e13fa73d2af3ee1c2062"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p20_nhis_continuation_scenarios",
+      "exit": 0,
+      "counts": "통과 7 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "e0248bb89476d8727acea05d2a9d3cab9a4e7e4905a08d8e31686fded26747ad"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p2_scenarios",
+      "exit": 1,
+      "counts": "통과 52 / 실패 1",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "e035afec421ab35f45a5e98fb08116337b8b889b200e55150abe62815c3890e3"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p3_scenarios",
+      "exit": 0,
+      "counts": "통과 185 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "22f872824b93989efb87f90ab6fb90f9ef7920530ae2da8a3e1850d7e0b979ea"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p4_scenarios",
+      "exit": 0,
+      "counts": "통과 205 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "b6b370f57217273cf9c4f0224524eda99bc53557bf0c7c6b667f7c81cd0552e6"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p5_scenarios",
+      "exit": 0,
+      "counts": "통과 161 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "9f5002ab97085d27bb8d757092c0cf2d5a598cfe7f923a05dd9f44f3d9ec2cd6"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p6_scenarios",
+      "exit": 0,
+      "counts": "통과 279 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "a97ad14e8bf2b92d08e6ae30252f1450400d7d871a37bc8ad4ffe51f08f03ded"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p7_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "61543ced5202cfadc3fbd37c8c092340d5d3955ccdd5bddaaf9d27b96c3a34c5"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p8_localocr_scenarios",
+      "exit": 1,
+      "counts": "통과 85 / 실패 4",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "ea5a99541ab1be5cb7f004310422cd14372e11632acb29e1da2a4e9f776580fd"
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p9_identity_scenarios",
+      "exit": 1,
+      "counts": "통과 116 / 실패 2",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "2ac4b3684b8444f4186aae6f3864911e15e6bbd9dcef5b3322da27aeb9a3fce9"
+    },
+    {
+      "app": "youth",
+      "module": "run_p11_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 38 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "d93aedc935c49199a52aa56f71a4802278a00e107535049612a1cb639ac3be2e"
+    },
+    {
+      "app": "youth",
+      "module": "run_p12_subsidy_criteria_scenarios",
+      "exit": 0,
+      "counts": "통과 40 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "bfe266c5b4d879d3bbccd3bcded714440c28bbe8eb5fafa76c444b5064a2bb9c"
+    },
+    {
+      "app": "youth",
+      "module": "run_p13_household_scenarios",
+      "exit": 0,
+      "counts": "통과 26 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "b91fda2bcccd7fc37ad5769b3693ebd9e47a485bc4374896f11355e5bb84deac"
+    },
+    {
+      "app": "youth",
+      "module": "run_p14_pdf_forms_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "9e9a5939393d106447fe15cb7d38fd2e4e7ff3127db90f345981fd6e9e7d97c2"
+    },
+    {
+      "app": "youth",
+      "module": "run_p15_jbai_scenarios",
+      "exit": 1,
+      "counts": "통과 128 / 실패 1",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "4ddc9c9f3a78164c49c85b8a84f13db115ad7a16f87ed584696b0d0a54786f31"
+    },
+    {
+      "app": "youth",
+      "module": "run_p16_job_docs_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "1a8c886f744dc3a77781220391ae3b57c73dde9ca29ff05e6c9dedb63ad5ba97"
+    },
+    {
+      "app": "youth",
+      "module": "run_p17_own_scenarios",
+      "exit": 0,
+      "counts": "통과 75 / 실패 0 / SKIP 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "c2c08bccde62afb6dcefed4a9fa990b6d6240f0ee6dd8b8c1093fef855ce301a"
+    },
+    {
+      "app": "youth",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "exit": 1,
+      "counts": "통과 179 / 실패 3",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "3686edb711c120e5fa12951104f17ac96b511536770280b25b1fb6944277652e"
+    },
+    {
+      "app": "youth",
+      "module": "run_p19_nhis_history_scenarios",
+      "exit": 0,
+      "counts": "통과 24 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "e97f9d13158a5287dfcda73e284922fc7cd8acb89b0b38b81aff28d1413225a5"
+    },
+    {
+      "app": "youth",
+      "module": "run_p20_nhis_continuation_scenarios",
+      "exit": 0,
+      "counts": "통과 7 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "9a5d454d9291a82f32d9042618f42f5589e541c6aa7b416ff140a8a35d5a28dc"
+    },
+    {
+      "app": "youth",
+      "module": "run_p2_scenarios",
+      "exit": 1,
+      "counts": "통과 52 / 실패 1",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "e2a3fb54f420698637fedb218ed247379b93ee607ac9f6a41f3891812c8948ab"
+    },
+    {
+      "app": "youth",
+      "module": "run_p3_scenarios",
+      "exit": 0,
+      "counts": "통과 186 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "4679f6f44a07f927172f25b937ac5069aefb15dc9d3bfacb36df1ffbf0759bdd"
+    },
+    {
+      "app": "youth",
+      "module": "run_p4_scenarios",
+      "exit": 0,
+      "counts": "통과 199 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "e31367d7a44448146788e712a07a228884b2e78d4b8db46541a6ef4a9fd9f3ce"
+    },
+    {
+      "app": "youth",
+      "module": "run_p5_scenarios",
+      "exit": 0,
+      "counts": "통과 155 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "6de906519dee6ba2e14ea871d48acf2b289c8418b4b161fb7fb45dbf6d70aa34"
+    },
+    {
+      "app": "youth",
+      "module": "run_p6_scenarios",
+      "exit": 0,
+      "counts": "통과 271 / 실패 0",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "0e2f26c0b9e5cdd330e18551652ca96cf42096b214ce42c79be39a5daae9fe04"
+    },
+    {
+      "app": "youth",
+      "module": "run_p7_scenarios",
+      "exit": 1,
+      "counts": null,
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "9f2f90d74bf8eb18b263aae30045c60b30c0ebd6880804ec39000c318f1ea4bd"
+    },
+    {
+      "app": "youth",
+      "module": "run_p8_localocr_scenarios",
+      "exit": 1,
+      "counts": "통과 85 / 실패 4",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "7e33c375383b928ff4c54ac7680772439f174019a519c123279a2f3e0ed54414"
+    },
+    {
+      "app": "youth",
+      "module": "run_p9_identity_scenarios",
+      "exit": 1,
+      "counts": "통과 96 / 실패 2",
+      "same_exit_counts_labels_exceptions": true,
+      "log_sha256": "8f2d1ebd95e4ed854e61fceaa23e70a05bb2860a77d0b0b6f66cc8f0e52c9546"
+    }
+  ]
+}

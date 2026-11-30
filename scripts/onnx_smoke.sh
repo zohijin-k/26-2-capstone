@@ -20,22 +20,32 @@ JSON
 python3 - "$W/results" <<'PY'
 import json, sys
 ok = True
+expected = {"초본-글자층.pdf": "NEEDS_REVIEW", "초본-스캔.png": "NEEDS_REVIEW",
+            "초본-글자층-타인신원.pdf": "FAIL"}
 for app in ("savings-officer", "youth"):
     rows = [json.loads(line) for line in open(f"{sys.argv[1]}/smoke-{app}.jsonl")]
+    # A missing/duplicate result must not disappear in the dictionary below.
+    names = [r.get("doc") for r in rows[1:]]
+    if len(rows) != 4 or len(set(names)) != 3 or set(names) != set(expected):
+        print(f"{app}: incomplete or duplicate smoke results: {names}")
+        ok = False
+        continue
     meta, docs = rows[0], {r["doc"]: r for r in rows[1:]}
-    pinned = meta["models"] == meta["models_pinned"]
+    pinned = bool(meta["models"]) and meta["models"] == meta["models_pinned"]
     print(f"{app}: models {'== pinned' if pinned else '!= pinned'}"); ok &= pinned
     for name, row in docs.items():
         status = row.get("verdict", {}).get("status"); read = row.get("read", {})
         codes = [c for c, _ in row.get("verdict", {}).get("findings", [])]
         calls = len(row.get("calls", []))
-        good = status == row["expect"]
+        good = status == expected[name] and row.get("expect") == expected[name]
         if name.endswith(".png"):
             good &= read.get("tier") == "localocr" and read.get("engine") == "own" and calls > 0
         else:
             good &= read.get("engine") == "pdftext"
-        if row["expect"] == "NEEDS_REVIEW":
+        if expected[name] == "NEEDS_REVIEW":
             good &= "RESIDENT_ABSTRACT_MANUAL_REVIEW" in codes
+        else:
+            good &= "IDENTITY_MISMATCH" in codes and "RESIDENT_ABSTRACT_MANUAL_REVIEW" not in codes
         print(f"  {'OK ' if good else 'BAD'} {name}: {status} (expect {row['expect']}) tier={read.get('tier')}/{read.get('engine')} "
               f"ocr_calls={calls} findings={','.join(codes) or '-'}")
         ok &= good

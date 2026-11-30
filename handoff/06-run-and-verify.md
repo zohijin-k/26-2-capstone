@@ -139,7 +139,7 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
 | 전체 pytest (`--full`, 모델·합성 글꼴 있음) | 앱 하나씩, 중복 잠금·디스크 보호(시작 20GB, 중단 6GB), 종료 시 임시 폴더 정리 | 후속 실행: officer **5,713 passed / 5 skipped** + 글꼴 보충 3건 통과(잔여 기능 부재 skip 2), youth **4,379 passed / 2 skipped**, 실패 0. 실행 구분·한계는 [16](16-field-quality-improvements.md) |
 
-- 통합 당시 결과와 최신 결과를 구분합니다. 최신 전체 시험·skip 수와 버전은 [13 최종 평가](13-final-quality-evaluation.md)에 기록합니다.
+- 통합 당시 결과와 최신 결과를 구분합니다. 평가 당시 전체 시험·skip 수와 버전은 [13 최종 평가](13-final-quality-evaluation.md), 후속 개선은 [16](16-field-quality-improvements.md), 최종 회귀 실행은 [17](17-final-regression-audit.md)에 구분해 기록합니다.
   R6 때문에 건너뛰던 officer 2건·youth 1건은 직접 작성한 합성 fixture로 복원했습니다. 원본 기관 서식은 필요하지 않습니다.
   합성 글꼴 시험 3건씩도 실행하려면 각 앱 폴더에서 `.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`를 실행해 고정 해시와 고지를 확인합니다.
   모델·글꼴이 없어서 건너뛴 시험을 통과로 세지 않습니다. 해당 사업에 없는 기능 2건씩은 사유를 표시해 skip합니다.
@@ -148,8 +148,7 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 - 11-30 교훈: 전체 pytest 한 번이 시험 임시 폴더에 약 12GB(youth 7.5GB)를 남겨 디스크가 가득 찼습니다. `scripts/full_pytest.sh`를 쓰고, 직접 돌릴 때도
   `--basetemp`를 알려진 폴더에 두고 끝나면 지웁니다. 전체 pytest는 한 번에 하나만.
 - GitHub Actions(`.github/workflows/monorepo-ci.yml`): PR·main 푸시마다 출처·공통 OCR·안전 검사, 두 백엔드 CI 필수 시험, 세 프런트. 각 앱의
-  `.github/ci/`(필수 시험 목록 `backend.py`의 `shared`와 앱별 목록)를 그대로 부릅니다. 새 안전장치 시험은 그 목록에 추가합니다. `engine_v2/tests`는 CI에서
-  돌지 않으므로 `--full`로 확인합니다. `apps/*/.github/workflows/`는 통합 전 원본 저장소용으로 남아 있고 GitHub가 실행하지 않습니다.
+  `.github/ci/`(필수 시험 목록 `backend.py`의 `shared`와 앱별 목록)를 그대로 부릅니다. 새 안전장치 시험은 그 목록에 추가합니다. `engine_v2/tests` 일부 합성 시험도 필수 목록에 있고, 나머지는 `--full`로 확인합니다. `apps/*/.github/workflows/`는 통합 전 원본 저장소용으로 남아 있고 GitHub가 실행하지 않습니다.
 
 ### 저장소 밖에서 돌린 검증 (참고)
 
@@ -176,7 +175,7 @@ real PP-OCRv5 ONNX 말뭉치 비교(독립 검토 반례 포함), 실서버 동�
 
 ## 7. 추가 검증의 재현 범위
 
-최신 결과·분모·실행 버전은 [13](13-final-quality-evaluation.md)을 봅니다. 새 평가 입력은 같은 저장소에서 생성합니다.
+평가 결과·분모·실행 버전은 [13](13-final-quality-evaluation.md)과 [16](16-field-quality-improvements.md), 최종 안전성 회귀는 [17](17-final-regression-audit.md)을 봅니다. 새 평가 입력은 같은 저장소에서 생성합니다.
 
 ```bash
 apps/savings-officer/.venv/bin/python handoff/verification/independent_eval.py generate --out .run/independent-new

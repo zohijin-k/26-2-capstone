@@ -1,14 +1,11 @@
-"""Tier2 — PDF 텍스트 레이어 판독 (PyMuPDF).
+"""Fallback PDF text-layer reader (PyMuPDF).
 
-정부24·건강보험공단이 발급하는 PDF는 스캔 이미지가 아니라 **텍스트 PDF**다.
-그래서 상용 OCR API 없이도 문서종류·발급일·가구원수·건보료·전입일을 실제로 읽어낼
-수 있고, 좌표(bbox)까지 같이 뽑을 수 있다. 이 계층이 "데모가 진짜로 서류를 읽는다"를
-증명하는 자리다.
-
-암호 여부(`needs_pass`)도 여기서 즉시 잡힌다 — 공고문이 직접 지목한 미비 사유다.
-
-이미지(jpg/png)는 텍스트 레이어가 없으므로 여기서는 화면 캡처 휴리스틱과 화질 추정만 한 신뢰도 0 결과를 돌려준다(→ 담당자 확인).
-이미지 판독은 앞 계층(LocalOcr, Tier1.5)이 맡고, 이 결과가 나오면 체인이 끝나 Tier3에는 가지 않는다.
+Reads supported labels and their observed coordinates without OCR. It does not
+prove that a text layer matches visible glyphs or that a document is authentic.
+The chain applies visibility checks; all real resident-abstract reads retain the
+D10 no-auto-PASS hold. Generic qualification forms have no name/birth reader;
+notification subscriber cells use LocalOcr's dedicated coordinate extractor.
+Encrypted/unreadable files retain the existing conservative result.
 
 공통 OCR 혼합 파일: read_page_text·VIEWING_COPY_*·viewing_copy_note·mark_viewing_copy(두배적금 '열람용' 정책) 밖의
 최상위 블록은 두 저장소에서 같아야 한다(common_ocr_parity.MIXED).

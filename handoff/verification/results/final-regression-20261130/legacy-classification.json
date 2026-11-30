@@ -1,0 +1,641 @@
+{
+  "starting_remote_main": "df86779ee88e23c260c82019b747c9e49c839179",
+  "historical_record": "handoff/verification/results/field-quality-20261130/legacy-scenarios.json",
+  "total_historical_modules": 36,
+  "historical_exit_zero": 20,
+  "investigated_failures": 16,
+  "classification_counts": {
+    "CURRENT_REGRESSION": 0,
+    "OUTDATED_EXPECTATION": 10,
+    "HISTORICAL_EVIDENCE": 0,
+    "RIGHTS_DEPENDENT": 6,
+    "ACTUAL_DEFECT": 0
+  },
+  "classification_meaning": "One primary category per failed module. HISTORICAL_EVIDENCE is also a retention status on all rows; it is not double-counted as a primary category. CURRENT_REGRESSION/ACTUAL_DEFECT absence applies only to these 16 failure causes, not the separate full-system safety audit.",
+  "current_ci_new_synthetic_tests": {
+    "both_apps": "demo/backend/tests/test_job_issue_provenance.py (2 cases per app)",
+    "savings_officer_existing_tests_promoted_to_required_ci": [
+      "demo/backend/tests/test_issue_date_source.py",
+      "demo/backend/tests/test_issue_date_never_optional.py"
+    ]
+  },
+  "rows": [
+    {
+      "app": "savings-officer",
+      "module": "run_p14_pdf_forms_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p14_pdf_forms_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "AssertionError: 서식2: 페이지 제목 불일치"
+      ],
+      "explanation": "run compares source.pages original institution titles and printed glyph/table geometry with the active PDF template. The intentionally labeled synthetic replacement has no original 서식2 page title. This is an original-artwork compatibility test, not evidence that JSON-coordinate rendering failed.",
+      "source_symbols": [
+        "run",
+        "demo/fixtures/form_coords/서식2.json:source.pages",
+        "scripts/make_synthetic_assets.py:template",
+        "demo/backend/forms/render.py:render"
+      ],
+      "replacement_scope": "Synthetic shape and marker plus current render/access tests are available. Original artwork collision, original titles and anchor equality require an institution-authorized source and stay unverified.",
+      "current_ci_paths": [
+        "apps/savings-officer/engine_v2/tests/test_make_job_docs.py",
+        "apps/savings-officer/demo/backend/tests/test_officer_forms_access.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p14_pdf_forms_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "AssertionError: 서식2: 페이지 제목 불일치"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "40af75f08e68cc6f41a237677cc6bb157156896822a8dbc373a0018ce786494b",
+        "module_source_sha256": "cfb6f30fe8070ed6b1c47bfd583ae36ece05e3c94c73b4c281d0e34ba8ed65fd"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p15_jbai_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p15_jbai_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 130 / 실패 1",
+      "historical_failure_labels": [
+        "  [FAIL] 로컬 OCR 결과로 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "The mocked JBAI network-failure fallback successfully uploads a resident abstract, but the stored local-OCR verdict is held by D10 rather than the historical PASS expectation. The fallback engine/reason and applicant privacy assertions still pass.",
+      "source_symbols": [
+        "test_api_privacy_cache_and_views",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/savings-officer/demo/backend/tests/test_fixture_ocr_isolation.py",
+        "apps/savings-officer/demo/backend/tests/test_unreadable_reason_privacy.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p15_jbai_scenarios",
+        "exit": 1,
+        "counts": "통과 130 / 실패 1",
+        "failure_labels": [
+          "  [FAIL] 로컬 OCR 결과로 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "192a504c2536eea4c6c6eb9d4b9c8c86ea214414bc5ac5d2eb652c267c0a8200",
+        "module_source_sha256": "63eb30050643c9e7e8b4067fd3dbf803f204bc25be5edada4902be52296d0e30"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p16_job_docs_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p16_job_docs_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "IndexError: list index out of range"
+      ],
+      "explanation": "test_text_pdfs calls make_job_docs.interview_official, whose template anchor lookup (회사명/소재지/연락처/2026년) fails against the current neutral synthetic replacement. It stops before later safety checks. The production reader does not call this developer generator.",
+      "source_symbols": [
+        "test_text_pdfs",
+        "engine_v2/tools/make_job_docs.py:interview_official",
+        "engine_v2/tests/synthetic_form_templates.py:interview_template"
+      ],
+      "replacement_scope": "The existing engine roundtrip uses an authored synthetic anchor template. This change adds text receipt/interview adapter tests that reject an unobserved issue date while preserving existing event/confirmation aliases; both apps run them in required CI.",
+      "current_ci_paths": [
+        "apps/savings-officer/engine_v2/tests/test_make_job_docs.py",
+        "apps/savings-officer/demo/backend/tests/test_mixed_pdf_read_boundary.py",
+        "apps/savings-officer/demo/backend/tests/test_job_issue_provenance.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p16_job_docs_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "IndexError: list index out of range"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "092f033d11551465978b897df8febd1ea5469edabcce6ee22a3f586257886450",
+        "module_source_sha256": "cb8d2c33a875b3323a9cf8917fd7c2b9c34df0f2560d4dcb773ac108a36ea119"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p18_applicant_precheck_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 182 / 실패 3",
+      "historical_failure_labels": [
+        "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 쪽 원판정 보존 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Three expectations (complete one-page, complete two-page and API/stored one-page verdict) still expect resident PASS. Confirmed missing/duplicated-page FAIL and unreadable-page REVIEW behavior remain active; D10 intentionally holds complete resident abstracts too.",
+      "source_symbols": [
+        "test_pages",
+        "test_api",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/savings-officer/demo/backend/tests/test_text_abstract_completeness.py",
+        "apps/savings-officer/demo/backend/tests/test_mixed_pdf_read_boundary.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p18_applicant_precheck_scenarios",
+        "exit": 1,
+        "counts": "통과 182 / 실패 3",
+        "failure_labels": [
+          "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 쪽 원판정 보존 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "09f7def306fe1dd1772b35fabac2c3ff3cf9aa90ae3a6d0909badd0bd942bbc5",
+        "module_source_sha256": "ad87bcedf25374e78c3a277df70720ef8b0f51f8b85c710314f1c663647e4f28"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p2_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p2_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 52 / 실패 1",
+      "historical_failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "test_pdftext expects real-file resident abstract PASS; the current D10 wrapper intentionally returns NEEDS_REVIEW without removing extraction fields.",
+      "source_symbols": [
+        "test_pdftext",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/savings-officer/demo/backend/tests/test_p2_resident_uploads.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p2_scenarios",
+        "exit": 1,
+        "counts": "통과 52 / 실패 1",
+        "failure_labels": [
+          "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "c0087e9c9d300993b561246a0614eaf6b47a4b27cd4c7431158115ec7548f30a",
+        "module_source_sha256": "88927faadfa519d477fbe09f712fc5905ab8d535d3202165972447a3cbe960c3"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p7_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p7_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+      ],
+      "explanation": "test_coordinate_maps recomputes coordinates from original institution-template anchors via BUILDERS. The synthetic replacement deliberately lacks the original 사업명 : anchor, so reconstruction fails before export checks. Production rendering consumes committed coordinates rather than rebuilding original anchors.",
+      "source_symbols": [
+        "test_coordinate_maps",
+        "demo/fixtures/build_form_coords.py:Sheet.find",
+        "demo/backend/forms/render.py:render",
+        "scripts/make_synthetic_assets.py:template"
+      ],
+      "replacement_scope": "Synthetic template shape/mark is checked by scripts/make_synthetic_assets.py --check. Current owner/officer form access and actual PDF rendering have separate synthetic tests. Neither proves original institution layout equivalence.",
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_fixture_ocr_isolation.py",
+        "apps/savings-officer/demo/backend/tests/test_officer_forms_access.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p7_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "fe03a36c3c167d57715d6006d89429276326b27c443e3fa4e7e17273006eeb0d",
+        "module_source_sha256": "2cd82c2fc2474843f7dc9eb67b955ebb9458a2c9fc9dc534dc25d90c1fb87a27"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p8_localocr_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p8_localocr_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 85 / 실패 4",
+      "historical_failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Four resident PASS expectations remain from the pre-D10 local/fake-OCR and identity rules. main disables only the older scan guard, not the D10 real-file hold; NEEDS_REVIEW is required now.",
+      "source_symbols": [
+        "test_image_abstract",
+        "main",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/savings-officer/demo/backend/tests/test_resident_scan_guard.py",
+        "apps/savings-officer/demo/backend/tests/test_p2_resident_uploads.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p8_localocr_scenarios",
+        "exit": 1,
+        "counts": "통과 85 / 실패 4",
+        "failure_labels": [
+          "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "ea5a99541ab1be5cb7f004310422cd14372e11632acb29e1da2a4e9f776580fd",
+        "module_source_sha256": "d715e03d97805d7dd4953c7ee46713a99cf395a947c9ec0bb4e591118e4a072f"
+      }
+    },
+    {
+      "app": "savings-officer",
+      "module": "run_p9_identity_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/savings-officer/demo/backend/tests/run_p9_identity_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 116 / 실패 2",
+      "historical_failure_labels": [
+        "  [FAIL] 본인 초본 → 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Two own/normal resident PASS expectations conflict with D10. Other-person and different-birth confirmed FAIL checks pass in the same run; no identity policy is relaxed.",
+      "source_symbols": [
+        "test_matching / test_samples_and_no_identity",
+        "main",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/savings-officer/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/savings-officer/demo/backend/tests/test_p2_resident_uploads.py",
+        "apps/savings-officer/demo/backend/tests/test_fixture_ocr_isolation.py"
+      ],
+      "starting_main_rerun": {
+        "app": "savings-officer",
+        "module": "run_p9_identity_scenarios",
+        "exit": 1,
+        "counts": "통과 116 / 실패 2",
+        "failure_labels": [
+          "  [FAIL] 본인 초본 → 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 판정 (저장 원판정): 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "486b6837c08cbe586bfaeca77e7dbbb0c5180073133253204717830206dd2e72",
+        "module_source_sha256": "406df3d79ddad4a23d4935d6aa76da40f539ca267487d2c56609027365e1d6bc"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p14_pdf_forms_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p14_pdf_forms_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "AssertionError: 서식2: 페이지 제목 불일치"
+      ],
+      "explanation": "run compares source.pages original institution titles and printed glyph/table geometry with the active PDF template. The intentionally labeled synthetic replacement has no original 서식2 page title. This is an original-artwork compatibility test, not evidence that JSON-coordinate rendering failed.",
+      "source_symbols": [
+        "run",
+        "demo/fixtures/form_coords/서식2.json:source.pages",
+        "scripts/make_synthetic_assets.py:template",
+        "demo/backend/forms/render.py:render"
+      ],
+      "replacement_scope": "Synthetic shape and marker plus current render/access tests are available. Original artwork collision, original titles and anchor equality require an institution-authorized source and stay unverified.",
+      "current_ci_paths": [
+        "apps/youth/engine_v2/tests/test_make_job_docs.py",
+        "apps/youth/demo/backend/tests/test_security_access.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p14_pdf_forms_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "AssertionError: 서식2: 페이지 제목 불일치"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "69f27487575042fc339822ebb60622e66dd9c867d49617ea03fe68014339ba79",
+        "module_source_sha256": "cfb6f30fe8070ed6b1c47bfd583ae36ece05e3c94c73b4c281d0e34ba8ed65fd"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p15_jbai_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p15_jbai_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 128 / 실패 1",
+      "historical_failure_labels": [
+        "  [FAIL] 로컬 OCR 결과로 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "The mocked JBAI network-failure fallback successfully uploads a resident abstract, but the stored local-OCR verdict is held by D10 rather than the historical PASS expectation. The fallback engine/reason and applicant privacy assertions still pass.",
+      "source_symbols": [
+        "test_api_privacy_cache_and_views",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/youth/demo/backend/tests/test_fixture_ocr_isolation.py",
+        "apps/youth/demo/backend/tests/test_unreadable_reason_privacy.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p15_jbai_scenarios",
+        "exit": 1,
+        "counts": "통과 128 / 실패 1",
+        "failure_labels": [
+          "  [FAIL] 로컬 OCR 결과로 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "0cc77288706e52b17629da1d39ef967aa80fd4ece1b9e47542aa97669707fe53",
+        "module_source_sha256": "3feb6ec83581ac74f7d7b86f2c73b7649a4c97d54ab2dc533c763988826ed852"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p16_job_docs_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p16_job_docs_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "IndexError: list index out of range"
+      ],
+      "explanation": "test_text_pdfs calls make_job_docs.interview_official, whose template anchor lookup (회사명/소재지/연락처/2026년) fails against the current neutral synthetic replacement. It stops before later safety checks. The production reader does not call this developer generator.",
+      "source_symbols": [
+        "test_text_pdfs",
+        "engine_v2/tools/make_job_docs.py:interview_official",
+        "engine_v2/tests/synthetic_form_templates.py:interview_template"
+      ],
+      "replacement_scope": "The existing engine roundtrip uses an authored synthetic anchor template. This change adds text receipt/interview adapter tests that reject an unobserved issue date while preserving existing event/confirmation aliases; both apps run them in required CI.",
+      "current_ci_paths": [
+        "apps/youth/engine_v2/tests/test_make_job_docs.py",
+        "apps/youth/demo/backend/tests/test_mixed_pdf_read_boundary.py",
+        "apps/youth/demo/backend/tests/test_job_issue_provenance.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p16_job_docs_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "IndexError: list index out of range"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "bb5a8446219a73b5de02d1274affac408f7b4043754520a552c3616e0d324b68",
+        "module_source_sha256": "4183ba902866ff2c9ad4ddf944876cc0bcd5801b0450c637208bf0f091cc90da"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p18_applicant_precheck_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p18_applicant_precheck_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 179 / 실패 3",
+      "historical_failure_labels": [
+        "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 쪽 API 판정 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Three expectations (complete one-page, complete two-page and API/stored one-page verdict) still expect resident PASS. Confirmed missing/duplicated-page FAIL and unreadable-page REVIEW behavior remain active; D10 intentionally holds complete resident abstracts too.",
+      "source_symbols": [
+        "test_pages",
+        "test_api",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/youth/demo/backend/tests/test_text_abstract_completeness.py",
+        "apps/youth/demo/backend/tests/test_mixed_pdf_read_boundary.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p18_applicant_precheck_scenarios",
+        "exit": 1,
+        "counts": "통과 179 / 실패 3",
+        "failure_labels": [
+          "  [FAIL] one 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] two 초본 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 쪽 API 판정 1/1: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "fd54a04182fb53dfaf31f67f2001745bf7120e5f99c85e1d516a4672d0396536",
+        "module_source_sha256": "73a04f27d04d03c36ca27f92a1b7ecafe169cacf4ec28f5f43cd1d664d1a6c11"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p2_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p2_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 52 / 실패 1",
+      "historical_failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "test_pdftext expects real-file resident abstract PASS; the current D10 wrapper intentionally returns NEEDS_REVIEW without removing extraction fields.",
+      "source_symbols": [
+        "test_pdftext",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/youth/demo/backend/tests/test_p2_resident_uploads.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p2_scenarios",
+        "exit": 1,
+        "counts": "통과 52 / 실패 1",
+        "failure_labels": [
+          "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "455a4f3262ddca4409c84945045884cbc97538c9788b50c1e0e3df9d3fc2759c",
+        "module_source_sha256": "88927faadfa519d477fbe09f712fc5905ab8d535d3202165972447a3cbe960c3"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p7_scenarios",
+      "classification": "RIGHTS_DEPENDENT",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p7_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": null,
+      "historical_failure_labels": [],
+      "historical_exception_messages": [
+        "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+      ],
+      "explanation": "test_coordinate_maps recomputes coordinates from original institution-template anchors via BUILDERS. The synthetic replacement deliberately lacks the original 사업명 : anchor, so reconstruction fails before export checks. Production rendering consumes committed coordinates rather than rebuilding original anchors.",
+      "source_symbols": [
+        "test_coordinate_maps",
+        "demo/fixtures/build_form_coords.py:Sheet.find",
+        "demo/backend/forms/render.py:render",
+        "scripts/make_synthetic_assets.py:template"
+      ],
+      "replacement_scope": "Synthetic template shape/mark is checked by scripts/make_synthetic_assets.py --check. Current owner/officer form access and actual PDF rendering have separate synthetic tests. Neither proves original institution layout equivalence.",
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_fixture_ocr_isolation.py",
+        "apps/youth/demo/backend/tests/test_security_access.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p7_scenarios",
+        "exit": 1,
+        "counts": null,
+        "failure_labels": [],
+        "exception_messages": [
+          "LookupError: 앵커를 찾지 못했습니다: '사업명 :' (쪽 0)"
+        ],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "f1f409e6d3d759f0f77a60e1311049c236ecc0abfb339e43468a1f42f7398803",
+        "module_source_sha256": "59df5ee0f9f7f76f6a27b992c5fc77389c7b6ea3caf350346d4dd21290e88b37"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p8_localocr_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p8_localocr_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 85 / 실패 4",
+      "historical_failure_labels": [
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Four resident PASS expectations remain from the pre-D10 local/fake-OCR and identity rules. main disables only the older scan guard, not the D10 real-file hold; NEEDS_REVIEW is required now.",
+      "source_symbols": [
+        "test_image_abstract",
+        "main",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/youth/demo/backend/tests/test_resident_scan_guard.py",
+        "apps/youth/demo/backend/tests/test_p2_resident_uploads.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p8_localocr_scenarios",
+        "exit": 1,
+        "counts": "통과 85 / 실패 4",
+        "failure_labels": [
+          "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 입력 = 판독 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 신청인 = 본인: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 주소 이력 여러 건 → 기존 동작: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "7e33c375383b928ff4c54ac7680772439f174019a519c123279a2f3e0ed54414",
+        "module_source_sha256": "d715e03d97805d7dd4953c7ee46713a99cf395a947c9ec0bb4e591118e4a072f"
+      }
+    },
+    {
+      "app": "youth",
+      "module": "run_p9_identity_scenarios",
+      "classification": "OUTDATED_EXPECTATION",
+      "preservation": "HISTORICAL_EVIDENCE",
+      "source": "apps/youth/demo/backend/tests/run_p9_identity_scenarios.py",
+      "historical_exit": 1,
+      "historical_counts": "통과 96 / 실패 2",
+      "historical_failure_labels": [
+        "  [FAIL] 본인 초본 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+        "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+      ],
+      "historical_exception_messages": [],
+      "explanation": "Two own/normal resident PASS expectations conflict with D10. Other-person and different-birth confirmed FAIL checks pass in the same run; no identity policy is relaxed.",
+      "source_symbols": [
+        "test_matching / test_samples_and_no_identity",
+        "main",
+        "doc_check._resident_abstract_hold"
+      ],
+      "current_ci_paths": [
+        "apps/youth/demo/backend/tests/test_resident_auto_pass_hold.py",
+        "apps/youth/demo/backend/tests/test_p2_resident_uploads.py",
+        "apps/youth/demo/backend/tests/test_fixture_ocr_isolation.py"
+      ],
+      "starting_main_rerun": {
+        "app": "youth",
+        "module": "run_p9_identity_scenarios",
+        "exit": 1,
+        "counts": "통과 96 / 실패 2",
+        "failure_labels": [
+          "  [FAIL] 본인 초본 → 판정: 기대='PASS' 실제='NEEDS_REVIEW'",
+          "  [FAIL] 판정: 기대='PASS' 실제='NEEDS_REVIEW'"
+        ],
+        "exception_messages": [],
+        "matches_preserved_failure": true,
+        "raw_log_sha256": "a80521d3ddf89afa0b746443a878bd076ee38f1a670f83935e13d09024f61f39",
+        "module_source_sha256": "5fec03bd58609ee58d4e353834fd085f72aa9ab5487f65c519420db87104c344"
+      }
+    }
+  ],
+  "starting_main_rerun_protocol": "git archive df86779ee88e23c260c82019b747c9e49c839179 apps/savings-officer apps/youth into ignored .run/legacy-main-source; run exactly the 16 known-failing modules one by one in fresh interpreter processes with their own tempfile DB/storage; reuse locked local Python/model copies, set ENGINE_V2_OCR=own and disable external JBAI/LLM. All 16 exit status, counts, failure labels and exception messages match preserved observations. Raw logs remain in .run/legacy-main-run; hashes recorded here. This is reproduction of existing evidence, not an independent performance sample."
+}

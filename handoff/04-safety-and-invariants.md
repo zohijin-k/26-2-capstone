@@ -51,4 +51,4 @@ spec 링크의 기준은 `apps/savings-officer/.trellis/spec/backend/`입니다(
 1. 시험이 실패하면 단언을 약하게 하거나 skip하지 않고 원인을 고칩니다.
 2. 안전장치의 동작을 바꾸면 수정 전 실패·수정 후 통과 회귀를 추가하고, 정상 표본의 PASS가 줄지 않았는지 함께 봅니다.
 3. 공통 OCR 변경 → `apps/savings-officer`·`apps/youth` 둘 다 → 각각 `--write` → `python3 scripts/check_sources.py`(COMMON_OCR_IDENTICAL 포함) → 두 앱 전체 pytest(`scripts/full_pytest.sh all`).
-4. 새 안전장치 시험은 `.github/ci/backend.py` 필수 목록에 넣습니다. 지금 CI 밖인 것: `engine_v2/tests/**`(S6 등 engine 시험 전체 — CI 단계가 돌리지 않음). 위 표의 `demo/backend/tests` 시험은 11-30부터 모두 CI 필수입니다.
+4. 새 안전장치 시험은 `.github/ci/backend.py` 필수 목록에 넣습니다. `engine_v2/tests/` 일부 합성 시험도 같은 목록에서 실행하며, 나머지는 전체 pytest로 검증합니다. 위 표의 `demo/backend/tests` 시험은 11-30부터 모두 CI 필수입니다.

@@ -3,7 +3,7 @@
 # Runs apps/savings-officer (두배적금) and apps/youth (취업지원패키지) of this repository, each with its .venv and hash-checked
 # models (scripts/setup.sh, scripts/fetch-models.sh). Uses run_common_ocr.py in this folder.
 # Writes ./results/<LABEL>-<app>.jsonl and ./logs/ under the current directory.
-set -u
+set -eu
 V="$PWD"; L="$1"; shift
 APPS="${0:A:h:h:h}/apps"
 RUN="${0:A:h}/run_common_ocr.py"

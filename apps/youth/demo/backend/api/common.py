@@ -277,6 +277,7 @@ def document_fact(d: Document) -> dict[str, Any]:
         "has_signature": ocr.get("has_signature"),
         "issue_date": parsed_issue,
         "ocr_tier": ocr.get("tier"),
+        "fallback_reason": ocr.get("fallback_reason") or "",
         "declared_issue_date": d.declared_issue_date,
         "fields": ocr.get("fields") or {},
         "bboxes": ocr.get("bboxes") or {},
