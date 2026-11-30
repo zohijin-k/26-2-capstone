@@ -1,0 +1,16 @@
+# 공통 설정 (다른 scripts/*.sh가 source 한다). 저장소 루트·앱 경로·포트.
+ROOT="${0:A:h:h}"
+APPS="$ROOT/apps"
+OFFICER="$APPS/savings-officer"
+APPLICANT="$APPS/savings-applicant"
+YOUTH="$APPS/youth"
+RUN_DIR="${ONIT_RUN_DIR:-$ROOT/.run}"          # 로그·pid (Git 무시)
+# 공식 개발 포트 (handoff/06). 바꾸면 신청자·담당자 화면 프록시도 함께 바뀌어야 하므로 두배적금 API는 8000 고정이다.
+OFFICER_API_PORT=8000; OFFICER_UI_PORT=5174; APPLICANT_UI_PORT=5173
+YOUTH_API_PORT=${YOUTH_API_PORT:-8010}; YOUTH_UI_PORT=${YOUTH_UI_PORT:-5183}
+# 외부 전송 기능은 언제나 끈다 (합성 데이터 개발 환경).
+export JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false
+die() { print -u2 "오류: $*"; exit 1; }
+need_venv() { [ -x "$1/.venv/bin/python" ] || die "$1/.venv 없음 — 먼저 scripts/setup.sh"; }
+# 포트에 이미 누가 듣고 있으면 거짓. lsof는 응답 없는 볼륨이 있으면 멈출 수 있어 접속 시험으로 본다(11-30).
+port_free() { ! nc -z -G 1 127.0.0.1 $1 >/dev/null 2>&1 && ! nc -z -G 1 ::1 $1 >/dev/null 2>&1; }

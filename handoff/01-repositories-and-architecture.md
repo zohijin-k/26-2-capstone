@@ -6,17 +6,17 @@
 
 ```mermaid
 flowchart LR
-    A[신청자 프런트 5173<br/>26-2-savings-applicant] -->|/api 프록시| O[officer FastAPI 8000<br/>26-2-savings-officer]
-    B[담당자 프런트 5174<br/>26-2-savings-officer] -->|/api 프록시| O
+    A[신청자 프런트 5173<br/>apps/savings-applicant] -->|/api 프록시| O[officer FastAPI 8000<br/>apps/savings-officer]
+    B[담당자 프런트 5174<br/>apps/savings-officer] -->|/api 프록시| O
     O --> OD[(demo/demo.db<br/>demo/storage/)]
-    Y[신청자·담당자 프런트 5183<br/>26-2-youth] -->|VITE_API_TARGET| U[youth FastAPI 8010<br/>26-2-youth]
+    Y[신청자·담당자 프런트 5183<br/>apps/youth] -->|VITE_API_TARGET| U[youth FastAPI 8010<br/>apps/youth]
     U --> UD[(demo/demo.db<br/>demo/storage/)]
 ```
 
 - **두배적금**: officer 백엔드 하나가 신청자 API와 담당자 API를 모두 제공합니다. applicant 저장소는 프런트만 실행합니다.
   applicant 저장소의 `demo/backend`는 분리 당시의 보존 사본이며 officer 코드와 크게 다릅니다. **실행하지 않습니다**:
   `/api/officer/*`에 담당자 인증이 없고, 시연 고정 판독(fixture)이 파일 이름만으로 결과를 내며, 11-26 이후 안전장치가 없습니다.
-  capstone 루트의 분리 전 코드도 같습니다.
+  `legacy/capstone-pre-split/`(통합 전 capstone 루트에 있던 분리 전 코드)도 같습니다.
 - **youth**: 독립 백엔드·DB입니다. 같은 코드에 두배적금 사업 정의도 들어 있지만(공통 뿌리), youth 서비스가 맡는 것은
   취업지원패키지와 담당자가 공고문으로 만드는 범용 청년사업입니다.
 - 포트는 개발 예시입니다. 운영 구성으로 승인된 값이 아닙니다.
@@ -86,8 +86,8 @@ sequenceDiagram
 | officer ↔ youth 사업별 Document AI·규칙 | 일부러 다름. manifest가 '제외 블록'으로 이름만 기록 |
 | officer ↔ youth에 같은 내용으로 있으나 manifest 밖 | `review_reasons.py`, `review_revision.py`, 공통 시험 일부, 공통 spec. 바꿀 때 두 저장소를 함께 바꿉니다 |
 | applicant `demo/backend` ↔ officer | 관계 없음(보존 사본). applicant 프런트만 officer API에 연결 |
-| capstone 루트 코드 ↔ 최신 | 관계 없음(분리 전 보관본) |
+| `legacy/capstone-pre-split/` ↔ 최신 | 관계 없음(분리 전 보관본) |
 
-상세 설계: [unified-backend](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/unified-backend.md),
-[ocr-execution](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md),
-[upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md).
+상세 설계: [unified-backend](../apps/savings-officer/.trellis/spec/backend/unified-backend.md),
+[ocr-execution](../apps/savings-officer/.trellis/spec/backend/ocr-execution.md),
+[upload-recovery](../apps/savings-officer/.trellis/spec/backend/upload-recovery.md).
