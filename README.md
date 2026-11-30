@@ -73,8 +73,9 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 ## 5. 권리·라이선스
 
 프로젝트 라이선스는 **정해지지 않았습니다**(LICENSE 파일 없음). PyMuPDF(AGPL-3.0/상용 이중), OCR 가중치 표기 등은 미확정입니다.
-**권리가 확인되지 않은 자료는 이 저장소에 넣지 않았습니다**: 공고문 유래 서식 PDF·HWP 원본·기관 로고(R6)와 youth 작업 기록 화면 캡처(R9)는
-원본 저장소에 그대로 있고(삭제·이력 변경 없음) 이 저장소의 작업 트리에는 없습니다(통합 전 이력·대체된 브랜치에 남은 사본은 [handoff/10 '이력 상태'](handoff/10-rights-and-licences.md)). 이 저장소의 서식 PDF·로고는 같은 크기의 **합성 대체본**입니다(`scripts/make_synthetic_assets.py`).
+**현재 main의 작업 트리에는 R6·R9 원본을 포함하지 않습니다.** 서식 PDF·로고는 직접 만든 합성 대체본입니다(`scripts/make_synthetic_assets.py`).
+통합 전 이력·보존 브랜치·미병합 PR #44와 확인된 공개 포크에는 원본이 남아 있습니다. 원본 세 저장소도 보존했습니다.
+현재 파일과 과거 공개 참조를 구분한 [파일별 감사](handoff/14-public-materials-audit.md)를 확인하세요.
 원본 제공 여부는 기관 권리 확인 뒤 정합니다 — [handoff/10](handoff/10-rights-and-licences.md), 결정 목록 [handoff/12](handoff/12-institution-decisions.md).
 OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
 

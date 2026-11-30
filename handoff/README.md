@@ -12,7 +12,7 @@
 | 표시 | 상태 |
 |---|---|
 | `TECHNICAL_HANDOFF_READY` | 이 저장소 하나만 받은 새 개발자 환경에서 설치·모델·실행·업로드·실제 ONNX 판독·회귀를 독립 재현했다([06](06-run-and-verify.md), 근거 [09](09-delivery-and-receipt.md)) |
-| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스가 미확정. 기관 서식·로고(R6)·youth 화면 캡처(R9)는 이 저장소에 넣지 않고(합성 대체본 사용) 기관 권리 확인 후 별도 제공 여부를 정한다([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
+| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스가 미확정. 현재 main 작업 트리에서는 기관 서식·로고(R6)·youth 캡처(R9) 원본을 제외하고 합성 대체본을 쓴다. 과거 공개 참조에는 원본이 남아 있으며 기관 권리 확인 후 제공 여부를 정한다([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
 | `DELIVERY_PENDING` | 기관에 자료를 실제로 건네지 않았다(R1–R12 모두 미수령) |
 | `RECEIVED_AND_CONFIRMED` | 해당 없음 — 기관 담당자의 수령 확인이 있을 때만 쓴다 |
 

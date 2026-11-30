@@ -137,6 +137,9 @@ macOS arm64 / CPython 3.14.6 / Node 26.13.1에서 모델과 합성 글꼴을 모
 | Linux 실제 ONNX 연기 시험 | 두 사업 각 3건, 총 6/6 통과 |
 | 지표 집계 회귀 | 4/4 통과: 0/0 정의 불가, 누락 필드·오류 분모·불완전 결과·중복 결과 확인 |
 
+전체 pytest의 코드 head는 `567b7d2`이며 이후 앱 수정은 주석·문서뿐입니다. UI 회귀 도구의 잉크 검사는 `0595ae7`에 고정했습니다.
+[검증 버전 JSON](verification/results/verification-20261130.json)에 시작 main·검증 head·원본 SHA·실행 범위를 구분해 기록합니다.
+
 남은 skip은 각 앱에서 지원하지 않는 다른 사업 기능입니다.
 officer는 query-string 검색과 posting workspace가 없는 경로 2건, youth는 officer demo seed와 officer 전용 신청자 projection이 없는 경로 2건입니다. 기관 원본(R6) 때문에 skip하는 시험은 0건입니다.
 전체 시험 중 두 앱이 남긴 약 12GB·7.6GB의 임시 폴더를 각 실행 종료 후 정리했습니다.
