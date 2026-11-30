@@ -1,0 +1,619 @@
+"""Synthetic-only acceptance for the officer list queues, search and the reasons endpoint."""
+
+from demo.backend.tests.review_revision_support import decision_precondition
+from datetime import datetime
+
+import pytest
+from fastapi.testclient import TestClient
+from demo.backend.tests.security_support import authenticate_officer
+from sqlmodel import create_engine, select
+
+from demo.backend import models
+from demo.backend.api import applications, common, documents, files, officer, postings
+from demo.backend.main import app
+from demo.backend.rules.programs import DOUBLE_SAVINGS, JOB_PACKAGE
+
+LIST = "/api/officer/applications"
+#: Top-level keys the list returned before this step. They must all still be there.
+OLD_LIST_KEYS = {"role", "scope", "filters", "columns", "quota", "first_come",
+                 "total", "page", "page_size", "page_count", "rows"}
+OLD_APPLIED_KEYS = {"program", "status", "ai_status", "submitted_from", "submitted_to", "sort"}
+REASON_KEYS = {"application_id", "ai_status", "ai_status_label", "source", "documents", "missing"}
+DOCUMENT_KEYS = {"slot_key", "label", "status", "status_label", "findings"}
+FINDING_KEYS = {"code", "message", "severity"}
+
+
+@pytest.fixture
+def client(tmp_path, monkeypatch):
+    storage = tmp_path / "storage"
+    isolated = create_engine(f"sqlite:///{tmp_path / 'fake.db'}", connect_args={"check_same_thread": False})
+    monkeypatch.setattr(models, "engine", isolated)
+    for module in (applications, common, documents, files, postings):
+        monkeypatch.setattr(module, "STORAGE", storage)
+    monkeypatch.setattr(applications, "SIGNATURES", storage / "signatures")
+    monkeypatch.setattr(documents, "DOCUMENTS", storage / "documents")
+    monkeypatch.setenv("ENGINE_V2_OCR", "off")
+    try:
+        with TestClient(app) as connected:
+            authenticate_officer(connected, monkeypatch)
+            yield connected
+    finally:
+        isolated.dispose()
+
+
+def add_application(number, *, name="가상신청", place="전주시 가상동", program=JOB_PACKAGE,
+                    status=models.STATUS_SUBMITTED, ai=None, decision=None, day=1):
+    """One stored application. `ai=None` leaves it without a review row (not reviewed)."""
+    with models.get_session() as session:
+        application = models.Application(
+            application_no=f"FAKE-QUEUE-{number:03}", program_code=program, status=status,
+            criteria_version=1,
+            form1_json={"name": name, "address": f"전북특별자치도 {place} 0"},
+            submitted_at=None if status == models.STATUS_DRAFT else datetime(2026, 11, day, 9, number))
+        session.add(application)
+        session.commit()
+        session.refresh(application)
+        if ai is not None:
+            session.add(models.Review(application_id=application.id, final_status=ai,
+                                      officer_decision=decision,
+                                      officer_role="province" if decision else None))
+            session.commit()
+        return application.id
+
+
+def seed_queues():
+    """Three undecided non-PASS, two undecided PASS, three decided, one draft."""
+    return {
+        "draft": add_application(1, status=models.STATUS_DRAFT),
+        "unreviewed": add_application(2),
+        "needs_review": add_application(3, ai="NEEDS_REVIEW"),
+        "fail": add_application(4, ai="FAIL"),
+        "pass_a": add_application(5, ai="PASS"),
+        "pass_b": add_application(6, ai="PASS"),
+        "approved": add_application(7, ai="PASS", decision="approve", status=models.STATUS_DECIDED),
+        "held": add_application(8, ai="NEEDS_REVIEW", decision="hold", status=models.STATUS_REVIEWING),
+        "rejected": add_application(9, ai="FAIL", decision="reject", status=models.STATUS_DECIDED),
+    }
+
+
+def listing(client, **params):
+    response = client.get(LIST, params={"role": "province", "program": JOB_PACKAGE, "page_size": 200, **params})
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def ids(body):
+    return [row["application_id"] for row in body["rows"]]
+
+
+# ---------------------------------------------------------------- queue filter
+
+
+def test_each_queue_returns_its_own_rows_and_the_three_never_overlap(client):
+    made = seed_queues()
+    needs = listing(client, queue="needs_check")
+    passed = listing(client, queue="pass")
+    done = listing(client, queue="done")
+    assert ids(needs) == [made["unreviewed"], made["needs_review"], made["fail"]]
+    assert ids(passed) == [made["pass_a"], made["pass_b"]]
+    assert ids(done) == [made["approved"], made["held"], made["rejected"]]
+    assert (needs["total"], passed["total"], done["total"]) == (3, 2, 3)
+
+    everything = listing(client)
+    assert sorted(ids(everything)) == sorted(ids(needs) + ids(passed) + ids(done))
+    assert made["draft"] not in ids(everything)
+    assert all(not row["decision"] and row["ai_status"] != "PASS" for row in needs["rows"])
+    assert all(not row["decision"] and row["ai_status"] == "PASS" for row in passed["rows"])
+    assert [row["decision"] for row in done["rows"]] == ["approve", "hold", "reject"]
+    # A held case is decided even though the application itself is still under review.
+    assert done["rows"][1]["status"] == models.STATUS_REVIEWING
+
+
+def test_queue_counts_are_the_same_whichever_queue_is_asked_for(client):
+    seed_queues()
+    expected = {"needs_check": 3, "pass": 2, "done": 3}
+    for params in ({}, {"queue": "needs_check"}, {"queue": "pass"}, {"queue": "done"},
+                   {"status": "pending"}, {"status": "reject"}, {"ai_status": "FAIL"},
+                   {"queue": "done", "status": "hold", "ai_status": "NEEDS_REVIEW"},
+                   {"page": 2, "page_size": 2}, {"sort": "score"}):
+        body = listing(client, **params)
+        assert body["queues"] == expected, params
+        assert list(body["queues"]) == ["needs_check", "pass", "done"]
+    assert sum(expected.values()) == listing(client)["total"]
+
+
+def test_unknown_queue_is_refused_and_an_empty_one_means_no_filter(client):
+    seed_queues()
+    for value in ("all", "NEEDS_CHECK", "needs-check", "pending"):
+        response = client.get(LIST, params={"queue": value})
+        assert response.status_code == 400, value
+        assert isinstance(response.json()["detail"], str) and value in response.json()["detail"]
+    blank = listing(client, queue="")
+    assert blank["total"] == 8 and blank["filters"]["applied"]["queue"] is None
+
+
+def test_queue_combines_with_the_existing_status_and_ai_filters(client):
+    made = seed_queues()
+    assert ids(listing(client, queue="needs_check", ai_status="FAIL")) == [made["fail"]]
+    assert ids(listing(client, queue="needs_check", status="pending")) == [
+        made["unreviewed"], made["needs_review"], made["fail"]]
+    assert ids(listing(client, queue="done", status="hold")) == [made["held"]]
+    assert ids(listing(client, queue="done", ai_status="PASS")) == [made["approved"]]
+    # Contradicting filters all apply, so nothing is left.
+    assert ids(listing(client, queue="needs_check", ai_status="PASS")) == []
+    assert ids(listing(client, queue="pass", status="approve")) == []
+    assert ids(listing(client, queue="done", status="pending")) == []
+
+
+def test_existing_parameters_and_response_keys_keep_working(client):
+    made = seed_queues()
+    body = listing(client)
+    assert OLD_LIST_KEYS <= set(body) and set(body) - OLD_LIST_KEYS == {"queues", "rejected"}
+    applied = body["filters"]["applied"]
+    assert OLD_APPLIED_KEYS <= set(applied) and set(applied) - OLD_APPLIED_KEYS == {"queue", "q"}
+    assert (applied["queue"], applied["q"], applied["sort"]) == (None, None, "submitted")
+    assert ids(listing(client, status="pending")) == [
+        made["unreviewed"], made["needs_review"], made["fail"], made["pass_a"], made["pass_b"]]
+    assert ids(listing(client, status="approve")) == [made["approved"]]
+    assert ids(listing(client, ai_status="NEEDS_REVIEW")) == [made["needs_review"], made["held"]]
+    assert ids(listing(client, submitted_from="2026-11-02")) == []
+    assert ids(listing(client, page=2, page_size=3)) == [made["pass_a"], made["pass_b"], made["approved"]]
+    for params in ({"status": "done"}, {"sort": "name"}, {"submitted_from": "2026/11/01"}, {"role": "mayor"}):
+        assert client.get(LIST, params={"program": JOB_PACKAGE, **params}).status_code == 400, params
+    # The old error for an unknown status still comes before the new checks.
+    both = client.get(LIST, params={"status": "done", "queue": "all"})
+    assert both.status_code == 400 and "done" in both.json()["detail"]
+
+
+# ---------------------------------------------------------------- search
+
+
+def test_search_matches_the_application_number_or_the_name(client):
+    first = add_application(11, name="가상하나", ai="NEEDS_REVIEW")
+    second = add_application(12, name="합성둘", ai="PASS")
+    third = add_application(21, name="합성셋", ai="FAIL", decision="reject", status=models.STATUS_DECIDED)
+    assert ids(listing(client, q="FAKE-QUEUE-011")) == [first]
+    assert ids(listing(client, q="fake-queue-01")) == [first, second]
+    assert ids(listing(client, q="  QUEUE-02  ")) == [third]
+    assert ids(listing(client, q="합성")) == [second, third]
+    assert ids(listing(client, q="하나")) == [first]
+    assert ids(listing(client, q="FAKE")) == [first, second, third]
+    nothing = listing(client, q="없는이름")
+    assert (nothing["total"], nothing["rows"], nothing["page_count"]) == (0, [], 1)
+    assert nothing["queues"] == {"needs_check": 0, "pass": 0, "done": 0}
+    assert listing(client, q="  QUEUE-02  ")["filters"]["applied"]["q"] == "QUEUE-02"
+
+
+def test_search_does_not_look_at_other_columns(client):
+    add_application(1, name="가상신청", place="전주시 가상동", ai="NEEDS_REVIEW")
+    for text in ("전주시", "가상동", "NEEDS_REVIEW", "확인필요", JOB_PACKAGE, "2026-11"):
+        assert listing(client, q=text)["total"] == 0, text
+
+
+def test_blank_search_is_no_search_and_the_length_limit_is_fifty(client):
+    seed_queues()
+    for text in ("", "   ", "\t"):
+        body = listing(client, q=text)
+        assert body["total"] == 8 and body["filters"]["applied"]["q"] is None
+    assert listing(client, q="가" * 50)["total"] == 0
+    # Surrounding blanks do not count towards the limit.
+    assert listing(client, q="  " + "가" * 50 + "  ")["total"] == 0
+    refused = client.get(LIST, params={"q": "가" * 51})
+    assert refused.status_code == 400 and "50" in refused.json()["detail"]
+
+
+# ---------------------------------------------------------------- counts under filters
+
+
+def test_queue_counts_follow_search_period_program_and_role_scope(client):
+    add_application(1, name="가상하나", place="전주시 가상동", ai="NEEDS_REVIEW", day=1)
+    add_application(2, name="가상둘", place="전주시 가상동", ai="PASS", day=2)
+    add_application(3, name="합성셋", place="전주시 합성동", ai="FAIL", day=3)
+    add_application(4, name="합성넷", place="전주시 합성동", ai="PASS", decision="approve",
+                    status=models.STATUS_DECIDED, day=4)
+    add_application(5, name="가상다섯", place="군산시 합성읍", day=5)
+    add_application(6, name="가상여섯", place="군산시 합성읍", ai="NEEDS_REVIEW", decision="hold",
+                    status=models.STATUS_REVIEWING, day=6)
+    add_application(7, name="가상일곱", place="전주시 가상동", program=DOUBLE_SAVINGS, ai="NEEDS_REVIEW", day=7)
+
+    def counts(**params):
+        body = listing(client, **params)
+        base = {key: value for key, value in params.items() if key not in ("queue", "status", "ai_status")}
+        assert sum(body["queues"].values()) == listing(client, **base)["total"]
+        return tuple(body["queues"].values())
+
+    assert counts() == (3, 1, 2)
+    assert counts(q="가상") == (2, 1, 1)
+    assert counts(q="합성") == (1, 0, 1)
+    assert counts(submitted_from="2026-11-03") == (2, 0, 2)
+    assert counts(submitted_to="2026-11-03") == (2, 1, 0)
+    assert counts(submitted_from="2026-11-02", submitted_to="2026-11-05") == (2, 1, 1)
+    assert counts(q="가상", submitted_from="2026-11-05") == (1, 0, 1)
+    # The queue itself and the old status / AI filters never change the counts.
+    assert counts(q="가상", queue="done", status="hold", ai_status="NEEDS_REVIEW") == (2, 1, 1)
+
+    assert counts(role="city", region="전주시") == (2, 1, 1)
+    assert counts(role="city", region="군산시") == (1, 0, 1)
+    assert counts(role="city", region="군산시", q="여섯") == (0, 0, 1)
+    assert counts(role="town", region="전주시", town="합성동") == (1, 0, 1)
+    assert counts(role="town", region="전주시", town="가상동", submitted_to="2026-11-01") == (1, 0, 0)
+    # Without a program the other program's case is counted too.
+    everything = client.get(LIST, params={"role": "province", "page_size": 200}).json()
+    assert everything["queues"] == {"needs_check": 4, "pass": 1, "done": 2}
+    assert listing(client, program=DOUBLE_SAVINGS)["queues"] == {"needs_check": 1, "pass": 0, "done": 0}
+
+
+def test_needs_check_count_equals_the_program_card_number(client):
+    seed_queues()
+    add_application(20, program=DOUBLE_SAVINGS, ai="NEEDS_REVIEW")
+    card = next(item for item in client.get("/api/officer/postings").json()["items"] if item["builtin"])
+    body = listing(client, queue="needs_check")
+    assert card["needs_check_count"] == body["queues"]["needs_check"] == body["total"] == 3
+    assert card["application_count"] == sum(body["queues"].values()) == 8
+    # One predicate decides both numbers.
+    assert postings.queue_of is officer.queue_of
+
+
+def test_a_decision_moves_the_case_to_done_in_both_places(client):
+    made = seed_queues()
+    assert listing(client)["queues"] == {"needs_check": 3, "pass": 2, "done": 3}
+    decided = client.post(f"/api/officer/applications/{made['fail']}/decision",
+                          json=decision_precondition(f"/api/officer/applications/{made['fail']}/decision", {"role": "province", "decision": "hold", "memo": "FAKE 보류"}))
+    assert decided.status_code == 200, decided.text
+    bulk = client.post("/api/officer/applications/decisions",
+                       json=decision_precondition("/api/officer/applications/decisions", {"role": "province", "decision": "approve", "memo": "FAKE 일괄",
+                             "application_ids": [made["pass_a"], made["pass_b"]]}))
+    assert bulk.status_code == 200 and bulk.json()["processed"] == 2
+    after = listing(client, queue="done")
+    assert after["queues"] == {"needs_check": 2, "pass": 0, "done": 6}
+    assert {made["fail"], made["pass_a"], made["pass_b"]} <= set(ids(after))
+    assert ids(listing(client, queue="needs_check")) == [made["unreviewed"], made["needs_review"]]
+    assert ids(listing(client, queue="pass")) == []
+    card = next(item for item in client.get("/api/officer/postings").json()["items"] if item["builtin"])
+    assert card["needs_check_count"] == 2
+
+
+# ---------------------------------------------------------------- bulk approve guard
+
+
+def bulk_decide(client, decision, application_ids, role="province"):
+    return client.post("/api/officer/applications/decisions",
+                       json=decision_precondition("/api/officer/applications/decisions", {"role": role, "decision": decision, "memo": "FAKE 일괄",
+                             "application_ids": application_ids}))
+
+
+@pytest.mark.parametrize("case", ["needs_review", "fail", "unreviewed"])
+@pytest.mark.parametrize("role", ["province", "city"])
+def test_bulk_approve_is_refused_for_needs_check_cases(client, case, role):
+    made = seed_queues()
+    before = listing(client)["queues"]
+    response = bulk_decide(client, "approve", [made[case]], role=role)
+    assert response.status_code == 409, response.text
+    assert "확인 필요" in response.json()["detail"]
+    assert "FAKE-QUEUE-" in response.json()["detail"]
+    assert listing(client)["queues"] == before
+
+
+def test_bulk_approve_with_one_needs_check_case_processes_nothing(client):
+    made = seed_queues()
+    response = bulk_decide(client, "approve", [made["pass_a"], made["needs_review"], made["pass_b"]])
+    assert response.status_code == 409, response.text
+    detail = response.json()["detail"]
+    assert "FAKE-QUEUE-003" in detail and "FAKE-QUEUE-005" not in detail
+    assert listing(client)["queues"] == {"needs_check": 3, "pass": 2, "done": 3}
+    assert ids(listing(client, queue="pass")) == [made["pass_a"], made["pass_b"]]
+
+
+@pytest.mark.parametrize("decision", ["hold", "reject"])
+def test_bulk_hold_and_reject_are_allowed_for_needs_check_cases(client, decision):
+    made = seed_queues()
+    response = bulk_decide(client, decision, [made["needs_review"], made["fail"]])
+    assert response.status_code == 200, response.text
+    assert response.json()["processed"] == 2
+    done = listing(client, queue="done")
+    assert {made["needs_review"], made["fail"]} <= set(ids(done))
+    assert listing(client)["queues"] == {"needs_check": 1, "pass": 2, "done": 5}
+
+
+def test_bulk_approve_is_still_allowed_for_pass_and_decided_cases(client):
+    made = seed_queues()
+    response = bulk_decide(client, "approve", [made["pass_a"], made["held"], made["rejected"]])
+    assert response.status_code == 200, response.text
+    assert response.json()["processed"] == 3
+
+
+def test_single_approve_from_the_review_screen_is_not_affected(client):
+    made = seed_queues()
+    response = client.post(f"/api/officer/applications/{made['needs_review']}/decision",
+                           json=decision_precondition(f"/api/officer/applications/{made['needs_review']}/decision", {"role": "province", "decision": "approve", "memo": "FAKE 건별"}))
+    assert response.status_code == 200, response.text
+    assert made["needs_review"] in ids(listing(client, queue="done"))
+
+
+# ---------------------------------------------------------------- reasons
+
+
+def add_subsidy_items(application_id):
+    """면접비 1회 + 정장비 1회 → 초본, 면접확인서, 결제영수증 세 칸."""
+    with models.get_session() as session:
+        session.add(models.SubsidyItem(application_id=application_id, item_type="interview", count_index=1))
+        session.add(models.SubsidyItem(application_id=application_id, item_type="suit", count_index=1,
+                                       receipt_amount=50_000, linked_interview_index=1))
+        session.commit()
+
+
+def add_document(application_id, slot_key, status, findings=()):
+    with models.get_session() as session:
+        document = models.Document(
+            application_id=application_id, slot_key=slot_key, file_path=f"documents/FAKE-{slot_key}.pdf",
+            file_format="pdf", stage1_status=status, findings_json=list(findings),
+            ocr_json={"fields": {"성명": "가상신청"}})
+        session.add(document)
+        session.commit()
+        return document.id
+
+
+def reasons(client, application_id, **params):
+    response = client.get(f"/api/officer/applications/{application_id}/reasons", params=params)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_reasons_list_documents_that_are_not_pass_in_checklist_order(client):
+    application_id = add_application(1, ai="FAIL")
+    add_subsidy_items(application_id)
+    slots = [row.slot_key for row in common.checklist_for(common.load_application(application_id)) if row.upload]
+    assert slots == ["resident_abstract", "interview_1_confirmation", "suit_1_receipt"]
+    # Stored out of checklist order on purpose.
+    add_document(application_id, "suit_1_receipt", "NEEDS_REVIEW", [
+        {"code": "RECEIPT_AMOUNT_MISMATCH", "message": "FAKE 입력 금액과 영수증 금액이 다릅니다.",
+         "how_to_fix": "FAKE 고치는 방법", "link": "https://example.invalid/", "severity": "NEEDS_REVIEW",
+         "evidence": {"raw": "FAKE 원문"}}])
+    add_document(application_id, models.UNASSIGNED_SLOT, "NEEDS_REVIEW", [
+        {"code": "FAKE_UNASSIGNED", "message": "FAKE 배정되지 않은 페이지입니다."}])
+    add_document(application_id, "resident_abstract", "FAIL", [
+        {"code": "FAKE_OLD_ISSUE", "message": "FAKE 발급일이 기준일보다 빠릅니다.", "severity": "FAIL"},
+        {"code": "FAKE_SECOND", "message": "FAKE 두 번째 확인 사항입니다.", "severity": "NEEDS_REVIEW"},
+        "FAKE 글자만 있는 항목"])
+    add_document(application_id, "interview_1_confirmation", "PASS", [
+        {"code": "FAKE_NOTE", "message": "FAKE 적합 서류의 참고 사항", "severity": "NEEDS_REVIEW"}])
+
+    body = reasons(client, application_id)
+    assert set(body) == REASON_KEYS
+    assert (body["application_id"], body["ai_status"], body["ai_status_label"], body["source"]) == (
+        application_id, "FAIL", "부적합", "rules")
+    assert all(set(document) == DOCUMENT_KEYS for document in body["documents"])
+    assert [(document["slot_key"], document["label"], document["status"], document["status_label"])
+            for document in body["documents"]] == [
+        ("resident_abstract", "주민등록초본", "FAIL", "부적합"),
+        ("suit_1_receipt", "결제영수증 — 면접정장비 1회차", "NEEDS_REVIEW", "확인필요"),
+        (models.UNASSIGNED_SLOT, "미배정 페이지", "NEEDS_REVIEW", "확인필요")]
+    abstract, receipt, loose = body["documents"]
+    assert abstract["findings"] == [
+        {"code": "FAKE_OLD_ISSUE", "message": "FAKE 발급일이 기준일보다 빠릅니다.", "severity": "FAIL"},
+        {"code": "FAKE_SECOND", "message": "FAKE 두 번째 확인 사항입니다.", "severity": "NEEDS_REVIEW"}]
+    assert receipt["findings"] == [
+        {"code": "RECEIPT_AMOUNT_MISMATCH", "message": "FAKE 입력 금액과 영수증 금액이 다릅니다.",
+         "severity": "NEEDS_REVIEW"}]
+    # A finding stored without a severity takes the document's status.
+    assert loose["findings"] == [
+        {"code": "FAKE_UNASSIGNED", "message": "FAKE 배정되지 않은 페이지입니다.", "severity": "NEEDS_REVIEW"}]
+    assert all(set(finding) == FINDING_KEYS for document in body["documents"] for finding in document["findings"])
+    assert body["missing"] == []
+    text = client.get(f"/api/officer/applications/{application_id}/reasons").text
+    for hidden in ("FAKE 고치는 방법", "example.invalid", "FAKE 원문", "FAKE 적합 서류의 참고 사항", "documents/FAKE"):
+        assert hidden not in text
+
+
+def test_reasons_list_required_slots_without_an_upload(client):
+    application_id = add_application(1, ai="NEEDS_REVIEW")
+    add_subsidy_items(application_id)
+    body = reasons(client, application_id)
+    assert body["documents"] == []
+    assert body["missing"] == [
+        {"slot_key": "resident_abstract", "label": "주민등록초본"},
+        {"slot_key": "interview_1_confirmation", "label": "면접확인서 — 면접비 1회차"},
+        {"slot_key": "suit_1_receipt", "label": "결제영수증 — 면접정장비 1회차"}]
+
+    add_document(application_id, "interview_1_confirmation", "PASS")
+    add_document(application_id, "suit_1_receipt", None)
+    body = reasons(client, application_id)
+    assert body["missing"] == [{"slot_key": "resident_abstract", "label": "주민등록초본"}]
+    # An uploaded document that was never checked is listed, not counted as missing.
+    assert body["documents"] == [
+        {"slot_key": "suit_1_receipt", "label": "결제영수증 — 면접정장비 1회차",
+         "status": None, "status_label": "미심사", "findings": []}]
+    # Slots that are not uploaded on this screen (신청서, 통장 사본) are never reported missing.
+    assert not {"application_form", "bank_account"} & {row["slot_key"] for row in body["missing"]}
+
+
+def test_reasons_mask_resident_numbers_like_the_review_detail(client):
+    application_id = add_application(1, ai="NEEDS_REVIEW")
+    number = "900101-1234567"
+    add_document(application_id, "resident_abstract", "NEEDS_REVIEW", [
+        {"code": "FAKE_IDENTITY", "message": f"FAKE 판독된 번호 {number} 확인이 필요합니다.",
+         "severity": "NEEDS_REVIEW"}])
+    response = client.get(f"/api/officer/applications/{application_id}/reasons")
+    assert response.status_code == 200 and number not in response.text
+    message = response.json()["documents"][0]["findings"][0]["message"]
+    assert message == "FAKE 판독된 번호 900101-1****** 확인이 필요합니다."
+    detail = client.get(f"/api/officer/applications/{application_id}").json()
+    assert detail["documents"][0]["findings"][0]["message"] == message
+
+
+def test_reasons_for_cases_that_are_not_reviewed_or_already_fine(client):
+    unreviewed = add_application(1)
+    body = reasons(client, unreviewed)
+    assert (body["ai_status"], body["ai_status_label"], body["documents"]) == (None, "미심사", [])
+    assert body["missing"] == [{"slot_key": "resident_abstract", "label": "주민등록초본"}]
+
+    fine = add_application(2, ai="PASS", decision="approve", status=models.STATUS_DECIDED)
+    add_document(fine, "resident_abstract", "PASS")
+    body = reasons(client, fine)
+    assert (body["ai_status"], body["ai_status_label"]) == ("PASS", "적합")
+    assert (body["documents"], body["missing"]) == ([], [])
+
+
+def test_reasons_follow_the_review_detail_for_roles_and_missing_cases(client):
+    application_id = add_application(1, ai="NEEDS_REVIEW", place="군산시 합성읍")
+    draft = add_application(2, status=models.STATUS_DRAFT)
+    for role in ("town", "city", "province"):
+        assert reasons(client, application_id, role=role) == reasons(client, application_id)
+        assert client.get(f"/api/officer/applications/{application_id}", params={"role": role}).status_code == 200
+    for target, params in ((application_id, {"role": "mayor"}),):
+        mine = client.get(f"/api/officer/applications/{target}/reasons", params=params)
+        detail = client.get(f"/api/officer/applications/{target}", params=params)
+        assert mine.status_code == detail.status_code == 400
+        assert mine.json()["detail"] == detail.json()["detail"]
+    for target in (draft, 999_999):
+        mine = client.get(f"/api/officer/applications/{target}/reasons")
+        detail = client.get(f"/api/officer/applications/{target}")
+        assert mine.status_code == detail.status_code == 404
+        assert mine.json()["detail"] == detail.json()["detail"]
+    for target in (0, -1, 2**63, 99999999999999999999):
+        response = client.get(f"/api/officer/applications/{target}/reasons")
+        assert response.status_code == 404 and isinstance(response.json()["detail"], str)
+    assert client.get("/api/officer/applications/abc/reasons").status_code == 422
+
+
+def test_reasons_read_stored_results_only(client, monkeypatch):
+    """The endpoint must not re-read files, re-run the review or write anything."""
+    application_id = add_application(1, ai="NEEDS_REVIEW")
+    add_document(application_id, "resident_abstract", "NEEDS_REVIEW", [
+        {"code": "FAKE_CHECK", "message": "FAKE 확인이 필요합니다.", "severity": "NEEDS_REVIEW"}])
+
+    def stored():
+        with models.get_session() as session:
+            return ([row.model_dump() for row in session.exec(select(models.Application)).all()],
+                    [row.model_dump() for row in session.exec(select(models.Document)).all()],
+                    [row.model_dump() for row in session.exec(select(models.Review)).all()])
+
+    before = stored()
+    first = reasons(client, application_id)
+    assert reasons(client, application_id) == first
+    assert stored() == before
+    assert first["documents"][0]["findings"][0]["code"] == "FAKE_CHECK"
+
+
+# ---------------------------------------------------------------- sort and check counts
+
+
+def seed_importance():
+    """Three undecided cases with 0, 2 and 1 items to check, submitted in that order, plus one decided."""
+    calm = add_application(31, ai="PASS", day=1)
+    add_document(calm, "resident_abstract", "PASS")
+    busy = add_application(32, ai="FAIL", day=2)
+    add_document(busy, "resident_abstract", "FAIL", [{"code": "FAKE_A", "message": "FAKE 첫 사유"}])
+    add_document(busy, models.UNASSIGNED_SLOT, "NEEDS_REVIEW", [{"code": "FAKE_B", "message": "FAKE 둘째"}])
+    single = add_application(33, ai="NEEDS_REVIEW", day=3)
+    add_document(single, "resident_abstract", "NEEDS_REVIEW")
+    decided = add_application(34, ai="FAIL", decision="reject", status=models.STATUS_DECIDED, day=4)
+    add_document(decided, "resident_abstract", "FAIL")
+    return calm, busy, single, decided
+
+
+def test_importance_puts_cases_with_more_items_to_check_first(client):
+    calm, busy, single, decided = seed_importance()
+    body = listing(client, sort="importance")
+    assert ids(body) == [busy, single, calm, decided]
+    assert {row["application_id"]: row["check_count"] for row in body["rows"]} == {busy: 2, single: 1, calm: 0, decided: 0}
+    assert body["filters"]["applied"]["sort"] == "importance"
+    # Ties keep the registration order, and the order spans pages, not just one page.
+    assert ids(listing(client, sort="importance", page=1, page_size=1)) == [busy]
+    assert ids(listing(client, sort="importance", page=2, page_size=1)) == [single]
+
+
+def test_check_count_matches_the_reasons_dialog(client):
+    _, busy, single, _ = seed_importance()
+    for application_id in (busy, single):
+        body = reasons(client, application_id)
+        row = next(row for row in listing(client)["rows"] if row["application_id"] == application_id)
+        assert row["check_count"] == len(body["documents"]) + len(body["missing"])
+
+
+def test_latest_and_registration_order_and_sort_labels(client):
+    calm, busy, single, decided = seed_importance()
+    assert ids(listing(client, sort="latest")) == [decided, single, busy, calm]
+    assert ids(listing(client, sort="submitted")) == [calm, busy, single, decided]
+    # Every row carries a check count whatever the sort.
+    assert all("check_count" in row for row in listing(client, sort="latest")["rows"])
+    labels = {item["value"]: item["label"] for item in listing(client)["filters"]["sorts"]}
+    assert (labels["importance"], labels["latest"], labels["submitted"]) == ("중요도순", "최신순", "등록순")
+    assert client.get(LIST, params={"program": JOB_PACKAGE, "sort": "oldest"}).status_code == 400
+
+
+# ---------------------------------------------------------------- rejection notice
+
+
+def decide(client, application_id, **body):
+    response = client.post(f"/api/officer/applications/{application_id}/decision", json=decision_precondition(f"/api/officer/applications/{application_id}/decision", {"role": "province", **body}))
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def stored_review(application_id):
+    with models.get_session() as session:
+        return session.exec(select(models.Review).where(models.Review.application_id == application_id)).one()
+
+
+def test_reject_stores_the_applicant_notice_separately_from_the_memo(client):
+    application_id = add_application(41, ai="FAIL")
+    result = decide(client, application_id, decision="reject", memo="FAKE 내부 메모",
+                    notice="  제출하신 신청이 아래 사유로 반려되었습니다.\n- FAKE 사유  ")
+    assert result["notice"] == "  제출하신 신청이 아래 사유로 반려되었습니다.\n- FAKE 사유  "
+    review = stored_review(application_id)
+    assert review.reject_notice == "제출하신 신청이 아래 사유로 반려되었습니다.\n- FAKE 사유"
+    assert review.officer_memo == "FAKE 내부 메모"
+    # Any later non-reject decision clears the notice so the applicant no longer sees it.
+    decide(client, application_id, decision="hold", memo="FAKE 재검토", notice="무시되는 안내")
+    assert stored_review(application_id).reject_notice is None
+
+
+def test_notice_length_is_bounded(client):
+    application_id = add_application(42, ai="FAIL")
+    refused = client.post(f"/api/officer/applications/{application_id}/decision",
+                          json=decision_precondition(f"/api/officer/applications/{application_id}/decision", {"role": "province", "decision": "reject", "memo": "m", "notice": "가" * 2001}))
+    assert refused.status_code == 422
+
+
+def test_status_shows_the_notice_only_for_a_final_rejection_without_the_memo():
+    from demo.backend.api.review import rejection_of
+    from datetime import datetime as moment
+    app = models.Application(application_no="FAKE", program_code=JOB_PACKAGE, status=models.STATUS_DECIDED)
+    review = models.Review(application_id=1, final_status="FAIL", officer_decision="reject",
+                           officer_memo="FAKE 내부 메모", reject_notice="FAKE 안내", decided_at=moment(2026, 11, 16, 9, 0))
+    assert rejection_of(app, review) == {"notice": "FAKE 안내", "decided_at": "2026-11-16T09:00:00"}
+    assert "FAKE 내부 메모" not in str(rejection_of(app, review))
+    review.officer_decision = "approve"
+    assert rejection_of(app, review) is None
+    review.officer_decision = "reject"
+    app.status = models.STATUS_REVIEWING
+    assert rejection_of(app, review) is None
+    assert rejection_of(app, None) is None
+
+
+def test_rejection_list_rows_carry_the_notice_and_decision_time(client):
+    rejected = add_application(51, ai="FAIL")
+    held = add_application(52, ai="FAIL")
+    bulk = add_application(53, ai="FAIL")
+    decide(client, rejected, decision="reject", memo="FAKE 메모", notice="FAKE 신청자 안내")
+    decide(client, held, decision="hold", memo="FAKE 보류")
+    decide(client, bulk, decision="reject", memo="FAKE 일괄")
+    body = listing(client, queue="done", status="reject", sort="latest")
+    assert ids(body) == [bulk, rejected]
+    rows = {row["application_id"]: row for row in body["rows"]}
+    assert rows[rejected]["reject_notice"] == "FAKE 신청자 안내" and rows[rejected]["decided_at"]
+    assert rows[bulk]["reject_notice"] is None
+    held_row = next(row for row in listing(client, queue="done")["rows"] if row["application_id"] == held)
+    assert held_row["reject_notice"] is None and held_row["decided_at"]
+    # The internal memo is not part of the list row.
+    assert "FAKE 메모" not in str(body)
+
+
+def test_rejected_count_is_the_reject_part_of_done_under_the_same_filters(client):
+    made = seed_queues()
+    body = listing(client)
+    assert body["rejected"] == 1 and body["queues"]["done"] == 3
+    assert listing(client, queue="pass")["rejected"] == 1
+    assert ids(listing(client, queue="done", status="reject")) == [made["rejected"]]
+    assert listing(client, q="없는이름")["rejected"] == 0
