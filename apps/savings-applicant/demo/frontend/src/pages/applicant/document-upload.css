@@ -1,0 +1,644 @@
+/*
+ * 3단계 서류 업로드 및 제출.
+ * 색 · 글자 · 간격은 styles/tokens.css의 변수만 쓴다. 버튼 · 안내 상자 · 배지 · 진행 막대는 styles/components.css의 것을 그대로 쓴다.
+ *
+ * 차례: 화면 틀 · 근로유형 · 진행 요약 · 서류 칸(머리 · 고르기 · 파일 한 줄 · 안내) ·
+ *       그 밖의 목록 · 제출 · 대화상자 안 내용
+ */
+
+/* ── 화면 틀 ──────────────────────────────────────────────────────────── */
+.dupload,
+.dupload__work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.dupload__title { scroll-margin-top: var(--sp-6); }
+
+.dupload__hint,
+.dupload__lead {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.dupload__status { margin: 0; }
+
+.dupload__skeleton {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+.dupload__skeleton-card {
+  display: grid;
+  align-content: start;
+  gap: var(--sp-4);
+  min-height: 136px;
+  padding: var(--sp-6);
+}
+
+/* ── 근로유형 ─────────────────────────────────────────────────────────── */
+.dupload__context {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+.dupload__context h3 { font-size: var(--fs-17); }
+
+.dupload__worktypes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+/* 고를 수 있는 줄 전체가 눌린다. 고른 줄은 테두리 · 바탕 · 굵기로 함께 알린다. */
+.dupload__worktype {
+  align-items: center;
+  min-height: var(--control-md);
+  padding: var(--sp-2) var(--sp-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-8);
+  background: var(--color-surface);
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.dupload__worktype input { margin: 0; }
+.dupload__worktype:hover { border-color: var(--brand-30); }
+
+.dupload__worktype.is-selected {
+  border-color: var(--color-primary);
+  background: var(--color-surface-brand);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  font-weight: var(--fw-medium);
+}
+
+.dupload__worktypes:disabled .dupload__worktype { background: var(--gray-5); }
+.dupload__worktypes:disabled .dupload__worktype.is-selected { border-color: var(--gray-40); box-shadow: inset 0 0 0 1px var(--gray-40); }
+
+.dupload__opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-8);
+}
+
+.dupload__count {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.dupload__count .select { width: 96px; }
+
+/* ── 진행 요약 ────────────────────────────────────────────────────────── */
+/* 넓은 화면에서는 서류 칸을 내려 보는 동안 위에 붙어 있다. */
+.dupload__summary {
+  position: sticky;
+  top: var(--sp-2);
+  z-index: var(--z-sticky);
+  display: grid;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-6);
+  box-shadow: var(--shadow-1);
+}
+
+.dupload__summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+.dupload__summary-title { font-size: var(--fs-17); }
+
+.dupload__summary-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-1) var(--sp-4);
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.dupload__summary-text strong { color: var(--color-text); }
+
+.dupload__summary-issue,
+.dupload__summary-working {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: var(--fw-bold);
+}
+
+.dupload__summary-issue { color: var(--danger-60); }
+.dupload__summary-working { gap: 6px; color: var(--color-text-brand); }
+
+/* ── 서류 칸 ──────────────────────────────────────────────────────────── */
+.dslots {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dslot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  scroll-margin-top: 112px;
+}
+
+/* 다시 올려야 하는 칸만 빨강으로 칠해 목록에서 바로 갈리게 한다.
+   업로드됨 칸은 파일이 접수됐다는 뜻일 뿐 적합 판정이 아니므로 성공색(초록)을 쓰지 않는다(#23). */
+.dslot--uploaded {
+  border-color: var(--color-border);
+  background: var(--color-surface);
+}
+
+.dslot--reupload {
+  border-color: var(--danger-50);
+  background: var(--danger-5);
+}
+
+/* 빨간 카드 안의 안내 상자는 흰 바탕으로 띄워 카드 바탕과 섞이지 않게 한다. */
+.dslot--reupload .dslot__guide { background: var(--color-surface); }
+
+/* 다시 올려야 하는 핵심 원인 한 줄은 형광펜처럼 노랗게 칠한다. 줄이 넘어가도 줄마다 칠해진다. */
+.reason-mark {
+  padding: 0 2px;
+  border-radius: var(--radius-4);
+  background: var(--color-highlight);
+  color: var(--color-text);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.dslot__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+}
+
+.dslot__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+.dslot__label { font-size: var(--fs-17); }
+
+.dslot__chip-spinner {
+  --spinner-track: var(--info-10);
+  --spinner-arc: var(--info-60);
+  width: 12px;
+  height: 12px;
+}
+
+.dslot__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--sp-3);
+}
+
+/* 조용한 버튼은 안쪽 여백만큼 당겨 글자가 제목 줄과 나란히 서게 한다. */
+.dslot__links > .btn--quiet { margin-left: calc(-1 * var(--sp-2)); }
+/* 옆의 "요건 보기" 버튼과 같은 높이로 눌린다. */
+.dslot__issuer {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-sm);
+  font-size: var(--fs-15);
+}
+
+.dslot__criteria {
+  margin: calc(-1 * var(--sp-2)) 0 0;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.dslot__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-3);
+  min-width: 0;
+}
+
+/* 고르기: ① 서류에 적힌 날짜 → ② 파일. 넓은 화면에서는 나란히, 좁은 화면에서는 위아래로. */
+.dslot__picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4) var(--sp-6);
+  align-items: start;
+  padding-top: var(--sp-1);
+}
+
+.dslot__picker--dated { grid-template-columns: minmax(0, 328px) minmax(0, 1fr); }
+.dslot__picker-notice { grid-column: 1 / -1; }
+
+.dslot__step {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--ui-color-primary-tint);
+  color: var(--ui-color-primary);
+  font-size: var(--fs-13);
+  line-height: 1;
+}
+
+.dslot__date-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--warning-60);
+}
+
+.dslot__date-warning .icon { margin-top: 2px; }
+
+/* 끌어다 놓는 자리. 버튼이 늘 함께 있다. */
+.dzone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-3) var(--sp-4);
+  min-height: 72px;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px dashed var(--gray-40);
+  border-radius: var(--radius-8);
+  background: var(--color-surface);
+  transition: border-color var(--ease), background-color var(--ease);
+}
+
+.dzone__icon { color: var(--color-text-brand); }
+
+.dzone__copy {
+  flex: 1 1 168px;
+  min-width: 0;
+}
+
+.dzone__text {
+  margin: 0;
+  font-weight: var(--fw-medium);
+}
+
+.dzone__caption {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.dzone__button { flex: none; }
+
+.dzone--over {
+  border-style: solid;
+  border-color: var(--color-primary);
+  background: var(--color-surface-brand);
+}
+
+.dzone--disabled {
+  border-color: var(--gray-20);
+  background: var(--gray-5);
+}
+
+.dzone--disabled .dzone__icon { color: var(--color-text-disabled); }
+.dzone--disabled .dzone__text { color: var(--color-text-muted); font-weight: var(--fw-regular); }
+
+/* 바꾸는 중: 지금 올라가 있는 파일 한 줄. */
+.dslot__current {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4);
+  border-radius: var(--radius-8);
+  background: var(--gray-5);
+  font-size: var(--fs-15);
+}
+
+.dslot__current > span { flex: 1 1 160px; min-width: 0; }
+.dslot__current .icon { color: var(--color-text-subtle); }
+
+/* 파일 한 줄: 미리보기 · 이름과 상태 · 동작 */
+.dfile {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: var(--sp-3) var(--sp-4);
+  align-items: start;
+}
+
+.dfile__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.dfile__name {
+  margin: 0;
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-tight);
+  overflow-wrap: anywhere;
+}
+
+.dfile__meta {
+  margin: 0;
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.dfile__bar { margin-top: var(--sp-1); }
+
+.dfile__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px var(--sp-4);
+  margin: 0;
+  font-size: var(--fs-15);
+}
+
+.dfile__notice { margin-top: var(--sp-1); }
+.dfile__extract { margin-top: 2px; }
+
+.dfile__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--sp-2);
+}
+
+.dthumb {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 76px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-4);
+  background: var(--gray-5);
+  color: var(--color-text-disabled);
+}
+
+.dthumb--button {
+  cursor: zoom-in;
+  transition: border-color var(--ease);
+}
+
+.dthumb--button:hover { border-color: var(--brand-40); }
+
+.dthumb__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dthumb .pdfpages { gap: 0; }
+.dthumb .pdfpages__page { display: block; }
+.dthumb .pdfpages__loading { display: none; }
+
+.dthumb__fallback {
+  position: absolute;
+  inset: 0 0 18px;
+  display: grid;
+  place-items: center;
+}
+
+.dthumb__kind {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding: 1px 0;
+  background: var(--gray-70);
+  color: var(--gray-0);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  text-align: center;
+}
+
+/* 칸 안의 안내: 다시 올려야 하는 까닭과 방법, 올리기 실패 */
+.dslot__reason + .dslot__reason {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--danger-10);
+}
+
+.notice__body .dslot__reason-title {
+  color: var(--danger-60);
+  font-size: var(--fs-16);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.notice__body .dslot__auto {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--danger-10);
+  color: var(--color-text-subtle);
+}
+
+.dslot__notice-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+/* ── 그 밖의 목록 ─────────────────────────────────────────────────────── */
+.dupload__online {
+  padding: var(--sp-4) var(--sp-6);
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-12);
+}
+
+.dupload__online h3,
+.dupload__leftover h3 { font-size: var(--fs-17); }
+
+.dupload__online ul,
+.dupload__leftover ul {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-15);
+}
+
+.dupload__online li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  color: var(--color-text-subtle);
+}
+
+.dupload__online li strong { color: var(--color-text); }
+.dupload__online li .icon { margin-top: 3px; color: var(--success-60); }
+
+.dupload__leftover li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-4);
+}
+
+.dupload__leftover li > span { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.dupload__leftover .notice { margin-top: var(--sp-3); }
+
+/* ── 제출 ─────────────────────────────────────────────────────────────── */
+.dupload__submission {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-4);
+  scroll-margin-top: var(--sp-6);
+}
+
+.dupload__lead { margin-top: calc(-1 * var(--sp-2)); }
+
+.dupload__blockers {
+  padding: var(--sp-4);
+  border-radius: var(--radius-8);
+  background: var(--gray-5);
+}
+
+.dupload__blockers h4 { font-size: var(--fs-16); }
+
+.dupload__blockers h5 {
+  margin: var(--sp-4) 0 var(--sp-1);
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+}
+
+.dupload__blocker-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dupload__blocker-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: var(--sp-1) 0;
+  border-top: 1px solid var(--color-divider);
+}
+
+.dupload__blocker-list p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-15);
+}
+
+.dupload__blocker-list strong { margin-right: var(--sp-1); }
+.dupload__blocker-list .btn { flex: none; margin-right: calc(-1 * var(--sp-2)); }
+
+.dupload__blocker-message {
+  color: var(--color-text-subtle);
+  white-space: pre-line;
+}
+
+.dupload__submission .flow__actions { margin-top: 0; }
+
+/* ── 대화상자 안 내용 ─────────────────────────────────────────────────── */
+.dupload__confirm {
+  display: grid;
+  gap: var(--sp-2);
+  margin: var(--sp-4) 0 0;
+  padding: var(--sp-4);
+  border-radius: var(--radius-8);
+  background: var(--gray-5);
+}
+
+.dupload__confirm > div {
+  display: flex;
+  gap: var(--sp-4);
+}
+
+.dupload__confirm dt {
+  flex: none;
+  width: 48px;
+  color: var(--color-text-subtle);
+}
+
+.dupload__confirm dd {
+  margin: 0;
+  font-weight: var(--fw-bold);
+}
+
+.dinfo {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.dinfo .dinfo__section h3 {
+  margin: 0 0 var(--sp-2);
+  font-size: var(--fs-16);
+}
+
+.dinfo .dinfo__section p { margin: 0; }
+
+.dinfo .dinfo__section ul {
+  margin: 0;
+  padding-left: var(--sp-5);
+}
+
+.dinfo .dinfo__section li + li { margin-top: var(--sp-1); }
+
+/* ── 화면 폭 ──────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .dupload__summary {
+    position: static;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .dupload__worktypes { grid-template-columns: minmax(0, 1fr); }
+  .dupload__summary,
+  .dupload__online { padding: var(--sp-4); }
+  .dupload__skeleton-card { padding: var(--sp-4); }
+
+  .dslot__picker--dated { grid-template-columns: minmax(0, 1fr); }
+
+  .dzone__button { width: 100%; }
+
+  .dfile { grid-template-columns: 56px minmax(0, 1fr); }
+
+  .dfile__actions {
+    grid-column: 1 / -1;
+    justify-content: stretch;
+  }
+
+  .dfile__actions > .btn { flex: 1 1 auto; }
+
+  .dslot__notice-actions > .btn { flex: 1 1 auto; }
+
+  .dupload__blocker-list strong { display: block; }
+}
