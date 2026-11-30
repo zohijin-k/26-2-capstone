@@ -12,5 +12,18 @@ YOUTH_API_PORT=${YOUTH_API_PORT:-8010}; YOUTH_UI_PORT=${YOUTH_UI_PORT:-5183}
 export JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false
 die() { print -u2 "오류: $*"; exit 1; }
 need_venv() { [ -x "$1/.venv/bin/python" ] || die "$1/.venv 없음 — 먼저 scripts/setup.sh"; }
-# 포트에 이미 누가 듣고 있으면 거짓. lsof는 응답 없는 볼륨이 있으면 멈출 수 있어 접속 시험으로 본다(11-30).
-port_free() { ! nc -z -G 1 127.0.0.1 $1 >/dev/null 2>&1 && ! nc -z -G 1 ::1 $1 >/dev/null 2>&1; }
+# lsof can block on unrelated mounts; BSD nc -G silently misdetects busy
+# Linux ports. Probe both loopback families with Python's portable socket API.
+port_free() {
+  python3 - "$1" <<'PY'
+import socket
+import sys
+for address in ("127.0.0.1", "::1"):
+    try:
+        with socket.create_connection((address, int(sys.argv[1])), timeout=.5):
+            sys.exit(1)
+    except OSError:
+        pass
+sys.exit(0)
+PY
+}
