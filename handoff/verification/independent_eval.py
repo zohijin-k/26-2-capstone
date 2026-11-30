@@ -166,6 +166,8 @@ def run(app, corpus, output):
     from demo.backend.rules.required_docs import ApplicantDocInput, WorkCategory, build_checklist
     from demo.backend.rules.subsidy import Selection, SubsidyType
     from demo.backend.upload_assessment import assess_upload
+    from engine_v2.tools.fetch_own_models import ASSETS, MODEL_DIR, digest, verify_models
+    verify_models()
     apply_runtime_overrides()
     program = "double_savings" if app == "savings-officer" else "job_package"
     checklist = build_checklist(PROGRAMS[program], ApplicantDocInput(work_category=WorkCategory.EMPLOYEE,
@@ -176,6 +178,7 @@ def run(app, corpus, output):
         meta = dict(meta=True, app=app, program=program, gold_sha256=sha(corpus / "gold.json"),
                     head=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                     dirty=bool(subprocess.check_output(["git", "status", "--porcelain"], text=True).strip()),
+                    models={name: digest(MODEL_DIR / name) for name in ASSETS},
                     rss_scope="cumulative process high-water mark; Darwin bytes / Linux KiB", cases=len(gold["rows"]))
         stream.write(json.dumps(meta) + "\n")
         for spec in gold["rows"]:
@@ -183,7 +186,7 @@ def run(app, corpus, output):
             assert sha(path) == spec["sha256"], spec["id"]
             requested = DocType(spec["requested_type"])
             req = next((r for r in checklist if r.upload and r.doc_type == requested), None)
-            row = dict(spec, app=app, program=program, status="NOT_ASSESSED")
+            row = dict(spec, app=app, program=program, applicable=req is not None, status="NOT_ASSESSED")
             started = time.perf_counter()
             try:
                 ocr = read_document(str(path), requested)
@@ -214,8 +217,9 @@ def summarize(files):
         records = [json.loads(line) for line in file.read_text().splitlines()]
         meta, rows = records[0], records[1:]
         statuses = Counter(r["status"] for r in rows)
-        eligible = [r for r in rows if r["suitability"] == "suitable" and r["status"] != "NOT_ASSESSED"]
-        ineligible = [r for r in rows if r["suitability"] != "suitable" and r["status"] != "NOT_ASSESSED"]
+        applicable = lambda r: r.get("applicable", r["status"] != "NOT_ASSESSED")
+        eligible = [r for r in rows if r["suitability"] == "suitable" and applicable(r)]
+        ineligible = [r for r in rows if r["suitability"] != "suitable" and applicable(r)]
         classified = [r for r in rows if r["expected_type"] is not None]
         passes = [r for r in rows if r["status"] == "PASS"]
         fields = defaultdict(lambda: [0, 0])

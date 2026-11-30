@@ -48,6 +48,13 @@ class EvaluationMetrics(unittest.TestCase):
         self.assertEqual(result["pass_suitability"], {"n": 0, "denominator": 0, "rate": None})
         self.assertEqual(result["normal_auto_processing"]["rate"], 0)
 
+    def test_processing_error_remains_in_normal_automation_denominator(self):
+        failed = self.row("failed", "suitable", "NOT_ASSESSED")
+        failed.update(applicable=True, error="SyntheticReadError")
+        result = self.output([self.row("ok", "suitable", "PASS"), failed])
+        self.assertEqual(result["normal_auto_processing"], {"n": 1, "denominator": 2, "rate": .5})
+        self.assertEqual(result["errors"], {"SyntheticReadError": 1})
+
     def test_incomplete_or_duplicate_results_are_rejected(self):
         row = self.row("a", "suitable", "PASS")
         with self.assertRaisesRegex(AssertionError, "incomplete"):
