@@ -92,15 +92,15 @@ export default function DocumentViewer({ doc, highlight, highlightLabel }: Props
   // 이 조정을 effect가 아니라 렌더 중에 하는 이유: effect로 하면 "이전 서류의 1쪽"을
   // 한 번 그린 뒤 다시 그리게 되어 화면이 깜빡인다. 아래는 리액트가 권장하는
   // '프롭이 바뀔 때 상태 조정' 패턴으로, 커밋 없이 곧바로 다시 렌더된다.
-  const [prevDocId, setPrevDocId] = useState(doc.document_id)
+  const [prevDocUrl, setPrevDocUrl] = useState(doc.file_url)
   const [prevHighlight, setPrevHighlight] = useState<BBox | null>(highlight)
-  const docChanged = prevDocId !== doc.document_id
+  const docChanged = prevDocUrl !== doc.file_url
   if (docChanged || prevHighlight !== highlight) {
-    setPrevDocId(doc.document_id)
+    setPrevDocUrl(doc.file_url)
     setPrevHighlight(highlight)
     if (highlight) setDesiredPage(highlight.page + 1)
     else if (docChanged) setDesiredPage(1)
-    if (docChanged) setError('')
+    if (docChanged) { setError(''); setLoaded(null) }
   }
 
   // --- PDF 열기. 탭이 바뀔 때마다 이전 문서를 닫아 워커 메모리를 정리한다.
@@ -129,7 +129,8 @@ export default function DocumentViewer({ doc, highlight, highlightLabel }: Props
     if (!pdf || !canvas) return
     let cancelled = false
     let task: pdfjs.RenderTask | null = null
-    void pdf.getPage(Math.min(pageNo, pdf.numPages)).then(page => {
+    const draw = async () => {
+      const page = await pdf.getPage(Math.min(pageNo, pdf.numPages))
       if (cancelled) return
       const base = page.getViewport({ scale: 1, rotation: 0 })
       setPageSize({ width: base.width, height: base.height })
@@ -137,8 +138,9 @@ export default function DocumentViewer({ doc, highlight, highlightLabel }: Props
       canvas.width = Math.floor(viewport.width)
       canvas.height = Math.floor(viewport.height)
       task = page.render({ canvas, viewport })
-      return task.promise
-    }).catch((e: unknown) => {
+      await task.promise
+    }
+    void draw().catch((e: unknown) => {
       if (!cancelled) setError(e instanceof Error ? e.message : String(e))
     })
     return () => { cancelled = true; task?.cancel() }
