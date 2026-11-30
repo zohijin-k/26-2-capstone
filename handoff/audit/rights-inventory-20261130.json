@@ -1,0 +1,3828 @@
+{
+  "audited_at": "2026-11-30",
+  "start_main": "fd841504405a87671662ecf697b0ddb86fb639a8",
+  "scope": "GitHub branch-head recursive trees, PR44 tree, visible forks; tags metadata only; no assurance for unadvertised caches/forks",
+  "counts": {
+    "source_asset_paths": 245,
+    "unique_excluded_blobs": 162,
+    "pr44_same_blob_paths": 245,
+    "current_main_excluded_blobs": 0,
+    "preserve_branch_R6": 10,
+    "visible_fork_R6": 10
+  },
+  "rows": [
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "blob": "e82bb786f8bdd2ad864df35f525b8dc697e20f48",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "blob": "87d84f7be29cddc2f5f5fe3bd4bf14946e0eb46e",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/job_application.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/job_application.pdf",
+      "blob": "56bde17def34d8c7d1df347f36ce4a5c0bd848d9",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/job_consent.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/job_consent.pdf",
+      "blob": "72b5b89cabf7cd3e8401acd711d0b72fad2a88f7",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/job_interview_confirmation.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/job_interview_confirmation.pdf",
+      "blob": "5e83d6b4703abdff98059424f432878d4aa44b03",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/서식1.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/서식1.pdf",
+      "blob": "42557af84464e294a30d1b623d0dac30565d4ce1",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/서식2.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/서식2.pdf",
+      "blob": "59b7fd7f50f978945db2ce4b4e5458e45fa41dd3",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/서식3.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/서식3.pdf",
+      "blob": "01c5e4e0fa155d2c1d119a51c8b486713107911a",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/서식4.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/서식4.pdf",
+      "blob": "b5699b7c462338aaa7b206b1c752b6afc69660bf",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/fixtures/templates/서식5.pdf",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/fixtures/templates/서식5.pdf",
+      "blob": "5c8f5ec977ce58ea887f67a7d00d3fd72f6e7120",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/frontend/src/assets/brand/jb-banner.png",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/frontend/src/assets/brand/jb-banner.png",
+      "blob": "228501fa30ace404810aaaa6fa8c8e58a4e56f1f",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-officer/demo/frontend/src/assets/brand/jb-logo.png",
+      "source_repository": "zohijin-k/26-2-savings-officer",
+      "source_path": "demo/frontend/src/assets/brand/jb-logo.png",
+      "blob": "b9e1caa05369ce3279a35f8301747de3cff10183",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "blob": "e82bb786f8bdd2ad864df35f525b8dc697e20f48",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "blob": "87d84f7be29cddc2f5f5fe3bd4bf14946e0eb46e",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/job_application.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/job_application.pdf",
+      "blob": "56bde17def34d8c7d1df347f36ce4a5c0bd848d9",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/job_consent.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/job_consent.pdf",
+      "blob": "72b5b89cabf7cd3e8401acd711d0b72fad2a88f7",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/job_interview_confirmation.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/job_interview_confirmation.pdf",
+      "blob": "5e83d6b4703abdff98059424f432878d4aa44b03",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/서식1.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/서식1.pdf",
+      "blob": "42557af84464e294a30d1b623d0dac30565d4ce1",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/서식2.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/서식2.pdf",
+      "blob": "59b7fd7f50f978945db2ce4b4e5458e45fa41dd3",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/서식3.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/서식3.pdf",
+      "blob": "01c5e4e0fa155d2c1d119a51c8b486713107911a",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/서식4.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/서식4.pdf",
+      "blob": "b5699b7c462338aaa7b206b1c752b6afc69660bf",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/fixtures/templates/서식5.pdf",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/fixtures/templates/서식5.pdf",
+      "blob": "5c8f5ec977ce58ea887f67a7d00d3fd72f6e7120",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/frontend/src/assets/brand/jb-banner.png",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/frontend/src/assets/brand/jb-banner.png",
+      "blob": "228501fa30ace404810aaaa6fa8c8e58a4e56f1f",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/savings-applicant/demo/frontend/src/assets/brand/jb-logo.png",
+      "source_repository": "zohijin-k/26-2-savings-applicant",
+      "source_path": "demo/frontend/src/assets/brand/jb-logo.png",
+      "blob": "e60c5d7a656f0a64e5a3bc590c904623dca9b042",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/01-officer-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/01-officer-upload.png",
+      "blob": "cb1c5ef1c7467e4d72fbcf6fcc227e351cb983db",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/02-officer-auto-fields-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/02-officer-auto-fields-form2.png",
+      "blob": "3de346933ad3a94a514ca3d2758a3683c6460212",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/03-officer-snapped-field.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/03-officer-snapped-field.png",
+      "blob": "0c8251bd6a454b353f70b38bcc8a39347007d510",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/04-officer-form5-confirmed.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/04-officer-form5-confirmed.png",
+      "blob": "dfd8393d19e8ed1664c4117398672ad575a0dfb4",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/05-officer-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/05-officer-published.png",
+      "blob": "cd552089277c04fe20ca5d01eb48a938d9563067",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/06-applicant-form-1.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/06-applicant-form-1.png",
+      "blob": "53b2aefc40cf1809b96a8bd09a72749828667c79",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/07-applicant-form-2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/07-applicant-form-2.png",
+      "blob": "7cbc070c111a544fae5824540a515f22b79d8306",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/08-applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/08-applicant-final.png",
+      "blob": "e83a5bd93cd2f2dfd36809f1299b51a60e2eafca",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-form-draft-detection/shots/09-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-form-draft-detection/shots/09-applicant-receipt.png",
+      "blob": "a546c3e19fbe2a02d9ac8454fe3a86f6767627f0",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-final.png",
+      "blob": "701607f70e13546d526a9d467cf795640d6667ef",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-forms.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-forms.png",
+      "blob": "ae22b9c0827ae17468c3775645ca0807dbbdfbdf",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-identity.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-identity.png",
+      "blob": "66220604f6fe1ecbf9c2805533306178c9e49626",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-mypage.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-mypage.png",
+      "blob": "3568ffa5d125867130164cf2f7d7a3e89323dcc5",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-program-info.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-program-info.png",
+      "blob": "e80ab6d06e5bd3f805a096241c8d5ef6169d486a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-receipt.png",
+      "blob": "d90f93e7bdf7ff8f6a17524e75bf6ed284a7c25e",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/applicant-upload.png",
+      "blob": "c657fd43dd58ec35df50ed7a5de71f89798d9c4a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/e2e-failure.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/e2e-failure.png",
+      "blob": "e74d341bf298aa27981255f54dd61b90b3154a67",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-analyzed-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-analyzed-preview.png",
+      "blob": "1f35f51dd381ac2bf95c4e2359d20320b20526ed",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-editable-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-editable-preview.png",
+      "blob": "5f017f12e60a7aa61c8c7c9f08615470c728b445",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-final-selection.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-final-selection.png",
+      "blob": "763dd86a9a693a2ad8ee8646bc9d446e48dc89f2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-review-detail.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-review-detail.png",
+      "blob": "5292e89db0f965723a3af044787b7ef9fe8b70d9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-written-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-generic-written-form.png",
+      "blob": "b75365b9880afaaeedc20b42e27aefc0ae92da98",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-login.png",
+      "blob": "240a788e3a4406ea6997659bf405c10baa6b32ee",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-one-shot-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-one-shot-upload.png",
+      "blob": "6ceef4e2872f5d016c7c18d2f1dc9ecd5482eeb2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-program-applications.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-program-applications.png",
+      "blob": "3333349c3fbeafa55cd77c4d9c549392acd1a620",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-program-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after-journey/officer-program-published.png",
+      "blob": "e5d7ee6b14fc49ee82c7744652841cc504e8c213",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/generic-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/generic-review.png",
+      "blob": "8932cddf42f4ebd5390abf0cf20c879a94bc3301",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-auth-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-auth-list.png",
+      "blob": "155cad9feb55d321b3b5e3dca69ee49918011dc1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-auth-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-auth-review.png",
+      "blob": "76246fcbd83a2bbc3f0849df18d528944be197b5",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-list.png",
+      "blob": "021a553a78a69c13ec9fdce7fda2e55f21f222bb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/job-review.png",
+      "blob": "ed37a01e5e5ee791e4c54d07025e2059265b2014",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/login.png",
+      "blob": "058f23fd85b9ae2d8c92c77582e9ed8bd8ee0432",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/preview.png",
+      "blob": "aff7168f36c7238c366580365ffdb06ffdc65d6a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/program-list.png",
+      "blob": "b37423dee605dd6536b193204ae16f7bf7d376f9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/upload.png",
+      "blob": "de7022176778fd6c119c6eeb2159506cb11f8865",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/workspace.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/after/workspace.png",
+      "blob": "794e238215e66b3ce65b85dc6128a4173f9e4c5b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/generic-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/generic-review.png",
+      "blob": "800c9a5a75a8b1f23c197f7dfeb64bbb4c657aa1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-auth-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-auth-list.png",
+      "blob": "155cad9feb55d321b3b5e3dca69ee49918011dc1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-auth-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-auth-review.png",
+      "blob": "76246fcbd83a2bbc3f0849df18d528944be197b5",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-list.png",
+      "blob": "021a553a78a69c13ec9fdce7fda2e55f21f222bb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/job-review.png",
+      "blob": "ed37a01e5e5ee791e4c54d07025e2059265b2014",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/login.png",
+      "blob": "f817d5750997fc52a0684260cd83654f1ac848f9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/preview.png",
+      "blob": "12461298492b25ffbb9033baaf2f92968eed35ef",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/program-list.png",
+      "blob": "c07051e88ac43393806d5b79df86a5d30be99f61",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/upload.png",
+      "blob": "a92153add9cdbe9f6688d552950ab7da937cae49",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/workspace.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/before/workspace.png",
+      "blob": "9f13720e611a6f738ab4665b2e0301307808d521",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/rerun/shots/upload-selected.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/rerun/shots/upload-selected.png",
+      "blob": "5f19c40f38d5d51e15d3d4e4e8b615d0d2c0de9b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-final.png",
+      "blob": "b0625684a55565a1b63548dc47ce5dfb021cd274",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-forms.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-forms.png",
+      "blob": "ae22b9c0827ae17468c3775645ca0807dbbdfbdf",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-identity.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-identity.png",
+      "blob": "66220604f6fe1ecbf9c2805533306178c9e49626",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-mypage.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-mypage.png",
+      "blob": "baf95b2b35292f1bede1782e79457fc84801b006",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-program-info.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-program-info.png",
+      "blob": "e80ab6d06e5bd3f805a096241c8d5ef6169d486a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-receipt.png",
+      "blob": "02888ae835369d78c87d00e2c7ecb692d075ed9d",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/applicant-upload.png",
+      "blob": "6d56551f347dd0268b5f462b9384f0cc39739b1a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-analyzed-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-analyzed-preview.png",
+      "blob": "9dd46198c7a6ec010056130ddd8ed1624ede4c88",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-editable-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-editable-preview.png",
+      "blob": "b36ed21a43af3a9147636b225d49da41a13174cc",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-final-selection.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-final-selection.png",
+      "blob": "d1a6277b08d95c1f6fe89271d9b8a30c59065c0a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-review-detail.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-review-detail.png",
+      "blob": "21cc3c21f7f517afe5a9779f8e932b80f67dd6ad",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-written-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-generic-written-form.png",
+      "blob": "e7a41e7437f109dd75dcd49a50781252e3b3b9cf",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-login.png",
+      "blob": "7ef977e0bbae0751ff60933b30ec7fc04e30bbe6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-one-shot-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-one-shot-upload.png",
+      "blob": "eabb720af3c68481d4dc0b0788e483f4d918f78b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-program-applications.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-program-applications.png",
+      "blob": "04b333e0655388e616a8a16d838ef40096fe82af",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-program-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after-journey/officer-program-published.png",
+      "blob": "00e76bbc897e261858b3ca2a854bb5b41909944a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/generic-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/generic-review.png",
+      "blob": "800c9a5a75a8b1f23c197f7dfeb64bbb4c657aa1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/job-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/job-list.png",
+      "blob": "021a553a78a69c13ec9fdce7fda2e55f21f222bb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/job-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/job-review.png",
+      "blob": "ed37a01e5e5ee791e4c54d07025e2059265b2014",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/login.png",
+      "blob": "f817d5750997fc52a0684260cd83654f1ac848f9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/preview.png",
+      "blob": "12461298492b25ffbb9033baaf2f92968eed35ef",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/program-list.png",
+      "blob": "c07051e88ac43393806d5b79df86a5d30be99f61",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/upload.png",
+      "blob": "a92153add9cdbe9f6688d552950ab7da937cae49",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/after/workspace.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/after/workspace.png",
+      "blob": "13047c1553acab72db7e5c7c7616a863bfbeb6df",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/baseline-review-component.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/baseline-review-component.png",
+      "blob": "490f7cb464596c7b7da34fe8f876a24a73d389f2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/baseline-review-full.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/baseline-review-full.png",
+      "blob": "a7c02da96c42fc171705c7ded57124c7d189a27b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-final.png",
+      "blob": "36baf084a27fe4cbce9606265cf09d2f0dcba758",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-forms.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-forms.png",
+      "blob": "aa4a978f33f264f588da39f90a3f8a58b7edd144",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-identity.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-identity.png",
+      "blob": "66220604f6fe1ecbf9c2805533306178c9e49626",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-mypage.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-mypage.png",
+      "blob": "4729ddeffcf0d24b28a066c0c71d65a03bcda495",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-program-info.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-program-info.png",
+      "blob": "87f543e34e1a2cef42ea4115fd4b798601d47f92",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-receipt.png",
+      "blob": "ae7585ae968693a40a0c7763508b329f115de8db",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/applicant-upload.png",
+      "blob": "b456f614ca42c51a8b953f08501dd7ec71501f3c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/e2e-failure.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/e2e-failure.png",
+      "blob": "63cee37abe0aca5c17fbefd95eac364647026ebb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/generic-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/generic-review.png",
+      "blob": "9fb7d9d971c3041c9a014d9ef38018cb6e5e07f2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-final.png",
+      "blob": "b4af21d09126245638e432d6d59ad526dcbb1332",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-original-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-original-form.png",
+      "blob": "e74d166bdf734f74fb99f681763a0f756ed7a0e7",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-applicant-receipt.png",
+      "blob": "5443cb833c0130bc716e4b50a4114f9dbc9be126",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-list.png",
+      "blob": "021a553a78a69c13ec9fdce7fda2e55f21f222bb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-officer-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-officer-list.png",
+      "blob": "155cad9feb55d321b3b5e3dca69ee49918011dc1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/job-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/job-review.png",
+      "blob": "ed37a01e5e5ee791e4c54d07025e2059265b2014",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/login.png",
+      "blob": "f817d5750997fc52a0684260cd83654f1ac848f9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-analyzed-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-analyzed-preview.png",
+      "blob": "8ed84066680df9c5a24dd727f8261bc95a979b1a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-editable-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-editable-preview.png",
+      "blob": "206ba60f0df52d87b12dabdc02c340a8a44f687f",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-final-selection.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-final-selection.png",
+      "blob": "2d803e97cefddc878143eaffc775e731af2c0abe",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-review-detail.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-review-detail.png",
+      "blob": "a4e0ed691e50fbb6b5ba5b869151300d388d41cc",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-written-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-generic-written-form.png",
+      "blob": "21d1188ee51dfa3ae8ef155a739ffef663fc8b77",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-login.png",
+      "blob": "7ef977e0bbae0751ff60933b30ec7fc04e30bbe6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-one-shot-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-one-shot-upload.png",
+      "blob": "ba2f4963d99b10fd66924f7da1879ffafea15129",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-applications.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-applications.png",
+      "blob": "535f25d94194ba6068311dc4d87733580bce8734",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-list.png",
+      "blob": "711ff5da900abfa1ffc60c50c80944b13f73722e",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/officer-program-published.png",
+      "blob": "9a44bfab42ed5aa48961cf9676d156d27325f55e",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/preview.png",
+      "blob": "009d9b23da427080388b54f32060a51a80138a94",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/program-list.png",
+      "blob": "c07051e88ac43393806d5b79df86a5d30be99f61",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/upload.png",
+      "blob": "d3565baeaea1bb2d173ddb5da6f9f4c358cd4232",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/before/workspace.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/before/workspace.png",
+      "blob": "8c84bfb83f886351fce67507baf6e3f32e086c2c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/generic-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/generic-review.png",
+      "blob": "9fb7d9d971c3041c9a014d9ef38018cb6e5e07f2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/job-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/job-list.png",
+      "blob": "021a553a78a69c13ec9fdce7fda2e55f21f222bb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/job-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/job-review.png",
+      "blob": "ed37a01e5e5ee791e4c54d07025e2059265b2014",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/login.png",
+      "blob": "058f23fd85b9ae2d8c92c77582e9ed8bd8ee0432",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/preview.png",
+      "blob": "c5ebbfbce730f6df987431b139076e8cf7ff5fa7",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/program-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/program-list.png",
+      "blob": "67f8872696f18d88eaacf544c41771d37d23aaab",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/upload.png",
+      "blob": "8271fab808a4ce92283b715ead4ff312967968ea",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/intermediate/workspace.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/intermediate/workspace.png",
+      "blob": "8c84bfb83f886351fce67507baf6e3f32e086c2c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-officer-ui-polish/shots/ui-verification-failure.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-officer-ui-polish/shots/ui-verification-failure.png",
+      "blob": "38e707095b80d1b38fd0390ba3ef9e6dd57217e6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-final.png",
+      "blob": "c869571a6e2ce78182965e80108ef7b0a30b7622",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-forms.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-forms.png",
+      "blob": "b623e2c2e881f3fe6e20e379f91e64b584ba733b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-identity.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-identity.png",
+      "blob": "2f55250b74a5fc1724790e018d7a7010a58d2939",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-mypage.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-mypage.png",
+      "blob": "7f24421e585e2bf294a049d23c24dbf03d87b380",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-program-info.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-program-info.png",
+      "blob": "4df32e0a4f87d15853a76a45b741f23fdafaa83c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-receipt.png",
+      "blob": "6e318623a1beabb7e56477b3772efa1d9089dd30",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/applicant-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/applicant-upload.png",
+      "blob": "c2a382de25cf727f522642f114a0292d51a29e5d",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/baseline-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/baseline-list.png",
+      "blob": "65bd05018e586b18444905741ce2dd13c3a5b781",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/baseline-programs.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/baseline-programs.png",
+      "blob": "a440a10e7424cf3500904cd5f82ef6e086cac87e",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/baseline-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/baseline-review.png",
+      "blob": "f17eea4354273a774b4c628a64a92074416d54a8",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/final-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/final-list.png",
+      "blob": "65bd05018e586b18444905741ce2dd13c3a5b781",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/final-programs.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/final-programs.png",
+      "blob": "09ed1f51c336a4d799b866a5077aa728b6a350a1",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/final-review.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/final-review.png",
+      "blob": "f17eea4354273a774b4c628a64a92074416d54a8",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/officer-needs-check.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/officer-needs-check.png",
+      "blob": "721178d8856b73a2309f311f5b2b307ff9178a04",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/officer-step1.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/officer-step1.png",
+      "blob": "1a3a28d6c065753fea3a36715ab27a9c5c253746",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/officer-step2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/officer-step2.png",
+      "blob": "091bc22dca4c81a9a2ad5a489ba580c07ceba8c5",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/officer-step3.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/officer-step3.png",
+      "blob": "33701cbeeebe928ba7b538097c2c4429f7398d32",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-15-renewal-master/shots/officer-step4.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-15-renewal-master/shots/officer-step4.png",
+      "blob": "19809faa401d3ea3edaf95fbe424a517386eeff6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/before/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/before/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/before/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/before/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/before/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/before/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/before/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/before/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision1/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision1/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision1/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision1/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision1/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision1/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision1/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision1/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision2/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision2/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision2/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision2/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision2/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision2/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision2/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision2/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision4/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision4/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision4/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision4/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision4/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision4/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/decision4/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/decision4/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/final/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/final/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/final/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/final/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/final/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/final/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/final/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/final/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/application_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/application_box_checks.png",
+      "blob": "c520e86552b8e252a4db64bef23a043bff8e54fd",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/consent_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/consent_box_checks.png",
+      "blob": "40f5b449beaf7b4dabaeab5c85b6d3283f4b4002",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/form1_box_checks.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/form1_box_checks.png",
+      "blob": "514501e1d6a92d4f16c8c744d06851e5f6f2c463",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/form2_radio_text.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/pixel/stage1-patch/form2_radio_text.png",
+      "blob": "e9f6864e86d84581580041491edf2d972d407981",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-01-officer-auto-fields-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-01-officer-auto-fields-form2.png",
+      "blob": "f226b4c99b5112ea94ba9abd2a2655e5f73f44ec",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-02-officer-forms-confirmed.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-02-officer-forms-confirmed.png",
+      "blob": "d854bacc5a1f9d855dbcb2e91c818c859763c48b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-03-officer-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-03-officer-published.png",
+      "blob": "e65592bf63250ebbd0f5d42a57d4366cda3c319e",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-04-applicant-picked-first.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-04-applicant-picked-first.png",
+      "blob": "102205fd90b7592b167718f3e81045b809668cee",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-05-applicant-switched.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-05-applicant-switched.png",
+      "blob": "20bcaa0ab626e47e4776a92709c3951361ad40a8",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-06-applicant-form-2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-06-applicant-form-2.png",
+      "blob": "7cbc070c111a544fae5824540a515f22b79d8306",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-07-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-07-applicant-receipt.png",
+      "blob": "792a1fad9eb2db8ae616e82ec61731e85d273160",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/committed-08-submitted-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/committed-08-submitted-form2.png",
+      "blob": "8b9fd542c07437c7e15051134d2092f0a4d7178b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-01-officer-auto-fields-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-01-officer-auto-fields-form2.png",
+      "blob": "69d06ffff7cf8ca9b34ffff24d0251ef10bf268b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-02-officer-forms-confirmed.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-02-officer-forms-confirmed.png",
+      "blob": "d854bacc5a1f9d855dbcb2e91c818c859763c48b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-03-officer-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-03-officer-published.png",
+      "blob": "7c25d2408fc8addaf47850dd0d12b5898710f7b2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-04-applicant-picked-first.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-04-applicant-picked-first.png",
+      "blob": "96502c86a87cf29b8539b47170c02f62446eeea6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-05-applicant-switched.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-05-applicant-switched.png",
+      "blob": "f0b4e2b968e0ef2d3cd1bf450955acb41fd5b96c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-06-applicant-form-2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-06-applicant-form-2.png",
+      "blob": "7cbc070c111a544fae5824540a515f22b79d8306",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-07-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-07-applicant-receipt.png",
+      "blob": "62f86b892272e3b4405f930b0c5724f78ec7b577",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-08-submitted-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-08-submitted-form2.png",
+      "blob": "bc4aad232c16e4bfd9b3a73bdd2ea7ed110cdb3f",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/decision-job_interview_confirmation-supplement.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/decision-job_interview_confirmation-supplement.png",
+      "blob": "930711a05903f0f623f3ed5564bc1e62da6f8fa3",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-01-officer-auto-fields-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-01-officer-auto-fields-form2.png",
+      "blob": "4d441139eea0c4ee3174c2265635852b469c44b2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-02-officer-forms-confirmed.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-02-officer-forms-confirmed.png",
+      "blob": "c9ce75dbadbe0161417f642176bbeb8894f146d2",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-03-officer-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-03-officer-published.png",
+      "blob": "9afacb6552f9b7225d072c1179c8720aac31190c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-04-applicant-picked-first.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-04-applicant-picked-first.png",
+      "blob": "96502c86a87cf29b8539b47170c02f62446eeea6",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-05-applicant-switched.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-05-applicant-switched.png",
+      "blob": "f0b4e2b968e0ef2d3cd1bf450955acb41fd5b96c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-06-applicant-form-2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-06-applicant-form-2.png",
+      "blob": "7cbc070c111a544fae5824540a515f22b79d8306",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-07-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-07-applicant-receipt.png",
+      "blob": "cb0854482f4a1adbca44abd8ab520cfd22071949",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-08-submitted-form2.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage1-patch-08-submitted-form2.png",
+      "blob": "bc4aad232c16e4bfd9b3a73bdd2ea7ed110cdb3f",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-form-draft-followup/shots/stage3-job_interview_confirmation-supplement.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-form-draft-followup/shots/stage3-job_interview_confirmation-supplement.png",
+      "blob": "f297bd8fefa0f5bbe5eab5cf4edca025ff5b35a7",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-jbai-schema-check/shots/preview-ai-suggestions-notice.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-jbai-schema-check/shots/preview-ai-suggestions-notice.png",
+      "blob": "b873578e509fcd9be47899d3c66e629cd91bbdc8",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-jbai-schema-check/shots/preview-ai-suggestions.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-jbai-schema-check/shots/preview-ai-suggestions.png",
+      "blob": "2e414c4d0216146548b45b923cf78dea1e1cbde5",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-final.png",
+      "blob": "bc8c9f12deaa70107c22ec014f7d85573558d23c",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-forms.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-forms.png",
+      "blob": "ae22b9c0827ae17468c3775645ca0807dbbdfbdf",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-identity.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-identity.png",
+      "blob": "66220604f6fe1ecbf9c2805533306178c9e49626",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-mypage.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-mypage.png",
+      "blob": "625e2727c08415c6769f932c34d95f681e33a1de",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-program-info.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-program-info.png",
+      "blob": "e80ab6d06e5bd3f805a096241c8d5ef6169d486a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-receipt.png",
+      "blob": "2f222157f1055956544056866f582ebe05bd873a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/applicant-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/applicant-upload.png",
+      "blob": "d0b86afc3191783418f9e9f0a6aaa32fe885640f",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/baseline-review-component.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/baseline-review-component.png",
+      "blob": "93bce8055671e3a474e13ba292e1fe03f35d5b16",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/baseline-review-full.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/baseline-review-full.png",
+      "blob": "f17eea4354273a774b4c628a64a92074416d54a8",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/e2e-failure.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/e2e-failure.png",
+      "blob": "3eb449517fffeb2c184cb52b6d6f2dadaaadf863",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/final-review-aligned.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/final-review-aligned.png",
+      "blob": "13cf0383a367ffe2fafb7fcd106cda2205611d64",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/final-review-component-aligned.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/final-review-component-aligned.png",
+      "blob": "13cf0383a367ffe2fafb7fcd106cda2205611d64",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/final-review-component.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/final-review-component.png",
+      "blob": "96bb7e520a670b1584ccc5163b7f58dedd1b4053",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-applicant-final.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-applicant-final.png",
+      "blob": "d0bc2b7d2098695b2dbdf0e022465ec75de07ffb",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-applicant-original-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-applicant-original-form.png",
+      "blob": "8c4828e130b072f8374dcdb445312d424655fd96",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-applicant-receipt.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-applicant-receipt.png",
+      "blob": "8507a67927b6e74d0074940281d35334068dd53a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-officer-existing-review-detail.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-officer-existing-review-detail.png",
+      "blob": "c84fffb903be2cd812b88e8f47c3de44e62a972d",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-officer-list.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-officer-list.png",
+      "blob": "88cee64511bc4403aa96f0ffc66cde7faa709949",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/job-viewer-diagnostic.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/job-viewer-diagnostic.png",
+      "blob": "2dc69c8d85c41dcec183d7db97fef3b91955a544",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-analyzed-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-analyzed-preview.png",
+      "blob": "8ed84066680df9c5a24dd727f8261bc95a979b1a",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-editable-preview.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-editable-preview.png",
+      "blob": "46965c4576133068c6af28dbf01bd8f007bd8bae",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-generic-final-selection.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-generic-final-selection.png",
+      "blob": "adc0fb3757fccb10c6209b8bbe1f14bd0b5bdc51",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-generic-review-detail.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-generic-review-detail.png",
+      "blob": "8361193d67f40ce06d22fe2496c9025e814b10c7",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-generic-written-form.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-generic-written-form.png",
+      "blob": "adc0fb3757fccb10c6209b8bbe1f14bd0b5bdc51",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-login.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-login.png",
+      "blob": "f161a610865ba1efa783ea269526611df9b639f9",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-one-shot-upload.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-one-shot-upload.png",
+      "blob": "22e94661fdded13b28efa76c6fd1e98a31b99571",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-program-applications.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-program-applications.png",
+      "blob": "e7bebda9bd48eec06491a52920c73e7ab561638b",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/.trellis/tasks/11-16-renewal-master-2/shots/officer-program-published.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": ".trellis/tasks/11-16-renewal-master-2/shots/officer-program-published.png",
+      "blob": "618ed9ba957bd9d3dd02a4310b264cc14e9000c3",
+      "class": "R9",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "blob": "e82bb786f8bdd2ad864df35f525b8dc697e20f48",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "blob": "87d84f7be29cddc2f5f5fe3bd4bf14946e0eb46e",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/job_application.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/job_application.pdf",
+      "blob": "56bde17def34d8c7d1df347f36ce4a5c0bd848d9",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/job_consent.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/job_consent.pdf",
+      "blob": "72b5b89cabf7cd3e8401acd711d0b72fad2a88f7",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/job_interview_confirmation.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/job_interview_confirmation.pdf",
+      "blob": "5e83d6b4703abdff98059424f432878d4aa44b03",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/서식1.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/서식1.pdf",
+      "blob": "42557af84464e294a30d1b623d0dac30565d4ce1",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/서식2.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/서식2.pdf",
+      "blob": "59b7fd7f50f978945db2ce4b4e5458e45fa41dd3",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/서식3.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/서식3.pdf",
+      "blob": "01c5e4e0fa155d2c1d119a51c8b486713107911a",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/서식4.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/서식4.pdf",
+      "blob": "b5699b7c462338aaa7b206b1c752b6afc69660bf",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/fixtures/templates/서식5.pdf",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/fixtures/templates/서식5.pdf",
+      "blob": "5c8f5ec977ce58ea887f67a7d00d3fd72f6e7120",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png",
+      "source_repository": "zohijin-k/26-2-youth",
+      "source_path": "demo/frontend/src/assets/brand/jbyouthhub-logo.png",
+      "blob": "05ee8535a5cbe6900c6738122450fdfb97766262",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "authorization_record_found": false,
+      "pr44_same_blob": true,
+      "source_main_same_blob": true,
+      "capstone_heads_with_same_blob": [
+        "refs/heads/feat/monorepo-20261130"
+      ]
+    },
+    {
+      "path": "demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "e82bb786f8bdd2ad864df35f525b8dc697e20f48",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/hwp/2026_두배적금_공고문.hwp",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "e82bb786f8bdd2ad864df35f525b8dc697e20f48",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "87d84f7be29cddc2f5f5fe3bd4bf14946e0eb46e",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/hwp/2026_취업패키지_신청서.hwp",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "87d84f7be29cddc2f5f5fe3bd4bf14946e0eb46e",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_application.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "56bde17def34d8c7d1df347f36ce4a5c0bd848d9",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_application.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "56bde17def34d8c7d1df347f36ce4a5c0bd848d9",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_consent.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "72b5b89cabf7cd3e8401acd711d0b72fad2a88f7",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_consent.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "72b5b89cabf7cd3e8401acd711d0b72fad2a88f7",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_interview_confirmation.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "5e83d6b4703abdff98059424f432878d4aa44b03",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/job_interview_confirmation.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "5e83d6b4703abdff98059424f432878d4aa44b03",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식1.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "42557af84464e294a30d1b623d0dac30565d4ce1",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식1.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "42557af84464e294a30d1b623d0dac30565d4ce1",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식2.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "59b7fd7f50f978945db2ce4b4e5458e45fa41dd3",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식2.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "59b7fd7f50f978945db2ce4b4e5458e45fa41dd3",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식3.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "01c5e4e0fa155d2c1d119a51c8b486713107911a",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식3.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "01c5e4e0fa155d2c1d119a51c8b486713107911a",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식4.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "b5699b7c462338aaa7b206b1c752b6afc69660bf",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식4.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "b5699b7c462338aaa7b206b1c752b6afc69660bf",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식5.pdf",
+      "repository": "zohijin-k/26-2-capstone",
+      "blob": "5c8f5ec977ce58ea887f67a7d00d3fd72f6e7120",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/chore/phase8-capstone-python-lock-20261123",
+        "refs/heads/chore/phase8-capstone-technical-status-20261123",
+        "refs/heads/docs/capstone-project-context-20261123",
+        "refs/heads/docs/handoff-final-audit-20261130",
+        "refs/heads/docs/handoff-hub-20261129",
+        "refs/heads/docs/phase8-final-readme-20261123",
+        "refs/heads/docs/phase8-readme-facts",
+        "refs/heads/docs/remove-readme-production-status-20261123",
+        "refs/heads/feat/applicant-check",
+        "refs/heads/feat/engine-v2",
+        "refs/heads/feat/job-docs-align",
+        "refs/heads/feat/job-docs-reader",
+        "refs/heads/feat/own-default",
+        "refs/heads/feat/own-fix",
+        "refs/heads/feat/own-ocr",
+        "refs/heads/preserve/capstone-pre-monorepo-20261130"
+      ],
+      "authorization_record_found": false
+    },
+    {
+      "path": "demo/fixtures/templates/서식5.pdf",
+      "repository": "hcw889/2026-2-capstone",
+      "blob": "5c8f5ec977ce58ea887f67a7d00d3fd72f6e7120",
+      "class": "R6",
+      "status": "PUBLIC_RIGHTS_UNCONFIRMED",
+      "heads_with_same_blob": [
+        "refs/heads/main"
+      ],
+      "authorization_record_found": false
+    }
+  ],
+  "sensitive_exposure": "none confirmed; signature scans and screenshot OCR have coverage limits",
+  "private_records": [
+    {
+      "path": ".run/rights-audit/*private*",
+      "status": "PRIVATE_NOT_TRANSFERABLE",
+      "reason": "raw OCR and local review evidence; do not publish"
+    },
+    {
+      "path": "prior local verification evidence",
+      "status": "PRIVATE_NOT_TRANSFERABLE",
+      "reason": "requires institution-specific path/font/privacy review"
+    }
+  ]
+}
