@@ -105,3 +105,43 @@ def test_date_certainty_is_bound_to_selected_value_and_visible_evidence():
     assert decision_date_confidence(fields,'issue_date','TEXT_NOT_SHOWN')==0
     assert decision_date_confidence(fields,'none') is None
     assert decision_date_confidence({'발급일':'2025-01-01'},'issue_date') is None
+
+
+@pytest.mark.parametrize('hidden',[False,True])
+def test_low_global_trust_cannot_skip_visibility_of_independent_date(tmp_path,monkeypatch,hidden):
+    import pymupdf
+    from datetime import date
+    from demo.backend.ocr import read_document
+    from demo.backend.rules.doc_types import DocType
+    from demo.backend.rules.required_docs import DocRequirement
+    from demo.backend.rules.doc_check import check_document
+    monkeypatch.setenv('ENGINE_V2_OCR','off')
+    path=tmp_path/'unverified-identity.pdf'
+    with pymupdf.open() as doc:
+        p=doc.new_page();writer=pymupdf.TextWriter(p.rect);font=pymupdf.Font('cjk')
+        for i,line in enumerate(['면접확인서','성명 김가상','주민등록번호 990101-1******','회사명 온잇합성','면접일 2024-12-01']):
+            writer.append((60,80+24*i),line,font=font,fontsize=11)
+        writer.write_text(p)
+        issue=pymupdf.TextWriter(p.rect);issue.append((60,230),'발급일자 2025-01-01',font=font,fontsize=11)
+        issue.write_text(p,color=(1,1,1) if hidden else (0,0,0));doc.save(path)
+    read=read_document(str(path),DocType.INTERVIEW_CONFIRMATION)
+    assert read.confidence<=.4
+    req=DocRequirement('interview_1_confirmation',DocType.INTERVIEW_CONFIRMATION,'면접확인서',min_issue_date=date(2026,1,1))
+    result=check_document(req,read)
+    assert result.status==('NEEDS_REVIEW' if hidden else 'FAIL')
+    assert ('DOCUMENT_ISSUED_TOO_EARLY' in result.codes)==(not hidden)
+    if hidden:assert 'TEXT_NOT_SHOWN' in read.fallback_reason
+
+
+def test_unchecked_visibility_cannot_keep_date_certainty(tmp_path,monkeypatch):
+    import json
+    from demo.backend.ocr import OcrResult,_cap_unshown_text
+    from demo.backend.ocr import localocr
+    from demo.backend.rules.document_dates import decision_date_confidence
+    p=tmp_path/'synthetic.pdf';p.write_bytes(b'synthetic controlled visibility failure')
+    r=OcrResult(confidence=.4,fields={'발급일':'2025-01-01','판정날짜신뢰도':json.dumps({'발급일':{'value':'2025-01-01','confidence':1}})})
+    def unavailable(*args):raise ValueError('synthetic failure')
+    monkeypatch.setattr(localocr,'unshown_text_pages',unavailable)
+    _cap_unshown_text(r,str(p))
+    assert 'TEXT_SHOWN_UNCHECKED' in r.fallback_reason
+    assert decision_date_confidence(r.fields,'issue_date',r.fallback_reason)==0
