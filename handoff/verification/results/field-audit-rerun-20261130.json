@@ -1,0 +1,36 @@
+{
+  "baseline": "1e9d93d2f22a7224da305a9e2b545f648cd9f384",
+  "kind": "regenerated existing corpus reproducibility; not new independent performance",
+  "apps": {
+    "officer": {
+      "cases": 28,
+      "compared_keys": [
+        "id",
+        "expected_fields",
+        "suitability",
+        "detected",
+        "fields",
+        "status",
+        "findings"
+      ],
+      "all_equal": true,
+      "original_result_sha256": "4f85909871b980e94fcd2384c355bdf9ee8cfc606f47b6df64dc3bca32e9f1d6",
+      "rerun_result_sha256": "e993062a2f8782b1bc5c77afddb8b14ecf72f4e616959a57723a7ca24528fc6b"
+    },
+    "youth": {
+      "cases": 28,
+      "compared_keys": [
+        "id",
+        "expected_fields",
+        "suitability",
+        "detected",
+        "fields",
+        "status",
+        "findings"
+      ],
+      "all_equal": true,
+      "original_result_sha256": "5ecbbce42ba45577e658fb4c49bcebb1d0c17b25c82705c0f63c376569dfa549",
+      "rerun_result_sha256": "251280e5abd594b3afdff6ac24e238c34803d79bdb4fd38c169592b01bbd89f6"
+    }
+  }
+}

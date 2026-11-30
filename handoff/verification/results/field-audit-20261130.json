@@ -1,0 +1,1165 @@
+{
+  "officer": {
+    "source": "independent-20261130-officer.jsonl",
+    "sha256": "4f85909871b980e94fcd2384c355bdf9ee8cfc606f47b6df64dc3bca32e9f1d6",
+    "exact_fields": {
+      "성명": [
+        8,
+        16
+      ],
+      "생년월일": [
+        8,
+        15
+      ],
+      "발급일": [
+        6,
+        8
+      ],
+      "결제금액": [
+        4,
+        5
+      ],
+      "결제일": [
+        3,
+        4
+      ],
+      "상호": [
+        4,
+        5
+      ],
+      "회사명": [
+        5,
+        5
+      ],
+      "면접일": [
+        4,
+        4
+      ],
+      "확인일": [
+        5,
+        5
+      ]
+    },
+    "normal_exact_fields": {
+      "성명": [
+        3,
+        6
+      ],
+      "생년월일": [
+        3,
+        6
+      ],
+      "발급일": [
+        3,
+        4
+      ],
+      "결제금액": [
+        2,
+        2
+      ],
+      "결제일": [
+        2,
+        2
+      ],
+      "상호": [
+        2,
+        2
+      ],
+      "회사명": [
+        2,
+        2
+      ],
+      "면접일": [
+        2,
+        2
+      ],
+      "확인일": [
+        2,
+        2
+      ]
+    },
+    "document_groups": {
+      "suitable": 8,
+      "incomplete": 9,
+      "unsuitable": 5,
+      "unreadable": 6
+    },
+    "causes": {
+      "applicant_schema_alias_only": 4,
+      "resident_scan_header_layout_miss": 2,
+      "wrong_type_no_target_extractor": 5,
+      "unsupported_qualification_layout_identity": 8,
+      "hidden_text_retained_under_review": 1
+    },
+    "mismatches": [
+      {
+        "id": "resident-text",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-text",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "1998-05-17",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-scan",
+        "suitability": "suitable",
+        "field": "발급일",
+        "expected": "2026-03-16",
+        "actual": null,
+        "cause": "resident_scan_header_layout_miss",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "ISSUE_DATE_MISSING",
+          "LOW_OCR_CONFIDENCE",
+          "PAGES_UNREADABLE",
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-lowres",
+        "suitability": "incomplete",
+        "field": "발급일",
+        "expected": "2026-03-16",
+        "actual": null,
+        "cause": "resident_scan_header_layout_miss",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "ISSUE_DATE_MISSING",
+          "LOW_OCR_CONFIDENCE",
+          "PAGES_UNREADABLE",
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "LOW_IMAGE_QUALITY"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-wrong",
+        "suitability": "unsuitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "FAIL",
+        "findings": [
+          "WRONG_DOCUMENT_TYPE"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-wrong",
+        "suitability": "unsuitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "FAIL",
+        "findings": [
+          "WRONG_DOCUMENT_TYPE"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-missing",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "REQUIRED_FIELD_UNREADABLE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-missing",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "1998-05-17",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "REQUIRED_FIELD_UNREADABLE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "결제금액",
+        "expected": 33000,
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "결제일",
+        "expected": "2026-03-18",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "상호",
+        "expected": "합성의상실",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-text",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-text",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-scan",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-scan",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-lowres",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW",
+          "LOW_IMAGE_QUALITY"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-lowres",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW",
+          "LOW_IMAGE_QUALITY"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-missing",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-missing",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "NHIS_SUBSCRIBER_IDENTITY_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-covered",
+        "suitability": "unsuitable",
+        "field": "성명",
+        "expected": "박다른",
+        "actual": null,
+        "cause": "hidden_text_retained_under_review",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": "TEXT_NOT_SHOWN:1"
+      }
+    ],
+    "excluded_gold_slots": [
+      {
+        "id": "resident-missing",
+        "field": "발급일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-missing",
+        "field": "결제일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "결제금액",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "결제일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "상호",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-missing",
+        "field": "면접일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "면접일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "확인일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "회사명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-missing",
+        "field": "발급일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-covered",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "2026-03-16"
+      },
+      {
+        "id": "resident-covered",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "1998-05-17"
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "이가상"
+      },
+      {
+        "id": "malformed",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "malformed",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "malformed",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      }
+    ],
+    "review_aid_proxy": {
+      "normal_documents": 8,
+      "exact_correct_slots": 21,
+      "gold_slots": 28,
+      "human_participants": 0,
+      "time_saved": null
+    }
+  },
+  "youth": {
+    "source": "independent-20261130-youth.jsonl",
+    "sha256": "5ecbbce42ba45577e658fb4c49bcebb1d0c17b25c82705c0f63c376569dfa549",
+    "exact_fields": {
+      "성명": [
+        8,
+        16
+      ],
+      "생년월일": [
+        8,
+        15
+      ],
+      "발급일": [
+        6,
+        8
+      ],
+      "결제금액": [
+        4,
+        5
+      ],
+      "결제일": [
+        3,
+        4
+      ],
+      "상호": [
+        4,
+        5
+      ],
+      "회사명": [
+        5,
+        5
+      ],
+      "면접일": [
+        4,
+        4
+      ],
+      "확인일": [
+        5,
+        5
+      ]
+    },
+    "normal_exact_fields": {
+      "성명": [
+        3,
+        6
+      ],
+      "생년월일": [
+        3,
+        6
+      ],
+      "발급일": [
+        3,
+        4
+      ],
+      "결제금액": [
+        2,
+        2
+      ],
+      "결제일": [
+        2,
+        2
+      ],
+      "상호": [
+        2,
+        2
+      ],
+      "회사명": [
+        2,
+        2
+      ],
+      "면접일": [
+        2,
+        2
+      ],
+      "확인일": [
+        2,
+        2
+      ]
+    },
+    "document_groups": {
+      "suitable": 8,
+      "incomplete": 9,
+      "unsuitable": 5,
+      "unreadable": 6
+    },
+    "causes": {
+      "applicant_schema_alias_only": 4,
+      "resident_scan_header_layout_miss": 2,
+      "wrong_type_no_target_extractor": 5,
+      "unsupported_qualification_layout_identity": 8,
+      "hidden_text_retained_under_review": 1
+    },
+    "mismatches": [
+      {
+        "id": "resident-text",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-text",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "1998-05-17",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-scan",
+        "suitability": "suitable",
+        "field": "발급일",
+        "expected": "2026-03-16",
+        "actual": null,
+        "cause": "resident_scan_header_layout_miss",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "PAGES_UNREADABLE",
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-lowres",
+        "suitability": "incomplete",
+        "field": "발급일",
+        "expected": "2026-03-16",
+        "actual": null,
+        "cause": "resident_scan_header_layout_miss",
+        "alias_value": null,
+        "engine": "own",
+        "status": "FAIL",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "PAGES_UNREADABLE",
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "LOW_IMAGE_QUALITY"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-wrong",
+        "suitability": "unsuitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "FAIL",
+        "findings": [
+          "WRONG_DOCUMENT_TYPE"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-wrong",
+        "suitability": "unsuitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "FAIL",
+        "findings": [
+          "WRONG_DOCUMENT_TYPE"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-missing",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "REQUIRED_FIELD_UNREADABLE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "resident-missing",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "applicant_schema_alias_only",
+        "alias_value": "1998-05-17",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "REQUIRED_FIELD_UNREADABLE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "결제금액",
+        "expected": 33000,
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RECEIPT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "결제일",
+        "expected": "2026-03-18",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RECEIPT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "receipt-wrong",
+        "suitability": "unsuitable",
+        "field": "상호",
+        "expected": "합성의상실",
+        "actual": null,
+        "cause": "wrong_type_no_target_extractor",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "RECEIPT_MANUAL_REVIEW"
+        ],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-text",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-text",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-scan",
+        "suitability": "suitable",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-scan",
+        "suitability": "suitable",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-lowres",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-lowres",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "own",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-missing",
+        "suitability": "incomplete",
+        "field": "성명",
+        "expected": "이가상",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "qualification-missing",
+        "suitability": "incomplete",
+        "field": "생년월일",
+        "expected": "1998-05-17",
+        "actual": null,
+        "cause": "unsupported_qualification_layout_identity",
+        "alias_value": null,
+        "engine": "pdftext",
+        "status": "NOT_ASSESSED",
+        "findings": [],
+        "fallback": ""
+      },
+      {
+        "id": "resident-covered",
+        "suitability": "unsuitable",
+        "field": "성명",
+        "expected": "박다른",
+        "actual": null,
+        "cause": "hidden_text_retained_under_review",
+        "alias_value": "이가상",
+        "engine": "pdftext",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          "LOW_OCR_CONFIDENCE",
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW"
+        ],
+        "fallback": "TEXT_NOT_SHOWN:1"
+      }
+    ],
+    "excluded_gold_slots": [
+      {
+        "id": "resident-missing",
+        "field": "발급일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-missing",
+        "field": "결제일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "결제금액",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "결제일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "receipt-blank",
+        "field": "상호",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-missing",
+        "field": "면접일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "면접일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "확인일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "interview-blank",
+        "field": "회사명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-missing",
+        "field": "발급일",
+        "reason": "source_date_intentionally_absent",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "qualification-blank",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-encrypted",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-covered",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "2026-03-16"
+      },
+      {
+        "id": "resident-covered",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "1998-05-17"
+      },
+      {
+        "id": "resident-mixed-incomplete",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": "이가상"
+      },
+      {
+        "id": "malformed",
+        "field": "발급일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "malformed",
+        "field": "생년월일",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      },
+      {
+        "id": "malformed",
+        "field": "성명",
+        "reason": "blank_unreadable_or_no_field_gold",
+        "observed": null
+      }
+    ],
+    "review_aid_proxy": {
+      "normal_documents": 8,
+      "exact_correct_slots": 21,
+      "gold_slots": 28,
+      "human_participants": 0,
+      "time_saved": null
+    }
+  }
+}

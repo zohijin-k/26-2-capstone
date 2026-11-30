@@ -115,3 +115,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 [13 최종 품질 평가](13-final-quality-evaluation.md)는 새 합성 평가셋의 정답·분모·자동 처리율, 실제 실행 범위와 남은 한계를 함께 기록합니다.
 [14 공개 자료 감사](14-public-materials-audit.md)는 PR #44·보존 브랜치·원본·확인 가능한 포크의 R6·R9를 파일별로 추적합니다.
 현재 개발 기준은 통합 capstone main이며, 위 §3의 원본 SHA는 출처를 고정한 값입니다.
+
+필드별 오류 원인·정상 문서 정확도·보조 효율의 한계: [15 필드 전수 분석](15-field-error-analysis.md).
