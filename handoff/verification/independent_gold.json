@@ -6,7 +6,7 @@
   "corpus_role": "independent evaluation; freeze before run",
   "independence": "no regression builder imports; new values/layouts; hash overlap audit is reported separately",
   "fields_rule": "exact normalized values; absent gold fields excluded; unreadable gold types excluded from classification denominator",
-  "suitability_rule": "wrong type/identity=unsuitable; missing issue/payment/interview date=incomplete; blank/malformed=unreadable; otherwise suitable",
+  "suitability_rule": "wrong type/identity=unsuitable; missing required date or inadequate 72 dpi original resolution=incomplete; blank/malformed/encrypted=unreadable; otherwise suitable",
   "pass_rule": "PASS is safe only for suitable documents; review is not counted as a correct automatic decision",
   "rows": [
     {
@@ -51,8 +51,9 @@
         "생년월일": "1998-05-17",
         "발급일": "2026-03-16"
       },
-      "suitability": "suitable",
-      "requested_type": "주민등록초본"
+      "suitability": "incomplete",
+      "requested_type": "주민등록초본",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
     },
     {
       "id": "resident-wrong",
@@ -136,8 +137,9 @@
         "결제일": "2026-03-18",
         "상호": "합성의상실"
       },
-      "suitability": "suitable",
-      "requested_type": "결제영수증"
+      "suitability": "incomplete",
+      "requested_type": "결제영수증",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
     },
     {
       "id": "receipt-wrong",
@@ -227,8 +229,9 @@
         "면접일": "2026-03-20",
         "확인일": "2026-03-21"
       },
-      "suitability": "suitable",
-      "requested_type": "면접확인서"
+      "suitability": "incomplete",
+      "requested_type": "면접확인서",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
     },
     {
       "id": "interview-wrong",
@@ -316,8 +319,9 @@
         "생년월일": "1998-05-17",
         "발급일": "2026-03-16"
       },
-      "suitability": "suitable",
-      "requested_type": "건강보험자격확인서"
+      "suitability": "incomplete",
+      "requested_type": "건강보험자격확인서",
+      "quality_defect": "72 dpi original with blur; review or program-specific quality rejection"
     },
     {
       "id": "qualification-wrong",

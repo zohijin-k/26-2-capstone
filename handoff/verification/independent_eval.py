@@ -41,7 +41,7 @@ def generate(out):
             case = f"{family}-{variant}"
             issue = "2026-03-16"
             suitability = ("unsuitable" if variant == "wrong" else "incomplete" if variant == "missing"
-                           else "unreadable" if variant == "blank" else "suitable")
+                           else "unreadable" if variant == "blank" else "incomplete" if variant == "lowres" else "suitable")
             fields = {"성명": NAME, "생년월일": BIRTH}
             if family == "resident":
                 title = "주민등록표 등본" if variant == "wrong" else "주민등록표 초본"
@@ -147,7 +147,7 @@ def generate(out):
                     label_review="single author; no separate human validator", corpus_role="independent evaluation; freeze before run",
                     independence="no regression builder imports; new values/layouts; hash overlap audit is reported separately",
                     fields_rule="exact normalized values; absent gold fields excluded; unreadable gold types excluded from classification denominator",
-                    suitability_rule="wrong type/identity=unsuitable; missing issue/payment/interview date=incomplete; blank/malformed=unreadable; otherwise suitable",
+                    suitability_rule="wrong type/identity=unsuitable; missing required date or inadequate 72 dpi original resolution=incomplete; blank/malformed/encrypted=unreadable; otherwise suitable",
                     pass_rule="PASS is safe only for suitable documents; review is not counted as a correct automatic decision",
                     rows=rows)
     (out / "gold.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
