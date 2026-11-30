@@ -52,3 +52,13 @@ python3 handoff/verification/d9_dependency_surface.py apps/savings-officer apps/
 
 생성·실행 명령은 [06 §7](../06-run-and-verify.md#7-추가-검증의-재현-범위)에 있습니다.
 기존 비공개 우회 생성기는 그대로 비공개로 유지하며, 새 생성기는 초본 보류를 확인하는 직접 작성한 단순 가림 표본 한 건을 포함합니다.
+
+
+## 필드 품질 개선 평가 (별도 18건)
+
+[16 개선 보고](../16-field-quality-improvements.md)의 `field_quality_eval.py`는 기존 28건과 다른 직접 작성 ReportLab 합성 표본을 만든다.
+생성 전용 환경에는 `reportlab==5.1.2`, `fonttools==4.69.1`이 필요하다. 제품의 잠금 의존성은 변경하지 않는다.
+기존 28건은 회귀셋으로 보존하며, 새 표본의 생성·정답 고정 후 생산 추출기를 수정했다. 실제 접수 성능이나 별도 사람 검수로 해석하지 않는다.
+`field_quality_compare.py results/field-quality-20261130`은 공개된 전후 JSONL의 정답·분모·판정을 재집계한다.
+`field_visibility.e2e.mjs`는 `UI_E2E_ACTORS`의 합성 actor (`app,port,application_id,original_document_id,hidden,source`)로 실제 로그인과 원본·추출값의 표시를 검증한다.
+`PLAYWRIGHT_MODULE`, 필요 시 `CHROMIUM_EXECUTABLE`, `E2E_OUTPUT_DIR`을 지정한다. `RECORD_BASELINE=1`은 관측만 기록하며 통과 판정으로 쓰지 않는다.

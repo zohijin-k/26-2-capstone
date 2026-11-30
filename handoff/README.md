@@ -67,13 +67,13 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | `apps/savings-officer` ← 26-2-savings-officer | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` (main after PR #65 (D10 초본 auto-PASS hold)) |
 | `apps/savings-applicant` ← 26-2-savings-applicant | `a4fb1c59a9bcd321744e285111f1014e3b01088c` (main after PR #28 (unchanged in this integration)) |
 | `apps/youth` ← 26-2-youth | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` (main after PR #62 (D10 초본 auto-PASS hold)) |
-| 공통 OCR manifest (두 앱 같은 파일) | sha256 `f1b33958e3b42dacd4bc8c6f22911eb1897bf5e74321faf57e7c3cc4fe925292` |
+| 공통 OCR manifest (두 앱 같은 파일) | sha256 `d685ead0744febbd1eafdefec9ba3bc5989ddd6d7d82a9d7a85321fcc50201cd` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-11-30) | `savings-officer` **5,700 passed / 2 skipped / 0 failed**, `youth` **4,363 passed / 2 skipped / 0 failed**. skip은 각 앱에 없는 기능이며 R6 서식 의존 skip은 0건. 버전·범위는 [13](13-final-quality-evaluation.md) |
+| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-11-30) | `savings-officer` 전체 **5,713 passed / 5 skipped**, 글꼴 보충 own 시험 **3 passed**; 남은 2 skip은 없는 기능. `youth` **4,379 passed / 2 skipped / 0 failed**. 실행 구분과 범위는 [16](16-field-quality-improvements.md) |
 
 모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
 내려받은 파일(`scripts/verify-models.sh`).
@@ -117,3 +117,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 현재 개발 기준은 통합 capstone main이며, 위 §3의 원본 SHA는 출처를 고정한 값입니다.
 
 필드별 오류 원인·정상 문서 정확도·보조 효율의 한계: [15 필드 전수 분석](15-field-error-analysis.md).
+
+후속 개선과 별도 독립 표본·담당자 화면 검증: [16 필드 품질 개선](16-field-quality-improvements.md).

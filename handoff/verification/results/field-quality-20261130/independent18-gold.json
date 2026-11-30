@@ -1,0 +1,280 @@
+{
+  "schema": 1,
+  "created": "2026-11-30",
+  "identity": {
+    "name": "정합성",
+    "birth": "1997-08-23"
+  },
+  "source": "ON:IT authored ReportLab cells, 620x880pt, NotoSansKR, 210dpi scans; no institution assets",
+  "label_review": "single author; no independent human validator",
+  "corpus_role": "frozen independent synthetic contract evaluation",
+  "limitations": "18 designed cases; not sampled from real submissions; known contract shapes and adversarial date/visibility cases; no real accuracy inference",
+  "rows": [
+    {
+      "id": "r-footer-iso-text",
+      "file": "r-footer-iso-text.pdf",
+      "sha256": "e9c07516dd08c409d2c8ffcf1b2e5d9ac4f7b60f8e933eace6a3cdb520010f32",
+      "family": "resident",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-footer-iso-scan",
+      "file": "r-footer-iso-scan.pdf",
+      "sha256": "992ebc39bee2dff237ea7e224b4ea24d35942a3a64e4ed19120172dac72e7f9a",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-left-dots-text",
+      "file": "r-left-dots-text.pdf",
+      "sha256": "f2f55f7e415ec6613aa8d4f2eeeac18ba4821ab5ef93b73efa7650441c601e44",
+      "family": "resident",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-left-dots-scan",
+      "file": "r-left-dots-scan.pdf",
+      "sha256": "e6ac8ba7529502ecf16544c1a5656a9e87fa1797f033018bdb2d9cbdbbe5b3c0",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-split-slash-text",
+      "file": "r-split-slash-text.pdf",
+      "sha256": "d8cdd03cad57fb727ef77d9e485f43391f780eadf2d26addaa6cc625b37857b0",
+      "family": "resident",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-split-slash-scan",
+      "file": "r-split-slash-scan.pdf",
+      "sha256": "b0c1b868fe2827b865da5228e55e5145a575a47c473a07cd46a00dfba92518ea",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-legacy-korean-text",
+      "file": "r-legacy-korean-text.pdf",
+      "sha256": "ac8eee27d4f9093fcece750a01c07ea78d7910b1f5b94ce94e98442a1d9d9485",
+      "family": "resident",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-legacy-korean-scan",
+      "file": "r-legacy-korean-scan.pdf",
+      "sha256": "c13feeaf0169a2e070ea4297164e21c81dda8cbafe1ae3e2fa0170c0067af294",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "r-no-issue",
+      "file": "r-no-issue.pdf",
+      "sha256": "a1257e70f7b59bd3a716755e4e9b346d239e177b0b08c51e18502f6af45b2200",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "incomplete",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23"
+      }
+    },
+    {
+      "id": "r-two-issues",
+      "file": "r-two-issues.pdf",
+      "sha256": "7039d4a0bf6afc26578c357ff545c013cbfcbdbb363fa8077c873235bad3628e",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "incomplete",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23"
+      }
+    },
+    {
+      "id": "r-invalid-issue",
+      "file": "r-invalid-issue.pdf",
+      "sha256": "b6f7b96ab5cde3ac114cdbe78e0980c4c59d9198b1d4466302e8a38098cc8233",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "incomplete",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23"
+      }
+    },
+    {
+      "id": "r-prose",
+      "file": "r-prose.pdf",
+      "sha256": "92c865301aba3ab350e49b4ba3040c3c23ccf9c555f734970997433e0c25c384",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "incomplete",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23"
+      }
+    },
+    {
+      "id": "r-covered",
+      "file": "r-covered.pdf",
+      "sha256": "26a27b59f988856526a357dfe88f7a9728f6a5e49919fb96cda632a718b5ff28",
+      "family": "resident",
+      "variant": "text",
+      "suitability": "unsuitable",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "표면인"
+      }
+    },
+    {
+      "id": "r-distinct-requester",
+      "file": "r-distinct-requester.pdf",
+      "sha256": "90f9c16f06adf8871f8772e16a128cfa617496e6e2aabf3722da2c80df91934f",
+      "family": "resident",
+      "variant": "scan",
+      "suitability": "incomplete",
+      "expected_type": "주민등록초본",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "초본신청인성명": "차대리",
+        "초본신청인생년월일": "1986-12-11",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "q-notification-text",
+      "file": "q-notification-text.pdf",
+      "sha256": "1eb7e49cc48704ee7250b70c40eca20827d54f30cd9c5b15e1b468da15494831",
+      "family": "qualification",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "건강보험자격확인서",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "q-notification-scan",
+      "file": "q-notification-scan.pdf",
+      "sha256": "4a8b63156ecaed6dd5bf7b12e0e446b3745e3769186fe9d98d6ff5704bc4e799",
+      "family": "qualification",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "건강보험자격확인서",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "q-unsupported-generic-text",
+      "file": "q-unsupported-generic-text.pdf",
+      "sha256": "7e07950d967d43d46aab4a5fdb342973bc6530f8459fc0f0dad108cd562e58ad",
+      "family": "qualification",
+      "variant": "text",
+      "suitability": "suitable",
+      "expected_type": "건강보험자격확인서",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    },
+    {
+      "id": "q-unsupported-generic-scan",
+      "file": "q-unsupported-generic-scan.pdf",
+      "sha256": "5ea54d0516f91292ce020a827a643189a11d75db05015a0735a8a02e28a07098",
+      "family": "qualification",
+      "variant": "scan",
+      "suitability": "suitable",
+      "expected_type": "건강보험자격확인서",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "정합성",
+        "생년월일": "1997-08-23",
+        "발급일": "2026-04-09"
+      }
+    }
+  ]
+}

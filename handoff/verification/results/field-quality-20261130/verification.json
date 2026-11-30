@@ -1,0 +1,86 @@
+{
+  "base_main": "323fa009edecd2de25fce16df81400c3c34485e8",
+  "source_sha256": {
+    "apps/savings-officer/engine_v2/extractors/resident_abstract.py": "8baebc4a09d566b1c06e81b77c58441bd1c3ff376bccb88fe7fe642a324d5268",
+    "apps/youth/engine_v2/extractors/resident_abstract.py": "8baebc4a09d566b1c06e81b77c58441bd1c3ff376bccb88fe7fe642a324d5268",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ReviewDetail.tsx": "3e02b4a05a1c3f2c5806468b6c2aec31cd3b2a8fbc24cab7c0f72594ed7d0616",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ocr-field-caution.ts": "8a9cdc693702f4f58fbf3dc0f950fc134f3e2f64ff4c00e61b1576d1d975a971",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ocr-field-caution.css": "c21ed9870a63492471e1adacff9ad8243f2d2af2099cd1d195f203bdb268ea54",
+    "apps/youth/demo/frontend/src/pages/officer/ReviewDetail.tsx": "99a394ba2b3361d86c39349b674eca0f1a1b94ede02bca5c0e7137c91c394f5f",
+    "apps/youth/demo/frontend/src/pages/officer/ocr-field-caution.ts": "8a9cdc693702f4f58fbf3dc0f950fc134f3e2f64ff4c00e61b1576d1d975a971",
+    "apps/youth/demo/frontend/src/pages/officer/ocr-field-caution.css": "c21ed9870a63492471e1adacff9ad8243f2d2af2099cd1d195f203bdb268ea54"
+  },
+  "environment": {
+    "os": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.14.6",
+    "dependencies": "existing locked venv and node_modules reused through local ignored links; no fresh installation claim"
+  },
+  "comparison": "exact original keys; same 28 + separately frozen 18 inputs; same bytes before and after per app",
+  "input_overlap_sha256": 0,
+  "pipeline_attempts": {
+    "before": 92,
+    "after": 92
+  },
+  "api": {
+    "cases": 6,
+    "result": "E2E_SMOKE_OK",
+    "checks": [
+      "real text/scan upload",
+      "D10 review",
+      "confirmed identity FAIL preserved",
+      "replacement original absent",
+      "owner/officer original byte equality",
+      "other owner/unauthenticated original denied"
+    ],
+    "synthetic_only": true
+  },
+  "browser": {
+    "cases": 8,
+    "result": "FIELD_VISIBILITY_E2E_OK",
+    "viewports": [
+      360,
+      1440
+    ],
+    "fixture": "real uploads and stored document verdicts; submitted status and empty review sheet explicitly seeded",
+    "mock_api": false
+  },
+  "red_tests": {
+    "date": "5 failed, 11 passed before recovery; 16 passed after",
+    "browser": "0 caution elements, expected 1; actual assertion failure before UI change"
+  },
+  "frontends": {
+    "officer_node_pass": 77,
+    "youth_node_pass": 153,
+    "officer_initial_failure": "sandbox EPERM binding a test-only localhost server; same frontend suite subsequently passed outside sandbox",
+    "applicant_node_pass": 106
+  },
+  "full_pytest": {
+    "savings-officer": {
+      "full_passed": 5713,
+      "full_skipped": 5,
+      "missing_font_supplement_passed": 3,
+      "remaining_feature_absence_skips": 2,
+      "full_seconds": 366.39,
+      "supplement_seconds": 8.93
+    },
+    "youth": {
+      "full_passed": 4379,
+      "full_skipped": 2,
+      "full_seconds": 308.17
+    },
+    "method": "all pytest tests, native tmp_path_retention_policy=failed; explicit basetemp cleaned afterward, 6GiB disk reserve; no product/test expectation weakening"
+  },
+  "remote_ci": "Required before merge; final PR checks will record the exact head and result.",
+  "root_tests_passed": 7,
+  "backend_required_local": {
+    "savings-officer": {
+      "passed": 921,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 951,
+      "skipped": 2
+    },
+    "note": "new engine label file separately passed and is included in final PR CI selection"
+  }
+}
