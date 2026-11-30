@@ -59,5 +59,21 @@
     "passed": 6,
     "failed": 0,
     "visible_ink": true
+  },
+  "frontend_native": {
+    "savings-officer": {
+      "node_passed": 75,
+      "failed": 0
+    },
+    "youth": {
+      "node_passed": 151,
+      "failed": 0
+    },
+    "savings-applicant": {
+      "node_passed": 106,
+      "failed": 0
+    },
+    "types_build_lint": "PASS",
+    "note": "PDF resource notice test requires localhost sockets; reran officer Node tests with permission after sandbox EPERM"
   }
 }
