@@ -137,7 +137,7 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | 신청자 공용 디자인 | youth와 savings-applicant 신청자 화면의 공용 디자인 파일이 같은지(`sync-shared-styles.mjs --check`) | `공용 파일이 모두 같습니다.` |
 | 합성 대체 자료 | `make_synthetic_assets.py --check` — 서식 PDF 8종×3앱의 쪽 수·크기·합성 표시, 합성 로고 크기 | `SYNTHETIC_ASSETS_OK` |
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
-| 전체 pytest (`--full`, 모델·합성 글꼴 있음) | 앱 하나씩, 중복 잠금·디스크 보호(시작 20GB, 중단 6GB), 종료 시 임시 폴더 정리 | 후속 실행: officer **5,713 passed / 5 skipped** + 글꼴 보충 3건 통과(잔여 기능 부재 skip 2), youth **4,379 passed / 2 skipped**, 실패 0. 실행 구분·한계는 [16](16-field-quality-improvements.md) |
+| 전체 pytest (`--full`, 모델·합성 글꼴 있음) | 앱 하나씩, 중복 잠금·디스크 보호(시작 20GB, 중단 6GB), 종료 시 임시 폴더 정리 | 최종 실행: officer **5,763 passed / 2 skipped**, youth **4,417 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 버전·실행 구분·한계는 [17](17-final-regression-audit.md) |
 
 - 통합 당시 결과와 최신 결과를 구분합니다. 평가 당시 전체 시험·skip 수와 버전은 [13 최종 평가](13-final-quality-evaluation.md), 후속 개선은 [16](16-field-quality-improvements.md), 최종 회귀 실행은 [17](17-final-regression-audit.md)에 구분해 기록합니다.
   R6 때문에 건너뛰던 officer 2건·youth 1건은 직접 작성한 합성 fixture로 복원했습니다. 원본 기관 서식은 필요하지 않습니다.

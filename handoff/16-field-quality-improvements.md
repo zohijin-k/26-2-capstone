@@ -122,7 +122,7 @@ scripts/test-all.sh --onnx
 | 날짜 회귀 | 수정 전 5 실패/11 통과 → 수정 후 16 통과; 두 앱에 같은 시험을 CI 필수로 추가 |
 | officer 전체 pytest | 5,713 통과/5 skip. 고정 합성 글꼴을 준비한 뒤 skip된 own integration 3건을 별도 실행하여 3 통과. 나머지 2 skip은 이 앱에 없는 기능 |
 | youth 전체 pytest | 4,379 통과/2 skip; skip은 이 앱에 없는 기능 |
-| CI 필수 백엔드 로컬 실행 | officer 921 통과/2 skip, youth 951 통과/2 skip. 최종 PR CI에는 새 날짜 시험 16건씩도 포함 |
+| CI 필수 백엔드 로컬 실행 | officer 921 통과/2 skip, youth 951 통과/2 skip. 당시 최종 PR CI에는 새 날짜 시험 16건씩도 포함(현재 필수 목록·최종 수치는 17 참조) |
 | 세 프런트 | 타입·빌드·lint 통과. Node officer 77, youth 153, applicant 106 통과 |
 | 실제 ONNX 연기 시험 | 두 사업 통과; 초본 REVIEW와 타인 신원 FAIL 보존 |
 | 실서버 API E2E | 두 사업 각각 text/scan/타인 신원 3건, 총 6건 통과. 교체·소유권·원본 바이트·미인증 차단 확인 |
@@ -133,7 +133,7 @@ scripts/test-all.sh --onnx
 제품의 자원 제한은 바꾸지 않았다. officer 프런트의 첫 실행은 localhost 테스트 서버가 sandbox EPERM으로 막혀 1건 실패했고,
 코드 변경 없이 허용된 환경에서 프런트 전체를 다시 실행해 77건 모두 통과했다.
 코드 커밋 `1cc175479359cb51d8c58929fdfb201ff9dea4cd`의 [원격 CI 6개 체크](https://github.com/zohijin-k/26-2-capstone/actions/runs/46393282209)가 모두 SUCCESS다.
-[PR #48](https://github.com/zohijin-k/26-2-capstone/pull/48)의 최종 문서 커밋도 같은 필수 CI를 통과한 뒤 병합한다.
+[PR #48](https://github.com/zohijin-k/26-2-capstone/pull/48)은 필수 CI를 통과한 뒤 `df86779ee88e23c260c82019b747c9e49c839179`로 병합됐다. 이 문서의 측정 시점과 후속 최종 검증은 [17 감사](17-final-regression-audit.md)에서 구분한다.
 
 추가로 기존 수동 시나리오 18개 모듈×두 앱=36개를 현재 코드와 시작 main `323fa009`에서 각각 실행했다.
 **두 버전 모두 종료 0인 모듈 20개, 종료 1인 모듈 16개이며 신규 실패는 0개**다. 통과/실패 집계·실패 라벨·예외 메시지가 같고,

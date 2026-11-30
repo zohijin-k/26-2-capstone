@@ -13,8 +13,13 @@ D10 주민등록초본 자동 PASS 제한과 사업별 정책을 완화하지 �
 당시 종료 0인 모듈은 20개, 종료 1인 모듈은 16개였다. 이번에는 시작 원격 main의 소스를 `git archive`로 별도 추출하고
 실패했던 16개를 각각 새 프로세스로 실행했다. 각 모듈 자체의 합성 임시 DB·저장소 격리를 사용하고 외부 OCR·LLM을 껐다.
 **16개 모두 종료 코드·통과/실패 수·실패 라벨·예외가 기존 기록과 일치했다.**
-이는 기존 실패 원인의 재현이며 새 독립 성능 표본이 아니다. 코드·원인·현재 CI 대응과 개별 로그/소스 해시는
+이는 기존 실패 원인의 재현이며 새 독립 성능 표본이 아니다. 최종 수정 코드에서도 36개 전체를 다시 실행해 20개 통과/16개 실패와 모든 실패 라벨·예외가 같았다([현재 36개 재실행](verification/results/final-regression-20261130/current-manual36.json)).
+코드·원인·현재 CI 대응과 개별 로그/소스 해시는
 [16개 분류 JSON](verification/results/final-regression-20261130/legacy-classification.json)에 기록한다.
+
+분류 기준: `CURRENT_REGRESSION`은 이전에 성립한 현재 지원 계약의 새 파손, `ACTUAL_DEFECT`는 기준 버전부터 있더라도 현재 지원 경로가 안전/필드 계약을 위반하는 결함이다.
+`OUTDATED_EXPECTATION`은 정책 변경으로 옛 기대가 달라진 경우, `RIGHTS_DEPENDENT`는 원본 서식의 허가·제공이 필요한 전제,
+`HISTORICAL_EVIDENCE`는 과거 결과로 보존할 자료를 뜻한다.
 
 분류는 실패 원인별 주 분류 한 개로 센다. `OUTDATED_EXPECTATION` 10개, `RIGHTS_DEPENDENT` 6개다.
 `CURRENT_REGRESSION`·`ACTUAL_DEFECT`로 확인된 실패 원인은 이 16개 안에서는 0개다. 시스템 전체 감사에 결함이 없다는 뜻이 아니다.
@@ -131,3 +136,66 @@ PR #44는 이번 읽기 확인에서도 closed/merged=false이며 head `638ea594
 프로젝트 LICENSE·PyMuPDF 방침·변환 모델 가중치 조건·서식/로고/캡처 권리는 해결 완료 처리하지 않았다.
 기관 계정/귀속·공개 참조 처리·운영 OS 잠금·실서류 검증·D10 영구 정책은 [12 결정표](12-institution-decisions.md)를 따른다.
 `RIGHTS_REVIEW_PENDING`·`DELIVERY_PENDING`을 유지하고 실제 전달·수령 체크는 비워 둔다. 배포·운영 DB 작업은 수행하지 않았다.
+
+
+## 최종 검증 명령과 증거 범위
+
+런타임 수정은 `6ba557d7ae0b10a1e1e6f003786d1ff12b7d7113`에 고정했다.
+후속 `1b06b42c3ef89ec3e825a5eadfdc8f57e481d588`는 CI 러너의 zsh 설치만 추가한다.
+첫 PR CI의 출처 작업은 제품 단언 실패가 아니라 `zsh` 누락으로 실패했다. 실제 실행기의 실패 전파 회귀를 건너뛰지 않고
+Ubuntu CI에 의존성을 명시했으며 후속 출처 작업이 통과했다. 프로젝트 런타임 의존성은 추가하지 않았다.
+
+```bash
+python3 scripts/check_sources.py
+scripts/verify-models.sh
+python3 scripts/check_handoff_links.py
+python3 -m unittest discover -s scripts/tests -v
+scripts/test-all.sh --onnx
+scripts/full_pytest.sh all
+scripts/run-savings.sh
+scripts/run-youth.sh
+apps/savings-officer/.venv/bin/python scripts/e2e_smoke.py
+scripts/stop.sh
+```
+
+이번 로컬 검증은 기존 해시 잠금 venv·프런트 의존성·고정 모델을 링크로 재사용했으며 신규 설치 실험으로 세지 않는다.
+실제 모델 3개와 합성 글꼴의 해시는 별도로 확인했다. 전체 pytest는 여유 공간 20GiB 미만인 이 기기에서
+제품의 자원 제한을 바꾸지 않고 pytest의 `-o tmp_path_retention_policy=failed`를 사용해 성공 임시 자료를 즉시 정리했다.
+알려진 `.run/` basetemp/TMPDIR에서 앱별 직렬 실행하며, 로컬 실행기가 2초마다 6GiB 예비 공간을 감시했다.
+기본 제공 `full_pytest.sh`의 시작 20GB/중단 6GB 보호는 유지한다. 모델·글꼴 부족 skip을 통과로 세지 않았다.
+독립 검수의 마지막 소득 의존성 보완 중 수집된 초기 officer 전체 시험은 최종 수치로 사용하지 않고, 보완 후 전체를 다시 실행해 아래 최종 수치로 기록했다.
+
+실서버 API E2E는 최종 코드로 시작한 별도 합성 포트 8030/8031에서 실행했다. 브라우저는 5204/5205의 실제 API·로그인·PDF.js canvas를 썼다.
+첫 화면 시험은 합성 제출 상태만 준비하고 빈 심사표를 빠뜨려 중단됐고, 이를 명시적으로 준비한 뒤 8개 화면을 모두 검증했다.
+이 준비는 제출 정책/실제 접수 완료 검증이 아니다. 가림·정상 원본 해시 일치, 가림 값의 미확인 표시, 정상 표시 유지,
+360/1440px 가로 넘침 없음과 pageerror 0건을 확인했다. 합성 서버는 검증 후 종료했다.
+
+현재 증거: [검증 요약](verification/results/final-regression-20261130/verification.json),
+[브라우저 관측](verification/results/final-regression-20261130/browser-observations.json),
+[로컬 로그 해시](verification/results/final-regression-20261130/evidence-log-hashes.json).
+공통 OCR manifest는 `e99bee9c6896892c6d4de64922d062a696d5698e8a14288241d7fa3e1011c033`이며 두 앱이 같고 모델 해시는 기존 그대로다.
+
+
+### 최종 실행 결과
+
+| 검증 | 결과 |
+|---|---|
+| officer 전체 pytest, 최종 보완 후 새 프로세스 | **5,763 passed / 2 skipped / 0 failed** |
+| youth 전체 pytest, 최종 보완 후 새 프로세스 | **4,417 passed / 2 skipped / 0 failed** |
+| 공식 `scripts/test-all.sh --onnx` | 9개 단계 모두 PASS. 필수 backend officer **1,116 passed/2 skip**, youth **989 passed/2 skip** |
+| 프런트 3개 | 타입·lint·build 통과. Node officer **77**, youth **153**, applicant **106** 통과 |
+| 공통 OCR·모델·출처·합성 자료 | `SOURCES_OK`, `COMMON_OCR_IDENTICAL`, 양쪽 모델 3개와 합성 글꼴/고지 해시 일치, `SYNTHETIC_ASSETS_OK` |
+| API·권한·CAS·파일 무결성·복구 | 필수 backend/전체 pytest 통과. 최종 실서버 API E2E 6건 통과 |
+| 실제 ONNX | 두 앱×3건: 스캔의 실제 own 호출, 글자층 D10 REVIEW, 타인 신원 확정 FAIL 모두 통과 |
+| 실제 Chrome | 두 앱×가림/정상×360/1440px = 8개 화면 통과. API 모의 대체 없음 |
+| 과거 수동 모듈 | 36개 중 20 종료0/16 종료1. 이전 집계·실패 라벨·예외와 같음 |
+| 집계·실행기·문서 | 루트 unittest **13 통과**; 현재 문서 링크 검사 0실패; diff 검사 통과 |
+| 코드/CI 의존성 커밋 GitHub CI | [run 46399390272](https://github.com/zohijin-k/26-2-capstone/actions/runs/46399390272), 6개 체크 모두 SUCCESS |
+
+전체 pytest의 skip은 officer의 검색 문자열/사업 게시 기능 부재 2개, youth의 officer 시드/신청자 투영 기능 부재 2개다.
+기관 원본 의존 또는 모델·글꼴 부족을 skip으로 숨긴 결과가 아니다. 최초 officer 전체 5,760 통과 결과는 최종 소득 의존성 회귀 3개가
+수집되기 전 결과이므로 위 최종 수치에 사용하지 않았다. 제품의 스레드·시간·메모리·판독 안전 한도는 바꾸지 않았다.
+
+[격리 PR #49](https://github.com/zohijin-k/26-2-capstone/pull/49)의 최종 문서 head도 동일한 필수 CI를 통과한 뒤 병합한다.
+최종 merge SHA와 main CI는 PR의 병합 기록/Actions에서 확인한다. 문서 자체의 커밋 SHA를 자기 안에 순환 기입하지 않는다.
+기존 원본 저장소·태그·과거 결과는 보존하며, 실제 기관 전달·수령과 운영 승인을 완료 처리하지 않는다.

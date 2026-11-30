@@ -1,0 +1,172 @@
+{
+  "runtime_commit": "6ba557d7ae0b10a1e1e6f003786d1ff12b7d7113",
+  "workflow_fix_commit": "1b06b42c3ef89ec3e825a5eadfdc8f57e481d588",
+  "starting_remote_main": "df86779ee88e23c260c82019b747c9e49c839179",
+  "common_ocr_manifest_sha256": "e99bee9c6896892c6d4de64922d062a696d5698e8a14288241d7fa3e1011c033",
+  "models": {
+    "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+  },
+  "before_after": {
+    "unverified_consumers": {
+      "officer_before": {
+        "failed": 39,
+        "passed": 2,
+        "helper_only_test_excluded": 1
+      },
+      "youth_before": {
+        "failed": 32,
+        "passed": 2,
+        "helper_only_test_excluded": 1
+      },
+      "officer_after_passed": 45,
+      "youth_after_passed": 36
+    },
+    "historical_income_dependency": {
+      "before_failed": 3,
+      "after_failed": 0
+    },
+    "smoke_gate": {
+      "before_failed": 5,
+      "before_passed": 1,
+      "after_passed": 6
+    }
+  },
+  "independent_review": {
+    "passed": true,
+    "officer_targeted_passed": 90,
+    "youth_targeted_passed": 49,
+    "root_unittest_passed": 13,
+    "unresolved_blockers": []
+  },
+  "local_api_e2e": {
+    "documents": 6,
+    "passed": true,
+    "mode": "real server + actual pinned ONNX; synthetic only; separate ports8030/8031",
+    "checks": [
+      "D10 hold",
+      "real own scan engine",
+      "independent identity FAIL",
+      "owner/officer original bytes",
+      "unauthenticated/other owner denial",
+      "replaced original denial"
+    ]
+  },
+  "browser_e2e": {
+    "screens": 8,
+    "passed": true,
+    "engine": "Google Chrome via Playwright",
+    "api_mock": false,
+    "presentation_fixture": "synthetic submission state + explicit empty Review; not a submission-policy test",
+    "observations": "browser-observations.json",
+    "horizontal_overflow": 0,
+    "page_errors": 0
+  },
+  "frontends": {
+    "savings-officer": {
+      "type_lint_build": true,
+      "node_passed": 77
+    },
+    "youth": {
+      "type_lint_build": true,
+      "node_passed": 153
+    },
+    "savings-applicant": {
+      "type_lint_build": true,
+      "node_passed": 106
+    }
+  },
+  "manual_modules": {
+    "total": 36,
+    "exit_zero": 20,
+    "exit_nonzero": 16,
+    "same_failure_labels": true,
+    "outdated_expectation": 10,
+    "rights_dependent": 6
+  },
+  "deployment": false,
+  "production_database_operations": false,
+  "rights_review_pending": true,
+  "delivery_pending": true,
+  "receipt_confirmed": false,
+  "full_pytest": {
+    "youth": {
+      "passed": 4417,
+      "skipped": 2,
+      "failed": 0,
+      "skip_reasons": [
+        "no officer demo seed",
+        "savings-officer applicant projection"
+      ],
+      "runtime_collection_after_final_edit": true
+    },
+    "savings-officer": {
+      "passed": 5763,
+      "skipped": 2,
+      "failed": 0,
+      "skip_reasons": [
+        "no query-string search",
+        "no posting workspace"
+      ],
+      "runtime_collection_after_final_edit": true
+    },
+    "execution": {
+      "serial": true,
+      "pytest_native_retention_policy": "failed",
+      "free_space_stop_gib": 6,
+      "no_product_resource_limit_change": true,
+      "final_run_logs": [
+        ".run/logs/full-final-savings-officer.log",
+        ".run/logs/full-youth.log"
+      ]
+    }
+  },
+  "environment": {
+    "python": "Python 3.14.6",
+    "node": "v26.13.1",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "dependency_installation": "reused locked local dependencies; not a fresh installation experiment",
+    "synthetic_font_and_license_hashes_verified": true
+  },
+  "official_test_all": {
+    "command": "scripts/test-all.sh --onnx",
+    "passed": true,
+    "stages": [
+      "PASS  출처·공통 OCR·모델 고정값 (check_sources.py)",
+      "PASS  합성 대체 서식·로고 (make_synthetic_assets.py --check)",
+      "PASS  savings-officer CI 필수 백엔드 시험",
+      "PASS  youth CI 필수 백엔드 시험",
+      "PASS  savings-officer 프런트",
+      "PASS  youth 프런트",
+      "PASS  savings-applicant 프런트",
+      "PASS  신청자 화면 공용 디자인 파일 일치 (youth ↔ savings-applicant)",
+      "PASS  실제 ONNX 판독 (onnx_smoke.sh)"
+    ],
+    "critical_backend": {
+      "savings-officer": {
+        "passed": 1116,
+        "skipped": 2
+      },
+      "youth": {
+        "passed": 989,
+        "skipped": 2
+      }
+    },
+    "stage_count": 9
+  },
+  "real_onnx_smoke": {
+    "apps": 2,
+    "documents_per_app": 3,
+    "real_own_calls_per_scan": 1,
+    "wrong_person_failure": "IDENTITY_MISMATCH",
+    "resident_auto_pass": 0,
+    "passed": true
+  },
+  "github_code_ci": {
+    "url": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46399390272",
+    "head_sha": "1b06b42c3ef89ec3e825a5eadfdc8f57e481d588",
+    "checks": 6,
+    "conclusion": "success"
+  }
+}

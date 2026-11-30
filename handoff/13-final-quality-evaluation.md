@@ -154,7 +154,7 @@ Linux는 Python 3.14.10 / aarch64 / LinuxKit 7.0.14의 init를 둔 일회용 컨
 Linux 검증 소스 head는 `cfd19f0`이며 이후 수정은 UI·평가 도구·문서입니다. OCR·업로드·CAS 핵심 코드는 같습니다.
 Linux 전체 pytest·Linux 브라우저 E2E·운영 환경 설치는 실행하지 않았습니다. 설치 잠금은 여전히 macOS arm64 전용입니다.
 
-현재 최종 PR의 GitHub CI는 [PR 46](https://github.com/zohijin-k/26-2-capstone/pull/46)의 해당 head에서 확인합니다.
+이 평가 당시 PR의 GitHub CI는 [PR 46](https://github.com/zohijin-k/26-2-capstone/pull/46)의 해당 head에서 확인합니다.
 출처/공통 OCR/보안·두 백엔드·세 프런트, 총 6개 검사를 모두 통과한 head만 병합 대상으로 삼습니다.
 과거 동결 버전의 성능 수치나 다른 head의 CI를 현재 버전의 검증으로 대신하지 않습니다.
 
