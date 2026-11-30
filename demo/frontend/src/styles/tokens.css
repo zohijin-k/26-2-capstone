@@ -1,0 +1,137 @@
+@import './ui-tokens.css';
+@import './brand.css';
+
+/*
+ * 신청자 화면 디자인 토큰 — 두배적금(26-2-savings-applicant)과 청년정책(26-2-youth)이 같은 파일을 쓴다.
+ * 원본은 26-2-youth에 있다. 고칠 때는 원본을 고치고 demo/frontend/scripts/sync-shared-styles.mjs로 복사한다.
+ *
+ * 값의 출처는 세 곳이다.
+ *   ui-tokens.css  두 앱 · 담당자 화면이 함께 쓰는 고정 값(회색 · 상태 색 · 글자 · 간격 · 모서리). 공용(6B).
+ *   brand.css      사업마다 다른 값: 주 색 척도(--brand-5 ~ 80), 장식 색, 머리글 띠, 접수증 바탕, 로고 높이.
+ *   이 파일         위 두 곳을 화면이 읽는 의미 이름(--color-*, --fs-*, --sp-* …)으로 묶는다.
+ * 화면 CSS는 이 파일과 brand.css의 변수만 읽는다. 색 값을 직접 쓰지 않는다.
+ * 청년정책은 신청자 쪽 입구(pages/applicant/ApplicantApp.tsx)만 불러오므로 담당자 화면의 옛 변수(src/index.css)와 섞이지 않는다.
+ */
+:root {
+  /* neutral — 고정 */
+  --gray-0:#fff; --gray-5:#f4f5f6; --gray-10:#e6e8ea; --gray-20:#cdd1d5; --gray-30:#b1b8be; --gray-40:#8a949e;
+  --gray-50:#6d7882; --gray-60:#58616a; --gray-70:#464c53; --gray-80:#33363d; --gray-90:#1e2124;
+
+  /* status — 고정. -5 배경, -10 테두리, -50 아이콘, -60 글자 */
+  --danger-5:#fdefec; --danger-10:#fcdfd9; --danger-50:#de3412; --danger-60:#bd2c0f;
+  --warning-5:#fff3db; --warning-10:#ffe0a3; --warning-50:#9e6a00; --warning-60:#8a5c00;
+  --success-5:#eaf6ec; --success-10:#d8eedd; --success-50:#228738; --success-60:#267337;
+  --info-5:#e7f4fe; --info-10:#d3ebfd; --info-50:#0b78cb; --info-60:#096ab3;
+
+  /* semantic */
+  --color-bg:#f7f8f5; --color-surface:#fff; --color-surface-subtle:var(--gray-5); --color-surface-brand:var(--brand-5);
+  --color-text:var(--gray-90); --color-text-subtle:var(--gray-70); --color-text-muted:var(--gray-60);
+  --color-text-disabled:var(--gray-50); --color-text-brand:var(--brand-60); --color-text-on-primary:#fff;
+  --color-border:var(--gray-20); --color-border-strong:var(--gray-60); --color-divider:var(--gray-10);
+  --color-primary:var(--brand-60); --color-primary-hover:var(--brand-70); --color-primary-pressed:var(--brand-80);
+  --color-focus:var(--brand-50); --color-dim:rgb(0 0 0 / 60%);
+  --color-highlight:#ffeb3b;   /* 형광펜 표시(다시 올려야 하는 원인 한 줄). 글자는 --color-text */
+
+  /* type */
+  --font-ui:'Pretendard GOV','Pretendard','Apple SD Gothic Neo','Malgun Gothic','맑은 고딕','Noto Sans KR',system-ui,sans-serif;
+  --fs-13:13px; --fs-15:15px; --fs-16:16px; --fs-17:17px; --fs-19:19px; --fs-22:22px; --fs-24:24px; --fs-28:28px;
+  --lh-tight:1.35; --lh-base:1.55; --fw-regular:400; --fw-medium:500; --fw-bold:700;
+
+  /* space — 4px 격자 */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px; --sp-8:32px; --sp-10:40px; --sp-12:48px; --sp-16:64px;
+
+  /* shape */
+  --radius-0:0; --radius-4:4px; --radius-6:6px; --radius-8:8px; --radius-12:12px; --radius-pill:999px;
+  --shadow-1:0 0 2px rgb(0 0 0 / 5%),0 4px 8px rgb(0 0 0 / 8%);
+  --shadow-2:0 0 2px rgb(0 0 0 / 8%),0 8px 16px rgb(0 0 0 / 12%);
+  --shadow-3:0 0 2px rgb(0 0 0 / 8%),0 16px 24px rgb(0 0 0 / 12%);
+
+  /* Original PDF renderer: preserve document ink, overlays and scaled geometry. */
+  --pdf-ink:#101d42; --pdf-print-ink:#141414; --pdf-check-ink:#112861;
+  --pdf-input-border:rgb(51 83 147 / 25%); --pdf-input-bg:rgb(242 247 255 / 72%);
+  --pdf-readonly-bg:rgb(239 242 246 / 65%); --pdf-shadow-color:rgb(0 0 0 / 18%); --pdf-field-radius:2px;
+
+  /* control / layout */
+  --control-lg:56px; --control-md:48px; --control-sm:40px; --ease:160ms ease;
+  --shell-max:1200px; --content-max:880px; --gutter:24px; --shell-h:72px;
+  --field-short:360px;      /* 성명·휴대폰처럼 짧은 값의 입력 칸 */
+  --sign-max:560px;         /* 서명 칸 최대 폭 */
+  --z-sticky:20; --z-skip:90; --z-modal:100;
+}
+
+/* 좁은 화면에서는 화면 여백과 머리글 높이만 줄인다. */
+@media (max-width: 600px) { :root { --gutter:16px; --shell-h:64px; } }
+
+/* 6B compatibility bindings; preserve policy and PDF-only variables above. */
+:root {
+  --color-primary: var(--ui-color-primary);
+  --color-primary-hover: var(--ui-color-primary-hover);
+  --color-primary-pressed: var(--ui-color-primary-pressed);
+  --color-surface: var(--ui-color-surface);
+  --color-text: var(--ui-color-text);
+  --color-text-muted: var(--ui-color-text-muted);
+  --color-border: var(--ui-color-border);
+  --color-divider: var(--ui-color-divider);
+  --color-bg: var(--ui-color-page);
+  --color-surface-subtle: var(--ui-color-head);
+  --color-surface-brand: var(--ui-color-primary-tint);
+  --color-text-brand: var(--ui-color-primary);
+  --color-text-on-primary: var(--ui-color-on-primary);
+  --color-focus: var(--ui-color-focus);
+  --color-border-strong: var(--ui-color-input-border);
+  --font-ui: var(--ui-font-family);
+  --lh-base: var(--ui-line-height-body);
+  --lh-tight: var(--ui-line-height-heading);
+  --fw-medium: var(--ui-font-weight-medium);
+  --fw-bold: var(--ui-font-weight-bold);
+  --ease: var(--ui-transition);
+  --radius-pill: var(--ui-radius-pill);
+  --control-sm: var(--ui-control-height);
+  --control-md: var(--ui-control-applicant);
+  --control-lg: var(--ui-control-large);
+  --fs-13: var(--ui-fs-13);
+  --fs-15: var(--ui-fs-15);
+  --fs-16: var(--ui-fs-16);
+  --fs-17: var(--ui-fs-17);
+  --fs-19: var(--ui-fs-19);
+  --fs-22: var(--ui-fs-22);
+  --fs-24: var(--ui-fs-24);
+  --fs-28: var(--ui-fs-28);
+  --sp-1: var(--ui-space-1);
+  --sp-2: var(--ui-space-2);
+  --sp-3: var(--ui-space-3);
+  --sp-4: var(--ui-space-4);
+  --sp-5: var(--ui-space-5);
+  --sp-6: var(--ui-space-6);
+  --sp-8: var(--ui-space-8);
+  --radius-4: var(--ui-radius-4);
+  --radius-6: var(--ui-radius-6);
+  --radius-8: var(--ui-radius-8);
+  --radius-12: var(--ui-radius-12);
+  --success-5: var(--ui-color-success-bg);
+  --success-10: var(--ui-color-success-border);
+  --success-50: var(--ui-color-success-strong);
+  --success-60: var(--ui-color-success-text);
+  --warning-5: var(--ui-color-warning-bg);
+  --warning-10: var(--ui-color-warning-border);
+  --warning-60: var(--ui-color-warning-text);
+  --danger-5: var(--ui-color-danger-bg);
+  --danger-10: var(--ui-color-danger-border);
+  --danger-50: var(--ui-color-danger-strong);
+  --danger-60: var(--ui-color-danger-text);
+  --info-5: var(--ui-color-info-bg);
+  --info-10: var(--ui-color-info-border);
+  --info-60: var(--ui-color-info-text);
+}
+
+/*
+ * 사업별 주 색 연결. 6B 연결 뒤에 두어 주 색 계열만 brand.css 값으로 다시 묶는다(사업마다 주 색이 다르다).
+ * 청년정책의 brand 값은 ui-tokens의 주 색과 같으므로 청년정책 화면은 6B 연결과 똑같이 그려진다.
+ */
+:root {
+  --color-primary: var(--brand-60);
+  --color-primary-hover: var(--brand-70);
+  --color-primary-pressed: var(--brand-80);
+  --color-surface-brand: var(--brand-5);
+  --color-text-brand: var(--brand-60);
+}

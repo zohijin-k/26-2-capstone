@@ -1,0 +1,26 @@
+.pinfo { max-width: calc(var(--content-max) + var(--gutter) * 2); margin: auto; padding: var(--sp-6) var(--gutter) var(--sp-16); }
+.pinfo__back { display: inline-flex; align-items: center; gap: var(--sp-1); min-height: var(--control-sm); margin-bottom: var(--sp-5); padding: 3px var(--sp-4) 0 var(--sp-3); border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-text-brand); font-size: var(--fs-15); font-weight: var(--fw-bold); text-decoration: none; transition: background var(--ease), border-color var(--ease); }
+.pinfo__back:hover { border-color: var(--color-primary); background: var(--color-surface-brand); }
+.pinfo__head { padding: var(--sp-6) 0; border-bottom: 1px solid var(--color-divider); margin-bottom: var(--sp-6); }
+.pinfo__title { margin: var(--sp-3) 0; }
+.pinfo__period { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: 0; color: var(--color-text-subtle); }
+.pinfo__period-label { font-weight: var(--fw-bold); }
+.pinfo__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-6); }
+.pinfo__aside { order: 1; }
+.pinfo__main { display: grid; gap: var(--sp-6); min-width: 0; }
+.pinfo__card, .pinfo__notice { padding: var(--sp-6); border: 1px solid var(--color-border); border-radius: var(--radius-12); background: var(--color-surface); }
+.pinfo__card-title { margin: 0 0 var(--sp-4); }
+.pinfo__apply-card { display: grid; justify-items: start; }
+.pinfo__apply-note, .pinfo__quiet { color: var(--color-text-subtle); font-size: var(--fs-15); }
+.pinfo__card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+.pinfo__card-head h2 { margin: 0; }
+.pinfo__guidance { white-space: pre-wrap; }
+.pinfo__guidance p { margin: 0 0 var(--sp-4); }
+.pinfo__guidance p:last-child { margin-bottom: 0; }
+.pinfo__notice-box { min-width: 0; background: var(--gray-5); border-radius: var(--radius-8); }
+.pinfo__notice-stage { max-height: 80dvh; overflow: auto; padding: var(--sp-4); }
+.pinfo__skeleton-aside, .pinfo__skeleton-main { height: 200px; }
+@media (max-width: 600px) { .pinfo__card, .pinfo__notice { padding: var(--sp-4); } .pinfo__apply-card { justify-items: stretch; } .pinfo__notice-stage { padding: var(--sp-2); } }
+
+.pinfo__heading { max-width: calc(var(--content-max) + var(--gutter) * 2); margin: auto; padding: var(--sp-6) var(--gutter); border: 0; }
+.pinfo__heading .pinfo__back { display: flex; width: fit-content; }
