@@ -2,7 +2,7 @@
 import json, sys
 pre = sys.argv[1]
 rows = {}
-for repo in ('26-2-savings-officer', '26-2-youth'):
+for repo in ('savings-officer', 'youth'):
     for line in open(f'{pre}-{repo}.jsonl'):
         r = json.loads(line)
         if r.get('meta'): continue
@@ -14,7 +14,7 @@ print('| doc | expect | officer | youth | read fallback | 발급일 / 성명 | s
 print('|---|---|---|---|---|---|---|---|')
 bad = 0
 for d, x in sorted(rows.items()):
-    o, y = x['26-2-savings-officer'], x['26-2-youth']
+    o, y = x['savings-officer'], x['youth']
     flag = ' **WRONG PASS**' if x['expect'] in ('NO_PASS',) and 'PASS' in (o[0], y[0]) else ''
     flag += ' **LOST PASS**' if x['expect'] == 'PASS_OK' and 'PASS' not in (o[0],) else ''
     bad += bool(flag)

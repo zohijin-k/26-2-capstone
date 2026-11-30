@@ -14,8 +14,8 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
 - 두 값 중 하나라도 없으면 담당자 API는 503으로 막힙니다. 프런트에 비밀값을 넣지 않습니다.
 - 읍면동/시군/도 역할 선택은 **화면 범위**입니다. 담당자별 계정·권한(RBAC)은 구현돼 있지 않습니다.
 - 세션은 단일 프로세스를 가정합니다. 여러 worker 프로세스로 띄우는 구성은 검증되지 않았습니다.
-- 상세: officer [access-control](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/access-control.md),
-  youth [generic-access 관련 spec 목록](https://github.com/zohijin-k/26-2-youth/blob/main/.trellis/spec/backend/index.md).
+- 상세: officer [access-control](../apps/savings-officer/.trellis/spec/backend/access-control.md),
+  youth [generic-access 관련 spec 목록](../apps/youth/.trellis/spec/backend/index.md).
 
 ## 2. 원본 파일 접근과 문서 번호 재사용
 
@@ -25,8 +25,8 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
 불변식: **문서 번호로 다시 찾아 파일을 내주는 모든 경로는 같은 조회 안에서 소유를 다시 확인합니다.** `GET /api/files/{id}`는
 미들웨어가 확인한 신청을 요청 상태(`api.files.AUTHORIZED_APPLICATION`)에 두고, 처리기가 찾은 문서의 신청이 다르면 403입니다.
 교체 업로드는 항상 새 문서 번호를 받습니다(옛 번호는 403). 시험: `test_file_owner_recheck`, `test_upload_replacement_ids`.
-상세: [upload-recovery '문서 번호 재사용 (11-29)'](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md),
-[stored-path-exposure](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/stored-path-exposure.md)(응답에 서버 저장 경로를 싣지 않음).
+상세: [upload-recovery '문서 번호 재사용 (11-29)'](../apps/savings-officer/.trellis/spec/backend/upload-recovery.md),
+[stored-path-exposure](../apps/savings-officer/.trellis/spec/backend/stored-path-exposure.md)(응답에 서버 저장 경로를 싣지 않음).
 
 ## 3. 담당자 결정: Review CAS
 
@@ -35,8 +35,8 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
   형식 오류 **422**, 다른 담당자가 먼저 바꿨으면 **409** `REVIEW_REVISION_CONFLICT`(덮어쓰지 않음).
 - 일괄 `POST /api/officer/applications/decisions`는 선택한 모든 신청의 `expected_revisions`가 필요하고, 하나라도 충돌하면 전부 되돌립니다.
 - 화면은 이미 보여 준 revision만 보냅니다(클릭 순간 몰래 새로 받지 않음).
-- 상세: [docs/review-revision.md](https://github.com/zohijin-k/26-2-savings-officer/blob/main/docs/review-revision.md),
-  [review-integrity](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/review-integrity.md).
+- 상세: [docs/review-revision.md](../apps/savings-officer/docs/review-revision.md),
+  [review-integrity](../apps/savings-officer/.trellis/spec/backend/review-integrity.md).
   시험: `test_review_revision`, `test_review_bulk_revision_contract`, `test_review_write_guard`, `test_integrity_closure`.
 
 ## 4. DB 쓰기와 제출 뒤 불변
@@ -45,7 +45,7 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
 - 제출한 신청의 서류·서식은 바꿀 수 없습니다(API 409 + DB 트리거). 시험: `test_submitted_document_immutability`.
 - 기존 DB에 없는 열은 기동 시 `models._add_missing_columns`가 추가합니다. 별도 migration 도구는 없습니다.
   **운영 DB migration은 이 인수인계 범위가 아닙니다.**
-- 상세: [docs/db-transaction-locking.md](https://github.com/zohijin-k/26-2-savings-officer/blob/main/docs/db-transaction-locking.md).
+- 상세: [docs/db-transaction-locking.md](../apps/savings-officer/docs/db-transaction-locking.md).
 
 ## 5. 업로드 쓰기 순서와 강제 종료
 
@@ -57,8 +57,8 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
 | 저널 기록 → 원본 fsync → DB 커밋(저널 항목 삭제를 같은 커밋 안에서) | 강제 종료 뒤 고아 파일·사라진 원본 | `test_upload_journal` |
 | 삭제는 이름 바꾸기 → 커밋 → 실제 삭제 | 커밋 전 종료 시 원본 보존 | `test_upload_journal` |
 
-상세: [ocr-execution '프로세스별 한도와 여러 프로세스'](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md),
-[upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md).
+상세: [ocr-execution '프로세스별 한도와 여러 프로세스'](../apps/savings-officer/.trellis/spec/backend/ocr-execution.md),
+[upload-recovery](../apps/savings-officer/.trellis/spec/backend/upload-recovery.md).
 복구 명령은 [07 §4](07-diagnostics-and-recovery.md#4-강제-종료-뒤-복구).
 
 ## 6. 외부로 나가는 데이터

@@ -11,18 +11,18 @@
 
 | 표시 | 상태 |
 |---|---|
-| `TECHNICAL_HANDOFF_READY` | 기술 문서·실행·회귀 재현을 공개 자료만으로 독립 재검수했다([06](06-run-and-verify.md), 근거는 [09](09-delivery-and-receipt.md)) |
-| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스, 기관 서식·로고 재사용 허락이 미확정([10](10-rights-and-licences.md)) |
+| `TECHNICAL_HANDOFF_READY` | 이 저장소 하나만 받은 새 개발자 환경에서 설치·모델·실행·업로드·실제 ONNX 판독·회귀를 독립 재현했다([06](06-run-and-verify.md), 근거 [09](09-delivery-and-receipt.md)) |
+| `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스, 기관 서식·로고 재사용, youth 화면 캡처 처리가 미확정([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
 | `DELIVERY_PENDING` | 기관에 자료를 실제로 건네지 않았다(R1–R12 모두 미수령) |
 | `RECEIVED_AND_CONFIRMED` | 해당 없음 — 기관 담당자의 수령 확인이 있을 때만 쓴다 |
 
-운영 배포·운영 DB는 이 결과물에 없습니다(`PRODUCTION_NOT_READY`).
+운영 배포·운영 DB는 이 결과물에 없습니다(`PRODUCTION_NOT_READY`). 주민등록초본 자동 적합은 임시 기술 조치로 보류 중입니다(D10, [04 S8](04-safety-and-invariants.md)).
 
 ## 1. 먼저 읽을 순서 (약 1시간)
 
 | 순서 | 문서 | 알게 되는 것 |
 |---|---|---|
-| 1 | 이 문서 | 저장소 4개, 기준 버전, 문서 지도 |
+| 1 | 이 문서 | 저장소 구조, 기준 버전, 문서 지도 |
 | 2 | [01 저장소와 아키텍처](01-repositories-and-architecture.md) | 무엇을 실행하는지, 업로드 한 건이 어떤 과정을 거치는지, 데이터가 어디 저장되는지 |
 | 3 | [02 OCR과 Document AI](02-ocr-and-document-ai.md) | 판독 계층, OCR 모델과 해시, 서류별 추출·검증 |
 | 4 | [03 두 사업의 판정 정책](03-program-policies.md) | 두배적금과 취업지원패키지(youth)가 어떻게 다른지 |
@@ -34,48 +34,54 @@
 | 10 | [09 전달 자료와 수령 체크리스트](09-delivery-and-receipt.md) | 무엇을 어디서 받는지, 무엇이 아직 없는지(R1–R12) |
 | 11 | [10 라이선스와 전달 권리](10-rights-and-licences.md) | 프로젝트·의존성·모델·서식의 이용 조건과 미확정 사항 |
 | 12 | [11 코드·폴더 지도](11-code-and-folder-map.md) | 무엇이 현재 코드·시험·보존본·생성물·기록인지 |
+| 13 | [12 기관 결정 체크리스트](12-institution-decisions.md) | 기관이 정해야 할 판정·운영·권리·전달 항목 |
 | 참고 | [verification/](verification/README.md) | 합성 검증 말뭉치 생성기·실제 OCR 실행기(재현용) |
 
-## 2. 저장소 4개
+## 2. 저장소 구조 (2026-11-30 통합)
 
-| 저장소 | 역할 | 실행하는가 |
+이 저장소(`26-2-capstone`) 하나에 실행 코드가 모두 있습니다. 다른 저장소를 받지 않습니다.
+
+| 경로 | 역할 | 실행하는가 |
 |---|---|---|
-| [26-2-savings-officer](https://github.com/zohijin-k/26-2-savings-officer) | 두배적금 **공용 백엔드**(신청자·담당자 API, OCR·Document AI) + 담당자 프런트 | 예 — API 8000, 담당자 화면 5174 |
-| [26-2-savings-applicant](https://github.com/zohijin-k/26-2-savings-applicant) | 두배적금 신청자 프런트. 안의 `demo/backend`는 분리 당시의 **보존 사본**(실행하지 않음) | 프런트만 — 5173 (officer API에 연결) |
-| [26-2-youth](https://github.com/zohijin-k/26-2-youth) | 취업지원패키지·범용 청년사업의 **독립** 백엔드 + 신청자·담당자 프런트 | 예 — API 8010, 화면 5183 |
-| [26-2-capstone](https://github.com/zohijin-k/26-2-capstone) (이 저장소) | 과제 소개, 이 인수인계 허브, 분리 전 코드와 이력 보관 | 아니오 — 분리 전 코드는 최신 엔진이 아님 |
+| `apps/savings-officer/` | 두배적금 **공용 백엔드**(신청자·담당자 API, OCR·Document AI) + 담당자 화면 | 예 — API 8000, 담당자 화면 5174 (`scripts/run-savings.sh`) |
+| `apps/savings-applicant/` | 두배적금 신청자 화면. 안의 `demo/backend`는 분리 당시의 **보존 사본**(실행 금지) | 화면만 — 5173 (officer API에 연결) |
+| `apps/youth/` | 취업지원패키지·범용 청년사업의 **독립** 백엔드 + 신청자·담당자 화면 | 예 — API 8010, 화면 5183 (`scripts/run-youth.sh`) |
+| `scripts/` | 설치·모델·실행·회귀·출처 검사 | — |
+| `handoff/` | 이 인수인계 허브, 검증 말뭉치 생성기·실행기 | — |
+| `legacy/capstone-pre-split/` | 분리 전(2026-11 초) 코드·문서 보관본 | **아니오** — 최신 판독·안전장치가 없음 |
 
-officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판독, 초본 구조 추출, 판독 실행 격리, 업로드 복구 저널)을
+`apps/`의 세 앱은 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)의 검증된 main을 그대로 가져왔습니다
+(`git subtree --squash`, 원본 SHA·트리는 [apps/SOURCES.json](../apps/SOURCES.json), `python3 scripts/check_sources.py`가 확인). 원본 저장소와 그 PR 이력은 남아 있습니다.
+
+officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판독, 초본 구조 추출, 판독 실행 격리, 업로드 복구 저널, 초본 자동 PASS 보류)을
 바이트 단위로 똑같이 갖고, 사업별 Document AI 판정 규칙은 따로 갖습니다. 공통 부분은 manifest로 지켜집니다
 ([02 §4](02-ocr-and-document-ai.md#4-공통-ocr-일치-검사-manifest)).
 
-capstone 루트의 `demo/`·`engine*/`·`docs/`는 **분리 전(2026-11 초) 코드와 문서**입니다. 최신 판독·안전장치·정책은 들어 있지 않습니다.
-최신 동작은 항상 officer·youth main을 기준으로 봅니다.
-
-## 3. 기준 버전 (이 문서를 쓴 시점의 main)
+## 3. 기준 버전 (통합 시점)
 
 | 항목 | 값 |
 |---|---|
-| officer main | `b0aaa52d8e7b6ac9e9428892237a8d44d320212b` |
-| youth main | `42644f37bc1c1a2ed458b6f5963c964bda579a44` |
-| applicant main | `a4fb1c59a9bcd321744e285111f1014e3b01088c` |
-| 공통 OCR manifest (`engine_v2/common_ocr_manifest.json`, officer = youth) | sha256 `d9971e171828adf8c93aa39f89ef1e55fed99e6296d39648958198dc39cc1391` |
+| `apps/savings-officer` ← 26-2-savings-officer | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` (main after PR #65 (D10 초본 auto-PASS hold)) |
+| `apps/savings-applicant` ← 26-2-savings-applicant | `a4fb1c59a9bcd321744e285111f1014e3b01088c` (main after PR #28 (unchanged in this integration)) |
+| `apps/youth` ← 26-2-youth | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` (main after PR #62 (D10 초본 auto-PASS hold)) |
+| 공통 OCR manifest (두 앱 같은 파일) | sha256 `f1b33958e3b42dacd4bc8c6f22911eb1897bf5e74321faf57e7c3cc4fe925292` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
+| 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 전체 pytest (위 main 코드, own 모델 있음·합성 글꼴 없음 → 글꼴 시험 3건과 저장소별 해당 없음 2건 skip) | officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` (11-30, 회전 쪽 수정 head에서 측정 — 그 뒤 병합은 주석·문서만이고 코드 AST 동일) |
+| 전체 pytest (통합 저장소, own 모델 있음·합성 글꼴 없음) | @@PYTEST_EXPECT@@ |
 
-현재 main은 저장소마다 `git ls-remote origin refs/heads/main`으로 다시 확인합니다. 모델 해시는 세 곳이 같아야 합니다:
-`engine_v2/tools/fetch_own_models.py`의 `ASSETS`, manifest의 `models`, 내려받은 파일([06 §2](06-run-and-verify.md#2-ocr-모델-내려받기와-해시-확인)).
+모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
+내려받은 파일(`scripts/verify-models.sh`).
 
 ## 4. 처음 하루에 할 일
 
-1. officer를 설치하고 모델을 내려받아 해시를 확인한다 → [06 §1~2](06-run-and-verify.md).
-2. `python -m engine_v2.tools.common_ocr_parity --check`가 `COMMON_OCR_MATCHES_MANIFEST`를 내는지 본다.
-3. CI 필수 시험(`.github/ci/backend.py` 목록)을 돌린다 → [06 §4](06-run-and-verify.md#4-회귀-시험).
-4. 합성 시드로 담당자 화면을 띄워 신청 한 건을 열어 본다 → [06 §3](06-run-and-verify.md#3-합성-데이터로-실행).
-5. [04 안전장치](04-safety-and-invariants.md)의 표를 읽고, 고칠 일이 생기면 해당 행의 spec과 시험부터 본다.
+1. `scripts/setup.sh` → `scripts/fetch-models.sh` → `scripts/verify-models.sh` ([06 §1~2](06-run-and-verify.md)).
+2. `python3 scripts/check_sources.py`가 `SOURCES_OK`(출처·공통 OCR 일치·모델 고정값)를 내는지 본다.
+3. `scripts/test-all.sh --onnx`(CI 필수 시험·프런트·실제 ONNX) → [06 §4](06-run-and-verify.md#4-회귀-시험).
+4. `scripts/run-savings.sh`·`scripts/run-youth.sh`로 띄우고 `scripts/e2e_smoke.py`, 이어서 화면에서 신청 한 건을 따라 한다 → [06 §3](06-run-and-verify.md#3-합성-데이터로-실행).
+5. [04 안전장치](04-safety-and-invariants.md)의 표를 읽고, 고칠 일이 생기면 해당 행의 spec과 시험부터 본다. 기관 결정 대기 항목은 [12](12-institution-decisions.md).
 
 ## 5. 자주 나오는 말
 
@@ -89,14 +95,14 @@ capstone 루트의 `demo/`·`engine*/`·`docs/`는 **분리 전(2026-11 초) 코
 | 스캔 안전장치 Phase 1 / Phase 2 | 스캔 초본 자동 PASS 금지(지금) / 독립 실서류 표본으로 조건을 충족하면 다시 허용(결정 사항 D1) |
 | RC | 11-29에 고정한 기술 기준선(release candidate). 태그는 만들지 않았다 |
 | P1–P19, P20 | youth 정책표(phase7)의 행 번호 — officer에만 있던 판정 변경을 youth에 들일지 묻는 항목 |
-| O13·Y8·… (capstone README §12) | 11-23 README 정리 작업의 내부 미결 항목 번호. 정의는 공개 저장소에 없다(전달 자료 R8) |
+| O13·Y8·… (통합 전 capstone README §12) | 11-23 README 정리 작업의 내부 미결 항목 번호. 정의는 공개 저장소에 없다(전달 자료 R8 — 전달 불가) |
 | 두배적금 / 취업지원패키지 / 범용 사업 | officer가 맡는 사업 / youth가 맡는 사업 / youth에서 담당자가 공고문으로 만드는 사업 |
 
 ## 6. 문서가 어디에 있는가
 
-- **이 허브(capstone `handoff/`)**: 저장소를 가로지르는 개요·색인·절차. 같은 내용을 다른 저장소에 복사하지 않았습니다.
-- **각 소스 저장소의 `.trellis/spec/backend/*.md`**: 안전장치·판독 경계·실행 격리·복구 저널 등의 상세 설계와 '왜'(실측 근거 포함).
-  이름은 AI 도우미용 폴더지만 사람이 읽는 설계 문서입니다. 공통 OCR 관련 spec은 officer·youth에 같은 내용으로 있습니다.
-- **코드 주석·docstring**: 각 안전장치의 동작·도입 결함·불변식·관련 시험.
-- **각 저장소 README·`docs/`**: 그 저장소의 설치·실행·사용 안내.
-- 검증 증거(실서버 시나리오·real-ONNX 코퍼스·브라우저 E2E 기록)는 공개 저장소 밖에 있습니다([09](09-delivery-and-receipt.md)).
+- **이 허브(`handoff/`)**: 앱을 가로지르는 개요·색인·절차.
+- **각 앱의 `.trellis/spec/backend/*.md`**(`apps/*/`): 안전장치·판독 경계·실행 격리·복구 저널 등의 상세 설계와 '왜'(실측 근거 포함).
+  이름은 AI 도우미용 폴더지만 사람이 읽는 설계 문서입니다. 공통 OCR 관련 spec은 `apps/savings-officer`·`apps/youth`에 같은 내용으로 있습니다.
+- **코드 주석·docstring**: 각 안전장치의 동작·도입 결함·불변식·관련 시험. 주석의 'capstone handoff/0N'은 이 폴더를 가리킵니다.
+- **각 앱 README·`docs/`**: 원본 저장소 시절의 그 앱 안내(맨 위에 통합 안내를 붙였다). 설치·실행은 루트 README·`scripts/`가 기준입니다.
+- 검증 증거(실서버 시나리오·real-ONNX 말뭉치·브라우저 E2E 기록)는 공개 저장소 밖에 있습니다([09](09-delivery-and-receipt.md)).

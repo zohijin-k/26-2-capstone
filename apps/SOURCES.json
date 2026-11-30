@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "integrated_at": "2026-11-30",
+ "note": "apps/<name> = git subtree --squash of the source repository at source_sha. Verified by scripts/check_sources.py (no network needed).",
+ "apps": {
+  "savings-officer": {
+   "source_repository": "https://github.com/zohijin-k/26-2-savings-officer",
+   "source_sha": "39bdb38ed08f13b35393a18f9a822dc9c84e3ae2",
+   "source_tree": "ef8486725a1473eb7fc88a5daf4a608e95c3bf88",
+   "source_note": "main after PR #65 (D10 초본 auto-PASS hold)",
+   "import_commit": "1322bedd2fd7245388b18d6d46d449e9de84b1ff",
+   "squash_commit": "686b8fd8c3fd5acb68bdbbdee92507a5ef169c36",
+   "post_import_changes": {
+    "commit": "b7409922dd6d689bdb9802dc7b454e1a6b5e4ade",
+    "kind": "path/link/doc-comment edits only (see commit message)",
+    "files": [
+     "apps/savings-officer/.trellis/spec/backend/unified-backend.md",
+     "apps/savings-officer/README.md",
+     "apps/savings-officer/demo/backend/llm_client.py",
+     "apps/savings-officer/docs/DEVELOPMENT.md"
+    ]
+   },
+   "official_run_path": "demo/backend (API 8000) + demo/frontend (officer UI 5174)"
+  },
+  "savings-applicant": {
+   "source_repository": "https://github.com/zohijin-k/26-2-savings-applicant",
+   "source_sha": "a4fb1c59a9bcd321744e285111f1014e3b01088c",
+   "source_tree": "8b13bd2cd08f1176dfd183213f06229468975d3b",
+   "source_note": "main after PR #28 (unchanged in this integration)",
+   "import_commit": "7f39f3d56e71ae097d994d4db13524fbcc55ebe6",
+   "squash_commit": "89e8a27ca04a8d51a7b0052011e974990e19e612",
+   "post_import_changes": {
+    "commit": "b7409922dd6d689bdb9802dc7b454e1a6b5e4ade",
+    "kind": "path/link/doc-comment edits only (see commit message)",
+    "files": [
+     "apps/savings-applicant/.trellis/spec/frontend/shared-design-rules.md",
+     "apps/savings-applicant/README.md",
+     "apps/savings-applicant/docs/DEVELOPMENT.md"
+    ]
+   },
+   "official_run_path": "demo/frontend only (applicant UI 5173 → apps/savings-officer API). demo/backend is a preserved pre-split copy: do not run"
+  },
+  "youth": {
+   "source_repository": "https://github.com/zohijin-k/26-2-youth",
+   "source_sha": "7ddf281a4f5b03443dc1f96ddf5011133a1f956c",
+   "source_tree": "7169ef6255be6665ea62f77da872c980efce4f2a",
+   "source_note": "main after PR #62 (D10 초본 auto-PASS hold)",
+   "import_commit": "4cd29751ae4112cc129c62da309ace264b71780e",
+   "squash_commit": "5656c3dfec0fa428305aa988c78abf249685e217",
+   "post_import_changes": {
+    "commit": "b7409922dd6d689bdb9802dc7b454e1a6b5e4ade",
+    "kind": "path/link/doc-comment edits only (see commit message)",
+    "files": [
+     "apps/youth/.trellis/spec/frontend/shared-design-rules.md",
+     "apps/youth/README.md"
+    ]
+   },
+   "official_run_path": "demo/backend (API 8010) + demo/frontend (UI 5183)"
+  }
+ },
+ "models": {
+  "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+  "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7",
+  "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b"
+ },
+ "common_ocr_manifest_sha256": "f1b33958e3b42dacd4bc8c6f22911eb1897bf5e74321faf57e7c3cc4fe925292",
+ "capstone_before_integration": {
+  "sha": "82c774d9d3e7678ccb5a648cc6d107bdcd3c6658",
+  "preserve_branch": "preserve/capstone-pre-monorepo-20261130",
+  "legacy_path": "legacy/capstone-pre-split"
+ }
+}

@@ -9,10 +9,10 @@
 
 | 항목 | 확인한 사실 | 기관·권리자가 정할 것 |
 |---|---|---|
-| LICENSE 파일 | 네 저장소 모두 **없음**(`git ls-files`에 LICENSE·COPYING 없음). 각 저장소의 `THIRD_PARTY_NOTICES.md`는 제3자 고지일 뿐 프로젝트 라이선스가 아니다 | 프로젝트 라이선스(또는 이용 허락 범위). 정하기 전에는 공개 저장소라도 재사용·수정·재배포 허락이 명시돼 있지 않은 상태다 |
+| LICENSE 파일 | 통합 저장소와 원본 세 저장소 모두 **없음**(`git ls-files`에 LICENSE·COPYING 없음). 통합 때도 만들지 않았다. 각 앱의 `THIRD_PARTY_NOTICES.md`는 제3자 고지일 뿐 프로젝트 라이선스가 아니다 | 프로젝트 라이선스(또는 이용 허락 범위). 정하기 전에는 공개 저장소라도 재사용·수정·재배포 허락이 명시돼 있지 않은 상태다 |
 | 기여자 | Git 기록의 작성자 표기 8개(같은 사람의 다른 표기로 보이는 것 포함). 커밋 수(병합 제외): officer 396, youth 373, applicant 243, capstone 214. 기간 2026-08-25 ~ 2026-11-30 | 팀원 각자의 권리 확인, 학교(캡스톤 과제)·수요기관(도청·허브센터) 사이의 결과물 귀속 |
 | AI 도구 | 커밋 메시지에 AI 코딩 도구 공동 작성 표기(`Co-Authored-By: Claude`)가 있는 커밋: officer 74, youth 89, applicant 29, capstone 16 | AI 도구로 작성한 부분의 취급(기관 정책이 있으면 그에 따름) |
-| 전달 형식 | 지금은 개인 GitHub 계정(`zohijin-k`) 소유의 공개 저장소 4개 | 소유권 이전 또는 기관 계정 fork(R1) |
+| 전달 형식 | 개인 GitHub 계정(`zohijin-k`) 소유 공개 저장소. 11-30부터 실행 코드 전체가 통합 저장소 `26-2-capstone`의 `apps/`에 있고, 원본 세 저장소도 남아 있다 | 소유권 이전 또는 기관 계정 fork(R1), 개발 기준 저장소(D13) |
 
 ## 2. 실행에 필요한 제3자 구성요소
 
@@ -39,12 +39,12 @@
 
 | 자료 | 위치 | 확인한 사실 | 정할 것 |
 |---|---|---|---|
-| 글꼴 서브셋 | 각 저장소 `demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
+| 글꼴 서브셋 | 각 앱 `apps/*/demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
 | 수요기관 서식·공고 유래 자료 | `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽), `templates/hwp/*.hwp`(원본 서식), `form_coords/*.json` | 공고문·신청서는 HWP 원본(`templates/hwp/2026_두배적금_공고문.hwp`, `2026_취업패키지_신청서.hwp`)만 있고, `cut_templates.py`가 읽는 PDF 판은 어느 저장소·개발 기기에도 없다(잘라 낸 서식 PDF가 그 단계의 유일한 사본) | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락, 원본 제공(R6) |
-| 기관 로고 | officer·applicant `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`), youth `jbyouthhub-logo.png` | 사용 조건 기록 없음 | 사용 허락(R6) |
-| youth 작업 기록 화면 캡처 | youth `.trellis/tasks/**` PNG 210개(약 28.8MB) | 공개 저장소에 있음. 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음 | 유지·삭제·비공개 이전 결정(R9). 이력에서 지우려면 Git 이력 재작성이 필요해 별도 결정 |
+| 기관 로고 | `apps/savings-officer`·`apps/savings-applicant` `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`), `apps/youth` `jbyouthhub-logo.png` | 사용 조건 기록 없음. 통합으로 같은 파일이 통합 저장소에도 들어갔다(원본 저장소와 같은 공개 상태) | 사용 허락(R6) |
+| youth 작업 기록 화면 캡처 | `apps/youth/.trellis/tasks/**` PNG 210개(약 28.8MB) | 공개. 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음. 통합으로 원본 youth 저장소와 통합 저장소 **양쪽 이력**에 있다 | 유지·삭제·비공개 이전 결정(R9). 지우려면 두 저장소 모두 Git 이력 재작성이 필요해 별도 결정 |
 | 합성 시험 자료·fixture | `engine_v2/tests/`, `demo/backend/tests/`, `demo/fixtures/` | 가상 인물·예시 번호로 팀이 만든 자료(11-29 전수 검색에서 실서류·실개인정보 없음) | 프로젝트 라이선스(§1)를 따른다 |
-| 검증 스크립트 | capstone `handoff/verification/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
+| 검증 스크립트 | `handoff/verification/`, `scripts/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
 
 ## 5. 저장소 밖 자료
 

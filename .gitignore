@@ -61,3 +61,6 @@ engine_v2/data/
 
 # Own OCR downloads (never commit weights)
 engine_v2/models/
+
+# ---- 통합 저장소 실행 산출물 (scripts/*.sh: 로그·pid·시험 임시 폴더) ----
+.run/

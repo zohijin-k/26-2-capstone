@@ -1,0 +1,103 @@
+name: Monorepo CI
+# 통합 저장소 CI (2026-11-30). apps/*/.github/workflows/는 하위 폴더라 GitHub가 실행하지 않는다 — 각 앱의 CI 시험 묶음
+# (apps/<앱>/.github/ci/)을 여기서 그대로 부른다. 전체 pytest·실제 ONNX·브라우저 E2E는 로컬 절차(scripts/test-all.sh, handoff/06).
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: monorepo-ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  JBAI_ALLOW_REAL_DOCS: 'false'
+  JBAI_API_KEY: ''
+  PROGRAM_LLM_ENABLED: 'false'
+  ENGINE_V2_OCR: 'off'
+  PYTHONDONTWRITEBYTECODE: '1'
+  TZ: Asia/Seoul
+jobs:
+  sources:
+    name: sources / common OCR / safety scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14'
+      - name: Provenance, common OCR parity, model pins, sibling-clone and safety scan
+        run: python scripts/check_sources.py
+  backend:
+    name: ${{ matrix.app }} / backend (CI required tests)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [savings-officer, youth]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.14'
+      - name: Install backend test dependencies
+        run: python -m pip install --index-url https://pypi.org/simple -r apps/${{ matrix.app }}/.github/ci/requirements.txt
+      - name: Critical synthetic backend regression (network and non-synthetic SQLite blocked)
+        working-directory: apps/${{ matrix.app }}
+        env:
+          PYTHONPATH: ${{ github.workspace }}/apps/${{ matrix.app }}/.github/ci/safety:${{ github.workspace }}/apps/${{ matrix.app }}
+          CI_SYNTHETIC_ROOT: ${{ runner.temp }}/review-synthetic
+        run: python .github/ci/backend.py
+  frontend:
+    name: ${{ matrix.app }} / frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [savings-officer, youth]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26'
+      - name: Install locked frontend dependencies
+        working-directory: apps/${{ matrix.app }}/demo/frontend
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Types, production build, lint and all Node tests
+        working-directory: apps/${{ matrix.app }}/demo/frontend
+        run: |
+          node node_modules/typescript/bin/tsc -b
+          npm run build
+          npm run lint
+          node ../../.github/ci/frontend.mjs
+  applicant-frontend:
+    name: savings-applicant / frontend
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '26'
+      - name: Install locked frontend dependencies
+        working-directory: apps/savings-applicant/demo/frontend
+        run: npm ci --ignore-scripts --registry=https://registry.npmjs.org/
+      - name: Lint, production build and Node tests
+        working-directory: apps/savings-applicant/demo/frontend
+        run: |
+          npm run lint
+          npm run build
+          node --test tests/*.test.ts src/forms/*.test.ts

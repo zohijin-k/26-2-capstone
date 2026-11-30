@@ -23,7 +23,7 @@ curl -s http://127.0.0.1:8000/api/health    # youth는 8010
 | `ocr.host_max_reads` | 같은 호스트의 모든 서버 프로세스를 합친 판독 수(기본 1) | |
 | `ocr.aside_worker_restarts` | 판독 외 파일 검사(동의서 표시 확인 등)용 보조 작업 프로세스를 다시 띄운 횟수 | 늘어나면 그 검사가 시한을 넘기거나 죽는다 |
 
-상세: [ocr-execution '상태 확인'](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-execution.md).
+상세: [ocr-execution '상태 확인'](../apps/savings-officer/.trellis/spec/backend/ocr-execution.md).
 
 ## 2. 업로드가 왜 503인가
 
@@ -58,7 +58,7 @@ curl -s http://127.0.0.1:8000/api/health    # youth는 8010
 코드 → 분류는 `_CODE_CATEGORY`(표에 없는 코드는 `other`), 분류 → 화면 제목·순서는 `CATEGORIES`입니다(`CATEGORIES`는 분류 이름으로 찾는 표라 사유 코드로는
 찾을 수 없다). 확인필요인 '누락' 분류는 `MISSING_REVIEW_LABEL`('필수 정보 확인 필요')로 보인다. **사유 코드 하나하나의 뜻은 담당자 API의
 `documents[].finding_views[].message`(화면 문구와 같음)가 원본이다** — 위 표는 판독 경로 사유만 다룬다.
-규칙: [officer-reason-projection](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/officer-reason-projection.md).
+규칙: [officer-reason-projection](../apps/savings-officer/.trellis/spec/backend/officer-reason-projection.md).
 
 ## 4. 강제 종료 뒤 복구
 
@@ -71,7 +71,7 @@ python -m demo.backend.upload_journal --apply    # 실제 정리 (서버를 끈 
 ```
 
 **대량 삭제(rm, git clean, DB 초기화)로 정리하지 않습니다.** 종료 시점별 상태와 사유 코드(`orphan_removed`, `kept_for_audit`,
-`application_busy_kept` 등): [upload-recovery](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/upload-recovery.md).
+`application_busy_kept` 등): [upload-recovery](../apps/savings-officer/.trellis/spec/backend/upload-recovery.md).
 
 ## 5. 로그
 
