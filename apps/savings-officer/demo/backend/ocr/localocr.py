@@ -736,7 +736,7 @@ def ensure_business_required_fields(result: OcrResult) -> OcrResult:
     return result
 
 
-def _identity_source_confidence(ex, pages, *, include_issue=False, extra_keys=()) -> float:
+def _identity_source_confidence(ex, pages, *, include_issue=False, extra_keys=(), only_keys=None) -> float:
     """Preserve observed confidence inside the existing identity value boxes.
 
     Extracted-field confidence primarily reflects structural checks. Fresh
@@ -751,6 +751,8 @@ def _identity_source_confidence(ex, pages, *, include_issue=False, extra_keys=()
     if include_issue and "발급일" in ex.fields:
         keys.append("발급일")
     keys.extend(key for key in extra_keys if key in ex.fields and key not in keys)
+    if only_keys is not None:
+        keys = [key for key in only_keys if key in ex.fields]
     confidence = 1.0
     for key in keys:
         box = ex.fields[key].bbox
@@ -1093,6 +1095,17 @@ def _from_job_doc(ex, pages, classification_evidence: str = "",
             confidence = min(confidence, ex.fields[name].confidence)
     confidence = min(confidence, _identity_source_confidence(
         ex, pages, include_issue=True, extra_keys=required))
+    # Bind each observed calendar day to its own field/source certainty. The
+    # global confidence still blocks uncertain identity/facts, while a reliable
+    # issue-day violation remains an independent FAIL (test_job_evidence_trust).
+    date_evidence = {}
+    for name in ("발급일", "면접일", "응시일", "결제일"):
+        value = ex.fields.get(name)
+        if value is not None and type(value.value) is date:
+            date_evidence[name] = {"value": fields[name], "confidence": min(
+                value.confidence, _identity_source_confidence(ex, pages, only_keys=(name,)))}
+    if date_evidence:
+        fields["판정날짜신뢰도"] = json.dumps(date_evidence)
     markers = _job_page_markers(pages)
     if markers is not None:
         fields["추가서류쪽표기자료"] = json.dumps(markers)

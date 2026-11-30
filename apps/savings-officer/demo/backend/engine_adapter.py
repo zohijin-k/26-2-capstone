@@ -33,7 +33,7 @@ from engine.stage1_document_check import (  # noqa: E402
 )
 from engine_v2.extractors.nhis_payment import has_failed_payment_validation  # noqa: E402
 
-from .rules.document_dates import document_date, requires_date  # noqa: E402
+from .rules.document_dates import document_date, requires_date, decision_date_confidence  # noqa: E402
 from .rules.doc_types import CONFUSION_GROUPS, DocType  # noqa: E402
 from .rules.programs import DOUBLE_SAVINGS, JOB_PACKAGE, PROGRAMS, ProgramConfig  # noqa: E402
 
@@ -247,6 +247,7 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
                 doc_type=str(doc_type),
                 file_format=row.get("file_format") or "pdf",
                 ocr_confidence=confidence,
+                date_confidence=(decision_date_confidence(row.get("fields") or {}, req.date_basis, row.get("fallback_reason")) if req is not None else None),
                 image_quality_score=image_quality,
                 has_signature=row.get("has_signature"),
                 issue_date=issue_date,

@@ -18,7 +18,7 @@ import json
 
 from ..engine_adapter import engine_check_single_document, engine_config, engine_models
 from ..ocr.base import OcrResult
-from .document_dates import DATE_FIELDS, document_date, requires_date
+from .document_dates import DATE_FIELDS, document_date, requires_date, decision_date_confidence
 from .doc_types import DocType
 from .identity import Identity, compare, nhis_subscriber_assessment
 from .ocr_trust import unverified_ocr
@@ -240,6 +240,7 @@ def to_engine_document(
         doc_type=str(req.doc_type),
         file_format=file_format,
         ocr_confidence=ocr.confidence,
+        date_confidence=decision_date_confidence(ocr.fields, req.date_basis if date_basis is None else date_basis, ocr.fallback_reason),
         image_quality_score=ocr.image_quality,
         has_signature=ocr.has_signature,
         issue_date=effective_date,
@@ -680,7 +681,7 @@ def _check_document(
                 )
                 finding.how_to_fix = "입력하신 발급일을 서류를 보고 다시 확인해 주세요."
                 finding.detail = (
-                    f"발급일 판독 신뢰도 {ocr.confidence:.2f}; "
+                    f"발급일 판독 신뢰도 {(engine_doc.date_confidence if engine_doc.date_confidence is not None else ocr.confidence):.2f} (전체 OCR {ocr.confidence:.2f}); "
                     f"확정 불일치 기준 {engine_config.OCR_CONFIDENCE_THRESHOLD:.2f} 이상."
                 )
         elif f.code.value == "DOCUMENT_ISSUED_TOO_EARLY" and req.date_basis == "issue_date":
@@ -703,7 +704,8 @@ def _check_document(
             finding.message = finding.message.replace("발급일", date_label).replace("발급분", "기준 날짜")
             finding.how_to_fix = finding.how_to_fix.replace("발급일", date_label).replace("발급분", "기준 날짜")
         if (f.code.value in {"DOCUMENT_ISSUED_TOO_EARLY", "DOCUMENT_ISSUED_AFTER_APPLICATION"}
-                and ocr.confidence < engine_config.OCR_CONFIDENCE_THRESHOLD):
+                and (engine_doc.date_confidence if engine_doc.date_confidence is not None else ocr.confidence)
+                < engine_config.OCR_CONFIDENCE_THRESHOLD):
             _uncertain(finding)
         findings.append(finding)
 
