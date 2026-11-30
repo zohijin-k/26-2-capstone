@@ -1,0 +1,189 @@
+/* 화면 틀: 머리글(기관·사업 로고, 신청번호·마이페이지 자리) · 본문 · 바닥글(문의처 자리). */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+/* ── 머리글 ───────────────────────────────────────────────────────────── */
+.shell {
+  flex: none;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* 맨 위 장식 띠(brand.css --brand-stripe: 배너의 파랑 · 청록 · 자홍). 뜻을 전하는 색이 아니다. */
+.shell::before {
+  content: '';
+  display: block;
+  height: 4px;
+  background: var(--brand-stripe);
+}
+
+/* 아주 좁은 화면에서 신청번호·마이페이지가 한 줄에 안 들어가면 넘치지 않고 아랫줄로 내려간다. */
+.shell__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  max-width: var(--shell-max);
+  min-height: var(--shell-h);
+  margin: 0 auto;
+  padding: var(--sp-2) var(--gutter);
+}
+
+/*
+ * 로고는 배너(jb-banner.png)에서 배경을 투명하게 뺀 파일(jb-logo.png)이라 머리글 흰 바탕에 바로 놓는다.
+ * 안쪽 여백만큼 왼쪽으로 당겨 글자 왼쪽 끝을 본문 여백 선에 맞춘다.
+ */
+.shell__home {
+  display: block;
+  flex: none;
+  margin-left: calc(-1 * var(--sp-2));
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  border-radius: var(--radius-6);
+  background: transparent;
+  line-height: 0;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.shell__home:hover { background: var(--color-surface-brand); }
+
+.shell__logo {
+  display: block;
+  width: auto;
+  height: var(--logo-h);
+}
+
+/* ApplyFlow가 신청번호와 마이페이지 버튼을 그려 넣는 자리. */
+.shell__tools {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.shell__tools:empty { display: none; }
+
+.shell__application-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 0;
+}
+
+.shell__application-number {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-13);
+  white-space: nowrap;
+}
+
+.shell__application-number strong {
+  margin-left: var(--sp-1);
+  color: var(--color-text);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 마이페이지 버튼. 모양은 .btn .btn--small과 같다. */
+.shell__mypage {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-sm);
+  padding: 0 14px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-6);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-15);
+  font-weight: var(--fw-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--ease);
+}
+
+.shell__mypage:hover { background: var(--gray-5); }
+
+.shell__mypage:disabled {
+  border-color: var(--gray-20);
+  background: var(--gray-10);
+  color: var(--gray-60);
+  cursor: not-allowed;
+}
+
+/* ── 본문 ─────────────────────────────────────────────────────────────── */
+.shell-main {
+  flex: 1 0 auto;
+  min-width: 0;
+}
+
+/* ── 바닥글 ───────────────────────────────────────────────────────────── */
+.site-footer {
+  flex: none;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-subtle);
+  font-size: var(--fs-15);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2) var(--sp-6);
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: var(--sp-6) var(--gutter);
+}
+
+.site-footer__service {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin: 0;
+}
+
+.site-footer__service strong {
+  color: var(--color-text);
+  font-weight: var(--fw-bold);
+}
+
+.site-footer__contact {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}
+
+.site-footer__contact:empty { display: none; }
+
+@media (max-width: 600px) {
+  .shell__inner { gap: var(--sp-2); }
+  .shell__home { margin-left: calc(-1 * var(--sp-1)); padding: var(--sp-1); }
+  .shell__logo { height: var(--logo-h-sm); }
+  .shell__application-controls { gap: var(--sp-2); }
+
+  /* 좁은 화면에서는 "신청번호"라는 글자를 숨기고 번호만 남긴다. */
+  .shell__application-number { font-size: 0; }
+  .shell__application-number strong { margin-left: 0; font-size: var(--fs-13); }
+  .shell__mypage { padding: 0 var(--sp-3); }
+}
+
+@media print {
+  .skip-link,
+  .shell__tools { display: none; }
+}
+
+/* Keep the focused bypass link clear of the home target. */
+.app-shell > .skip-link:focus {
+  position: static;
+  align-self: flex-start;
+  margin: var(--sp-2);
+}

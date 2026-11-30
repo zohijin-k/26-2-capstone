@@ -2,49 +2,52 @@
 
 [← START HERE](README.md)
 
-모든 명령은 **합성 데이터**만 씁니다. 실서류·주민번호·운영 DB를 개발 사본에 넣지 않습니다. 외부 전송 기능(전북AI·LLM)은 꺼 둡니다.
+모든 명령은 **이 저장소 하나만 받은 상태**에서, 저장소 루트를 기준으로 씁니다(다른 저장소를 받지 않습니다). **합성 데이터**만 씁니다.
+실서류·주민번호·운영 DB를 개발 사본에 넣지 않습니다. 외부 전송 기능(전북AI OCR·LLM)은 `scripts/`가 항상 끕니다.
 검증 환경: CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0. 다른 OS·Python 버전은 미검증입니다.
 
-## 1. 설치 (officer 예시, youth도 같음)
-
-네 저장소를 **같은 상위 폴더에 나란히** 받습니다(공통 OCR 비교 `--compare ../26-2-youth`, 검증 스크립트가 이 배치를 가정합니다).
+## 1. 설치
 
 ```bash
-mkdir onit && cd onit
-for r in 26-2-savings-officer 26-2-youth 26-2-savings-applicant 26-2-capstone; do git clone https://github.com/zohijin-k/$r.git; done
-cd 26-2-savings-officer
-python3.14 -m venv .venv && source .venv/bin/activate
-python -m pip install --require-hashes --only-binary=:all: -r demo/backend/locks/macos-arm64-py314.txt
-python -m pip check
-cp .env.example .env    # OFFICER_PASSWORD, OFFICER_SESSION_SECRET(긴 임의 값)을 채운다. 커밋하지 않는다
-(cd demo/frontend && npm ci)
+git clone https://github.com/zohijin-k/26-2-capstone.git && cd 26-2-capstone
+scripts/setup.sh
 ```
 
-hash lock은 macOS arm64 전용입니다. 다른 OS에서는 `demo/backend/requirements.txt`·`engine_v2/requirements.txt`로 설치할 수 있으나
-그 조합은 검증되지 않았습니다.
+`setup.sh`가 하는 일(다시 실행해도 안전 — 있는 venv·`.env`는 그대로 둔다):
 
-### 주요 설정 (전체 목록과 설명: 각 저장소 `.env.example`)
+| 대상 | 내용 |
+|---|---|
+| `apps/savings-officer/.venv`, `apps/youth/.venv` | `python3.14 -m venv` + `pip install --require-hashes --only-binary=:all: -r demo/backend/locks/macos-arm64-py314.txt` + `pip check` (두 앱의 잠금 파일은 같다) |
+| `apps/savings-officer/.env`, `apps/youth/.env` | `.env.example` 복사 + `OFFICER_PASSWORD`·`OFFICER_SESSION_SECRET`에 **임의 값** 생성(권한 600, Git 무시). 합성 개발용이며 운영 값이 아니다 |
+| 세 프런트 `apps/*/demo/frontend/node_modules` | `npm ci`(잠금 파일 그대로) |
+
+hash lock은 macOS arm64 전용입니다. 다른 OS에서는 `ONIT_UNLOCKED=1 scripts/setup.sh`가 `demo/backend/requirements.txt`·`engine_v2/requirements.txt`로
+설치하지만 그 조합은 검증되지 않았습니다. Python 실행 파일이 `python3.14`가 아니면 `PYTHON=/경로/python scripts/setup.sh`.
+
+### 주요 설정 (전체 목록과 설명: 각 앱 `.env.example`)
 
 | 변수 | 기본 | 뜻 |
 |---|---|---|
-| `OFFICER_PASSWORD`, `OFFICER_SESSION_SECRET` | 없음(필수) | 담당자 로그인 비밀번호·세션 서명 키. 없으면 담당자 API 503 |
-| `ENGINE_V2_OCR` | `own` | OCR 엔진(`own`·`applevision`·`easyocr`·`paddle`·`off`). 서버 판독 기본은 모든 OS에서 own(`engine_v2` 명령줄 도구는 macOS에서 applevision 기본) |
+| `OFFICER_PASSWORD`, `OFFICER_SESSION_SECRET` | setup.sh가 생성 | 담당자 로그인 비밀번호·세션 서명 키. 없으면 담당자 API 503 |
+| `ENGINE_V2_OCR` | `own` | OCR 엔진(`own`·`applevision`·`easyocr`·`paddle`·`off`). 서버 판독 기본은 모든 OS에서 own |
 | `OCR_READ_ISOLATION` | `process` | 판독을 별도 작업 프로세스에서(`thread`는 시험·도구용) |
 | `OCR_MAX_WAITING_READS`, `OCR_MAX_QUEUE_WAIT_SECONDS` | 8, 90 | 판독 대기 상한·대기 시한(넘으면 503 `Retry-After`) |
-| `OCR_HOST_MAX_READS` | 1 | 같은 호스트의 모든 서버 프로세스를 합친 동시 판독 수 |
+| `OCR_HOST_MAX_READS` | 1 | 같은 호스트의 모든 서버 프로세스를 합친 동시 판독 수(두 백엔드를 함께 띄워도 판독은 한 번에 하나) |
 | `OCR_DISCONNECT_STOPS_READ` | 꺼짐 | `1`이면 연결이 끊긴 업로드의 시작한 판독도 멈춤 |
 | `OWN_OCR_INTRA_THREADS`, `OWN_OCR_PAGE_WORKERS` | 자동 | ONNX 스레드 고정 |
-| `JBAI_API_KEY`, `JBAI_ALLOW_REAL_DOCS` | 비움, false | 둘 다 있어야 전북AI로 문서 이미지 전송(기관 승인 필요) |
-| `PROGRAM_LLM_ENABLED` | 꺼짐 | 담당자 AI 종합의견(판정과 무관) |
+| `JBAI_API_KEY`, `JBAI_ALLOW_REAL_DOCS` | 비움, false | 둘 다 있어야 전북AI로 문서 이미지 전송(기관 승인 필요, D8). `scripts/`는 항상 비우고 끈다 |
+| `PROGRAM_LLM_ENABLED` | 꺼짐 | 담당자 AI 종합의견(판정과 무관). `scripts/`는 끈다 |
 
 ## 2. OCR 모델 내려받기와 해시 확인
 
 ```bash
-python -m engine_v2.tools.fetch_own_models          # engine_v2/models/own/ 에 3개 파일, 고정 URL·SHA-256 검증
-python -c "from engine_v2.tools.fetch_own_models import verify_models; verify_models()"   # 성공하면 아무것도 출력하지 않는다
-shasum -a 256 engine_v2/models/own/*                # 아래 값과 같아야 한다
-python -m engine_v2.tools.common_ocr_parity --check # COMMON_OCR_MATCHES_MANIFEST
+scripts/fetch-models.sh              # 공개 고정 주소에서 한 번 받아 apps/savings-officer·apps/youth의 engine_v2/models/own/ 에 둔다
+scripts/fetch-models.sh --from DIR   # 폐쇄망: 미리 받은 det.onnx·rec.onnx·korean_dict.txt를 복사(전달 항목 R4)
+scripts/verify-models.sh             # 기대: 두 앱 모두 MODELS_MATCH_PINNED + 아래 해시
 ```
+
+`verify-models.sh`는 네 곳이 같은지 봅니다: 받은 파일, 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 공통 OCR manifest의
+`models`, `apps/SOURCES.json`의 `models`.
 
 | 파일 | SHA-256 |
 |---|---|
@@ -52,98 +55,118 @@ python -m engine_v2.tools.common_ocr_parity --check # COMMON_OCR_MATCHES_MANIFES
 | `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 
-모델 출처·사용 조건은 [09 §2](09-delivery-and-receipt.md#2-공개공개하지-않을-자료-구분)를 봅니다. 모델 파일은 Git에 올리지 않습니다.
+모델 출처·사용 조건은 [10 §3](10-rights-and-licences.md#3-ocr-모델과-사전)을 봅니다. 모델 파일은 Git에 올리지 않습니다.
 
 ## 3. 합성 데이터로 실행
 
-**두배적금 (officer + applicant)**
-
 ```bash
-# 터미널 1 — officer 루트
-JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false \
-  python -m uvicorn demo.backend.main:app --env-file .env --host 127.0.0.1 --port 8000
-# 터미널 2 — officer demo/frontend: 담당자 화면
-npm run dev -- --port 5174 --strictPort
-# 터미널 3 — applicant 저장소 demo/frontend: 신청자 화면 (officer API에 /api 프록시)
-npm ci && npm run dev -- --port 5173 --strictPort
-# 담당자 화면용 합성 신청 2건(정상·확인필요) — officer 루트. 시연 PDF는 Git에 없으므로 먼저 만든다
-python -m demo.fixtures.make_samples
-python -m demo.backend.tools.seed_officer_demo          # 정리: --clean
+scripts/run-savings.sh   # 두배적금: officer API 8000(실제 OCR) + 담당자 화면 5174 + 신청자 화면 5173
+scripts/run-youth.sh     # youth: API 8010 + 신청자·담당자 화면 5183
+scripts/stop.sh          # 끄기 (savings / youth / all). 로그: .run/*.log
 ```
 
-- 담당자 화면 <http://localhost:5174> — `.env`의 `OFFICER_PASSWORD`로 로그인. 신청자 화면 <http://localhost:5173>(본인인증은 데모).
-  두 화면은 같은 호스트명(`localhost`)으로 엽니다(쿠키). API 문서 <http://localhost:8000/docs>.
-- 확인: `curl -s http://127.0.0.1:8000/api/health` → `"status": "ok"`, `ocr.worker`가 `idle`(첫 기동 때 모델을 불러오는 약 40초 동안은 `starting`).
-- 시드 도구는 생성한 합성 PDF와 시험용 고정 판독을 그 도구 안에서만 씁니다. 서버의 판독은 항상 실제 OCR입니다
-  (시연 파일 이름을 바꾸거나 다른 파일을 올리면 실제 판독 결과가 나옵니다).
-- 전체 초기화(합성 환경만): `python -m demo.backend.reset` — 확인(`y`)을 묻고(스크립트에서는 `--yes`) `demo/demo.db`·`demo/storage/`를 지웁니다
-  (업로드 복구 저널 폴더 `demo/storage.upload-journal/`은 지우지 않음).
+- 두 스크립트는 모델 해시를 먼저 확인하고, API가 `GET /api/health` → `"status":"ok"`, `ocr.worker: "idle"`이 될 때까지 기다립니다
+  (첫 기동은 판독 작업 프로세스가 모델을 불러오는 데 약 40초).
+- **서식은 합성 대체본입니다.** 신청자 화면의 서식 작성·담당자 PDF는 `apps/*/demo/fixtures/templates/*.pdf`(같은 쪽 수·크기에 입력 칸만 그린
+  "합성 서식 — 공식 서식 아님")를 씁니다. 공식 서식 PDF·HWP 원본·기관 로고는 권리 확인 전이라 이 저장소에 없고(R6, [12](12-institution-decisions.md)),
+  HWP 내려받기 메뉴는 파일이 없으면 나오지 않습니다. 기관이 원본을 제공하면 같은 경로에 두면 됩니다(좌표 `form_coords/*.json`은 원본 기준).
+- 담당자 화면 비밀번호 = 각 앱 `.env`의 `OFFICER_PASSWORD`. 신청자·담당자 화면은 같은 호스트명(`localhost`)으로 엽니다(쿠키).
+- 데이터: `apps/savings-officer/demo/demo.db`·`demo/storage/`, `apps/youth/demo/demo.db`·`demo/storage/`(합성 전용, Git 무시).
+  전체 초기화: 해당 앱 폴더에서 `.venv/bin/python -m demo.backend.reset`(확인 `y`, 스크립트에서는 `--yes`; 업로드 복구 저널 폴더는 지우지 않음).
+- 담당자 화면용 합성 신청 2건(두배적금): `cd apps/savings-officer && .venv/bin/python -m demo.fixtures.make_samples && .venv/bin/python -m demo.backend.tools.seed_officer_demo`
+  (정리 `--clean`). 이 도구는 **시험용 고정 판독(fixture)**으로 시드하므로 그 '정상' 신청의 초본은 PASS로 보입니다 — 실제 업로드가 아닙니다.
+  실제 업로드의 초본은 항상 확인필요입니다(D10 보류, [04 S8](04-safety-and-invariants.md)).
 
-**신청 한 건을 직접 올려 담당자 화면에서 보기 (두배적금, 실제 OCR)**
+### 실서버 연기 시험 (업로드 → 원본 확인 → 실제 ONNX 판독 → 판정)
 
-1. 업로드할 합성 파일을 만든다(officer 루트, venv 활성):
-   - 초본: `python ../26-2-capstone/handoff/verification/make_upload_set.py /tmp/onit-upload` → `초본-글자층.pdf`(기대 **PASS**, 신뢰도 0.95),
-     `초본-스캔.png`(기대 **확인필요**, 신뢰도 0.4 — 사유 `ISSUE_DATE_MISSING`·`LOW_OCR_CONFIDENCE`·`PAGES_UNREADABLE`·`ADDRESS_HISTORY_INCOMPLETE`:
-     스캔 안전장치와, 200dpi 작은 글자의 발급일·이력 줄을 OCR이 다 읽지 못한 것이 함께 나온 결과다). 신원은 가상인 **김전북 / 1999-01-01**.
-   - 나머지 칸(건강보험료 납부확인서·자격확인서·자격득실확인서·근로확인서류): `python -m demo.fixtures.make_samples`가 만드는
-     `demo/fixtures/samples/S2_*_적합.pdf`(Git에 없음, 이 명령으로 생성)를 올리면 된다. 실제 OCR에서는 **확인필요가 정상**이고 제출을 막지 않는다.
-2. 신청자 화면(5173)에서 데모 본인인증: 이름·생년월일(위 신원), 휴대폰, 서약 체크, 서명. 화면을 여는 것만으로 초안 신청이 하나 생긴다
-   (시험 중 초안이 쌓이면 `python -m demo.backend.reset`으로 합성 환경 전체를 지운다 — 터미널이 없는 스크립트에서는 `--yes`).
-3. 서식을 채운다. 제출에 꼭 필요한 것: **서식2(참여 신청서)**의 '기간 산정에 쓰는 날짜'(전북 최종 전입일·현 직장 입사일, 달력에서 연→월→일)와
-   근로 형태, **서식5** 동의·서명. 서식 입력은 원본 PDF 위에 겹쳐 보인다.
-4. 서류 업로드 화면에서 **근로유형**(직장가입자 등)을 먼저 고른다(근로확인서류 칸이 정해진다). 칸마다 **서류에 적힌 발급일**을 먼저 넣어야 파일 선택이
-   켜진다. 신청자에게는 판정 대신 '업로드됨'만 보인다. 모든 칸을 채워 **제출**한다.
-5. 담당자 화면(5174) 목록에는 **제출된 신청만** 보인다. 상세에서 서류별 사유·원본 보기를 확인한다. 어떤 판독기가 읽었는지는 화면에 나오지 않으므로
-   담당자 API로 본다(숫자 id는 담당자 화면 주소 `/officer/review/<id>`의 숫자, 신청번호 `DS-…`가 아니다. 제출 전 초안은 404):
+두 서버를 띄운 뒤:
+
+```bash
+apps/savings-officer/.venv/bin/python scripts/e2e_smoke.py        # 기대 마지막 줄: E2E_SMOKE_OK
+```
+
+서버마다 신청을 만들고 데모 본인인증(김전북/1999-01-01) 뒤 `handoff/verification/make_upload_set.py`가 만든 합성 초본을 올려 확인합니다:
+
+| 올린 것 | 기대 저장 판정 | 판독 |
+|---|---|---|
+| `초본-글자층.pdf` | NEEDS_REVIEW, `RESIDENT_ABSTRACT_MANUAL_REVIEW` (D10 보류) | `pdftext` 글자층, 신뢰도 0.95 |
+| `초본-스캔.png` | NEEDS_REVIEW, 스캔 안전장치 사유들 + `RESIDENT_ABSTRACT_MANUAL_REVIEW` | `localocr`/`own` (PP-OCRv5 ONNX) |
+| 같은 글자층 초본을 **다른 신원(나다른)**의 신청에 | FAIL, `IDENTITY_MISMATCH` (확정 FAIL은 보류하지 않음) | `pdftext` |
+| (참고) 같은 **스캔** 초본을 다른 신원의 신청에 | NEEDS_REVIEW, `IDENTITY_UNCERTAIN` + 스캔 사유 + 보류 — 부적합이 아님 | `localocr`/`own`, 신뢰도 0.4: 판독이 불확실하면 본인 불일치를 확정하지 않고 담당자 확인으로 보낸다(설계) |
+
+그리고 신청자 응답 범위(두배적금: `UPLOADED`만, youth: 판정과 일반 안내만 — 담당자 근거 없음), 원본 접근(소유 신청자·로그인한 담당자 = 올린 파일과
+같은 바이트, 다른 신청자·로그인 안 한 담당자 = 거부)을 확인합니다.
+
+### 화면으로 신청 한 건 따라 하기 (두배적금)
+
+1. 합성 파일: `cd apps/savings-officer && .venv/bin/python ../../handoff/verification/make_upload_set.py ../../.run/upload` → `초본-글자층.pdf`,
+   `초본-스캔.png`(위 표와 같은 기대). 나머지 칸(건강보험료 납부확인서·자격확인서·자격득실확인서·근로확인서류)은
+   `.venv/bin/python -m demo.fixtures.make_samples`가 만드는 `demo/fixtures/samples/S2_*_적합.pdf`(Git에 없음). 실제 OCR에서는 **확인필요가 정상**이고 제출을 막지 않는다.
+2. 신청자 화면(5173)에서 데모 본인인증: 이름·생년월일(김전북/1999-01-01), 휴대폰, 서약 체크, 서명.
+3. 서식을 채운다. 제출에 꼭 필요한 것: **서식2**의 전북 최종 전입일·현 직장 입사일(달력에서 연→월→일)과 근로 형태, **서식5** 동의·서명.
+4. 서류 업로드 화면에서 **근로유형**을 먼저 고르고, 칸마다 **서류에 적힌 발급일**을 넣은 뒤 파일을 고른다. 신청자에게는 판정 대신 '업로드됨'만 보인다. **제출**한다.
+5. 담당자 화면(5174) 목록에는 **제출된 신청만** 보인다. 상세에서 서류별 사유(초본: '주민등록초본 원본 대조 필요(자동 적합 보류)'와 확인 항목)와 원본을 본다.
+   어떤 판독기가 읽었는지는 담당자 API로 본다(숫자 id는 화면 주소 `/officer/review/<id>`의 숫자. 제출 전 초안은 404):
 
    ```bash
-   curl -s -c /tmp/onit-cj -H 'Content-Type: application/json' -d '{"password":"<.env의 OFFICER_PASSWORD>"}' http://127.0.0.1:8000/api/officer/login
-   curl -s -b /tmp/onit-cj http://127.0.0.1:8000/api/officer/applications/<숫자 id> \
-     | python -c "import json,sys; [print(d['slot_key'], d['ocr_tier'], d['ocr_engine'], d['status'], d['ocr_confidence']) for d in json.load(sys.stdin)['documents']]"
+   PW=$(grep ^OFFICER_PASSWORD= apps/savings-officer/.env | cut -d= -f2-)
+   curl -s -c .run/cj -H 'Content-Type: application/json' -d "{\"password\":\"$PW\"}" http://127.0.0.1:8000/api/officer/login
+   curl -s -b .run/cj http://127.0.0.1:8000/api/officer/applications/<숫자 id> \
+     | apps/savings-officer/.venv/bin/python -c "import json,sys; [print(d['slot_key'], d['ocr_tier'], d['ocr_engine'], d['status'], d['ocr_confidence']) for d in json.load(sys.stdin)['documents']]"
    ```
 
    `localocr own` = 서버 안 PP-OCRv5 ONNX, `pdftext pdftext` 또는 `localocr pdftext` = 글자층(OCR 없음, [02 §6](02-ocr-and-document-ai.md#6-담당자에게-보이는-판독-정보)).
 
-**youth**
-
-API `--port 8010`, 화면 `VITE_API_TARGET=http://127.0.0.1:8010 npm run dev -- --port 5183 --strictPort`(<http://localhost:5183>).
-`python -m demo.backend.tools.seed_application`은 본인인증된 초안의 2단계(자가진단·서식·동의·서명)만 채웁니다. 담당자 화면에서
-보려면 그 신청을 화면에서 서류 업로드·제출까지 진행합니다(합성 초본은 위 `make_upload_set.py`로 만든 파일을 씁니다. youth 업로드 흐름은 11-30 독립 재검수에서 따라 하지 않았다).
-범용 사업은 담당자 화면에서 공고문·서식 초안을 확인·게시한 뒤 신청합니다
-([youth demo/README](https://github.com/zohijin-k/26-2-youth/blob/main/demo/README.md)).
+**youth**: 화면 <http://localhost:5183>. `cd apps/youth && .venv/bin/python -m demo.backend.tools.seed_application`은 본인인증된 초안의 2단계
+(자가진단·서식·동의·서명)만 채웁니다. 담당자 화면에서 보려면 그 신청을 화면에서 서류 업로드·제출까지 진행합니다. 범용 사업은 담당자 화면에서
+공고문·서식 초안을 확인·게시한 뒤 신청합니다([youth demo/README](../apps/youth/demo/README.md)).
 
 ## 4. 회귀 시험
 
-| 단계 | 명령 (저장소 루트, venv 활성) | 기대 |
-|---|---|---|
-| CI 필수 시험(OCR 없이) | `R=$(mktemp -d); CI_SYNTHETIC_ROOT=$R PYTHONPATH=.github/ci/safety:. ENGINE_V2_OCR=off python .github/ci/backend.py; rm -rf "$R"` (한 번에 1.4~1.8GB를 남기므로 지운다) | 실패 0. 네트워크·임시 폴더 밖 SQLite를 막은 상태로 돈다. skip 2건은 그 저장소에 해당 기능이 없는 시험(`test_storage_path_exposure`: query-string 검색·사업 작업공간). |
-| 전체 pytest | `B=$(mktemp -d); JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false python -m pytest -q -p no:cacheprovider --basetemp="$B"; rm -rf "$B"` (시험 임시 파일이 약 12GB — 디스크 여유를 먼저 본다) | 기준 main, own 모델 있음·합성 글꼴 없음에서 officer `5,675 passed / 5 skipped / 0 failed`, youth `4,338 passed / 5 skipped / 0 failed` |
-| 공통 OCR 일치 | `python -m engine_v2.tools.common_ocr_parity --compare ../26-2-youth` | `COMMON_OCR_IDENTICAL` |
-| 프런트(officer·youth) | `cd demo/frontend && node node_modules/typescript/bin/tsc -b && npm run build && npm run lint && node ../../.github/ci/frontend.mjs` | 실패 0 |
-| 프런트(applicant, CI 없음) | `cd demo/frontend && npm run lint && npm run build && node --test tests/*.test.ts src/forms/*.test.ts` | 실패 0 (11-30 main: node 시험 106개 통과) |
+```bash
+scripts/test-all.sh            # 기본 묶음 (약 5~10분)
+scripts/test-all.sh --onnx     # + 실제 PP-OCRv5 ONNX 판독 (scripts/onnx_smoke.sh, 기대 ONNX_SMOKE_OK)
+scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pytest.sh all)
+```
 
-- 전체 pytest의 skip 5건: 합성 글꼴이 없어 건너뛰는 글꼴 시험 3건(`python -m engine_v2.tools.fetch_synth_fonts`로 받으면 실행 — 출처·조건 확인 후)과
-  저장소별 해당 없음 2건. 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
-- `test_officer_frontend_integration`(officer 백엔드 pytest)은 node를 하위 프로세스로 부르므로 `demo/frontend/node_modules`가 있어야 합니다.
-- GitHub Actions(`.github/workflows/review-safety.yml`, officer·youth)는 PR마다 event / pr-head / latest-main × backend / frontend 6개 작업을
-  돌립니다. 필수 시험 목록은 `.github/ci/backend.py`의 `shared`와 저장소별 목록입니다(새 안전장치 시험은 여기에 추가). `engine_v2/tests`는 CI에서
-  돌지 않으므로 전체 pytest로 확인합니다.
+| 단계 | 하는 일 | 기대 |
+|---|---|---|
+| 출처·공통 OCR·안전 검사 | `python3 scripts/check_sources.py` — 앱 트리 = 원본 SHA 트리 − 권리 미확정 파일(오프라인 해시 증명, +기록된 합성 대체본·문서 수정만), 뺀 파일이 트리에 없음, 두 앱 공통 OCR `--check`·`--compare`, 모델 고정값, 형제 저장소 경로 없음, 추적 파일 안전 검사 | `SOURCES_OK` |
+| CI 필수 백엔드 시험 ×2 | 각 앱에서 `.github/ci/backend.py`(네트워크·임시 폴더 밖 SQLite 차단, `ENGINE_V2_OCR=off`). 임시 폴더는 `.run/` 안에 만들고 바로 지운다(한 번에 1.4~1.8GB) | 실패 0 |
+| 프런트 ×3 | officer·youth: `tsc -b`·`build`·`lint`·`.github/ci/frontend.mjs`, applicant: `lint`·`build`·`node --test` | 실패 0 |
+| 신청자 공용 디자인 | youth와 savings-applicant 신청자 화면의 공용 디자인 파일이 같은지(`sync-shared-styles.mjs --check`) | `공용 파일이 모두 같습니다.` |
+| 합성 대체 자료 | `make_synthetic_assets.py --check` — 서식 PDF 8종×3앱의 쪽 수·크기·합성 표시, 합성 로고 크기 | `SYNTHETIC_ASSETS_OK` |
+| 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
+| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,690 passed / 7 skipped / 0 failed**, `youth` **4,354 passed / 6 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음). skip = 앱마다 기존 5건(합성 글꼴 3, 해당 없음 2) + 원본 기관 서식(R6)이 있어야 하는 시험 officer 2·youth 1(합성 대체본이면 건너뜀, 사유 표시) |
+
+- 전체 pytest의 skip 5건: 합성 글꼴이 없어 건너뛰는 글꼴 시험 3건(`.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`로 받으면 실행 — 출처·조건 확인 후)과
+  앱별 해당 없음 2건. 그리고 원본 기관 서식의 인쇄 내용을 전제로 하는 시험(officer `test_make_job_docs`·`test_classify_recovery_diag` 동의 칸, youth `test_make_job_docs`)은
+  서식이 합성 대체본이면 "원본 기관 서식(R6) 필요"로 건너뜁니다(원본을 같은 경로에 두면 다시 돈다 — 통합 전 원본으로는 통과했다). 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
+- 11-30 교훈: 전체 pytest 한 번이 시험 임시 폴더에 약 12GB(youth 7.5GB)를 남겨 디스크가 가득 찼습니다. `scripts/full_pytest.sh`를 쓰고, 직접 돌릴 때도
+  `--basetemp`를 알려진 폴더에 두고 끝나면 지웁니다. 전체 pytest는 한 번에 하나만.
+- GitHub Actions(`.github/workflows/monorepo-ci.yml`): PR·main 푸시마다 출처·공통 OCR·안전 검사, 두 백엔드 CI 필수 시험, 세 프런트. 각 앱의
+  `.github/ci/`(필수 시험 목록 `backend.py`의 `shared`와 앱별 목록)를 그대로 부릅니다. 새 안전장치 시험은 그 목록에 추가합니다. `engine_v2/tests`는 CI에서
+  돌지 않으므로 `--full`로 확인합니다. `apps/*/.github/workflows/`는 통합 전 원본 저장소용으로 남아 있고 GitHub가 실행하지 않습니다.
 
 ### 저장소 밖에서 돌린 검증 (참고)
 
-real PP-OCRv5 ONNX 코퍼스 비교, 실서버 2대 동시 업로드·강제 종료 시나리오, 브라우저 E2E는 개발 기기의 비공개 검증 폴더에서
-스크립트로 돌렸고 공개 저장소에 없습니다([09](09-delivery-and-receipt.md)). 판독 코드를 바꿀 때는 최소한 다음을 다시 확인합니다:
-정상 글자층·스캔 초본의 판정이 그대로인지, 안전장치 시험(아래 04의 표)이 모두 통과하는지.
+real PP-OCRv5 ONNX 말뭉치 비교(독립 검토 반례 포함), 실서버 동시 업로드·강제 종료 시나리오, 브라우저 E2E는 개발 기기의 비공개 검증 폴더에서
+돌렸고 공개 저장소에 없습니다([09](09-delivery-and-receipt.md)). 다시 만드는 생성기·실행기는 [verification/](verification/README.md)에 있습니다.
+판독 코드를 바꿀 때는 최소한 정상 글자층·스캔 초본의 판정이 그대로인지, 안전장치 시험([04](04-safety-and-invariants.md))이 모두 통과하는지 다시 봅니다.
 
 ## 5. 모델·공통 코드를 바꿀 때
 
 **모델 교체**(det/rec/사전): 해시가 여러 곳에 고정돼 있습니다.
 
-1. `engine_v2/tools/fetch_own_models.py`의 `ASSETS`(URL·SHA-256) — officer·youth 둘 다(공통 파일).
-2. 두 저장소에서 `python -m engine_v2.tools.common_ocr_parity --write` → manifest `models`와 파일 해시 갱신 → `--compare`.
-3. README의 모델 해시 표(officer·youth·applicant·capstone)와 이 허브의 표.
+1. `apps/savings-officer`·`apps/youth`의 `engine_v2/tools/fetch_own_models.py` `ASSETS`(URL·SHA-256) — 둘 다(공통 파일).
+2. 두 앱에서 `.venv/bin/python -m engine_v2.tools.common_ocr_parity --write` → manifest `models`와 파일 해시 갱신.
+3. `apps/SOURCES.json`의 `models`·`common_ocr_manifest_sha256`, 루트 README·이 허브의 해시 표.
 4. `engine_v2/docs/own-ocr.md`의 출처·전처리 설명.
-5. 판독 결과 비교: 정상·비정상 합성 코퍼스로 바꾸기 전후 판정이 같은지(다르면 임계값·안전장치를 다시 검증), 전체 pytest.
+5. `python3 scripts/check_sources.py`, 정상·비정상 합성 말뭉치로 바꾸기 전후 판정 비교, `scripts/full_pytest.sh all`.
 
-**공통 OCR 코드**: 두 저장소에 같은 변경 → 양쪽 `--write` → `--compare` → 두 저장소 전체 pytest. 주석·공백만 바꿔도 같은 절차입니다.
-**사업별 코드**(manifest 제외 블록, `rules/` 대부분): 그 저장소만 바꾸고 그 사업의 시험을 돌립니다.
+**공통 OCR 코드**: 두 앱에 같은 변경 → 양쪽 `--write` → `SOURCES.json`의 manifest 해시 → `scripts/check_sources.py`(COMMON_OCR_IDENTICAL) →
+두 앱 전체 pytest. 주석·공백만 바꿔도 같은 절차입니다. **사업별 코드**(manifest 제외 블록, `rules/` 대부분): 그 앱만 바꾸고 그 사업의 시험을 돌립니다.
+
+출처 검사는 **통합 시점만** 확인합니다: 가져온 트리 = 원본 SHA 트리, 그리고 가져온 커밋부터 `apps/SOURCES.json`의
+`post_import_changes.commit`(통합 때의 경로·주석 수정 커밋)까지 바뀐 파일이 기록된 목록뿐이고 Python 코드는 AST가 같다는 것. 그 뒤의 `apps/*` 변경은
+정상 개발로 보고 막지 않습니다(바뀐 파일 수만 알려 줍니다). 공통 OCR 일치·모델 고정값 검사는 계속 적용됩니다.

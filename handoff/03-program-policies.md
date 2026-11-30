@@ -3,7 +3,7 @@
 [← START HERE](README.md)
 
 두 백엔드는 **OCR 기술은 같고(공통 OCR), 판정 정책은 다릅니다.** 한쪽의 판정 규칙을 다른 쪽에 그대로 복사하지 않습니다.
-아래 표는 각 저장소 main 코드(`rules/programs.py`, `rules/required_docs.py`, `upload_assessment.py`, `api/common.py`)를 기준으로 합니다.
+아래 표는 각 앱 코드(`apps/savings-officer`·`apps/youth`의 `rules/programs.py`, `rules/required_docs.py`, `upload_assessment.py`, `api/common.py`)를 기준으로 합니다.
 
 ## 1. 한눈에 비교
 
@@ -23,25 +23,25 @@
 빈 파일·손상·암호 아님)만 확인하고 OCR·분류·신뢰도·화질 평가·자동 PASS/FAIL을 하지 않습니다. 원본을 그대로 저장하고
 `NEEDS_REVIEW` / `RECEIPT_MANUAL_REVIEW`로 표시하며, 담당자가 원본과 신청 금액을 보고 판단합니다. 이 칸의 업로드는 판독 차례를
 타지 않습니다(다른 신청의 긴 판독에 막히지 않음). 합본 PDF가 다른 칸을 자동으로 채우지 않습니다.
-근거와 시험: [youth docs/receipt-manual-review.md](https://github.com/zohijin-k/26-2-youth/blob/main/docs/receipt-manual-review.md),
-[spec receipt-manual-review](https://github.com/zohijin-k/26-2-youth/blob/main/.trellis/spec/backend/receipt-manual-review.md).
+근거와 시험: [youth docs/receipt-manual-review.md](../apps/youth/docs/receipt-manual-review.md),
+[spec receipt-manual-review](../apps/youth/.trellis/spec/backend/receipt-manual-review.md).
 
 ## 3. 범용 청년사업 (youth)
 
 담당자가 공고문·서식 초안을 확인해 게시하면 신청자가 그 사업으로 신청합니다. 게시 시점의 공고·기준은 신청에 고정(snapshot)되고,
 담당자의 서류·기준 확인은 증거 지문(원본 바이트, 작성 서식, 입력값, 고정된 기준, 규칙 결과)에 묶입니다. 지문이 바뀌면 확인을
-저장하거나 승인할 수 없습니다. 상세: [generic-program-review](https://github.com/zohijin-k/26-2-youth/blob/main/.trellis/spec/backend/generic-program-review.md).
+저장하거나 승인할 수 없습니다. 상세: [generic-program-review](../apps/youth/.trellis/spec/backend/generic-program-review.md).
 
 ## 4. 두배적금에만 있는 Document AI 정책 (officer)
 
 `common_ocr_parity.py`의 '제외 블록'과 officer 전용 추출기가 그 목록입니다: 열람용 초본 표시(`_business_resident_marks`,
 `read_page_text`), 건강보험 납부확인서 쪽 수·표 완결성(`payment_paging.py`, `payment_completeness.py`), 4대보험 사업장명
 (`insurance_workplace.py`), 건강보험·4대보험 판독 정책(`_from_nhis`, `_from_insurance4`, `_from_supported_form`).
-소득 기준(건강보험료 → 기준중위소득 분위): [income-eligibility](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/income-eligibility.md).
+소득 기준(건강보험료 → 기준중위소득 분위): [income-eligibility](../apps/savings-officer/.trellis/spec/backend/income-eligibility.md).
 
 ## 5. youth 정책표(phase7)의 현재 위치
 
-[youth docs/phase7-policy-decisions.md](https://github.com/zohijin-k/26-2-youth/blob/main/docs/phase7-policy-decisions.md)는
+[youth docs/phase7-policy-decisions.md](../apps/youth/docs/phase7-policy-decisions.md)는
 11-23 기준으로 officer에만 있던 판정 변경 P1–P19를 youth에 들일지 표로 정리했습니다. 그 뒤 11-27 **공통 OCR 동기화**로 OCR 기술에
 속하는 P7(300dpi 다시 읽기), P13(초본 쪽 세기), P14(주소이력 완결성), P18(자동 스레드), P19(기동 시 모델 미리 불러오기)는 youth에도
 같은 코드로 들어갔습니다(기술 동작). 나머지 행(발급일·납부금액·사업장·동의 표시·읍면동 등 사업 판정 정책)은 **미결**이며 현재

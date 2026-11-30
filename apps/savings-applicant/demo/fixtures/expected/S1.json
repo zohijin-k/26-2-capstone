@@ -1,0 +1,29 @@
+{
+  "id": "S1",
+  "title": "자가진단 답변 저장 — 자격 결과는 신청자 비노출",
+  "proves": "자가진단 답변은 보존하고 작성 완료만 안내한다. 필수 입력·서류가 비어 있는 제출은 거절한다.",
+  "program": "double_savings",
+  "screen": "신청자 → 1. 자가진단 (서식2)",
+  "steps": [
+    "두배적금 본인인증 후 서식의 자가진단 8문항 작성",
+    "6번은 '아니오', 나머지는 '예'로 저장",
+    "작성 완료만 표시되고 자격 사유·대안은 신청자에게 노출되지 않음을 확인"
+  ],
+  "files": [],
+  "expect": {
+    "application_no": "DS-2026-000001",
+    "eligible": null,
+    "completed": true,
+    "failed_item": null,
+    "total_items": 8,
+    "reason": null,
+    "alternative": null,
+    "submit_status_code": 400,
+    "status": "draft",
+    "officer_sees_draft": 0
+  },
+  "talking_points": [
+    "답변과 내부 자격 평가는 보존한다. 신청자 응답은 작성 완료 여부와 문항 수만 제공한다.",
+    "이 시나리오는 서식·동의·서류가 미완료여서 제출되지 않는다. 자가진단 자격 결과만으로 제출을 막지 않는다."
+  ]
+}

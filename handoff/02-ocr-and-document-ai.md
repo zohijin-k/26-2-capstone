@@ -33,9 +33,9 @@
 | 숨긴 글자를 보이는 다른 글자와 겹치게 짜 맞춘 PDF, 유니코드 대응(ToUnicode)을 바꾼 PDF | 글자층 판독 | **가능 — 남은 한계**([08](08-limitations-and-decisions.md)) |
 | 암호 PDF | 열지 않음 → '미비' 안내 | 불가 |
 
-상세: [resident-scan-completeness](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/resident-scan-completeness.md)
-(스캔 안전장치·혼합 PDF), [text-layer-visibility](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/text-layer-visibility.md)
-(화면과 글자층 일치), [common-ocr-parity '공통 동작 메모'](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/common-ocr-parity.md).
+상세: [resident-scan-completeness](../apps/savings-officer/.trellis/spec/backend/resident-scan-completeness.md)
+(스캔 안전장치·혼합 PDF), [text-layer-visibility](../apps/savings-officer/.trellis/spec/backend/text-layer-visibility.md)
+(화면과 글자층 일치), [common-ocr-parity '공통 동작 메모'](../apps/savings-officer/.trellis/spec/backend/common-ocr-parity.md).
 
 ## 3. OCR 엔진과 모델
 
@@ -43,26 +43,26 @@
   기본 선택에서 own 모델 파일이 없을 때만 easyocr를 고릅니다(easyocr는 기본 requirements에 없음).
   **명시한 own**의 모델 누락·해시 불일치·추론 오류는 다른 엔진으로 대체하지 않습니다.
 - own = PP-OCRv5 검출(`det.onnx`)·인식(`rec.onnx`) ONNX + 한국어 사전(`korean_dict.txt`), CPU(ONNX Runtime).
-  내려받기·해시 검증: `engine_v2/tools/fetch_own_models.py`. 출처·전처리·후처리: [engine_v2/docs/own-ocr.md](https://github.com/zohijin-k/26-2-savings-officer/blob/main/engine_v2/docs/own-ocr.md).
+  내려받기·해시 검증: `engine_v2/tools/fetch_own_models.py`. 출처·전처리·후처리: [engine_v2/docs/own-ocr.md](../apps/savings-officer/engine_v2/docs/own-ocr.md).
 - 스레드: 환경변수가 없으면 자동(1쪽 세션 intra 4, 여러 쪽은 쪽 작업 최대 4개 × intra 2). 고정하려면 `OWN_OCR_INTRA_THREADS`,
   `OWN_OCR_PAGE_WORKERS`.
 - 작업량 한도(`engine_v2/pipeline/limits.py`): OCR 쪽 30쪽, 쪽 그림 6,000만 화소, 문서 합계 2.7억 화소, 쪽 판독 180초,
   문서 한 건 강제 시한 390초(전북AI를 켜면 그 응답 대기분이 더해짐). 넘으면 **일부만 읽지 않고** 전체를 담당자 확인(`RESOURCE_LIMIT:<코드>`).
-  근거 실측: [ocr-resource-limits](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/ocr-resource-limits.md).
+  근거 실측: [ocr-resource-limits](../apps/savings-officer/.trellis/spec/backend/ocr-resource-limits.md).
 - 모델을 바꾸는 절차는 [06 §5](06-run-and-verify.md#5-모델공통-코드를-바꿀-때)에 있습니다(해시가 여러 곳에 고정돼 있음).
 
 ## 4. 공통 OCR 일치 검사 (manifest)
 
 `engine_v2/tools/common_ocr_parity.py`가 공통 파일 전체와, 섞인 파일(`localocr.py`·`pdftext.py`·`doc_check.py`)의 공통 블록을
-블록 단위로 해시해 `engine_v2/common_ocr_manifest.json`(두 저장소 같은 파일)과 견줍니다. 공백·주석만 바꿔도 해시가 바뀝니다.
+블록 단위로 해시해 `engine_v2/common_ocr_manifest.json`(`apps/savings-officer`·`apps/youth` 같은 파일)과 견줍니다. 공백·주석만 바꿔도 해시가 바뀝니다.
 
 ```bash
-python -m engine_v2.tools.common_ocr_parity --check              # 이 저장소 = manifest → COMMON_OCR_MATCHES_MANIFEST
-python -m engine_v2.tools.common_ocr_parity --compare ../26-2-youth   # 두 저장소 직접 비교 → COMMON_OCR_IDENTICAL
+python3 scripts/check_sources.py                  # 저장소 루트에서: 두 앱 --check + --compare + 모델 고정값 → SOURCES_OK
+cd apps/savings-officer && .venv/bin/python -m engine_v2.tools.common_ocr_parity --compare ../youth   # 직접 비교 → COMMON_OCR_IDENTICAL
 ```
 
-공통 코드를 바꿀 때: 두 저장소에 같은 변경 → 양쪽에서 `--write` → `--compare`. CI의 `test_common_ocr_parity`가 어긋남을 막습니다.
-제외 블록(사업별 Document AI)은 이름만 기록되고 해시하지 않습니다. 상세: [common-ocr-parity](https://github.com/zohijin-k/26-2-savings-officer/blob/main/.trellis/spec/backend/common-ocr-parity.md).
+공통 코드를 바꿀 때: 두 앱에 같은 변경 → 양쪽에서 `--write` → `apps/SOURCES.json`의 manifest 해시 → `scripts/check_sources.py`. CI의 `test_common_ocr_parity`가 어긋남을 막습니다.
+제외 블록(사업별 Document AI)은 이름만 기록되고 해시하지 않습니다. 상세: [common-ocr-parity](../apps/savings-officer/.trellis/spec/backend/common-ocr-parity.md).
 
 ## 5. Document AI: 서류별 추출과 검증
 

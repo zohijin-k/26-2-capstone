@@ -9,10 +9,10 @@
 
 | 항목 | 확인한 사실 | 기관·권리자가 정할 것 |
 |---|---|---|
-| LICENSE 파일 | 네 저장소 모두 **없음**(`git ls-files`에 LICENSE·COPYING 없음). 각 저장소의 `THIRD_PARTY_NOTICES.md`는 제3자 고지일 뿐 프로젝트 라이선스가 아니다 | 프로젝트 라이선스(또는 이용 허락 범위). 정하기 전에는 공개 저장소라도 재사용·수정·재배포 허락이 명시돼 있지 않은 상태다 |
+| LICENSE 파일 | 통합 저장소와 원본 세 저장소 모두 **없음**(`git ls-files`에 LICENSE·COPYING 없음). 통합 때도 만들지 않았다. 각 앱의 `THIRD_PARTY_NOTICES.md`는 제3자 고지일 뿐 프로젝트 라이선스가 아니다 | 프로젝트 라이선스(또는 이용 허락 범위). 정하기 전에는 공개 저장소라도 재사용·수정·재배포 허락이 명시돼 있지 않은 상태다 |
 | 기여자 | Git 기록의 작성자 표기 8개(같은 사람의 다른 표기로 보이는 것 포함). 커밋 수(병합 제외): officer 396, youth 373, applicant 243, capstone 214. 기간 2026-08-25 ~ 2026-11-30 | 팀원 각자의 권리 확인, 학교(캡스톤 과제)·수요기관(도청·허브센터) 사이의 결과물 귀속 |
 | AI 도구 | 커밋 메시지에 AI 코딩 도구 공동 작성 표기(`Co-Authored-By: Claude`)가 있는 커밋: officer 74, youth 89, applicant 29, capstone 16 | AI 도구로 작성한 부분의 취급(기관 정책이 있으면 그에 따름) |
-| 전달 형식 | 지금은 개인 GitHub 계정(`zohijin-k`) 소유의 공개 저장소 4개 | 소유권 이전 또는 기관 계정 fork(R1) |
+| 전달 형식 | 개인 GitHub 계정(`zohijin-k`) 소유 공개 저장소. 11-30부터 실행 코드 전체가 통합 저장소 `26-2-capstone`의 `apps/`에 있고, 원본 세 저장소도 남아 있다 | 소유권 이전 또는 기관 계정 fork(R1), 개발 기준 저장소(D13) |
 
 ## 2. 실행에 필요한 제3자 구성요소
 
@@ -39,12 +39,22 @@
 
 | 자료 | 위치 | 확인한 사실 | 정할 것 |
 |---|---|---|---|
-| 글꼴 서브셋 | 각 저장소 `demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
-| 수요기관 서식·공고 유래 자료 | `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽), `templates/hwp/*.hwp`(원본 서식), `form_coords/*.json` | 공고문·신청서는 HWP 원본(`templates/hwp/2026_두배적금_공고문.hwp`, `2026_취업패키지_신청서.hwp`)만 있고, `cut_templates.py`가 읽는 PDF 판은 어느 저장소·개발 기기에도 없다(잘라 낸 서식 PDF가 그 단계의 유일한 사본) | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락, 원본 제공(R6) |
-| 기관 로고 | officer·applicant `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`), youth `jbyouthhub-logo.png` | 사용 조건 기록 없음 | 사용 허락(R6) |
-| youth 작업 기록 화면 캡처 | youth `.trellis/tasks/**` PNG 210개(약 28.8MB) | 공개 저장소에 있음. 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음 | 유지·삭제·비공개 이전 결정(R9). 이력에서 지우려면 Git 이력 재작성이 필요해 별도 결정 |
+| 글꼴 서브셋 | 각 앱 `apps/*/demo/frontend/src/assets/fonts/` (Noto Sans KR·Noto Serif KR 서브셋, Pretendard GOV 서브셋) | 각 폴더에 OFL·LICENSE 파일 있음. Pretendard 원 저장소는 SIL OFL 1.1(예약 글꼴 이름 'Pretendard') | 서브셋을 만들며 예약 글꼴 이름을 그대로 쓴 것이 OFL 조건에 맞는지(Noto Sans KR의 'Source' 예약 이름 포함). 서브셋 생성 스크립트는 저장소에 없다 |
+| 수요기관 서식·공고 유래 자료 | 원본: 원본 세 저장소의 `demo/fixtures/templates/*.pdf`(공고문에서 잘라 낸 서식 쪽 8개)·`templates/hwp/*.hwp`(원본 HWP 2개). **통합 저장소의 작업 트리에는 넣지 않았다**(`apps/SOURCES.json` `excluded`, 이력 상태는 아래 표). 통합 저장소의 `apps/*/demo/fixtures/templates/*.pdf`는 같은 쪽 수·크기에 팀이 만든 좌표(`form_coords/*.json`)의 칸만 그린 **합성 대체본**(`scripts/make_synthetic_assets.py`, "합성 서식 — 공식 서식 아님" 표시) | `cut_templates.py`가 읽는 공고문 PDF 판은 어디에도 없다. HWP 내려받기는 파일이 없으면 화면에서 숨겨진다 | 도청(두배적금)·허브센터(취업지원패키지)의 재사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
+| 기관 로고 | 원본: 원본 저장소의 `demo/frontend/src/assets/brand/`(`jb-logo.png`, `jb-banner.png`, youth `jbyouthhub-logo.png`) | 사용 조건 기록 없음. **통합 저장소에는 넣지 않았다**. 화면이 쓰는 `jb-logo.png`·`jbyouthhub-logo.png`는 같은 픽셀 크기의 합성 로고("ON:IT 합성 로고"), `jb-banner.png`는 코드가 쓰지 않아 대체본 없음 | 사용 허락 — **기관 권리 확인 후 별도 제공 여부 결정**(R6) |
+| youth 작업 기록 화면 캡처 | 원본 youth 저장소 `.trellis/tasks/**` PNG 210개(약 28.8MB) | 원본 저장소에 공개 상태로 남아 있다(지우거나 이력을 바꾸지 않았다). 합성 데모 화면. 그중 43개는 별도 제한 검토 대상으로 분류된 적 있음. **통합 저장소에는 넣지 않았다**(작업 기록 문서의 그림 링크만 깨진다, 실행·시험과 무관) | 유지·삭제·비공개 이전 — **기관 권리 확인 후 별도 제공 여부 결정**(R9) |
 | 합성 시험 자료·fixture | `engine_v2/tests/`, `demo/backend/tests/`, `demo/fixtures/` | 가상 인물·예시 번호로 팀이 만든 자료(11-29 전수 검색에서 실서류·실개인정보 없음) | 프로젝트 라이선스(§1)를 따른다 |
-| 검증 스크립트 | capstone `handoff/verification/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
+| 검증 스크립트 | `handoff/verification/`, `scripts/` | 팀이 만든 합성 말뭉치 생성기·실행기(11-30 공개). 출력 파일은 넣지 않았다 | 프로젝트 라이선스(§1)를 따른다 |
+
+### 권리 미확정 자료(R6·R9)의 이력 상태 (2026-11-30, 정확히)
+
+| 위치 | R6·R9 파일 |
+|---|---|
+| 지금 main의 작업 트리(`apps/`, `legacy/` 포함) | **없음** — `scripts/check_sources.py`가 매번 확인(제외한 blob 162개 중 현재 트리에 있는 것 0) |
+| 통합 PR(#45)이 새로 더한 커밋 | **없음** — 새 커밋이 들여온 제외 blob 0 |
+| 통합 **전** capstone 이력(옛 main 커밋, 태그 `archive/*`, 브랜치 `preserve/capstone-pre-monorepo-20261130`) | R6 10개 — 루트 `demo/fixtures/templates/`의 서식 PDF 8개·HWP 2개. 분리 전부터 있던 것이며, 이력 재작성 금지에 따라 그대로 둠 |
+| 대체된 브랜치 `feat/monorepo-20261130`과 PR #44(11-30에 올렸다가 병합하지 않음) | **R6·R9 전부**(제외 blob 162개: 서식 PDF·HWP·로고, youth 화면 캡처 210개) — 이 공개 저장소에 남아 있다. 브랜치 삭제 여부는 소유자 결정(D14). GitHub는 브랜치를 지워도 PR 참조(`refs/pull/44/head`)를 남기므로 완전히 없애려면 GitHub 지원 요청이 필요하다 |
+| 원본 세 저장소 | R6·R9 원본 그대로(삭제·이력 변경 없음) |
 
 ## 5. 저장소 밖 자료
 
@@ -59,8 +69,8 @@
 1. 프로젝트 라이선스와 결과물 귀속(팀원·학교·수요기관) — R2
 2. PyMuPDF 사용 방침(AGPL 준수 / 상용 / 교체) — R3
 3. PP-OCRv5 가중치의 라이선스 표기 직접 확인과 오프라인 사본 동봉 문서 — R4
-4. 공고문 유래 서식·HWP 원본·로고 재사용 허락 — R6
-5. youth 화면 캡처 처리 — R9
+4. 공고문 유래 서식·HWP 원본·로고 재사용 허락 — R6 (통합 저장소에는 없음, 합성 대체본 사용)
+5. youth 화면 캡처 처리 — R9 (통합 저장소에는 없음)
 6. 글꼴 서브셋의 OFL 예약 이름 조건
 7. onnxruntime 원격 측정 처리(운영 외부 통신 정책) — D8과 함께
 

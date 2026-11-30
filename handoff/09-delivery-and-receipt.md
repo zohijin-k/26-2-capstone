@@ -3,7 +3,7 @@
 [← START HERE](README.md)
 
 이 문서는 공개 GitHub에 무엇이 있고, 무엇을 GitHub 밖에서 따로 받아야 하는지 구분합니다. **아래 체크리스트의 수령 여부는 기관이
-직접 표시합니다.** 2026-11-30 기준 **기관이 수령을 확인한 항목은 없습니다**(상태 표시: 아래 '상태 표시').
+직접 표시합니다.** 2026-11-30 기준 **기관이 수령을 확인한 항목은 없습니다**. 기관이 정할 항목만 모은 체크리스트는 [12](12-institution-decisions.md)(상태 표시: 아래 '상태 표시').
 
 ## 상태 표시
 
@@ -14,18 +14,19 @@
 | `DELIVERY_PENDING` | 기관에 실제 자료를 건네지 않았다 |
 | `RECEIVED_AND_CONFIRMED` | 기관 담당자가 실제로 받았다고 확인했다 — **기관 확인이 있을 때만** 쓴다 |
 
-## 1. 공개 GitHub에 있는 것 (네 저장소 모두 공개)
+## 1. 공개 GitHub에 있는 것 (통합 저장소 하나에 모두, 원본 세 저장소도 공개로 남아 있음)
 
 | 자료 | 위치 | 비고 |
 |---|---|---|
-| 소스코드·시험·CI | officer, youth, applicant, capstone | 실행 기준은 officer·youth main, applicant 프런트 |
-| 설계 문서(spec)·사용 문서 | 각 저장소 `.trellis/spec/`, `docs/`, README | |
-| 이 인수인계 허브 | capstone `handoff/` | |
-| 검증 말뭉치 생성기·실행기 | capstone `handoff/verification/` | 업로드 따라 하기 표본, 1쪽 글자층 완결성·스캔 합성 초본 생성기, 두 저장소 실제 ONNX 판독·판정 실행기, D9 의존 범위 비교. 출력은 넣지 않았다 — 다시 만든다. 아직 막지 못한 우회 방법을 만드는 생성기는 비공개(R7) |
+| 소스코드·시험·CI | 통합 저장소 `apps/`(savings-officer·savings-applicant·youth), `scripts/`, `.github/workflows/monorepo-ci.yml` | 원본 SHA·트리는 `apps/SOURCES.json`. 분리 전 코드는 `legacy/`(실행 금지) |
+| 설계 문서(spec)·사용 문서 | 각 앱 `apps/*/.trellis/spec/`, `docs/`, README | |
+| 이 인수인계 허브 | `handoff/` | |
+| 검증 말뭉치 생성기·실행기 | `handoff/verification/`, `scripts/onnx_smoke.sh`·`e2e_smoke.py` | 업로드 따라 하기 표본, 1쪽 글자층 완결성·스캔 합성 초본 생성기, 두 저장소 실제 ONNX 판독·판정 실행기, D9 의존 범위 비교. 출력은 넣지 않았다 — 다시 만든다. 아직 막지 못한 우회 방법을 만드는 생성기는 비공개(R7) |
 | OCR 모델 **주소와 SHA-256** | `engine_v2/tools/fetch_own_models.py`, README | 모델 파일 자체는 Git에 없음(`.gitignore`) |
 | 합성 시험 자료 | `engine_v2/tests/`, `demo/backend/tests/`, `demo/fixtures/` | 가상 인물·예시 번호만. 실서류·실개인정보 없음(인수인계 조사의 전수 검색) |
-| 서식 PDF·HWP 원본, 기관 로고, 글꼴 서브셋(Noto, Pretendard GOV) | 네 저장소 | 재사용 허락·고지 확인 필요([10 §4](10-rights-and-licences.md#4-저장소에-들어-있는-자료)) |
-| youth 작업 기록의 화면 캡처 | youth `.trellis/tasks/**` (PNG 210개, 약 28.8MB) | 공개 상태. 처리 결정 필요(R9) |
+| 글꼴 서브셋(Noto, Pretendard GOV) | `apps/*/demo/frontend/src/assets/fonts/` | 고지 확인 필요([10 §4](10-rights-and-licences.md#4-저장소에-들어-있는-자료)) |
+| 서식 PDF·로고 **합성 대체본** | `apps/*/demo/fixtures/templates/*.pdf`, `apps/*/demo/frontend/src/assets/brand/*.png` | 공식 서식·로고가 아님(`scripts/make_synthetic_assets.py`). 원본 서식 PDF·HWP·로고는 통합 저장소에 없음 — 원본 저장소에만 있음(R6) |
+| youth 작업 기록의 화면 캡처 | 원본 youth 저장소 `.trellis/tasks/**`만(PNG 210개, 약 28.8MB). 통합 저장소에는 없음 | 처리 결정 필요(R9) |
 
 ## 2. 공개·공개하지 않을 자료 구분
 
@@ -33,9 +34,9 @@
 |---|---|---|---|
 | OCR 모델(PP-OCRv5 det/rec ONNX, 한국어 사전) | 주소·해시만 공개 | 주소·해시 공개 유지. 파일은 공개 저장소에 올리지 않는다 | 가중치 라이선스 표기 직접 확인, 폐쇄망용 오프라인 사본(R4) |
 | PyMuPDF(MuPDF) | 필수 의존성 | **결정 필요**: AGPL-3.0 또는 Artifex 상용 | 사용 방침(R3) |
-| 프로젝트 자체 라이선스 | 네 저장소 모두 LICENSE 없음 | **결정 필요** | 권리 확인과 라이선스 결정(R2) |
-| 수요기관 서식·공고문·로고 | 공개 저장소에 있음 | **결정 필요** | 재사용 허락(R6) |
-| youth 화면 캡처 210개 | 공개 | **결정 필요** | 검토 목록과 판단 기록(R9) |
+| 프로젝트 자체 라이선스 | 통합·원본 저장소 모두 LICENSE 없음 | **결정 필요** | 권리 확인과 라이선스 결정(R2) |
+| 수요기관 서식·공고문·로고 | 원본 세 저장소에 있음. 통합 저장소 작업 트리는 합성 대체본(이력 상태: [10](10-rights-and-licences.md)) | **기관 권리 확인 후 별도 제공 여부 결정** | 재사용 허락(R6) |
+| youth 화면 캡처 210개 | 원본 youth 저장소에 있음. 통합 저장소 작업 트리에는 없음(이력 상태: [10](10-rights-and-licences.md)) | **기관 권리 확인 후 별도 제공 여부 결정** | 검토 목록과 판단 기록(R9) |
 | 검증 증거(약 830MB) | 개발 기기 비공개 폴더 | 공개하지 않음. 재현에 필요한 생성기·실행기만 공개(§3) | 전달 매체, 전달 전 검토(R7) |
 | 11-23 비공개 소스 스냅샷·release-manifest | 개발 기기에 없음 | 전달 불가 | R8 |
 | 개발 기기의 로컬 DB·실험 데이터·작업 클론 | 비공개 | 처분 결정 필요 | R10 |
@@ -64,15 +65,15 @@
 
 | # | 무엇을 | 정확한 위치 | 형식 | 공개 GitHub / 별도 비공개 | 실제 존재 | 해시·버전 | 전달 가능 | 기관 확인 필요 | 아직 전달하지 않은 이유 | 수령 |
 |---|---|---|---|---|---|---|---|---|---|---|
-| R1 | 저장소 4개(코드·시험·문서·이력) | github.com/zohijin-k/26-2-savings-officer, -youth, -savings-applicant, -capstone (main) | GitHub 소유권 이전 또는 기관 조직으로 fork + 관리 권한 | 공개 GitHub | 있음 | [README §3](README.md#3-기준-버전-이-문서를-쓴-시점의-main)의 main SHA | 기술적으로 가능 | 기관 GitHub 조직·관리자 | 기관 계정 미정, 권리 결정(R2) 전 | ☐ |
+| R1 | 통합 저장소 하나(코드·시험·문서·이력, 11-30부터 실행 코드 전체) + 원본 세 저장소(통합 전 이력·PR) | github.com/zohijin-k/26-2-capstone (main). 원본: -savings-officer, -savings-applicant, -youth | GitHub 소유권 이전 또는 기관 조직으로 fork + 관리 권한 | 공개 GitHub | 있음 | 원본 SHA는 `apps/SOURCES.json`, 통합 main SHA는 [README §3](README.md) | 기술적으로 가능 | 기관 GitHub 조직·관리자, 개발 기준 저장소(D13) | 기관 계정 미정, 권리 결정(R2) 전 | ☐ |
 | R2 | 프로젝트 라이선스·권리 결정 | — | 결정 문서 | — | 없음(결정 전) | — | 해당 없음 | 팀원·학교·도청·허브센터 | 결정 주체 미정 | ☐ |
 | R3 | PyMuPDF 사용 방침 | — | 결정 문서(AGPL 준수/상용/교체) | — | 없음(결정 전) | PyMuPDF 2.1 | 해당 없음 | 기관(법무·정보화) | 결정 전 | ☐ |
 | R4 | OCR 모델 3개 오프라인 사본 + upstream LICENSE | 공개 주소(`fetch_own_models.ASSETS`), 개발 기기의 받은 사본 | 파일 3개 + `SHA256SUMS` + Apache-2.0 사본 | 별도(파일), 주소·해시는 공개 | 있음(개발 기기) | det `4d97c44a…`(4,819,576B), rec `cd6e2ea5…`(13,488,748B), dict `a88071c6…`(47,451B) | 가능(가중치 라이선스 표기 확인 후) | 폐쇄망 여부, 가중치 라이선스 확인 | 전달 매체 미정. 인터넷이 되면 `fetch_own_models`로 직접 받으면 된다 | ☐ |
 | R5 | 전북AI 접속 정보·이용 조건·개인정보 처리 근거(선택 기능) | 팀에 없음 | 기관 내부 | — | 팀에 없음 | — | 해당 없음(도청이 가진 정보) | 담당 부서, 승인 여부(D8) | 팀이 가진 자료가 아님 | ☐ |
-| R6 | 공고문·신청서 PDF 판, 원본 로고, 재사용 허락 | HWP 원본은 저장소 `demo/fixtures/templates/hwp/`. PDF 판·원본 로고는 저장소·개발 기기 어디에도 없음 | 파일 + 허락 문서 | HWP·로고는 이미 공개 저장소에 있음 | PDF 판 없음 | — | PDF 판은 팀이 줄 수 없음 | 도청(두배적금)·허브센터(취업지원패키지) | 원본 보유처가 기관, 허락 미확인 | ☐ |
+| R6 | 공고문·신청서 원본(HWP·PDF 판), 잘라 낸 서식 PDF, 기관 로고, 재사용 허락 | HWP 원본·잘라 낸 서식 PDF·로고는 원본 세 저장소(`demo/fixtures/templates/`, `demo/frontend/src/assets/brand/`)에만 있고 **통합 저장소에는 넣지 않았다**(합성 대체본 사용). 공고문 PDF 판은 어디에도 없음 | 파일 + 허락 문서 | 원본 저장소(공개) | PDF 판 없음 | 제외 파일의 blob id: `apps/SOURCES.json` | **기관 권리 확인 후 별도 제공 여부 결정** | 도청(두배적금)·허브센터(취업지원패키지) | 원본 보유처가 기관, 허락 미확인 | ☐ |
 | R7 | 검증 증거 묶음 | 개발 기기 `demo-runtime/verification-*` 15개 폴더 + E2E 시작·종료 스크립트 | 암호화 압축 + SHA-256 목록, 기관이 정한 매체 | 별도 비공개(생성기·실행기는 공개 §3) | 있음(832.7MB) | `verification-handoff2-20261130/EVIDENCE-SHA256SUMS.txt`(전달 시 동봉) | 검토 후 가능 | 전달 매체, 받을 범위(전체/요약) | 전달 전 경로·개인정보 검토와 시스템 글꼴 PDF 제외가 남음, 매체 미정 | ☐ |
 | R8 | 11-23 비공개 release-manifest·소스 스냅샷 | 개발 기기 연결 8개 모두 대상 없음(11-30 확인). USB로 옮겼다는 암호화 보관본 1건은 검증·복원 안 됨, 복구 키 없음 | — | 별도 | **없음(열 수 없음)** | 보관본 SHA-256 기록만 있음 | **불가** | 필요 여부(공개 저장소 이력으로 대신할 수 있는지) | 자료를 열 수 없음 | ☐ |
-| R9 | youth 화면 캡처 처리 결정 | youth `.trellis/tasks/**` PNG 210개 | 결정 문서 | 공개 GitHub(이미) | 있음 | 약 28.8MB | 해당 없음(결정 사항) | 유지·삭제·이력 정리 | 결정 전 | ☐ |
+| R9 | youth 화면 캡처 처리 결정 | 원본 youth 저장소 `.trellis/tasks/**` PNG 210개(통합 저장소에는 넣지 않음) | 결정 문서 | 원본 youth 저장소(공개) | 있음 | 약 28.8MB, blob id: `apps/SOURCES.json` | **기관 권리 확인 후 별도 제공 여부 결정** | 유지·삭제·이력 정리 | 결정 전 | ☐ |
 | R10 | 개발 기기 로컬 데이터 처분 결정 | `demo-runtime/`(작업 클론·데모 DB 사본·실행 기록), `전북청년정책-캡스톤/archive/` | 결정 문서 | 별도 | 있음 | DB 사본은 `preserved-db-20261126/SHA256SUMS.txt` | 해당 없음(결정 사항) | 기관 개인정보 담당 | 결정 전 | ☐ |
 | R11 | 운영 서버 OS용 의존성 잠금 | — | 잠금 파일 | — | **없음**(macOS arm64 잠금만) | — | 불가(아직 없음) | 운영 OS 결정 | 후임 개발자가 만든다 | ☐ |
 | R12 | 실서류 정확도·오탐 검증 자료 | — | 표본·측정 결과 | 비공개(실서류) | **없음** | — | 불가(아직 없음) | 표본 확보 절차(D1·D10의 근거) | 기관 절차로 마련 | ☐ |
@@ -84,14 +85,14 @@
 | 후보 | 근거 | 주의 |
 |---|---|---|
 | applicant `demo/backend`, `engine*`, `demo/fixtures` (보존 사본) | 실행하지 않음. officer와 크게 다름 | **실행 금지**: `/api/officer/*`에 담당자 인증이 없고, fixture가 파일 이름만으로 고정 결과를 낸다. 11-26~11-29 안전장치가 하나도 없다 |
-| capstone 루트 `demo/`, `engine*/` (분리 전 코드, 태그 `archive/main-before-split`) | 같은 성질의 보관본 | 실행 금지 이유 동일. 태그·이력은 보존 |
+| `legacy/capstone-pre-split/` (분리 전 코드, 태그 `archive/main-before-split`, 11-30 루트에서 옮김) | 같은 성질의 보관본 | 실행 금지 이유 동일. 태그·이력은 보존 |
 | officer·youth `pdftext.split_pdf_pages`, `api/documents._upload_merged` | 운영 호출자 없음(슬롯 `auto` 업로드는 400으로 막힘) | 시험이 참조하고 manifest가 해시함 — 지우려면 두 저장소 함께. 다시 연결하려면 판독 차례·격리·저널을 먼저 갖춘다 |
 | `demo/fixtures/preview_form_coords.py`(officer·youth) | 참조 0건 | |
 | youth 프런트 `CriteriaEditor.tsx`, `FileLink.tsx`, `ManagedProgramWorkspace.tsx`, `NewProgram.tsx`, `api.ts`의 `uploadMerged` | import 0건(동적 import 해당 없음) | |
 | `rules/doc_types.confusable_with`, `rules/required_docs.slot_for_doc_type`, officer `payment_paging.shape_adopted` | 참조 0건 | 병합 업로드용 잔재 |
 | officer `demo/frontend/src/assets/brand/jb-banner.png` | CSS 주석에만 나옴 | 화면은 `jb-logo.png` |
 | officer `demo/backend/tools/delete_application.py` | 이름 참조는 자기 자신뿐 | spec(review-integrity)이 이 도구를 전제 — **유지 권장** |
-| `dashboard/`(네 저장소 같음) | 실행하지 않는 옛 화면 | **지우지 않는다**: `demo/backend/reset.py`가 저장소 루트 표지로 씀 |
+| `apps/*/dashboard/`(세 앱 같음) | 실행하지 않는 옛 화면 | **지우지 않는다**: `demo/backend/reset.py`가 저장소 루트 표지로 씀 |
 | CI workflow의 읽히지 않는 환경변수(`JBAI_ENABLED`, `JBAI_LLM_PROVIDER`, `OFFICER_SUMMARY_PROVIDER`, `ENGINE_V2_OWN_ENABLED`) | 코드가 읽지 않음 | 지워도 동작 같음. 실제 스위치는 `JBAI_ALLOW_REAL_DOCS`, `PROGRAM_LLM_ENABLED` |
 
 파일·폴더 전체 분류(CURRENT / TEST / HISTORICAL / GENERATED / EVIDENCE / KEEP_UNRESOLVED)는 [11 코드·폴더 지도](11-code-and-folder-map.md).

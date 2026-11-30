@@ -2,8 +2,9 @@
 
 [← START HERE](README.md)
 
-네 저장소의 폴더와 파일 묶음을 하나의 분류로 나눴습니다(2026-11-30, 독립 감사 + 확인). **파일을 옮기거나 지우지 않았습니다** — 분류와
-링크로 충분하다고 판단했고, 옛 도구가 참조하는 경로(`dashboard/` 등)를 바꾸면 안전장치가 약해지기 때문입니다.
+통합 저장소의 폴더와 파일 묶음을 하나의 분류로 나눴습니다(2026-11-30 감사, 같은 날 통합 반영). 앱 안의 파일은 **옮기거나 지우지 않았습니다** —
+옛 도구가 참조하는 경로(`dashboard/` 등)를 바꾸면 안전장치가 약해지기 때문입니다. 아래 §1·§2의 경로는 각 앱 폴더(`apps/<앱>/`) 기준입니다.
+통합 때 옮긴 것은 통합 전 capstone 루트의 분리 전 코드뿐입니다(`legacy/capstone-pre-split/`, `git mv`).
 
 | 분류 | 뜻 |
 |---|---|
@@ -14,7 +15,7 @@
 | EVIDENCE | 작업·검증 기록(저장소 안) |
 | KEEP_UNRESOLVED | 출처·용도·권리가 정해지지 않아 그대로 두는 것 |
 
-## 1. officer (`26-2-savings-officer`) — youth도 같은 모양
+## 1. `apps/savings-officer` (원본 `26-2-savings-officer`) — `apps/youth`도 같은 모양
 
 | 경로 | 분류 | 메모 |
 |---|---|---|
@@ -26,10 +27,10 @@
 | `demo/frontend/tests/` | TEST | `.github/ci/frontend.mjs` |
 | `demo/frontend/package-lock.json` | GENERATED | `npm install` |
 | `demo/frontend/src/assets/fonts/` | CURRENT | 글꼴 서브셋 + OFL. 서브셋 생성 스크립트 없음 |
-| `demo/frontend/src/assets/brand/` | KEEP_UNRESOLVED | 기관 로고, 사용 조건 미기록(R6). `jb-banner.png`는 CSS 주석에만 나옴 |
+| `demo/frontend/src/assets/brand/` | GENERATED | 통합 저장소: 합성 로고(`scripts/make_synthetic_assets.py`). 원본 기관 로고는 원본 저장소에(R6). `jb-banner.png`는 CSS 주석에만 나와 대체본 없음 |
 | `demo/fixtures/*.py` | CURRENT | 서식 좌표·잘라 내기·합성 표본 생성기 |
-| `demo/fixtures/templates/*.pdf`, `form_coords/*.json` | GENERATED | `python -m demo.fixtures.cut_templates`(입력 공고문 PDF가 없음 — R6), `python -m demo.fixtures.build_form_coords` |
-| `demo/fixtures/templates/hwp/` | KEEP_UNRESOLVED | 기관 HWP 원본, 실행 중에도 씀. 재사용 허락 미정 |
+| `demo/fixtures/templates/*.pdf`, `form_coords/*.json` | GENERATED | 통합 저장소의 서식 PDF는 합성 대체본(`scripts/make_synthetic_assets.py`). 원본 서식 PDF는 원본 저장소에(R6, 입력 공고문 PDF가 없어 `cut_templates`로 다시 만들 수도 없음). 좌표는 `python -m demo.fixtures.build_form_coords`(원본 서식이 있어야 다시 만들 수 있음) |
+| `demo/fixtures/templates/hwp/` | KEEP_UNRESOLVED | 통합 저장소에는 `manifest.json`만 있고 HWP 원본은 없다(원본 저장소에, R6). 없으면 HWP 내려받기가 숨겨진다 |
 | `demo/fixtures/expected/` | TEST | 시나리오 기대값 |
 | `engine/` | CURRENT | v1 판정 엔진, `engine_adapter.py`가 import |
 | `engine_v2/` (pipeline, extractors, rules, schemas) | CURRENT | OCR·Document AI |
@@ -45,10 +46,10 @@
 | `docs/scenario-stabilization.md` | EVIDENCE | 11-23 안정화 기록 |
 | `.github/` | CURRENT | CI |
 | `.trellis/spec/` | CURRENT | 설계 문서(사람이 읽는다) |
-| `.trellis/tasks/`, `.trellis/workspace/` | EVIDENCE | 작업 기록. youth에는 화면 캡처 210개(R9) |
+| `.trellis/tasks/`, `.trellis/workspace/` | EVIDENCE | 작업 기록. youth 화면 캡처 210개(R9)는 통합 저장소에 넣지 않음(원본 youth 저장소에) |
 | `.claude/`, `.trellis/{scripts,agents,workflow.md,config.yaml}`, `AGENTS.md` | GENERATED | Trellis 0.6.17 템플릿(네 저장소 같음), `trellis update` |
 
-## 2. applicant (`26-2-savings-applicant`)
+## 2. `apps/savings-applicant` (원본 `26-2-savings-applicant`)
 
 | 경로 | 분류 | 메모 |
 |---|---|---|
@@ -59,24 +60,26 @@
 | `.trellis/spec/backend/` | HISTORICAL | 보존 백엔드 설명. 현재 백엔드 spec은 officer |
 | `.trellis/spec/frontend/` | CURRENT | 신청자 화면 spec |
 | `dashboard/` | HISTORICAL | 보존 백엔드 `reset.py`의 표지 — 유지 |
-| `demo/frontend/src/assets/brand/` | KEEP_UNRESOLVED | 기관 로고 |
+| `demo/frontend/src/assets/brand/` | GENERATED | 합성 로고(원본은 원본 저장소에, R6) |
 
-## 3. capstone (`26-2-capstone`)
+## 3. 저장소 루트 (통합 저장소 `26-2-capstone`)
 
 | 경로 | 분류 | 메모 |
 |---|---|---|
+| `README.md`, `scripts/`, `.github/workflows/monorepo-ci.yml`, `apps/SOURCES.json` | CURRENT | 설치·모델·실행·회귀·출처 검사, 통합 CI, 원본 SHA·트리 기록 |
 | `handoff/` | CURRENT | 이 허브. `handoff/verification/`은 공개 검증 생성기·실행기 |
-| `README.md`, `THIRD_PARTY_NOTICES.md` | CURRENT | |
-| `demo/`, `engine/`, `engine_v2/`, `demo_run.py`, `dashboard/`, `docs/`, `.trellis/spec/` | HISTORICAL | 분리 전(2026-11 초) 코드·문서. 태그 `archive/main-before-split` 등 9개 — 태그·이력 보존 |
-| `docs/phase8-technical-finalization.md`, `.trellis/tasks/`, `.trellis/workspace/` | EVIDENCE | |
+| `apps/*/.github/workflows/` | HISTORICAL | 원본 저장소용 CI 정의. 하위 폴더라 GitHub가 실행하지 않는다(`.github/ci/` 시험 묶음은 통합 CI가 그대로 부른다) |
+| `legacy/capstone-pre-split/{demo,engine,engine_v2,demo_run.py,dashboard,docs,.trellis/spec}` | HISTORICAL | 분리 전(2026-11 초) 코드·문서. 태그 `archive/main-before-split` 등 9개, 통합 직전 상태는 브랜치 `preserve/capstone-pre-monorepo-20261130` |
+| `legacy/capstone-pre-split/{docs/phase8-technical-finalization.md,.trellis/tasks,.trellis/workspace}` | EVIDENCE | |
+| `.run/` | GENERATED (Git 무시) | scripts의 로그·pid·시험 임시 폴더 |
 
 ## 4. 생성물 점검 결과
 
-- 네 저장소 모두 캐시·`.DS_Store`·`node_modules`·빌드 결과·DB·모델 파일이 추적되지 않는다(`git ls-files` 전수, `.gitignore`에 걸리는 추적 파일 0).
+- 캐시·`.DS_Store`·`node_modules`·빌드 결과·DB·모델 파일이 추적되지 않는다(통합 전 네 저장소 `git ls-files` 전수, 통합 뒤 `scripts/check_sources.py`가 `.env`·DB·키·심볼릭 링크를 매번 확인).
 - 1MB 넘는 추적 파일은 `NotoSerifKR-subset.ttf`(1.48MB, 실행용 글꼴) 하나.
 - 사고로 들어간 생성물로 보이는 것은 youth `.trellis/tasks/11-16-jbai-schema-check/probe-run1.err`(0바이트, 참조 0) 하나. 작업 기록 폴더 안이라
   지우지 않았다.
-- 다시 만들 수 없는 생성물: 서식 PDF(입력 공고문 PDF 없음), hash 잠금(만드는 절차 없음), 글꼴 서브셋(스크립트 없음). 이 셋은 커밋된 파일이 유일한 사본이다.
+- 다시 만들 수 없는 생성물: 원본 서식 PDF(입력 공고문 PDF 없음 — 원본 저장소의 커밋된 파일이 유일한 사본, 통합 저장소에는 합성 대체본), hash 잠금(만드는 절차 없음), 글꼴 서브셋(스크립트 없음).
 
 ## 5. 주석 감사 (11-30)
 
