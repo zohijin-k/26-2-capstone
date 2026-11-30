@@ -53,7 +53,12 @@ try {
       await memo.fill('SYNTHETIC workflow memo, unsaved');
       await click(page.getByRole('button', { name: /건강보험료 납부확인서|면접확인서/ }).first());
       await Promise.all([page.waitForResponse(r => new URL(r.url()).pathname === `/api/files/${actor.original_document_id}`), click(resident)]);
-      await page.waitForFunction(() => [...document.querySelectorAll('.viewer canvas')].some(c => c.width > 0 && c.height > 0));
+      await page.waitForFunction(() => [...document.querySelectorAll('.viewer canvas')].some(c => {
+        if (!c.width || !c.height) return false;
+        const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        for (let i = 0; i < data.length; i += 4) if (data[i + 3] && data[i] < 220 && data[i + 1] < 220 && data[i + 2] < 220) return true;
+        return false;
+      }));
       assert.equal(await page.locator('.viewer__error').count(), 0);
       let retained;
       try { retained = await memo.inputValue({timeout:5000}); } catch (error) {
