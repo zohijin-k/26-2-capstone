@@ -341,6 +341,8 @@ def labeled_date_state(lines, labels, stop, *, below=False):
         text = line_text(line)
         for found in label.finditer(text):
             tail = text[found.end():]
+            if tail and "가" <= tail[0] <= "힣":
+                continue  # "면접일은 ..." is prose, not another date cell.
             boundary = stop.search(tail)
             tail = tail[:boundary.start()] if boundary else tail
             if below and not tail.strip(" :："):

@@ -733,7 +733,7 @@ def _check_document(
             # The old missing-date .9/PASS counterexample must request review,
             # while the final severity fold still preserves independent FAIL.
             for name, reason in review_fields(ocr.fields):
-                reading = ("누락" if ocr.engine == "pdftext" else "미판독") if reason == "missing" else {
+                reading = ("글자층에서 값 미확인" if ocr.engine == "pdftext" else "OCR 미판독") if reason == "missing" else {
                     "ambiguous": "복수 후보", "invalid": "날짜 형식 오류",
                 }[reason]
                 finding = _finding(CODE_REQUIRED_FIELD_UNREADABLE,

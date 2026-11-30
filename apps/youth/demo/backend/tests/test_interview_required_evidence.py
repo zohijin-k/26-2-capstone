@@ -102,3 +102,11 @@ def test_legacy_missing_date_does_not_erase_certain_issue_date_failure():
     converted=to_engine_documents([fact(requirement(),ocr,status='PASS')],[requirement()])[0]
     assert converted.required_evidence_review and converted.ocr_confidence==.95
     assert 'DOCUMENT_ISSUED_TOO_EARLY' in {f.code.value for f in engine_check_single_document(converted,to_engine_spec(requirement()))}
+
+
+def test_normal_interview_with_instructions_keeps_pass(tmp_path,monkeypatch):
+    monkeypatch.setenv('ENGINE_V2_OCR','off')
+    path=pdf(tmp_path/'normal.pdf',BASE+['면접일 2026-11-01','참고: 면접일은 실제 참석한 날을 적습니다.'])
+    ocr=read_document(str(path),DocType.INTERVIEW_CONFIRMATION)
+    assert ocr.fields['면접일']=='2026-11-01'
+    assert check_document(requirement(),ocr).status=='PASS'

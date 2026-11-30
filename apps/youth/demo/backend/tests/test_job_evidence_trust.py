@@ -26,3 +26,29 @@ def test_bounded_job_page_marker_is_preserved():
     pages=[page(words)]
     result=_from_job_doc(extract(pages),pages)
     assert json.loads(result.fields['추가서류쪽표기자료'])['markers']==[[1,2]]
+
+
+def test_low_confidence_required_exam_dates_remain_unverified():
+    from engine_v2.extractors.exam_docs import extract as exam
+    for index in (3,4):
+        words=[wd(10,12,'응시확인서',30),wd(10,18,'성명 김가상',30),
+               wd(10,24,'시험명 합성시험',40),wd(10,30,'응시일자 2026-10-01',40),
+               wd(10,36,'발급일자 2026-11-22',40)]
+        words[index]=replace(words[index],confidence=.1)
+        pages=[page(words)]
+        result=_from_job_doc(exam(pages),pages)
+        assert result.confidence<.85
+
+
+def test_known_folio_survives_an_unmarked_attachment():
+    import json
+    words=[wd(10,12,'면접확인서',30),wd(10,18,'성명 김가상',30),
+           wd(10,24,'회사명 온잇합성',35),wd(10,30,'면접일 2026-11-01',40),
+           wd(75,5,'1 / 3',12)]
+    first=page(words)
+    second_page,second_read=page([wd(10,20,'합성 메모입니다',40)])
+    second_page=replace(second_page,page=1)
+    pages=[first,(second_page,second_read)]
+    result=_from_job_doc(extract(pages),pages)
+    assert '추가서류쪽표기자료' in result.fields
+    assert json.loads(result.fields['추가서류쪽표기자료'])['markers']==[[1,3],None]
