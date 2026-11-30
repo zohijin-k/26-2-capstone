@@ -86,7 +86,7 @@
     }
    ],
    "post_import_changes": {
-    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "commit": "3276af030750a628d0e43a9b326543ad023d2f31",
     "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/savings-officer/.trellis/spec/backend/unified-backend.md",
@@ -195,7 +195,7 @@
     }
    ],
    "post_import_changes": {
-    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "commit": "3276af030750a628d0e43a9b326543ad023d2f31",
     "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/savings-applicant/.trellis/spec/frontend/shared-design-rules.md",
@@ -1552,7 +1552,7 @@
     }
    ],
    "post_import_changes": {
-    "commit": "42c5f92352358054750178fb70a3f5b42b4d1af5",
+    "commit": "3276af030750a628d0e43a9b326543ad023d2f31",
     "kind": "synthetic stand-ins for excluded forms/logos, path/link/doc edits, recorded test adaptations",
     "files": [
      "apps/youth/.trellis/spec/frontend/shared-design-rules.md",
@@ -1567,6 +1567,7 @@
      "apps/youth/demo/fixtures/templates/서식4.pdf",
      "apps/youth/demo/fixtures/templates/서식5.pdf",
      "apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png",
+     "apps/youth/docs/DEVELOPMENT.md",
      "apps/youth/engine_v2/tests/test_make_job_docs.py"
     ],
     "test_adaptations": {

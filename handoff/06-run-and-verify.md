@@ -136,10 +136,11 @@ scripts/test-all.sh --full     # + 두 백엔드 전체 pytest (scripts/full_pyt
 | 프런트 ×3 | officer·youth: `tsc -b`·`build`·`lint`·`.github/ci/frontend.mjs`, applicant: `lint`·`build`·`node --test` | 실패 0 |
 | 합성 대체 자료 | `make_synthetic_assets.py --check` — 서식 PDF 8종×3앱의 쪽 수·크기·합성 표시, 합성 로고 크기 | `SYNTHETIC_ASSETS_OK` |
 | 실제 ONNX (`--onnx`) | 두 앱에서 합성 초본 3건을 실제 판독·판정 (§3 연기 시험 표와 같은 기대, 스캔은 ONNX 인식 호출 1회 이상) | `ONNX_SMOKE_OK` |
-| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,692 passed / 5 skipped / 0 failed**, `youth` **4,355 passed / 5 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음) |
+| 전체 pytest (`--full`) | 앱 하나씩, 디스크 보호(시작 20GB 미만 거부, 6GB 미만이면 중단, basetemp 삭제) | `savings-officer` **5,690 passed / 7 skipped / 0 failed**, `youth` **4,354 passed / 6 skipped / 0 failed** (11-30 통합 저장소, own 모델 있음·합성 글꼴 없음). skip = 앱마다 기존 5건(합성 글꼴 3, 해당 없음 2) + 원본 기관 서식(R6)이 있어야 하는 시험 officer 2·youth 1(합성 대체본이면 건너뜀, 사유 표시) |
 
 - 전체 pytest의 skip 5건: 합성 글꼴이 없어 건너뛰는 글꼴 시험 3건(`.venv/bin/python -m engine_v2.tools.fetch_synth_fonts`로 받으면 실행 — 출처·조건 확인 후)과
-  앱별 해당 없음 2건. 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
+  앱별 해당 없음 2건. 그리고 원본 기관 서식의 인쇄 내용을 전제로 하는 시험(officer `test_make_job_docs`·`test_classify_recovery_diag` 동의 칸, youth `test_make_job_docs`)은
+  서식이 합성 대체본이면 "원본 기관 서식(R6) 필요"로 건너뜁니다(원본을 같은 경로에 두면 다시 돈다 — 통합 전 원본으로는 통과했다). 모델이 없으면 더 많은 시험이 skip·실패합니다. skip을 통과로 세지 말고, 시험·해시 규칙을 완화하지 않습니다.
 - 11-30 교훈: 전체 pytest 한 번이 시험 임시 폴더에 약 12GB(youth 7.5GB)를 남겨 디스크가 가득 찼습니다. `scripts/full_pytest.sh`를 쓰고, 직접 돌릴 때도
   `--basetemp`를 알려진 폴더에 두고 끝나면 지웁니다. 전체 pytest는 한 번에 하나만.
 - GitHub Actions(`.github/workflows/monorepo-ci.yml`): PR·main 푸시마다 출처·공통 OCR·안전 검사, 두 백엔드 CI 필수 시험, 세 프런트. 각 앱의
