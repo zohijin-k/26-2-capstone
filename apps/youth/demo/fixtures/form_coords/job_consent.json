@@ -1,0 +1,294 @@
+{
+  "form_no": "job_consent",
+  "title": "개인정보 수집·이용·제공 동의서",
+  "template": "templates/job_consent.pdf",
+  "public_form": null,
+  "internal_form": null,
+  "source": {
+    "file": "2026_취업패키지_신청서.pdf",
+    "pages": [
+      {
+        "page": 2,
+        "title": "개인정보 수집·이용·제공 동의서"
+      }
+    ]
+  },
+  "generated_by": "demo/fixtures/build_form_coords.py",
+  "note": "좌표는 공식 원본 PDF 문자 위치와 벡터 표 선에서 추출했습니다.",
+  "fields": {
+    "consent.privacy.동의함": {
+      "type": "check",
+      "page": 0,
+      "x": 124.73,
+      "y": 296.68,
+      "size": 11.03,
+      "box": [
+        124.73,
+        287.52,
+        135.44,
+        298.55
+      ],
+      "label_box": [
+        140.92,
+        287.85,
+        173.91,
+        298.88
+      ],
+      "label": "동의함",
+      "cell_box": [
+        119.7,
+        283.61,
+        537.67,
+        302.07
+      ],
+      "click_box": [
+        124.73,
+        287.52,
+        173.91,
+        298.88
+      ],
+      "choice_box": [
+        122.23,
+        285.02,
+        176.41,
+        301.38
+      ],
+      "choice_group_box": [
+        122.23,
+        285.02,
+        519.54,
+        301.38
+      ]
+    },
+    "consent.privacy.동의하지 않음": {
+      "type": "check",
+      "page": 0,
+      "x": 201.25,
+      "y": 296.68,
+      "size": 11.03,
+      "box": [
+        201.25,
+        287.52,
+        211.95,
+        298.55
+      ],
+      "label_box": [
+        217.44,
+        287.85,
+        517.04,
+        298.88
+      ],
+      "label": "동의하지 않음                        ※ 해당사항에 체크",
+      "cell_box": [
+        119.7,
+        283.61,
+        537.67,
+        302.07
+      ],
+      "click_box": [
+        201.25,
+        287.52,
+        517.04,
+        298.88
+      ],
+      "choice_box": [
+        198.75,
+        285.02,
+        519.54,
+        301.38
+      ],
+      "choice_group_box": [
+        122.23,
+        285.02,
+        519.54,
+        301.38
+      ]
+    },
+    "consent.thirdParty.동의함": {
+      "type": "check",
+      "page": 0,
+      "x": 127.25,
+      "y": 437.28,
+      "size": 11.03,
+      "box": [
+        127.25,
+        428.13,
+        137.95,
+        439.16
+      ],
+      "label_box": [
+        143.32,
+        428.46,
+        176.42,
+        439.49
+      ],
+      "label": "동의함",
+      "cell_box": [
+        118.98,
+        424.22,
+        537.19,
+        442.68
+      ],
+      "click_box": [
+        127.25,
+        428.13,
+        176.42,
+        439.49
+      ],
+      "choice_box": [
+        124.75,
+        425.63,
+        178.92,
+        441.99
+      ],
+      "choice_group_box": [
+        124.75,
+        425.63,
+        516.54,
+        441.99
+      ]
+    },
+    "consent.thirdParty.동의하지 않음": {
+      "type": "check",
+      "page": 0,
+      "x": 203.77,
+      "y": 437.28,
+      "size": 11.03,
+      "box": [
+        203.77,
+        428.13,
+        214.47,
+        439.16
+      ],
+      "label_box": [
+        219.84,
+        428.46,
+        514.04,
+        439.49
+      ],
+      "label": "동의하지 않음                       ※ 해당사항에 체크",
+      "cell_box": [
+        118.98,
+        424.22,
+        537.19,
+        442.68
+      ],
+      "click_box": [
+        203.77,
+        428.13,
+        514.04,
+        439.49
+      ],
+      "choice_box": [
+        201.27,
+        425.63,
+        516.54,
+        441.99
+      ],
+      "choice_group_box": [
+        124.75,
+        425.63,
+        516.54,
+        441.99
+      ]
+    },
+    "consent.job.month": {
+      "type": "text",
+      "page": 0,
+      "x": 266.14,
+      "y": 663.95,
+      "size": 10.0,
+      "align": "center",
+      "font_family": "sans",
+      "box": [
+        266.14,
+        651.6,
+        301.0,
+        668.55
+      ],
+      "anchor": "2026년",
+      "mode": "after",
+      "format": "none",
+      "auto_date": true,
+      "date_part": "month",
+      "date_reference": {
+        "size": 12.95,
+        "baseline": 663.95,
+        "character": "월",
+        "render_size_scale": 1.1,
+        "render_baseline": 664.67,
+        "font_family": "sans",
+        "glyph_box": [
+          302.0,
+          653.6,
+          314.95,
+          666.55
+        ]
+      }
+    },
+    "consent.job.day": {
+      "type": "text",
+      "page": 0,
+      "x": 317.95,
+      "y": 663.95,
+      "size": 10.0,
+      "align": "center",
+      "font_family": "sans",
+      "box": [
+        317.95,
+        651.6,
+        359.28,
+        668.55
+      ],
+      "anchor": "2026년 월",
+      "mode": "after",
+      "format": "none",
+      "auto_date": true,
+      "date_part": "day",
+      "date_reference": {
+        "size": 12.95,
+        "baseline": 663.95,
+        "character": "일",
+        "render_size_scale": 1.1,
+        "render_baseline": 664.67,
+        "font_family": "sans",
+        "glyph_box": [
+          360.28,
+          653.6,
+          373.24,
+          666.55
+        ]
+      }
+    },
+    "name": {
+      "type": "text",
+      "page": 0,
+      "x": 397.29,
+      "y": 705.43,
+      "size": 10.0,
+      "align": "left",
+      "font_family": "sans",
+      "box": [
+        397.29,
+        695.07,
+        445.0,
+        708.02
+      ],
+      "anchor": "신청인 :",
+      "mode": "after"
+    },
+    "consent.job.signature": {
+      "type": "image",
+      "page": 0,
+      "box": [
+        515.78,
+        693.57,
+        539.75,
+        709.52
+      ],
+      "anchor": "(인)"
+    }
+  },
+  "masks": [],
+  "requirements": []
+}
