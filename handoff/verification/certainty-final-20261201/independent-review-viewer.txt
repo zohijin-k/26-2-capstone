@@ -1,0 +1,45 @@
+독립 원본 뷰어 결함·수정 검토 — 2026-12-01
+대상: apps/savings-officer/demo/frontend/src/pages/officer/DocumentViewer.tsx
+결론: 입증된 파괴 PDF proxy 재사용 경로에 대한 최소 수정이 타당하며 검토상 차단 문제를 발견하지 못했다.
+제품·시험 파일은 검토자가 수정하지 않았다.
+
+1. 수정 전 증거
+browser-final.log와 browser-diagnostic.log의 동일 workflow는 savings 360px에서 viewer error count 1로 실패한다.
+browser-diagnostic/savings-officer-360-failure-body.txt 및 PNG를 직접 확인했다.
+'PDF를 표시하지 못했습니다. 다시 시도해 주세요.' 오류가 남아 있으며,
+PNG에서는 이후 새 PDF canvas가 복구되어 원본이 보이더라도 과거 실패 문구가 함께 남아 있다.
+따라서 모든 경우 영구 빈 PDF가 된다고 일반화하지 않는다. 실제로 남아 있는 잘못된 오류 상태가 확인됐다.
+해당 errors.json=[]은 처리되지 않은 React 예외가 없다는 뜻이며 뷰어의 내부 catch 오류가 없었다는 뜻은 아니다.
+
+2. 원인 코드 대조
+loaded에는 url/pdf/sizes가 남는다. effect cleanup은 URL 변경 때 task.destroy()로 이전 proxy를 폐기한다.
+A에서 B로 바뀌었지만 B promise가 끝나기 전에 A로 돌아오면 loaded.url===A가 다시 맞아
+이미 파괴된 A proxy를 PdfPage에 전달할 수 있다.
+PdfPage.draw의 catch는 setError에 오류 문구를 남긴다.
+새 A의 promise가 성공해 canvas가 다시 나타나도 setLoaded만 수행하므로 오류는 자동 제거되지 않았다.
+단순 HTTP 성공/원본 바이트 일치나 errors[]만 보는 시험은 이 결함을 놓칠 수 있다.
+
+3. 최소 수정 검토
+기존 prevDocUrl 변경 분기에 setLoaded(null)을 추가한다.
+React는 자기 컴포넌트의 해당 렌더중 상태 변경 후 커밋 전에 재렌더하므로,
+URL이 돌아왔다는 이유로 파괴된 proxy가 자식에 커밋되는 것을 차단한다.
+새 getDocument promise가 완료된 뒤의 살아 있는 proxy로만 PdfPage를 렌더한다.
+URL이 변하지 않는 동안의 정상 렌더·확대·회전은 유지한다.
+기존 currentPage/imageSize/error 초기화와 cleanup/cancelled 방어를 보존하며,
+오류 검사를 없애거나 단순히 오류 문구를 숨기는 수정이 아니다.
+youth DocumentViewer에는 이미 문서변경 시 setLoaded(null) 패턴이 적용되어 있다.
+이 수정은 원본 열람의 UI 상태에 국한되며 OCR 판정·DB·권한·CAS를 바꾸지 않는다.
+
+4. 수정 후 증거
+browser-green.log의 REVIEW_WORKFLOW_E2E_OK 6과 browser-green/results.json을 직접 확인했다.
+youth/savings-officer × 360/768/1440 총6행이 있다.
+각 행은 의도된3회 서류 선택, 원본 접근, canvas의 실제 유색 픽셀 확인,
+viewer__error 0, 미저장 메모 유지, 가로 넘침 없음, 잘못된404 안내 미발생 검사를 통과한다.
+savings-officer-360.png를 직접 열어 원본 canvas가 보이고 이전 오류 문구가 사라진 것도 확인했다.
+6행은 합성 브라우저 시나리오이며 사람 업무시간·최소 클릭·OCR 정확도의 분모가 아니다.
+savings는 실제 resident1행과 Fixture 보조4행의 혼합이므로 실서류5건 자동판독 증거로 쓰지 않는다.
+
+5. 범위와 잔여 검증
+본 리뷰는 이 UI 결함의 수정 전/후 브라우저 증거와 코드에 대한 검토다.
+최종 소스에서 프런트 타입·빌드·lint·Node 시험 및 통합 CI 통과는 별도로 확인해야 한다.
+전체 pytest/최종 head/main 영수증·기관 운영인증·권리 승인·실제 전달을 대신하지 않는다.

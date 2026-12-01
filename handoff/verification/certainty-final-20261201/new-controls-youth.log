@@ -1,0 +1,10 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+c01-normal-text NEEDS_REVIEW pdftext pdftext 0 True
+c02-normal-scan NEEDS_REVIEW localocr own 1 True
+c03-explicit-absence FAIL pdftext pdftext 0 True
+c04-unobserved NEEDS_REVIEW pdftext pdftext 0 True
+c05-unrelated-none NEEDS_REVIEW pdftext pdftext 0 True
+c06-unobserved-old-issue FAIL pdftext pdftext 0 True
+c07-explicit-absence-scan NEEDS_REVIEW localocr own 1 True
+c08-blank-scan NEEDS_REVIEW none none 2 True

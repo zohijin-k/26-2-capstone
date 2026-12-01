@@ -10,3 +10,8 @@ handoff/verification/policy-final-20261201/** -text
 handoff/verification/policy-final-20261201/**/*.pdf binary
 handoff/verification/policy-final-20261201/**/*.log -whitespace
 handoff/verification/policy-final-20261201/new-independent/DROID-NOTICE.txt -whitespace
+
+# Reading-certainty audit: preserve frozen inputs and actual stdout unchanged.
+handoff/verification/certainty-final-20261201/** -text
+handoff/verification/certainty-final-20261201/**/*.pdf binary
+handoff/verification/certainty-final-20261201/**/*.log -whitespace

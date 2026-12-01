@@ -1,0 +1,74 @@
+.........FF..F..                                                         [100%]
+=================================== FAILURES ===================================
+_ test_explicit_absence_only_fails_with_trusted_reading[1.0-\ubbf8\ud3ec\ud568] _
+
+value = '미포함', confidence = 1.0
+
+    @pytest.mark.parametrize('value', ['미포함', '없음'])
+    @pytest.mark.parametrize('confidence', [1.0, .4])
+    def test_explicit_absence_only_fails_with_trusted_reading(value, confidence):
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, confidence, issue_date=date(2026, 11, 14),
+                        fields={'주소변동내역': value}, tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr)
+>       assert result.status == ('FAIL' if confidence >= .85 else 'NEEDS_REVIEW')
+E       AssertionError: assert 'NEEDS_REVIEW' == 'FAIL'
+E         
+E         - FAIL
+E         + NEEDS_REVIEW
+
+apps/savings-officer/demo/backend/tests/test_address_history_certainty.py:55: AssertionError
+___ test_explicit_absence_only_fails_with_trusted_reading[1.0-\uc5c6\uc74c] ____
+
+value = '없음', confidence = 1.0
+
+    @pytest.mark.parametrize('value', ['미포함', '없음'])
+    @pytest.mark.parametrize('confidence', [1.0, .4])
+    def test_explicit_absence_only_fails_with_trusted_reading(value, confidence):
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, confidence, issue_date=date(2026, 11, 14),
+                        fields={'주소변동내역': value}, tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr)
+>       assert result.status == ('FAIL' if confidence >= .85 else 'NEEDS_REVIEW')
+E       AssertionError: assert 'NEEDS_REVIEW' == 'FAIL'
+E         
+E         - FAIL
+E         + NEEDS_REVIEW
+
+apps/savings-officer/demo/backend/tests/test_address_history_certainty.py:55: AssertionError
+_ test_history_region_uncertainty_does_not_erase_independent_identity_failure __
+
+    def test_history_region_uncertainty_does_not_erase_independent_identity_failure():
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, 1.0, issue_date=date(2026, 11, 14),
+                        fields={'성명': '다른가상', '생년월일': '1997-04-23',
+                                '주소변동내역': '미포함', '주소이력상태': '불확실'},
+                        tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr, identity=Identity('이서율', date(1997, 4, 23)))
+>       assert result.status == 'FAIL'
+E       AssertionError: assert 'NEEDS_REVIEW' == 'FAIL'
+E         
+E         - FAIL
+E         + NEEDS_REVIEW
+
+apps/savings-officer/demo/backend/tests/test_address_history_certainty.py:70: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+apps/savings-officer/demo/backend/tests/test_address_history_certainty.py::test_preserved_n08_counterexample_is_reviewed
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apps/savings-officer/demo/backend/tests/test_address_history_certainty.py::test_explicit_absence_only_fails_with_trusted_reading[1.0-\ubbf8\ud3ec\ud568]
+FAILED apps/savings-officer/demo/backend/tests/test_address_history_certainty.py::test_explicit_absence_only_fails_with_trusted_reading[1.0-\uc5c6\uc74c]
+FAILED apps/savings-officer/demo/backend/tests/test_address_history_certainty.py::test_history_region_uncertainty_does_not_erase_independent_identity_failure
+3 failed, 13 passed, 6 warnings in 0.48s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

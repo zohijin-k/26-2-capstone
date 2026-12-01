@@ -1,0 +1,199 @@
+<frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+<frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+<frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+FF...FF.F..FFFF.F.                                                       [100%]
+=================================== FAILURES ===================================
+_ test_history_evidence_is_three_state_and_label_scoped[\uc8fc\ubbfc\ub4f1\ub85d\ud45c \ucd08\ubcf8 \uc131\uba85 \uac00\uc0c1\uc778-None] _
+
+text = '주민등록표 초본 성명 가상인', expected = None
+
+    @pytest.mark.parametrize(('text', 'expected'), [
+        ('주민등록표 초본 성명 가상인', None),
+        ('주민등록표 초본 병역사항 없음', None),
+        ('주소변동내역 : 없음', False),
+        ('주소변동내역 : 미포함', False),
+        ('주소 변동 내역\n없음', False),
+        ('주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음', True),
+        ('주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함', True),
+        ('변동사유 전입', True),
+    ])
+    def test_history_evidence_is_three_state_and_label_scoped(text, expected):
+>       assert has_address_history(text) is expected
+E       AssertionError: assert False is None
+E        +  where False = has_address_history('주민등록표 초본 성명 가상인')
+
+demo/backend/tests/test_address_history_certainty.py:34: AssertionError
+_ test_history_evidence_is_three_state_and_label_scoped[\uc8fc\ubbfc\ub4f1\ub85d\ud45c \ucd08\ubcf8 \ubcd1\uc5ed\uc0ac\ud56d \uc5c6\uc74c-None] _
+
+text = '주민등록표 초본 병역사항 없음', expected = None
+
+    @pytest.mark.parametrize(('text', 'expected'), [
+        ('주민등록표 초본 성명 가상인', None),
+        ('주민등록표 초본 병역사항 없음', None),
+        ('주소변동내역 : 없음', False),
+        ('주소변동내역 : 미포함', False),
+        ('주소 변동 내역\n없음', False),
+        ('주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음', True),
+        ('주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함', True),
+        ('변동사유 전입', True),
+    ])
+    def test_history_evidence_is_three_state_and_label_scoped(text, expected):
+>       assert has_address_history(text) is expected
+E       AssertionError: assert False is None
+E        +  where False = has_address_history('주민등록표 초본 병역사항 없음')
+
+demo/backend/tests/test_address_history_certainty.py:34: AssertionError
+_ test_history_evidence_is_three_state_and_label_scoped[\uc8fc\uc18c\ubcc0\ub3d9\ub0b4\uc5ed\n\ubc88\ud638 \uc8fc\uc18c \ubc1c\uc0dd\uc77c \uc2e0\uace0\uc77c\n\ubcd1\uc5ed\uc0ac\ud56d \uc5c6\uc74c-True] _
+
+text = '주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음', expected = True
+
+    @pytest.mark.parametrize(('text', 'expected'), [
+        ('주민등록표 초본 성명 가상인', None),
+        ('주민등록표 초본 병역사항 없음', None),
+        ('주소변동내역 : 없음', False),
+        ('주소변동내역 : 미포함', False),
+        ('주소 변동 내역\n없음', False),
+        ('주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음', True),
+        ('주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함', True),
+        ('변동사유 전입', True),
+    ])
+    def test_history_evidence_is_three_state_and_label_scoped(text, expected):
+>       assert has_address_history(text) is expected
+E       AssertionError: assert False is True
+E        +  where False = has_address_history('주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음')
+
+demo/backend/tests/test_address_history_certainty.py:34: AssertionError
+_ test_history_evidence_is_three_state_and_label_scoped[\uc8fc\uc18c\ubcc0\ub3d9\ub0b4\uc5ed\n\ubc88\ud638 \uc8fc\uc18c \ubc1c\uc0dd\uc77c \uc2e0\uace0\uc77c\n\ubcc0\ub3d9\uc0ac\ud56d \ubbf8\ud3ec\ud568-True] _
+
+text = '주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함', expected = True
+
+    @pytest.mark.parametrize(('text', 'expected'), [
+        ('주민등록표 초본 성명 가상인', None),
+        ('주민등록표 초본 병역사항 없음', None),
+        ('주소변동내역 : 없음', False),
+        ('주소변동내역 : 미포함', False),
+        ('주소 변동 내역\n없음', False),
+        ('주소변동내역\n번호 주소 발생일 신고일\n병역사항 없음', True),
+        ('주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함', True),
+        ('변동사유 전입', True),
+    ])
+    def test_history_evidence_is_three_state_and_label_scoped(text, expected):
+>       assert has_address_history(text) is expected
+E       AssertionError: assert False is True
+E        +  where False = has_address_history('주소변동내역\n번호 주소 발생일 신고일\n변동사항 미포함')
+
+demo/backend/tests/test_address_history_certainty.py:34: AssertionError
+___________ test_fallback_raw_keeps_unobserved_separate_from_omitted ___________
+
+    def test_fallback_raw_keeps_unobserved_separate_from_omitted():
+        ocr = read_page_text('주민등록표 ( 초 본 )\n발급일 : 2026년 11월 14일\n'
+                             + '주소표 영역을 확인할 수 없는 합성 문서입니다.\n' * 8, None, 0)
+        assert ocr.confidence >= .85
+>       assert ocr.fields['주소변동내역'] == '불확실'
+E       AssertionError: assert '미포함' == '불확실'
+E         
+E         - 불확실
+E         + 미포함
+
+demo/backend/tests/test_address_history_certainty.py:41: AssertionError
+_ test_explicit_absence_only_fails_with_trusted_reading[0.4-\ubbf8\ud3ec\ud568] _
+
+value = '미포함', confidence = 0.4
+
+    @pytest.mark.parametrize('value', ['미포함', '없음'])
+    @pytest.mark.parametrize('confidence', [1.0, .4])
+    def test_explicit_absence_only_fails_with_trusted_reading(value, confidence):
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, confidence, issue_date=date(2026, 11, 14),
+                        fields={'발급일': '2026-11-14', '주소변동내역': value, '성명': '이서율', '생년월일': '1997-04-23',
+                                '초본신청인성명': '이서율', '초본신청인생년월일': '1997-04-23'}, tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr)
+>       assert result.status == ('FAIL' if confidence >= .85 else 'NEEDS_REVIEW')
+E       AssertionError: assert 'FAIL' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + FAIL
+
+demo/backend/tests/test_address_history_certainty.py:56: AssertionError
+___ test_explicit_absence_only_fails_with_trusted_reading[0.4-\uc5c6\uc74c] ____
+
+value = '없음', confidence = 0.4
+
+    @pytest.mark.parametrize('value', ['미포함', '없음'])
+    @pytest.mark.parametrize('confidence', [1.0, .4])
+    def test_explicit_absence_only_fails_with_trusted_reading(value, confidence):
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, confidence, issue_date=date(2026, 11, 14),
+                        fields={'발급일': '2026-11-14', '주소변동내역': value, '성명': '이서율', '생년월일': '1997-04-23',
+                                '초본신청인성명': '이서율', '초본신청인생년월일': '1997-04-23'}, tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr)
+>       assert result.status == ('FAIL' if confidence >= .85 else 'NEEDS_REVIEW')
+E       AssertionError: assert 'FAIL' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + FAIL
+
+demo/backend/tests/test_address_history_certainty.py:56: AssertionError
+_ test_history_region_uncertainty_does_not_erase_independent_identity_failure __
+
+    def test_history_region_uncertainty_does_not_erase_independent_identity_failure():
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, 1.0, issue_date=date(2026, 11, 14),
+                        fields={'발급일': '2026-11-14', '성명': '다른가상', '생년월일': '1997-04-23',
+                                '초본신청인성명': '이서율', '초본신청인생년월일': '1997-04-23',
+                                '주소변동내역': '미포함', '주소이력상태': '불확실'},
+                        tier='pdftext', classification_confidence=1)
+        result = check_document(requirement(), ocr, identity=Identity('이서율', date(1997, 4, 23)))
+        assert result.status == 'FAIL'
+        assert any(f.code == 'IDENTITY_MISMATCH' and f.severity == 'FAIL' for f in result.findings)
+>       assert not any(f.code == 'MISSING_ADDRESS_HISTORY' and f.severity == 'FAIL' for f in result.findings)
+E       assert not True
+E        +  where True = any(<generator object test_history_region_uncertainty_does_not_erase_independent_identity_failure.<locals>.<genexpr> at 0x10864bd30>)
+
+demo/backend/tests/test_address_history_certainty.py:74: AssertionError
+________________ test_preserved_n08_counterexample_is_reviewed _________________
+
+    def test_preserved_n08_counterexample_is_reviewed():
+        root = Path(__file__).resolve().parents[5]
+        path = root / 'handoff/verification/policy-final-20261201/new-independent/inputs/n08-resident-unconfirmed.pdf'
+        ocr = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        result = check_document(requirement(), ocr, identity=Identity('이서율', date(1997, 4, 23)))
+>       assert result.status == 'NEEDS_REVIEW'
+E       AssertionError: assert 'FAIL' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + FAIL
+
+demo/backend/tests/test_address_history_certainty.py:82: AssertionError
+_______ test_visibility_uncertainty_does_not_establish_history_omission ________
+
+    def test_visibility_uncertainty_does_not_establish_history_omission():
+        ocr = OcrResult(DocType.RESIDENT_ABSTRACT, 1.0, issue_date=date(2026, 11, 14),
+                        fields={'발급일': '2026-11-14', '주소변동내역': '미포함'},
+                        tier='pdftext', fallback_reason='TEXT_NOT_SHOWN:synthetic')
+        result = check_document(requirement(), ocr)
+>       assert result.status == 'NEEDS_REVIEW'
+E       AssertionError: assert 'FAIL' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + FAIL
+
+demo/backend/tests/test_address_history_certainty.py:108: AssertionError
+=============================== warnings summary ===============================
+demo/backend/tests/test_address_history_certainty.py::test_preserved_n08_counterexample_is_reviewed
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_address_history_certainty.py::test_history_evidence_is_three_state_and_label_scoped[\uc8fc\ubbfc\ub4f1\ub85d\ud45c \ucd08\ubcf8 \uc131\uba85 \uac00\uc0c1\uc778-None]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_history_evidence_is_three_state_and_label_scoped[\uc8fc\ubbfc\ub4f1\ub85d\ud45c \ucd08\ubcf8 \ubcd1\uc5ed\uc0ac\ud56d \uc5c6\uc74c-None]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_history_evidence_is_three_state_and_label_scoped[\uc8fc\uc18c\ubcc0\ub3d9\ub0b4\uc5ed\n\ubc88\ud638 \uc8fc\uc18c \ubc1c\uc0dd\uc77c \uc2e0\uace0\uc77c\n\ubcd1\uc5ed\uc0ac\ud56d \uc5c6\uc74c-True]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_history_evidence_is_three_state_and_label_scoped[\uc8fc\uc18c\ubcc0\ub3d9\ub0b4\uc5ed\n\ubc88\ud638 \uc8fc\uc18c \ubc1c\uc0dd\uc77c \uc2e0\uace0\uc77c\n\ubcc0\ub3d9\uc0ac\ud56d \ubbf8\ud3ec\ud568-True]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_fallback_raw_keeps_unobserved_separate_from_omitted
+FAILED demo/backend/tests/test_address_history_certainty.py::test_explicit_absence_only_fails_with_trusted_reading[0.4-\ubbf8\ud3ec\ud568]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_explicit_absence_only_fails_with_trusted_reading[0.4-\uc5c6\uc74c]
+FAILED demo/backend/tests/test_address_history_certainty.py::test_history_region_uncertainty_does_not_erase_independent_identity_failure
+FAILED demo/backend/tests/test_address_history_certainty.py::test_preserved_n08_counterexample_is_reviewed
+FAILED demo/backend/tests/test_address_history_certainty.py::test_visibility_uncertainty_does_not_establish_history_omission
+10 failed, 8 passed, 1 warning in 0.85s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

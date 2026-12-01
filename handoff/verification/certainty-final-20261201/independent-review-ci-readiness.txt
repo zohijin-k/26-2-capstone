@@ -1,0 +1,31 @@
+독립 CI 사전조건 강화 최종 검토 — 2026-12-01
+
+확인한 변경
+양사업 test_ocr_isolation.py의 _reading helper만 실제 worker=='reading'을 기다리도록 바꿨다.
+외부 gate활성은 fsync/setup중에도 참이므로 '실행중 취소'의 충분한 사전조건이 아니었다.
+이 helper를 쓰는 5곳은 모두 isolation fixture로 process모드를 켜므로 actual worker조건에 맞는다.
+15초 사전조건기한 및 종료·파일/저널정리·PID소멸·8초미만·worker_stops assertion은 그대로다.
+ocr_gate/ocr_worker 제품파일은 이 수정에서 변경되지 않았다.
+
+독립 RED/GREEN
+제품·원래 시험을 바꾸지 않은0.6초durable지연 plugin은 기존 helper에서 _gone=False 실패를 만들었다.
+후보 wait plugin을 추가하면 원래 assertion 그대로1pass였다.
+실제 두 앱 helper수정 뒤에는 후보 wait plugin을 빼고 지연 plugin만 로드해 youth의 동일 시험을 다시 실행했다.
+independent-cancellation-delay-actual-green.log: 1passed, 1.49s.
+따라서 실제 수정 소스도 강화된 사전조건 아래 지연이 있어도 실행중 작업을 종료·정리하는 것을 확인했다.
+plugin은 증거용 별도파일이며 제품·정식시험에 자동 로드되지 않는다.
+
+좁은 원인 판정
+시험 동기화의 pre-send취소 경합은 결정적 통제로 입증됐다.
+CI의 .022초cleanup완료·_gone실패·CANCELLED경고없음과 일치하는 원인이다.
+CI실패 순간의 worker상태/스택이 없어 당시 세부 지연 원인까지 확정하지는 않는다.
+현재 증거는 실행중 작업 kill/reap 제품결함을 입증하지 않으므로 제품을 바꿀 근거가 없다.
+이 변경은 검사완화·무조건재시도·타임아웃확대가 아니라 사전조건 강화다.
+상세 경로와 첫실패는 independent-review-cancellation.txt 및 RED로그에 남아 있다.
+
+후속 검증 조건
+변경 전 전체 pytest 성공(5804+4485passed, 4사업비적용skip)은 그대로 보존하고,
+이후 testhelper2파일 변경에는 양사업 격리시험파일 전체 및 원격 PR CI를 별도 수행하는 것이 적절하다.
+제품 런타임 해시가 같고 정식시험의 helper에만 영향이 있으므로 이 사유만으로 전체1만건재실행을 요구하지 않는다.
+최종보고서는 전체시험버전/추가시험버전/최종PRhead와 CI를 구분해야 한다.
+이 독립검토시점에는 양사업 격리전체·원격CI가 진행중이며 그 결과를 대신 성공으로 선언하지 않는다.

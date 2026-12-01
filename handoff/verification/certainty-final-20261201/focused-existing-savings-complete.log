@@ -1,0 +1,40 @@
+.F..................................                                     [100%]
+=================================== FAILURES ===================================
+_________________ test_unread_history_is_reviewed_as_uncertain _________________
+
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-227/test_unread_history_is_reviewe0')
+
+    def test_unread_history_is_reviewed_as_uncertain(tmp_path):
+        # Only the title is in the text layer: the table was not read, the date label neither.
+        result = _check(_pdf(tmp_path / 'unread.pdf', ['주민등록표 ( 초 본 )',
+                                                        '이 초본은 개인별 주민등록표의 기재 내용을 그대로 증명합니다.']))
+>       finding = next(f for f in result.findings if f.code == 'MISSING_ADDRESS_HISTORY')
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       StopIteration
+
+apps/savings-officer/demo/backend/tests/test_uncertain_absence.py:42: StopIteration
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+apps/savings-officer/demo/backend/tests/test_uncertain_absence.py::test_truly_absent_history_read_reliably_still_fails
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apps/savings-officer/demo/backend/tests/test_uncertain_absence.py::test_unread_history_is_reviewed_as_uncertain
+1 failed, 35 passed, 7 warnings in 24.57s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

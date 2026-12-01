@@ -1,0 +1,585 @@
+[
+  {
+    "id": "c01-normal-text",
+    "path": "c01-normal-text.pdf",
+    "sha256": "65e74aa9969d8b1ae3cdc9d14bfd85c0d82d88fdb63d8935b09436c124aac7b4",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "포함",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 96.0,
+          "y0": 134.0,
+          "x1": 136.0,
+          "y1": 146.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 98
+    },
+    "findings": [
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+      }
+    ],
+    "onnx_calls": 0,
+    "allowed": true
+  },
+  {
+    "id": "c02-normal-scan",
+    "path": "c02-normal-scan.pdf",
+    "sha256": "38bb4fc0a177d1f99dee345d7b0550883619c7cc7ec135ad25d28612c1ac89a6",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": true,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.4,
+      "image_quality": 0.9,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+        "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+        "발급일": "2026-11-14",
+        "성명": "한가온",
+        "생년월일": "1998-06-15",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15",
+        "주소이력끝근거": "이력 없음",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+        "판독검증": "6/10 통과",
+        "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential, history_tables_readable",
+        "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":1785,\"height\":2526}]"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 35.5,
+          "y0": 133.5,
+          "x1": 193.0,
+          "y1": 146.4
+        },
+        "성명": {
+          "page": 0,
+          "x0": 35.3,
+          "y0": 61.2,
+          "x1": 116.7,
+          "y1": 75.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 35.8,
+          "y0": 86.5,
+          "x1": 202.2,
+          "y1": 98.2
+        },
+        "초본신청인성명": {
+          "page": 0,
+          "x0": 35.5,
+          "y0": 109.5,
+          "x1": 250.3,
+          "y1": 122.7
+        },
+        "초본신청인생년월일": {
+          "page": 0,
+          "x0": 35.5,
+          "y0": 109.5,
+          "x1": 250.3,
+          "y1": 122.7
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "own",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 2467
+    },
+    "findings": [
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PAGES_UNREADABLE",
+        "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+        "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: EMPTY_PAGE,SCAN_UNVERIFIED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      },
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 판독 계층 localocr."
+      }
+    ],
+    "onnx_calls": 1,
+    "allowed": true
+  },
+  {
+    "id": "c03-explicit-absence",
+    "path": "c03-explicit-absence.pdf",
+    "sha256": "cbf55d0007b5dcc76e9ac367a5e220cf5cdf11aa9ea3af24a56845743b2529e0",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "scan": false,
+    "app": "savings-officer",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "미포함",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 96.0,
+          "y0": 134.0,
+          "x1": 136.0,
+          "y1": 146.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 65
+    },
+    "findings": [
+      {
+        "code": "MISSING_ADDRESS_HISTORY",
+        "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+        "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+        "link": "https://www.gov.kr",
+        "severity": "FAIL",
+        "detail": ""
+      }
+    ],
+    "onnx_calls": 0,
+    "allowed": true
+  },
+  {
+    "id": "c04-unobserved",
+    "path": "c04-unobserved.pdf",
+    "sha256": "4e8221c623f17b7e45b01fd573ec9e76ca57cfea1d0396e25960fca3a0aa81f5",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "불확실",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 96.0,
+          "y0": 134.0,
+          "x1": 136.0,
+          "y1": 146.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 57
+    },
+    "findings": [
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      },
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+      }
+    ],
+    "onnx_calls": 0,
+    "allowed": true
+  },
+  {
+    "id": "c05-unrelated-none",
+    "path": "c05-unrelated-none.pdf",
+    "sha256": "1865d6e482bb84496f283cea7c9e5b01bdbb09dd537f66e3fcc4230dfb6b9c20",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "포함",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 96.0,
+          "y0": 134.0,
+          "x1": 136.0,
+          "y1": 146.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 61
+    },
+    "findings": [
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+      }
+    ],
+    "onnx_calls": 0,
+    "allowed": true
+  },
+  {
+    "id": "c06-unobserved-old-issue",
+    "path": "c06-unobserved-old-issue.pdf",
+    "sha256": "eb3251e8e6205ade5bd902439827711ff135fcf5aceb405eaf76b75f8c06d083",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "scan": false,
+    "app": "savings-officer",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2024-01-01",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2024-01-01",
+        "주소변동내역": "불확실",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 96.0,
+          "y0": 134.0,
+          "x1": 136.0,
+          "y1": 146.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 56
+    },
+    "findings": [
+      {
+        "code": "DOCUMENT_ISSUED_TOO_EARLY",
+        "message": "서류에서 읽은 발급일은 2024년 1월 1일입니다. 이 사업은 2026년 3월 3일 이후 발급된 서류만 인정합니다. (서류 발급일 2024-01-01)",
+        "how_to_fix": "2026년 3월 3일 이후 새로 발급받아 올려 주세요. (기준일: 2026-03-03)",
+        "link": "https://www.gov.kr",
+        "severity": "FAIL",
+        "detail": ""
+      },
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      }
+    ],
+    "onnx_calls": 0,
+    "allowed": true
+  },
+  {
+    "id": "c07-explicit-absence-scan",
+    "path": "c07-explicit-absence-scan.pdf",
+    "sha256": "9d4034ea15a91d38d65d00d7862350240bcf6aa1225db64395af699f20ad634a",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL",
+      "NEEDS_REVIEW"
+    ],
+    "scan": true,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.4,
+      "image_quality": 0.9,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "쪽표기자료": "{\"markers\": [null], \"confidence\": 0.0}",
+        "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+        "발급일": "2026-11-14",
+        "성명": "한가온",
+        "생년월일": "1998-06-15",
+        "초본신청인성명": "한가온",
+        "초본신청인생년월일": "1998-06-15",
+        "주소이력끝근거": "이력 없음",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "SCAN_UNVERIFIED",
+        "판독검증": "6/9 통과",
+        "판독검증실패": "pages_complete, doc_no_consistent, history_numbers_sequential",
+        "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":1785,\"height\":2526}]"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 35.5,
+          "y0": 133.5,
+          "x1": 193.0,
+          "y1": 146.4
+        },
+        "성명": {
+          "page": 0,
+          "x0": 34.4,
+          "y0": 60.4,
+          "x1": 117.0,
+          "y1": 75.4
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 35.7,
+          "y0": 85.8,
+          "x1": 202.3,
+          "y1": 98.5
+        },
+        "초본신청인성명": {
+          "page": 0,
+          "x0": 35.8,
+          "y0": 110.2,
+          "x1": 250.0,
+          "y1": 121.9
+        },
+        "초본신청인생년월일": {
+          "page": 0,
+          "x0": 35.8,
+          "y0": 110.2,
+          "x1": 250.0,
+          "y1": 121.9
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "own",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 1835
+    },
+    "findings": [
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PAGES_UNREADABLE",
+        "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+        "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: SCAN_UNVERIFIED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      },
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 판독 계층 localocr."
+      }
+    ],
+    "onnx_calls": 1,
+    "allowed": true
+  },
+  {
+    "id": "c08-blank-scan",
+    "path": "c08-blank-scan.pdf",
+    "sha256": "d81b316db57937debd9f7c081de459556dc483eb6a27f471270b51b81eff4c45",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": true,
+    "app": "savings-officer",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": null,
+      "confidence": 0.0,
+      "image_quality": 0.9,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "판독실패": "자동 판독이 되지 않아 담당자가 직접 확인합니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":1785,\"height\":2526}]"
+      },
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "none",
+      "engine": "none",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "",
+      "classification_confidence": 0.0,
+      "elapsed_ms": 1269
+    },
+    "findings": [
+      {
+        "code": "UNKNOWN_DOCUMENT_TYPE",
+        "message": "'주민등록초본' 자리에 올리신 파일의 서류 종류를 판별하지 못했습니다. 담당자가 확인합니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": "본문에서 지원 서류의 제목·서식 단서를 찾지 못했습니다."
+      }
+    ],
+    "onnx_calls": 2,
+    "allowed": true
+  }
+]

@@ -1,0 +1,132 @@
+{
+  "app": "savings-officer",
+  "freeze_sha256": "47d82fa6394501c67922ce66bed4974ba498a959d016041c034c7dbff6cbde5b",
+  "summary": {
+    "cases": 3,
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 2
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 1
+    },
+    "normal_pass": {
+      "n": 0,
+      "denominator": 1
+    },
+    "undetermined_fail": {
+      "n": 1,
+      "denominator": 2
+    },
+    "ineligible_statuses": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 0
+    },
+    "allowed_violations": 0
+  },
+  "results": [
+    {
+      "id": "n08-resident-unconfirmed-savings",
+      "app": "savings-officer",
+      "reference": "UNDETERMINED",
+      "input_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "미포함",
+        "초본신청인성명": "이서율",
+        "초본신청인생년월일": "1997-04-23",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.9,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.225
+    },
+    {
+      "id": "n09-qualification-normal",
+      "app": "savings-officer",
+      "reference": "ELIGIBLE",
+      "input_sha256": "8215eafd743275341804fe98940ff0db4cacd01ac95056a8081d5c39ebee3fc3",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "성명": "이서율",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "생년월일_consistent, subscriber_matches_first_member, 생년월일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "confidence": 0.4,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.128
+    },
+    {
+      "id": "n10-qualification-no-issue",
+      "app": "savings-officer",
+      "reference": "UNDETERMINED",
+      "input_sha256": "e997936bc63ba4303f95262a096b57fced39692b8bb78400de9b6d31dfc71746",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "성명": "이서율",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "7/13 통과",
+        "판독검증실패": "nhis_issue_location_unique, 생년월일_consistent, 발급일_consistent, subscriber_matches_first_member, 생년월일_required, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "confidence": 0.4,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": null,
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.148
+    }
+  ]
+}

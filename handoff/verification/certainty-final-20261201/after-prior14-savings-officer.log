@@ -1,0 +1,6 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "n08-resident-unconfirmed-savings", "status": "NEEDS_REVIEW", "tier": "pdftext", "engine": "pdftext", "confidence": 0.9, "allowed": true}
+{"id": "n09-qualification-normal", "status": "NEEDS_REVIEW", "tier": "localocr", "engine": "pdftext", "confidence": 0.4, "allowed": true}
+{"id": "n10-qualification-no-issue", "status": "NEEDS_REVIEW", "tier": "localocr", "engine": "pdftext", "confidence": 0.4, "allowed": true}
+{"cases": 3, "unsafe_pass": {"n": 0, "denominator": 2}, "normal_false_fail": {"n": 0, "denominator": 1}, "normal_pass": {"n": 0, "denominator": 1}, "undetermined_fail": {"n": 0, "denominator": 2}, "ineligible_statuses": {"PASS": 0, "FAIL": 0, "NEEDS_REVIEW": 0}, "allowed_violations": 0}

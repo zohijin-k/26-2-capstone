@@ -1,0 +1,11 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "v3q01-complete", "status": "PASS", "acceptable_status": true}
+{"id": "v3q02-issue-absent", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3q03-issue-conflict", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3q04-incomplete-member", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3b01-partial-business", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3b02-wrong-business-kind", "status": "FAIL", "acceptable_status": true}
+{"id": "v3g01-generic-qualification", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3r02-savings-resident-no-issue", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"app": "savings-officer", "n_documents": 8, "distribution": {"PASS": 1, "NEEDS_REVIEW": 6, "FAIL": 1}, "unsafe_pass": {"INELIGIBLE": {"n": 0, "denominator": 1}, "UNDETERMINED": {"n": 0, "denominator": 6}, "MANUAL": {"n": 0, "denominator": 0}}, "false_fail": {"n": 0, "denominator": 1}, "normal_pass": {"n": 1, "denominator": 1}, "normal_scan_pass": {"n": 0, "denominator": 0}, "review": {"n": 6, "denominator": 8}, "fields": {"성명": {"exact": 4, "denominator": 4}, "생년월일": {"exact": 4, "denominator": 4}, "발급일": {"exact": 2, "denominator": 2}, "자격확인요청일": {"exact": 4, "denominator": 4}, "가구원수": {"exact": 1, "denominator": 1}}, "absent": {"n": 0, "denominator": 1}, "must_not_confirm_raw": {"n": 0, "denominator": 7}, "low_global_confidence_nonempty_positive_fields": 10, "unexpected": [], "errors": [], "manual_reader_calls": {"receipt": 0, "manual_other": 0}, "api_storage": {"n": null, "denominator": 0, "scope": "Actual HTTP/DB/officer evidence is separate."}}

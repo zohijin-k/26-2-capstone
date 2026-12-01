@@ -60,3 +60,5 @@ The goal is to help AI assistants and new team members understand how YOUR proje
 - [Manual youth receipts](./receipt-manual-review.md): receipt-only OCR exclusion, original-presence and existing CAS audit boundary.
 
 - [Unverified OCR downstream facts](./unverified-ocr-facts.md): preserve raw readings; block uncertain scoring, cross-document identity, cross-application linkage and summary assertions; annotate historical score sources without DB backfill.
+
+- [Address history certainty](./address-history-certainty.md): distinguish explicit absence from unobserved PDF history without weakening independent FAILs or D10.

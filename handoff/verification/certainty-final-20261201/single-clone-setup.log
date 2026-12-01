@@ -1,0 +1,22 @@
+== savings-officer: Python venv
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-single-clone-20261201/apps/savings-officer/.venv/bin/python -m pip install --upgrade pip
+No broken requirements found.
+   /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-single-clone-20261201/apps/savings-officer/.env 생성 (담당자 비밀번호 = 그 파일의 OFFICER_PASSWORD)
+== youth: Python venv
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3
+[notice] To update, run: /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-single-clone-20261201/apps/youth/.venv/bin/python -m pip install --upgrade pip
+No broken requirements found.
+   /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-single-clone-20261201/apps/youth/.env 생성 (담당자 비밀번호 = 그 파일의 OFFICER_PASSWORD)
+== savings-officer: npm ci
+
+added 31 packages in 2s
+== youth: npm ci
+
+added 31 packages in 1s
+== savings-applicant: npm ci
+
+added 31 packages in 1s
+설치 끝. 다음: scripts/fetch-models.sh (OCR 모델, 끝나면 해시 확인까지 한다) → scripts/test-all.sh

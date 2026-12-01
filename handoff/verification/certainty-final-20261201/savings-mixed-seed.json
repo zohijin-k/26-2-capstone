@@ -1,0 +1,57 @@
+{
+  "application_id": 1,
+  "document_id": 1,
+  "scope": "One real resident reading, four fixture support rows; not five OCR samples",
+  "resident_raw": {
+    "detected_doc_type": "주민등록초본",
+    "confidence": 0.9,
+    "image_quality": 1.0,
+    "issue_date": "2026-11-14",
+    "fields": {
+      "발급일": "2026-11-14",
+      "주소변동내역": "불확실",
+      "주소이력상태": "불확실",
+      "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+      "초본신청인성명": "이서율",
+      "초본신청인생년월일": "1997-04-23",
+      "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+    },
+    "bboxes": {
+      "발급일": {
+        "page": 0,
+        "x0": 115.656005859375,
+        "y0": 333.3280029296875,
+        "x1": 150.85601806640625,
+        "y1": 354.239990234375
+      }
+    },
+    "is_encrypted": false,
+    "is_screen_capture": false,
+    "page_count": 1,
+    "tier": "pdftext",
+    "engine": "pdftext",
+    "fallback_reason": "",
+    "quality_note": "",
+    "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+    "classification_confidence": 0.95,
+    "elapsed_ms": 238
+  },
+  "resident_findings": [
+    {
+      "code": "ADDRESS_HISTORY_INCOMPLETE",
+      "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+      "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+      "link": "",
+      "severity": "NEEDS_REVIEW",
+      "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+    },
+    {
+      "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+      "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+      "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+      "link": "",
+      "severity": "NEEDS_REVIEW",
+      "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+    }
+  ]
+}

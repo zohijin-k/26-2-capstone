@@ -1,0 +1,29 @@
+2026-12-01 KST / ON:IT final reading-certainty audit
+Starting remote main verified: 17f73c1432a71aa59a09000bb3ce9951c14c6a2f.
+Authorized scope: reproduce and minimally fix proven OCR uncertainty defects,
+regress both businesses, prepare institution decisions, PR + green CI + merge.
+Isolated network clone; no original worktrees, tags, historical evidence, deployment
+or production databases changed. Test DBs contain synthetic identities only.
+
+Acceptance: no-hint PDF is unknown, explicit local absence stays a certain FAIL,
+unrelated absence cannot establish history absence, low-trust history stays review,
+independent identity/date/type/page/quality FAILs survive. D10 never auto-PASS.
+No policy changes. Shared OCR remains identical; business rules remain separate.
+Historical raw missing provenance cannot be safely backfilled; preserve old rows.
+
+Design: retain has_address_history name with bool | None result (hint / explicit
+absence / unobserved). Scope negative evidence to its label/value. _fields maps
+unknown to 불확실 and address history status/reason. Guard only the existing
+history-absence finding by OCR trust and history-region uncertainty. Never cap
+whole-document confidence to fix one region. Preserve other FAIL findings.
+
+Execution: new tests RED on original main; fresh locked setup and pinned model
+copy; frozen prior new14 and v3/24 reruns into NEW paths; focused GREEN; common
+OCR manifests; complete pytest with immediate passed temporary cleanup; CI
+bundle, actual ONNX, HTTP/SQLite/auth/CAS and browser E2E; independent review;
+README/current handoff decisions; source/hash inventories; PR/CI/merge receipts.
+Disk: only ~7GB initially, so stock full_pytest.sh 20GB guard cannot run.
+Use full unselected pytest with tmp_path_retention_policy=failed, disk monitoring,
+and explicit resource evidence. Never delete preexisting data to obtain space.
+Prior and new evaluation cohorts and synthetic/API/UI/control denominators stay
+separate. First failures and corrections remain as separate evidence files.

@@ -1,0 +1,51 @@
+{
+  "checked_date_kst": "2026-12-01",
+  "r8_link_checks": [
+    {
+      "link_name": "phase8-finalization-20261123",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "final-private-source",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-project-closeout-20261123",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "historical-private-source",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-20261123",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "jeonbuk-integration-evidence",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "jeonbuk-phase2-20261122-evidence",
+      "is_symlink": true,
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-github-finalization-20261123",
+      "is_symlink": true,
+      "target_available": false
+    }
+  ],
+  "all_r8_targets_missing": true,
+  "project_root_license_files": [],
+  "rights": "Pending institution/rightsholder decision; no legal authorization inferred",
+  "pr44": "remote-start-and-pr44.json",
+  "original_rights_blobs": "check_sources.py proves excluded originals absent from current tree; public history/PR refs preserved",
+  "usb_or_key_restoration": "not performed or claimed"
+}

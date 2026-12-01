@@ -1,0 +1,41 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  P9_4대보험가입내역_직장가입_합성.pdf
+  P9_4대보험가입내역_합성.pdf
+  P9_건강보험료납부확인서_부모명의.pdf
+  P9_건강보험자격확인서_부모명의_본인미포함.pdf
+  P9_건강보험자격확인서_부모명의_본인포함.pdf
+  S10_결제영수증_사진18000.pdf
+  S10_결제영수증_응시료43000.pdf
+  S10_결제영수증_정장35000.pdf
+  S10_결제영수증_정장70000.pdf
+  S10_면접용사진사본_적합.pdf
+  S10_면접확인서_1회차.pdf
+  S10_면접확인서_2회차.pdf
+  S10_면접확인서_정장.pdf
+  S10_성적표_적합.pdf
+  S10_응시확인서_응시일없음.pdf
+  S10_응시확인서_적합.pdf
+  S10_주민등록초본_취업패키지.pdf
+  S11_주민등록초본_주소이력없음.pdf
+  S12_주민등록초본_화면캡처.pdf
+  S2_4대보험가입내역확인서_적합.pdf
+  S2_건강보험료납부확인서_적합.pdf
+  S2_건강보험자격득실확인서_적합.pdf
+  S2_건강보험자격확인서_적합.pdf
+  S2_주민등록초본_적합.pdf
+  S3_주민등록등본_오제출.pdf
+  S4_주민등록초본_발급일이전.pdf
+  S5_주민등록초본_발급일불일치.pdf
+  S6_주민등록초본_암호.pdf
+  S7_건강보험료납부확인서_소득초과.pdf
+  S8_주민등록초본_저해상도.pdf
+
+30개 생성 → /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/demo/fixtures/samples
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+Traceback (most recent call last):
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/handoff/verification/certainty-final-20261201/seed_savings_mixed.py", line 31, in <module>
+    assert resident.stage1_status == 'NEEDS_REVIEW'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

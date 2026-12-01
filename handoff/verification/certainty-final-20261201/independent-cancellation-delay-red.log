@@ -1,0 +1,60 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_server_side_cancellation_stops_the_read_and_cleans_up_before_the_request_ends _
+
+client = <starlette.testclient.TestClient object at 0x1117c3230>
+isolation = None
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1117a29e0>
+
+    def test_server_side_cancellation_stops_the_read_and_cleans_up_before_the_request_ends(client, isolation, monkeypatch):
+        """서버가 요청을 취소했다(종료 대기 시한 등): 실행 중인 판독을 실제로 멈추고, 그 요청이 끝나기 전에(신청 쓰기 잠금을
+        쥔 채로) 파일과 저널 항목을 지운다. 행은 없다.
+    
+        수정 전에는 버려진 판독이 끝까지 돌았고, 파일 정리는 요청이 끝난 한참 뒤에 저장소를 바꿨다."""
+        monkeypatch.setattr(documents, "read_document", jobs.slow_reader)       # 120초짜리 판독
+        aid = new_app(client)
+        worker = ocr_gate.run_isolated(jobs.pid)
+    
+        async def exercise():
+            task = _upload_task(aid, None)
+            await _reading()
+            await asyncio.sleep(.2)
+            during = (len(_stored_files(aid)), len(_journal_entries()))
+            started = time.monotonic()
+            task.cancel()
+            with pytest.raises(asyncio.CancelledError):
+                await task
+            return during, (len(_stored_files(aid)), len(_journal_entries())), time.monotonic() - started
+        during, at_return, took = asyncio.run(exercise())
+        assert during == (1, 1)                                  # 읽는 중: 원본 한 벌 + 끝나지 않았다는 저널 항목
+>       assert at_return == (0, 0) and took < 8 and _gone(worker)   # 요청이 끝난 시점에 이미 정리돼 있다
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert ((0, 0) == (0, 0)
+E         
+E         Use -v to get more diff and 0.3970316670020111 < 8 and False)
+E        +  where False = _gone(71787)
+
+demo/backend/tests/test_ocr_isolation.py:626: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_ocr_isolation.py::test_server_side_cancellation_stops_the_read_and_cleans_up_before_the_request_ends
+1 failed, 6 warnings in 7.17s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

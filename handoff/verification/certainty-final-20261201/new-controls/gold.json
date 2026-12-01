@@ -1,0 +1,83 @@
+[
+  {
+    "id": "c01-normal-text",
+    "path": "c01-normal-text.pdf",
+    "sha256": "65e74aa9969d8b1ae3cdc9d14bfd85c0d82d88fdb63d8935b09436c124aac7b4",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false
+  },
+  {
+    "id": "c02-normal-scan",
+    "path": "c02-normal-scan.pdf",
+    "sha256": "38bb4fc0a177d1f99dee345d7b0550883619c7cc7ec135ad25d28612c1ac89a6",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": true
+  },
+  {
+    "id": "c03-explicit-absence",
+    "path": "c03-explicit-absence.pdf",
+    "sha256": "cbf55d0007b5dcc76e9ac367a5e220cf5cdf11aa9ea3af24a56845743b2529e0",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "scan": false
+  },
+  {
+    "id": "c04-unobserved",
+    "path": "c04-unobserved.pdf",
+    "sha256": "4e8221c623f17b7e45b01fd573ec9e76ca57cfea1d0396e25960fca3a0aa81f5",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false
+  },
+  {
+    "id": "c05-unrelated-none",
+    "path": "c05-unrelated-none.pdf",
+    "sha256": "1865d6e482bb84496f283cea7c9e5b01bdbb09dd537f66e3fcc4230dfb6b9c20",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": false
+  },
+  {
+    "id": "c06-unobserved-old-issue",
+    "path": "c06-unobserved-old-issue.pdf",
+    "sha256": "eb3251e8e6205ade5bd902439827711ff135fcf5aceb405eaf76b75f8c06d083",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "scan": false
+  },
+  {
+    "id": "c07-explicit-absence-scan",
+    "path": "c07-explicit-absence-scan.pdf",
+    "sha256": "9d4034ea15a91d38d65d00d7862350240bcf6aa1225db64395af699f20ad634a",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL",
+      "NEEDS_REVIEW"
+    ],
+    "scan": true
+  },
+  {
+    "id": "c08-blank-scan",
+    "path": "c08-blank-scan.pdf",
+    "sha256": "d81b316db57937debd9f7c081de459556dc483eb6a27f471270b51b81eff4c45",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "scan": true
+  }
+]

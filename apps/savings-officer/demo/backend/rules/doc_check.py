@@ -76,7 +76,8 @@ RESIDENT_HISTORY_REASON_LEGEND = (
     "NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, "
     "TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, "
     "END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, "
-    "SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한"
+    "SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, "
+    "HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출"
 )
 CODE_PAYMENT_AMOUNT_COLUMN_UNCERTAIN = "PAYMENT_AMOUNT_COLUMN_UNCERTAIN"
 #: 11-19 (T3): a 보수외소득월액 sub-header under a legacy 고지금액/납부금액 group is only partly read.
@@ -984,13 +985,25 @@ def _check_document(
         req.doc_type is DocType.RESIDENT_ABSTRACT
         and ocr.fields.get("주소변동내역") in {"미포함", "없음"}
     ):
-        findings.append(
-            _finding(
+        # Only this absence finding depends on history-reading certainty.
+        # Keep independent identity/date/type/page/quality failures unchanged.
+        if (unverified_ocr(ocr.confidence, ocr.fallback_reason)
+                or ocr.fields.get("주소이력상태") == "불확실"):
+            findings.append(CheckFinding(
                 CODE_MISSING_ADDRESS_HISTORY,
-                "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
-                req,
+                "판독 불확실: 초본 주소이력 포함 여부를 자동으로 확인하지 못했습니다.",
+                how_to_fix="다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+                severity="NEEDS_REVIEW",
+                detail="미포함 판독값의 신뢰도 또는 주소이력 영역이 불확실하여 누락으로 확정하지 않습니다.",
+            ))
+        else:
+            findings.append(
+                _finding(
+                    CODE_MISSING_ADDRESS_HISTORY,
+                    "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+                    req,
+                )
             )
-        )
 
     if (
         req.doc_type is DocType.RESIDENT_ABSTRACT

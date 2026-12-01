@@ -1,0 +1,288 @@
+Complete suite; no selection, no deselection. Passed temp cleanup; failed evidence retained.
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+.........................ss............................................. [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+..F..................................................................... [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+....................................................................sss. [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 99%]
+..............................................                           [100%]
+=================================== FAILURES ===================================
+_________ test_unread_address_table_turns_the_absence_fail_into_review _________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/.run/certainty-full/savings-officer/test_unread_address_table_turn0')
+fake_ocr = {'title': ('건강보험료', '납부확인서'), 'calls': 0}
+
+    def test_unread_address_table_turns_the_absence_fail_into_review(tmp_path, fake_ocr):
+        root = tmp_path / 'root'
+        root.mkdir()
+        # Page 0 carries only the title; the address table is not in the text layer.
+        text_pdf(root / 'a.pdf', ['주민등록표 ( 초 본 )', '이 초본은 개인별 주민등록표의 기재 내용을 그대로 증명합니다.'])
+        out = tmp_path / 'out'
+        tool.run(root, out)
+        (row,) = _rows(out)
+        # Production (11-18 S4) already reviews this absence, so the shadow finds no absence FAIL left.
+        assert row['form'] == 'RESIDENT_ABSTRACT' and row['decision'] == 'NEEDS_REVIEW'
+>       assert ['MISSING_ADDRESS_HISTORY', 'NEEDS_REVIEW'] in row['reasons']
+E       AssertionError: assert ['MISSING_ADDRESS_HISTORY', 'NEEDS_REVIEW'] in [['ADDRESS_HISTORY_INCOMPLETE', 'NEEDS_REVIEW'], ['LOW_OCR_CONFIDENCE', 'NEEDS_REVIEW'], ['RESIDENT_APPLICANT_UNREADABLE', 'NEEDS_REVIEW'], ['UNKNOWN_CODE', 'NEEDS_REVIEW']]
+
+engine_v2/tests/test_classify_recovery_diag_s4.py:33: AssertionError
+----------------------------- Captured stdout call -----------------------------
+inventory_pdf 1 selected 1
+progress done 1 total 1 elapsed_s 0.0
+COUNTS inventory_pdf selected skipped processed errors
+COUNTS 1 1 0 1 0
+FORM form n
+FORM RESIDENT_ABSTRACT 1
+TIER tier n
+TIER pdftext 1
+DECISION decision n
+DECISION NEEDS_REVIEW 1
+EXIT exit n
+EXIT T_TIER2_FORM 1
+XCOUNT 0
+XFINAL 0
+RECOVERY code outcome form n
+XCAUSE_RECOVERED cause recovered n
+XCAUSE5 HIDDEN_TEXT_LAYER FEW_CHARS_DISCARD FIRST_IMAGE_LATER_TEXT PREPROCESS_ERROR BACKGROUND_ONLY OTHER_CAUSES
+XCAUSE5 0 0 0 0 0 0
+XEXIT exit n
+XCAUSE cause n
+XCAUSE_SCAN cause scan_found n
+XRECLASS type n
+XOCR bin n
+XSTRUCT first_chars main layers dpi rotation n
+XSTRUCT_ANY layers2 smask stencil n
+XSCAN scan_type n
+XSCAN_CODE code n
+XSCAN_BY_EXIT exit scan_found n
+XTEXT text_all_type n
+XEXC where class n
+EXC where class n
+G1 cand INS4_BASELINE INS4_CHANGED X_TO_INS4 OTHER_TO_INS4 CHANGED_DOCS
+G1 N 0 0 0 0 0
+G1 W 0 0 0 0 0
+G1 E 0 0 0 0 0
+G1_TRANSITION cand before after n
+G1_DECISION cand before_decision after_decision n
+CONSENT_COUNT 0
+CONSENT_SPEC code n
+CONSENT_LOAD code n
+CONSENT_PAGES code n
+CONSENT_TITLE code n
+CONSENT_ASPECT code n
+CONSENT_SHIFT code n
+CONSENT_PEAK code n
+CONSENT_MARK code n
+CONSENT_ALIGNED code n
+CONSENT_ALIGNED_INNER code n
+CONSENT_INNER_STRONG code n
+CONSENT_AGREE_RATIO code n
+CONSENT_DISAGREE_RATIO code n
+CONSENT_SIGN code n
+CONSENT_ALIGNED_SIGN code n
+CONSENT_PROD_MATCH code n
+CONSENT_QUALITY code n
+CONSENT_LOW_QUALITY code n
+CONSENT_VARIANT variant READ_OK READ_AGREE READ_DISAGREE DIFF_FROM_PROD HELD_WEAK
+CONSENT_VARIANT ALIGNED 0 0 0 0 0
+CONSENT_VARIANT INNER 0 0 0 0 0
+CONSENT_VARIANT INNER_STRONG 0 0 0 0 0
+CONSENT_MARK prod aligned inner peak n
+CONSENT_FAILSTAGE title aspect shift mark n
+CONSENT_DECISION mark quality low_quality decision n
+C1 before after n
+C1_FAIL_TO_REVIEW 0
+PAYMENT_COUNT 0
+PAYMENT route stage detail n
+PAYMENT_REASON paging_uncertain missing_billing stage detail n
+PAYMENT_ARITH check diff settle totals outside zero combined n
+PAYMENT_ARITH_REASON diff paging_uncertain missing_billing n
+PAYMENT_PAGING state fallback paging_uncertain n
+PAYMENT_COMPLETE key value paging_uncertain n
+PAYMENT_PERIOD state amounts_certain missing_billing n
+PAYMENT_COMPONENT reason decision n
+P1 margin PAGING_GONE PAGING_NEW BILLING_GONE BILLING_NEW DECISION_CHANGED
+P1 m01 0 0 0 0 0
+P1 m02 0 0 0 0 0
+P1 m03 0 0 0 0 0
+C2 form before after n
+C2_FAIL_TO_REVIEW 0
+A2 tried required_gone quality_gone quality_fail_to_review new_pass form_changed
+A2 0 0 0 0 0 0
+A2_DECISION form before after n
+A4 before after n
+A4_CHANGE work_to_blank work_to_local local_to_work blank_to_value
+A4_CHANGE 0 0 0 0
+A4_DECISION before after decision n
+S3 docs fallback_docs fallback_pass fallback_fail_changed yeollam_docs
+S3 1 0 0 0 0
+S3_SOURCE form source n
+S3_SOURCE RESIDENT_ABSTRACT NONE 1
+S3_DECISION form source before after n
+S3_YEOLLAM form source decision n
+S4 absence_fail_docs with_unreadable fail_to_review
+S4 0 0 0
+S4_CODE form code cooccur region n
+S4_DECISION form before after n
+S2 tried_docs tried_sheets better_docs better_sheets_b2p form_gained mean_s p95_s
+S2 0 0 0 0 0 0.00 0.00
+S2_DECISION form_before form_after before after n
+S2_S1 form_after s1 n
+S1 resident_docs multi_sheet_docs
+S1 1 0
+S1_SHEETS sheets n
+S1_SHEETS M0 1
+S1_MULTI sheets result decision_before n
+S1_DECISION result before after n
+D6_EARLY too_early_fail_docs
+D6_EARLY 0
+D6_EARLY form source gap n
+D6_BILLING missing_billing_fail_docs
+D6_BILLING 0
+D6_BILLING months n
+G4 payment_docs zero ratio header larger any
+G4 0 0 0 0 0 0
+G4_HEADER header n
+G4_LAYOUT layout any n
+G4_DECISION layout any decision n
+D8 abstract_docs contiguous gap unreadable empty_page
+D8 1 0 0 0 0
+D8_DECISION numbers empty_page decision n
+D8_DECISION NA X NEEDS_REVIEW 1
+T3 legacy_docs match_before match_after newly_match lost_match pass_before pass_after applied
+T3 0 0 0 0 0 0 0 NA
+T3_DECISION before after n
+T3_TOTAL before after decision_before decision_after n
+T3_LAYOUT layout before after decision_before decision_after n
+D10 dup_docs marker_dup image_same text_same other replay_mismatch
+D10 0 0 0 0 0 0
+D10_DOC path pages decision n
+D10_PAGE doc page boxes hangul latin digit marker nm repeat content body_chars counted keep ink render_ink width height dpi source layer_chars images xref_shared same_image_as same_text_as
+D11 docs embedded_docs shared hidden ratio any
+D11 1 0 0 0 0 0
+D11_FORM_DECISION form decision embedded_docs shared hidden ratio any
+D11_RATIO R_LT033 R033_1 R1_3 R3P NA
+D11_RATIO 0 0 0 0 0
+P1_DECISION margin before after n
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fitz/__init__.py:17
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+demo/backend/tests/test_admin_consent_inner_strong.py: 33 warnings
+demo/backend/tests/test_admin_consent_refusal_certainty.py: 15 warnings
+engine_v2/tests/test_classify_recovery_diag.py: 56 warnings
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/demo/backend/ocr/admin_consent_scan.py:43: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    dark = sum(1 for value in diff.getdata() if value > 45)
+
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/demo/backend/api/forms.py:467: DeprecationWarning: 
+          🚨 You probably want to use `session.exec()` instead of `session.query()`.
+  
+          `session.exec()` is SQLModel's own short version with improved type
+          annotations.
+  
+          Otherwise, you might want to use `session.execute()` instead of
+          `session.query()`.
+          
+    rows = session.query(Document).filter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] demo/backend/tests/test_storage_path_exposure.py:183: no query-string search in this backend
+SKIPPED [1] demo/backend/tests/test_storage_path_exposure.py:201: no posting workspace in this backend
+SKIPPED [3] engine_v2/tests/test_own_format_integration.py:26: synthetic font absent; run .venv/bin/python -m engine_v2.tools.fetch_synth_fonts
+1 failed, 5800 passed, 5 skipped, 113 warnings in 605.29s (0:10:05)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+exit=1 disk_stopped=False min_free_bytes=821870592

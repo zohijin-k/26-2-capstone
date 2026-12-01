@@ -1,0 +1,1401 @@
+{
+  "cases": [
+    {
+      "app": "savings-officer",
+      "case": "unobserved",
+      "application_id": 4,
+      "document_id": 9,
+      "api_status": "UPLOADED",
+      "db_status": "NEEDS_REVIEW",
+      "raw": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.9,
+        "image_quality": 1.0,
+        "issue_date": "2026-11-14",
+        "fields": {
+          "발급일": "2026-11-14",
+          "주소변동내역": "불확실",
+          "주소이력상태": "불확실",
+          "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+          "초본신청인성명": "이서율",
+          "초본신청인생년월일": "1997-04-23",
+          "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 115.656005859375,
+            "y0": 333.3280029296875,
+            "x1": 150.85601806640625,
+            "y1": 354.239990234375
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 300
+      },
+      "findings": [
+        {
+          "code": "ADDRESS_HISTORY_INCOMPLETE",
+          "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+          "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "input_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+      "original_equal": true
+    },
+    {
+      "app": "savings-officer",
+      "case": "explicit",
+      "application_id": 5,
+      "document_id": 10,
+      "api_status": "UPLOADED",
+      "db_status": "FAIL",
+      "raw": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.95,
+        "image_quality": 1.0,
+        "issue_date": "2026-11-14",
+        "fields": {
+          "발급일": "2026-11-14",
+          "주소변동내역": "미포함",
+          "초본신청인성명": "한가온",
+          "초본신청인생년월일": "1998-06-15"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 96.0,
+            "y0": 134.0,
+            "x1": 136.0,
+            "y1": 146.0
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 61
+      },
+      "findings": [
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "input_sha256": "cbf55d0007b5dcc76e9ac367a5e220cf5cdf11aa9ea3af24a56845743b2529e0",
+      "original_equal": true
+    },
+    {
+      "app": "youth",
+      "case": "unobserved",
+      "application_id": 3,
+      "document_id": 4,
+      "api_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "raw": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.9,
+        "image_quality": 1.0,
+        "issue_date": "2026-11-14",
+        "fields": {
+          "발급일": "2026-11-14",
+          "주소변동내역": "불확실",
+          "주소이력상태": "불확실",
+          "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+          "초본신청인성명": "이서율",
+          "초본신청인생년월일": "1997-04-23",
+          "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 115.656005859375,
+            "y0": 333.3280029296875,
+            "x1": 150.85601806640625,
+            "y1": 354.239990234375
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 561
+      },
+      "findings": [
+        {
+          "code": "ADDRESS_HISTORY_INCOMPLETE",
+          "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+          "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "input_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+      "original_equal": true
+    },
+    {
+      "app": "youth",
+      "case": "explicit",
+      "application_id": 4,
+      "document_id": 5,
+      "api_status": "FAIL",
+      "db_status": "FAIL",
+      "raw": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.95,
+        "image_quality": 1.0,
+        "issue_date": "2026-11-14",
+        "fields": {
+          "발급일": "2026-11-14",
+          "주소변동내역": "미포함",
+          "초본신청인성명": "한가온",
+          "초본신청인생년월일": "1998-06-15"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 96.0,
+            "y0": 134.0,
+            "x1": 136.0,
+            "y1": 146.0
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 99
+      },
+      "findings": [
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "input_sha256": "cbf55d0007b5dcc76e9ac367a5e220cf5cdf11aa9ea3af24a56845743b2529e0",
+      "original_equal": true
+    }
+  ],
+  "officer_details": [
+    {
+      "app": "youth",
+      "detail": {
+        "application_id": 5,
+        "application_no": "JP-2026-000005",
+        "criteria_version": 1,
+        "name": "최가상",
+        "identity": {
+          "verified": false,
+          "method": null,
+          "verified_at": null,
+          "pledge_signed": false,
+          "pledge_kind": null
+        },
+        "program_code": "job_package",
+        "program_name": "전북청년 취업지원패키지",
+        "region": "전주시",
+        "town": "",
+        "status": "submitted",
+        "submitted_at": "2026-12-01T15:32:34",
+        "ai": {
+          "final_status": "NEEDS_REVIEW",
+          "final_status_label": "확인필요",
+          "stage1_status": "NEEDS_REVIEW",
+          "stage2_status": "PASS",
+          "recommended_action": "담당자 재검토 필요",
+          "reasons": [
+            {
+              "code": "ADDRESS_HISTORY_INCOMPLETE",
+              "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+              "severity": "NEEDS_REVIEW",
+              "category": "completeness",
+              "category_label": "서류 완결성 확인 필요",
+              "details": [
+                "그 밖의 사유"
+              ],
+              "title": "주소이력 완전성 확인 필요",
+              "stage": "stage1_document",
+              "doc_type": "주민등록초본",
+              "slot_key": "resident_abstract",
+              "document_id": 6,
+              "origin": {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              "priority": 1
+            },
+            {
+              "code": "REQUIRED_FIELD_UNREADABLE",
+              "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+              "severity": "NEEDS_REVIEW",
+              "category": "ocr",
+              "category_label": "OCR 판독 신뢰도 부족",
+              "title": "필수 항목 판독 안 됨",
+              "stage": "stage1_document",
+              "doc_type": "면접확인서",
+              "slot_key": "interview_1_confirmation",
+              "document_id": 7,
+              "origin": {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              "priority": 2
+            },
+            {
+              "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+              "message": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+              "severity": "NEEDS_REVIEW",
+              "category": "manual",
+              "category_label": "담당자 수동 검토 대상",
+              "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+              "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+              "details": [
+                "신청인 성명·생년월일이 신청자 본인과 같은지",
+                "발급일이 판독값과 같은지",
+                "쪽표기와 모든 쪽이 제출됐는지",
+                "마지막 주소이력과 전입일이 판독값과 같은지"
+              ],
+              "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+              "stage": "stage1_document",
+              "doc_type": "주민등록초본",
+              "slot_key": "resident_abstract",
+              "document_id": 6,
+              "origin": {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              "priority": 3
+            }
+          ],
+          "stored_reasons": [
+            {
+              "stage": "stage1_document",
+              "code": "LOW_OCR_CONFIDENCE",
+              "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+              "doc_type": "주민등록초본"
+            },
+            {
+              "stage": "stage1_document",
+              "code": "LOW_OCR_CONFIDENCE",
+              "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+              "doc_type": "면접확인서"
+            }
+          ]
+        },
+        "score_sheet": {},
+        "selection": "first_come",
+        "subsidy": {
+          "lines": [
+            {
+              "item_type": "interview",
+              "label": "면접비 1회차",
+              "index": 1,
+              "unit_cap": 50000,
+              "actual_cost": false,
+              "receipt_amount": null,
+              "granted_amount": 50000,
+              "calculation": "정액 50,000원(회당) → 50,000원 지급",
+              "linked_interview_index": null,
+              "pending": false
+            }
+          ],
+          "total_granted": 50000,
+          "warnings": [],
+          "pending": false
+        },
+        "supplement": {
+          "days": 7,
+          "deadline": "2026-12-08T15:32:34",
+          "days_left": 7,
+          "hours_left": 167,
+          "expired": false,
+          "notice": "7일 내 보완 안내 대상입니다. 미보완 시 후순위자로 교체됩니다."
+        },
+        "documents": [
+          {
+            "document_id": 6,
+            "slot_key": "resident_abstract",
+            "label": "주민등록초본",
+            "expected_doc_type": "주민등록초본",
+            "detected_doc_type": "주민등록초본",
+            "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+            "status": "NEEDS_REVIEW",
+            "findings": [
+              {
+                "code": "ADDRESS_HISTORY_INCOMPLETE",
+                "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+                "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+              },
+              {
+                "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+                "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+              }
+            ],
+            "finding_views": [
+              {
+                "code": "ADDRESS_HISTORY_INCOMPLETE",
+                "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+                "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출).",
+                "category": "completeness",
+                "category_label": "서류 완결성 확인 필요",
+                "details": [
+                  "그 밖의 사유"
+                ],
+                "title": "주소이력 완전성 확인 필요"
+              },
+              {
+                "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+                "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음).",
+                "category": "manual",
+                "category_label": "담당자 수동 검토 대상",
+                "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+                "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+                "details": [
+                  "신청인 성명·생년월일이 신청자 본인과 같은지",
+                  "발급일이 판독값과 같은지",
+                  "쪽표기와 모든 쪽이 제출됐는지",
+                  "마지막 주소이력과 전입일이 판독값과 같은지"
+                ],
+                "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다."
+              }
+            ],
+            "file_url": "/api/files/6",
+            "file_name": "n08-resident-unconfirmed.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "발급일": "2026-11-14",
+              "주소변동내역": "불확실",
+              "주소이력상태": "불확실",
+              "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+              "초본신청인성명": "이서율",
+              "초본신청인생년월일": "1997-04-23",
+              "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+            },
+            "bboxes": {
+              "발급일": {
+                "page": 0,
+                "x0": 115.656005859375,
+                "y0": 333.3280029296875,
+                "x1": 150.85601806640625,
+                "y1": 354.239990234375
+              }
+            },
+            "ocr_confidence": 0.9,
+            "ocr_tier": "pdftext",
+            "ocr_engine": "pdftext",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": null,
+            "uploaded_at": "2026-12-01T15:32:34"
+          },
+          {
+            "document_id": 7,
+            "slot_key": "interview_1_confirmation",
+            "label": "면접확인서 — 면접비 1회차",
+            "expected_doc_type": "면접확인서",
+            "detected_doc_type": "면접확인서",
+            "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+            "status": "NEEDS_REVIEW",
+            "findings": [
+              {
+                "code": "REQUIRED_FIELD_UNREADABLE",
+                "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+                "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+              }
+            ],
+            "finding_views": [
+              {
+                "code": "REQUIRED_FIELD_UNREADABLE",
+                "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+                "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다.",
+                "category": "ocr",
+                "category_label": "OCR 판독 신뢰도 부족",
+                "title": "필수 항목 판독 안 됨"
+              }
+            ],
+            "file_url": "/api/files/7",
+            "file_name": "interview-missing.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "발급일": "2026-03-24",
+              "성명": "최가상",
+              "생년월일": "1995-09-26",
+              "회사명": "가상산업",
+              "면접장소": "합성 회의실",
+              "확인일": "2026-03-24",
+              "판독검증": "3/4 통과",
+              "판독검증실패": "interview_date_found",
+              "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+              "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}}"
+            },
+            "bboxes": {
+              "발급일": {
+                "page": 0,
+                "x0": 122.2,
+                "y0": 684.2,
+                "x1": 178.6,
+                "y1": 694.2
+              },
+              "성명": {
+                "page": 0,
+                "x0": 103.8,
+                "y0": 207.2,
+                "x1": 136.4,
+                "y1": 217.2
+              },
+              "생년월일": {
+                "page": 0,
+                "x0": 122.2,
+                "y0": 279.2,
+                "x1": 178.6,
+                "y1": 289.2
+              },
+              "회사명": {
+                "page": 0,
+                "x0": 113.0,
+                "y0": 351.2,
+                "x1": 154.8,
+                "y1": 361.2
+              },
+              "면접장소": {
+                "page": 0,
+                "x0": 122.2,
+                "y0": 495.2,
+                "x1": 175.5,
+                "y1": 505.2
+              },
+              "확인일": {
+                "page": 0,
+                "x0": 118.0,
+                "y0": 630.2,
+                "x1": 169.4,
+                "y1": 640.2
+              }
+            },
+            "ocr_confidence": 0.9,
+            "ocr_tier": "localocr",
+            "ocr_engine": "pdftext",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": null,
+            "uploaded_at": "2026-12-01T15:32:34"
+          }
+        ],
+        "forms": [
+          {
+            "form_no": "job_application",
+            "public_form": null,
+            "title": "2026 전북 청년 취업지원패키지 신청서",
+            "label": "2026 전북 청년 취업지원패키지 신청서",
+            "file_url": "/api/applications/5/forms/job_application.pdf",
+            "file_name": "JP-2026-000005_job_application.pdf",
+            "hwp_available": false
+          },
+          {
+            "form_no": "job_consent",
+            "public_form": null,
+            "title": "개인정보 수집·이용·제공 동의서",
+            "label": "개인정보 수집·이용·제공 동의서",
+            "file_url": "/api/applications/5/forms/job_consent.pdf",
+            "file_name": "JP-2026-000005_job_consent.pdf",
+            "hwp_available": false
+          }
+        ],
+        "eligibility": [
+          {
+            "key": "residence",
+            "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+            "ok": true,
+            "basis": "주소지 전주시"
+          },
+          {
+            "key": "age",
+            "label": "② 연령 — 2026-01-01 기준 만 18~39세",
+            "ok": true,
+            "basis": "신청서 생년월일 1995-09-26 · 허용 출생일 1987-01-01~2008-12-31 (양 끝 포함) → 연령 요건 충족"
+          }
+        ],
+        "exclusions": [
+          {
+            "label": "동일 사업 중복 신청",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          },
+          {
+            "label": "지원 가능 횟수 초과",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          },
+          {
+            "label": "유사 자산형성사업 동시 수혜",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          }
+        ],
+        "revision": 1,
+        "decision": {
+          "decision": null,
+          "label": "미처리",
+          "memo": null,
+          "officer_role": null,
+          "decided_at": null
+        },
+        "role": {
+          "key": "province",
+          "name": "도·청년허브센터",
+          "stage": "선발절차 6단계",
+          "scope": "14개 시군 전체",
+          "requires_region": false,
+          "requires_town": false,
+          "quota_ratio": 1.0,
+          "can_bulk": true,
+          "notes": [
+            "2차 검증(중복 조회) 후 고득점순으로 100%를 최종 선정·공고합니다."
+          ],
+          "actions": [
+            {
+              "key": "approve",
+              "label": "최종 선정 (100%)",
+              "result_label": "최종 선정",
+              "tone": "primary"
+            },
+            {
+              "key": "hold",
+              "label": "보류",
+              "result_label": "보류",
+              "tone": "neutral"
+            },
+            {
+              "key": "reject",
+              "label": "반려",
+              "result_label": "반려",
+              "tone": "danger"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "app": "savings-officer",
+      "detail": {
+        "application_id": 1,
+        "application_no": "DS-DEMO-9c9fbd5f",
+        "criteria_version": 1,
+        "name": "박철수",
+        "identity": {
+          "verified": true,
+          "method": null,
+          "verified_at": null,
+          "pledge_signed": false,
+          "pledge_kind": null
+        },
+        "program_code": "double_savings",
+        "program_name": "전북청년 함께 두배적금",
+        "region": "전주시",
+        "town": "",
+        "status": "submitted",
+        "submitted_at": "2026-12-01T15:31:03",
+        "ai": {
+          "final_status": "NEEDS_REVIEW",
+          "final_status_label": "확인필요",
+          "stage1_status": "NEEDS_REVIEW",
+          "stage2_status": "PASS",
+          "recommended_action": "담당자 재검토 필요",
+          "reasons": [
+            {
+              "code": "ADDRESS_HISTORY_INCOMPLETE",
+              "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+              "severity": "NEEDS_REVIEW",
+              "title": "주소이력 완전성 확인 필요",
+              "category": "completeness",
+              "category_label": "서류 완결성 확인 필요",
+              "details": [
+                "그 밖의 사유"
+              ],
+              "stage": "stage1_document",
+              "doc_type": "주민등록초본",
+              "slot_key": "resident_abstract",
+              "document_id": 1,
+              "origin": {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              "priority": 1
+            },
+            {
+              "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+              "message": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+              "severity": "NEEDS_REVIEW",
+              "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+              "category": "manual",
+              "category_label": "담당자 수동 검토 대상",
+              "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+              "details": [
+                "신청인 성명·생년월일이 신청자 본인과 같은지",
+                "발급일이 판독값과 같은지",
+                "쪽표기와 모든 쪽이 제출됐는지",
+                "마지막 주소이력과 전입일이 판독값과 같은지"
+              ],
+              "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+              "stage": "stage1_document",
+              "doc_type": "주민등록초본",
+              "slot_key": "resident_abstract",
+              "document_id": 1,
+              "origin": {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              "priority": 2
+            }
+          ],
+          "stored_reasons": [
+            {
+              "stage": "stage1_document",
+              "code": "LOW_OCR_CONFIDENCE",
+              "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+              "doc_type": "주민등록초본",
+              "title": "자동 판독 신뢰도 낮음"
+            }
+          ]
+        },
+        "score_sheet": {
+          "items": [
+            {
+              "key": "income",
+              "label": "중위소득(가구소득)",
+              "score": 40,
+              "max_score": 40,
+              "band": "100% 미만",
+              "basis": "4인 가구 직장가입자, 고지금액 평균 200,000원 · 직장·지역 두 상한 중 낮은 269,976원 이하 → 소득 요건 충족 · 100% 기준 222,165원으로 점수 환산 90.0% → 100% 미만 · 사업장관리번호 못 읽음(모름) · 사업장명칭 못 읽음(모름) · 기록된 가입구분 직장 · 기록된 가입구분 직장",
+              "source_doc": "건강보험료납부확인서",
+              "source_document_id": 2,
+              "bbox": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "source_origin": "건강보험료 납부확인서 고지금액 판독 · 가구원수는 건강보험 자격확인서 판독 · 사업장관리번호 · 못 읽음 · 모름 · 사업장명칭 · 못 읽음 · 모름 · 기록된 가입구분 · 직장 · 기록된 가입구분 · 직장",
+              "incomplete": false,
+              "source_slot_key": "nhis_payment",
+              "source_file_url": "/api/files/2",
+              "source_file_format": "pdf"
+            },
+            {
+              "key": "residence",
+              "label": "도 거주기간",
+              "score": 25,
+              "max_score": 25,
+              "band": "5년 이상",
+              "basis": "2020-11-20 전입 → 공고일(2026-03-03)까지 5년 3개월 → 5년 이상",
+              "source_doc": null,
+              "source_document_id": null,
+              "bbox": null,
+              "source_origin": "신청서 입력값(최종 전입일)",
+              "incomplete": false,
+              "source_slot_key": null,
+              "source_file_url": null,
+              "source_file_format": null
+            },
+            {
+              "key": "work",
+              "label": "근로기간(현 직장)",
+              "score": 25,
+              "max_score": 25,
+              "band": "3년 이상",
+              "basis": "2023-01-02 취업 → 공고일(2026-03-03)까지 3년 2개월 → 3년 이상",
+              "source_doc": "4대보험가입내역확인서",
+              "source_document_id": 5,
+              "bbox": null,
+              "source_origin": "신청서 입력값(현 직장 취업일) · 근로확인서류와 대조",
+              "incomplete": false,
+              "source_slot_key": "work_proof",
+              "source_file_url": "/api/files/5",
+              "source_file_format": "pdf"
+            },
+            {
+              "key": "age",
+              "label": "신청자 연령",
+              "score": 9,
+              "max_score": 10,
+              "band": "25~29세",
+              "basis": "1998-06-15 출생 → 2025-12-31 기준 만 27세 → 25~29세",
+              "source_doc": "주민등록초본",
+              "source_document_id": 1,
+              "bbox": null,
+              "source_origin": "신청서 입력값(생년월일) · 주민등록초본과 대조",
+              "incomplete": false,
+              "source_slot_key": "resident_abstract",
+              "source_file_url": "/api/files/1",
+              "source_file_format": "pdf"
+            }
+          ],
+          "total": 99,
+          "max_total": 100,
+          "income_percent": 90.0,
+          "income_over_limit": false,
+          "income_status": "MET",
+          "income_reason_codes": [
+            "INCOME_AT_OR_BELOW_BOTH_LIMITS"
+          ],
+          "incomplete": false,
+          "tiebreak": [
+            -99,
+            90.0,
+            -1929,
+            -1156,
+            -729555
+          ],
+          "notes": [
+            "(데모 추정치) 100% 기준선은 공고문 140% 기준표를 선형 환산한 값입니다. TF에서 원표를 확보하면 상수 표만 교체합니다."
+          ]
+        },
+        "selection": "scored",
+        "subsidy": null,
+        "supplement": null,
+        "documents": [
+          {
+            "document_id": 1,
+            "slot_key": "resident_abstract",
+            "label": "주민등록초본",
+            "expected_doc_type": "주민등록초본",
+            "detected_doc_type": "주민등록초본",
+            "classification_evidence": "본문에서 '주민등록표(초본)' 제목·서식 단서를 확인했습니다.",
+            "status": "NEEDS_REVIEW",
+            "findings": [
+              {
+                "code": "ADDRESS_HISTORY_INCOMPLETE",
+                "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+                "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출).",
+                "title": "초본 주소 이력 일부를 읽지 못했을 수 있습니다"
+              },
+              {
+                "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+                "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음).",
+                "title": "주민등록초본은 담당자가 원본을 직접 확인합니다"
+              }
+            ],
+            "finding_views": [
+              {
+                "code": "ADDRESS_HISTORY_INCOMPLETE",
+                "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+                "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출).",
+                "title": "주소이력 완전성 확인 필요",
+                "category": "completeness",
+                "category_label": "서류 완결성 확인 필요",
+                "details": [
+                  "그 밖의 사유"
+                ]
+              },
+              {
+                "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+                "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+                "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+                "link": "",
+                "severity": "NEEDS_REVIEW",
+                "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음).",
+                "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+                "category": "manual",
+                "category_label": "담당자 수동 검토 대상",
+                "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+                "details": [
+                  "신청인 성명·생년월일이 신청자 본인과 같은지",
+                  "발급일이 판독값과 같은지",
+                  "쪽표기와 모든 쪽이 제출됐는지",
+                  "마지막 주소이력과 전입일이 판독값과 같은지"
+                ],
+                "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다."
+              }
+            ],
+            "file_url": "/api/files/1",
+            "file_name": "n08-resident-unconfirmed.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "발급일": "2026-11-14",
+              "주소변동내역": "불확실",
+              "주소이력상태": "불확실",
+              "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+              "초본신청인성명": "이서율",
+              "초본신청인생년월일": "1997-04-23",
+              "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+            },
+            "bboxes": {
+              "발급일": {
+                "page": 0,
+                "x0": 115.656005859375,
+                "y0": 333.3280029296875,
+                "x1": 150.85601806640625,
+                "y1": 354.239990234375
+              }
+            },
+            "ocr_confidence": 0.9,
+            "ocr_tier": "pdftext",
+            "ocr_engine": "pdftext",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": "2026-11-14",
+            "uploaded_at": "2026-12-01T15:31:03"
+          },
+          {
+            "document_id": 2,
+            "slot_key": "nhis_payment",
+            "label": "2025년 건강보험료 납부확인서",
+            "expected_doc_type": "건강보험료납부확인서",
+            "detected_doc_type": "건강보험료납부확인서",
+            "classification_evidence": "",
+            "status": "PASS",
+            "findings": [],
+            "finding_views": [],
+            "file_url": "/api/files/2",
+            "file_name": "S2_건강보험료납부확인서_적합.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "성명": "홍길동",
+              "생년월일": "1999-01-01",
+              "발급일": "2026-03-05",
+              "건강보험료": "200000",
+              "월별고지금액": "{\"2025-10\": \"200000\", \"2025-11\": \"200000\", \"2025-12\": \"200000\"}",
+              "고지월": "2025-10,2025-11,2025-12",
+              "가입구분": "직장"
+            },
+            "bboxes": {
+              "성명": {
+                "page": 0,
+                "x0": 120.0,
+                "y0": 168.0,
+                "x1": 232.0,
+                "y1": 184.0
+              },
+              "생년월일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 168.0,
+                "x1": 430.0,
+                "y1": 184.0
+              },
+              "가구원수": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 250.0,
+                "x1": 380.0,
+                "y1": 266.0
+              },
+              "건강보험료": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "고지월": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 300.0,
+                "x1": 180.0,
+                "y1": 316.0
+              },
+              "가입구분": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 220.0,
+                "x1": 430.0,
+                "y1": 236.0
+              },
+              "변동내역": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 250.0,
+                "x1": 430.0,
+                "y1": 266.0
+              },
+              "취득일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "발급일": {
+                "page": 0,
+                "x0": 330.0,
+                "y0": 700.0,
+                "x1": 470.0,
+                "y1": 716.0
+              }
+            },
+            "ocr_confidence": 0.95,
+            "ocr_tier": "fixture",
+            "ocr_engine": "fixture",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": "2026-03-05",
+            "uploaded_at": "2026-12-01T15:31:03"
+          },
+          {
+            "document_id": 3,
+            "slot_key": "nhis_qualification",
+            "label": "건강보험 자격확인서",
+            "expected_doc_type": "건강보험자격확인서",
+            "detected_doc_type": "건강보험자격확인서",
+            "classification_evidence": "",
+            "status": "PASS",
+            "findings": [],
+            "finding_views": [],
+            "file_url": "/api/files/3",
+            "file_name": "S2_건강보험자격확인서_적합.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "성명": "홍길동",
+              "발급일": "2026-03-05",
+              "가구원수": "4",
+              "가입구분": "직장"
+            },
+            "bboxes": {
+              "성명": {
+                "page": 0,
+                "x0": 120.0,
+                "y0": 168.0,
+                "x1": 232.0,
+                "y1": 184.0
+              },
+              "생년월일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 168.0,
+                "x1": 430.0,
+                "y1": 184.0
+              },
+              "가구원수": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 250.0,
+                "x1": 380.0,
+                "y1": 266.0
+              },
+              "건강보험료": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "고지월": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 300.0,
+                "x1": 180.0,
+                "y1": 316.0
+              },
+              "가입구분": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 220.0,
+                "x1": 430.0,
+                "y1": 236.0
+              },
+              "변동내역": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 250.0,
+                "x1": 430.0,
+                "y1": 266.0
+              },
+              "취득일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "발급일": {
+                "page": 0,
+                "x0": 330.0,
+                "y0": 700.0,
+                "x1": 470.0,
+                "y1": 716.0
+              }
+            },
+            "ocr_confidence": 0.95,
+            "ocr_tier": "fixture",
+            "ocr_engine": "fixture",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": "2026-03-05",
+            "uploaded_at": "2026-12-01T15:31:03"
+          },
+          {
+            "document_id": 4,
+            "slot_key": "nhis_acquisition_loss",
+            "label": "건강보험 자격득실확인서",
+            "expected_doc_type": "건강보험자격득실확인서",
+            "detected_doc_type": "건강보험자격득실확인서",
+            "classification_evidence": "",
+            "status": "PASS",
+            "findings": [],
+            "finding_views": [],
+            "file_url": "/api/files/4",
+            "file_name": "S2_건강보험자격득실확인서_적합.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "성명": "홍길동",
+              "생년월일": "1999-01-01",
+              "발급일": "2026-03-05",
+              "가입구분": "직장",
+              "변동내역": "최근 5년 포함",
+              "취득일": "2023-01-02"
+            },
+            "bboxes": {
+              "성명": {
+                "page": 0,
+                "x0": 120.0,
+                "y0": 168.0,
+                "x1": 232.0,
+                "y1": 184.0
+              },
+              "생년월일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 168.0,
+                "x1": 430.0,
+                "y1": 184.0
+              },
+              "가구원수": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 250.0,
+                "x1": 380.0,
+                "y1": 266.0
+              },
+              "건강보험료": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "고지월": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 300.0,
+                "x1": 180.0,
+                "y1": 316.0
+              },
+              "가입구분": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 220.0,
+                "x1": 430.0,
+                "y1": 236.0
+              },
+              "변동내역": {
+                "page": 0,
+                "x0": 100.0,
+                "y0": 250.0,
+                "x1": 430.0,
+                "y1": 266.0
+              },
+              "취득일": {
+                "page": 0,
+                "x0": 300.0,
+                "y0": 300.0,
+                "x1": 430.0,
+                "y1": 316.0
+              },
+              "발급일": {
+                "page": 0,
+                "x0": 330.0,
+                "y0": 700.0,
+                "x1": 470.0,
+                "y1": 716.0
+              }
+            },
+            "ocr_confidence": 0.95,
+            "ocr_tier": "fixture",
+            "ocr_engine": "fixture",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": "2026-03-05",
+            "uploaded_at": "2026-12-01T15:31:03"
+          },
+          {
+            "document_id": 5,
+            "slot_key": "work_proof",
+            "label": "근로확인서류(4대보험 가입내역 확인서)",
+            "expected_doc_type": "4대보험가입내역확인서",
+            "detected_doc_type": "4대보험가입내역확인서",
+            "classification_evidence": "",
+            "status": "PASS",
+            "findings": [],
+            "finding_views": [],
+            "file_url": "/api/files/5",
+            "file_name": "S2_4대보험가입내역확인서_적합.pdf",
+            "file_format": "pdf",
+            "page_index": null,
+            "extracted": {
+              "성명": "박철수",
+              "발급일": "2026-03-05",
+              "취업일": "2023-01-02",
+              "가입내역": "[{\"보험\": \"국민연금\", \"성명\": \"박철수\", \"가입자종별\": \"사업장가입자\", \"상태\": \"가입\", \"자격취득일\": \"2020-01-01\", \"자격취득일신뢰도\": 1, \"사업장관리번호\": \"00000000000\", \"사업장명칭\": \"FAKE 합성사업장\"}, {\"보험\": \"건강보험\", \"성명\": \"박철수\", \"가입자종별\": \"직장가입자\", \"상태\": \"가입\", \"자격취득일\": \"2020-01-01\", \"자격취득일신뢰도\": 1, \"사업장관리번호\": \"00000000000\", \"사업장명칭\": \"FAKE 합성사업장\"}, {\"보험\": \"산재보험\", \"성명\": \"박철수\", \"가입자종별\": \"근로자\", \"상태\": \"가입\", \"자격취득일\": \"2020-01-01\", \"자격취득일신뢰도\": 1, \"사업장관리번호\": \"00000000000\", \"사업장명칭\": \"FAKE 합성사업장\"}, {\"보험\": \"고용보험\", \"성명\": \"박철수\", \"가입자종별\": \"근로자\", \"상태\": \"가입\", \"자격취득일\": \"2020-01-01\", \"자격취득일신뢰도\": 1, \"사업장관리번호\": \"00000000000\", \"사업장명칭\": \"FAKE 합성사업장\"}]",
+              "보험별가입여부": "{\"국민연금\": true, \"건강보험\": true, \"산재보험\": true, \"고용보험\": true}",
+              "보험별가입자종별": "{\"국민연금\": \"사업장가입자\", \"건강보험\": \"직장가입자\", \"산재보험\": \"사업장가입자\", \"고용보험\": \"사업장가입자\"}",
+              "근로관련가입여부": "True",
+              "근로관련최초취득일": "2023-01-02",
+              "근로관련최근취득일": "2023-01-02",
+              "사업장명칭목록": "[\"가상사업장\"]",
+              "생년월일": "1998-06-15",
+              "양식판독상태": "완전"
+            },
+            "bboxes": {},
+            "ocr_confidence": 0.97,
+            "ocr_tier": "fixture",
+            "ocr_engine": "fixture",
+            "ocr_fallback_reason": null,
+            "ocr_quality_note": null,
+            "declared_issue_date": "2026-03-05",
+            "uploaded_at": "2026-12-01T15:31:03"
+          }
+        ],
+        "forms": [
+          {
+            "form_no": "서식2",
+            "public_form": "서식1",
+            "title": "신청자격 자가진단 및 필수사항 확인·동의서",
+            "label": "서식1 신청자격 자가진단 및 필수사항 확인·동의서",
+            "file_url": "/api/officer/applications/1/forms/서식2.pdf",
+            "file_name": "DS-DEMO-9c9fbd5f_서식1.pdf",
+            "hwp_available": false
+          },
+          {
+            "form_no": "서식1",
+            "public_form": "서식2",
+            "title": "「전북청년 함께 두배적금」참여 신청서",
+            "label": "서식2 「전북청년 함께 두배적금」참여 신청서",
+            "file_url": "/api/officer/applications/1/forms/서식1.pdf",
+            "file_name": "DS-DEMO-9c9fbd5f_서식2.pdf",
+            "hwp_available": false
+          },
+          {
+            "form_no": "서식3",
+            "public_form": "서식3",
+            "title": "개인정보 수집 및 이용 동의서",
+            "label": "서식3 개인정보 수집 및 이용 동의서",
+            "file_url": "/api/officer/applications/1/forms/서식3.pdf",
+            "file_name": "DS-DEMO-9c9fbd5f_서식3.pdf",
+            "hwp_available": false
+          },
+          {
+            "form_no": "서식4",
+            "public_form": "서식4",
+            "title": "개인(신용)정보 제3자 제공 동의서",
+            "label": "서식4 개인(신용)정보 제3자 제공 동의서",
+            "file_url": "/api/officer/applications/1/forms/서식4.pdf",
+            "file_name": "DS-DEMO-9c9fbd5f_서식4.pdf",
+            "hwp_available": false
+          },
+          {
+            "form_no": "서식5",
+            "public_form": "서식5",
+            "title": "행정정보 공동이용 사전동의서",
+            "label": "서식5 행정정보 공동이용 사전동의서",
+            "file_url": "/api/officer/applications/1/forms/서식5.pdf",
+            "file_name": "DS-DEMO-9c9fbd5f_서식5.pdf",
+            "hwp_available": false
+          }
+        ],
+        "eligibility": [
+          {
+            "key": "residence",
+            "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+            "ok": true,
+            "basis": "주소지 전주시 · 2020-11-20 전입 → 공고일(2026-03-03)까지 5년 3개월 → 5년 이상"
+          },
+          {
+            "key": "age",
+            "label": "② 연령 — 2025-12-31 기준 만 18~39세",
+            "ok": true,
+            "basis": "신청서 생년월일 1998-06-15 · 허용 출생일 1986-01-01~2007-12-31 (양 끝 포함) → 연령 요건 충족"
+          },
+          {
+            "key": "work",
+            "label": "③ 근로 — 공고일 기준 계속 근로 중",
+            "ok": true,
+            "basis": "잠정 근로 계속성 기준 구간 2025-10-03~2026-03-03 · 서류 자격취득일 2020-01-01 · 서류에서 근로 계속성 요건을 충족하는 내역을 확인했습니다."
+          },
+          {
+            "key": "income",
+            "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+            "ok": true,
+            "basis": "4인 가구 직장가입자, 고지금액 평균 200,000원 · 직장·지역 두 상한 중 낮은 269,976원 이하 → 소득 요건 충족 · 100% 기준 222,165원으로 점수 환산 90.0% → 100% 미만 · 사업장관리번호 못 읽음(모름) · 사업장명칭 못 읽음(모름) · 기록된 가입구분 직장 · 기록된 가입구분 직장"
+          }
+        ],
+        "exclusions": [
+          {
+            "label": "자가진단 6. 제외 대상(유사 자산형성사업 수혜자·직업군인·수급자 등) 해당 시 선정 취소에 동의",
+            "answer": "예",
+            "ok": true,
+            "source": "서식2 자가진단"
+          },
+          {
+            "label": "자가진단 8. 중도해지 사유(사망·전출·부정수급 등) 확인",
+            "answer": "예",
+            "ok": true,
+            "source": "서식2 자가진단"
+          },
+          {
+            "label": "동일 사업 중복 신청",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          },
+          {
+            "label": "지원 가능 횟수 초과",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          },
+          {
+            "label": "유사 자산형성사업 동시 수혜",
+            "answer": "해당 없음",
+            "ok": true,
+            "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+          }
+        ],
+        "revision": 1,
+        "decision": {
+          "decision": null,
+          "label": "미처리",
+          "memo": null,
+          "officer_role": null,
+          "decided_at": null
+        },
+        "role": {
+          "key": "province",
+          "name": "도·청년허브센터",
+          "stage": "선발절차 6단계",
+          "scope": "14개 시군 전체",
+          "requires_region": false,
+          "requires_town": false,
+          "quota_ratio": 1.0,
+          "can_bulk": true,
+          "notes": [
+            "2차 검증(중복 조회) 후 고득점순으로 100%를 최종 선정·공고합니다."
+          ],
+          "actions": [
+            {
+              "key": "approve",
+              "label": "최종 선정 (100%)",
+              "result_label": "최종 선정",
+              "tone": "primary"
+            },
+            {
+              "key": "hold",
+              "label": "보류",
+              "result_label": "보류",
+              "tone": "neutral"
+            },
+            {
+              "key": "reject",
+              "label": "반려",
+              "result_label": "반려",
+              "tone": "danger"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "youth_can_submit_with_unobserved_resident": true,
+  "smoke_failures": [],
+  "savings_support_scope": "One real resident reading, four fixture support rows; not five OCR samples"
+}

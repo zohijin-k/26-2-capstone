@@ -1,0 +1,13 @@
+{
+  "observed_date_kst": "2026-12-01",
+  "official_repository": "https://github.com/zohijin-k/26-2-capstone",
+  "start_remote_main": "17f73c1432a71aa59a09000bb3ce9951c14c6a2f",
+  "verification": "git ls-remote origin refs/heads/main",
+  "pr44": {
+    "state": "closed",
+    "merged": false,
+    "head_ref": "feat/monorepo-20261130",
+    "head_sha": "638ea594d45bafd4e3c2f7f4519b568660eeb36c",
+    "url": "https://github.com/zohijin-k/26-2-capstone/pull/44"
+  }
+}

@@ -1,0 +1,152 @@
+INFO:     Loading environment from '.env'
+INFO:     Loading environment from '.env'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 510 ms
+
+
+  VITE v8.3.0  ready in 506 ms
+
+  ➜  Local:   http://127.0.0.1:8151/
+  ➜  Local:   http://127.0.0.1:8161/
+INFO:     Started server process [56364]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: unreferenced_files=2
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     Started server process [56366]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: unreferenced_files=2
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8160 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61760 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61767 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61786 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61787 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:61788 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61807 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61808 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61809 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61810 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61811 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61812 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61820 - "GET /api/officer/applications/999999999?(생략) HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61815 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61823 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61827 - "GET /api/officer/applications/999999999?(생략) HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61833 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61830 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61826 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61836 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61849 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61850 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61851 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61852 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61853 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61856 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61869 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61864 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61874 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61870 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61877 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61880 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61867 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61888 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61898 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61899 - "GET /api/files/9 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:61914 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61915 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61916 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61917 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61918 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61920 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61930 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61935 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61938 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61941 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61931 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61929 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61932 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61944 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61953 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61954 - "GET /api/files/9 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:61958 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61967 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61968 - "GET /api/files/9 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:61984 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61985 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61986 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61987 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61988 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61989 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62002 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61997 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62007 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62003 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62010 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62001 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62004 - "GET /api/officer/applications/7?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62013 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62024 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62025 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62026 - "GET /api/files/9 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:62038 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62039 - "GET /api/files/9 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:62056 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62058 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:62060 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62080 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62082 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62089 - "GET /api/officer/applications/999999999?role=province HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62093 - "GET /api/officer/applications/999999999?role=province HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62090 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62091 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62097 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62099 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62115 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62117 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62124 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62125 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62129 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62133 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62123 - "GET /api/officer/applications/1?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62127 - "GET /api/officer/applications/1?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62137 - "GET /api/officer/applications/1/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62142 - "GET /api/officer/applications/1/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62152 - "GET /api/files/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62154 - "GET /api/files/1 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:62159 - "GET /api/files/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62169 - "GET /api/files/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62171 - "GET /api/files/1 HTTP/1.1" 206 Partial Content
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+1 !== 0
+
+    at file:///Users/zohijin/Desktop/%EC%A0%84%EB%B6%81%EC%B2%AD%EB%85%84%EC%A0%95%EC%B1%85-%EC%BA%A1%EC%8A%A4%ED%86%A4/demo-runtime/certainty-final-20261201/handoff/verification/certainty-final-20261201/address_workflow.e2e.mjs:68:14 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [56366]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [56364]

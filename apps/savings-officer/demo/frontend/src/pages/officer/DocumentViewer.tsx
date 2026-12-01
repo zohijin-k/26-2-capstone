@@ -137,6 +137,8 @@ export default function DocumentViewer({ doc, highlight, highlightLabel }: Props
   const [prevDocUrl, setPrevDocUrl] = useState(doc.file_url)
   if (prevDocUrl !== doc.file_url) {
     setPrevDocUrl(doc.file_url)
+    // A quick tab round-trip must not render a PDF destroyed by effect cleanup.
+    setLoaded(null)
     setCurrentPage(1)
     setImageSize({ width: 0, height: 0 })
     setError('')

@@ -1,0 +1,14 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "n01-normal-text", "status": "PASS", "tier": "localocr", "engine": "pdftext", "confidence": 0.95, "allowed": true}
+{"id": "n02-normal-scan", "status": "PASS", "tier": "localocr", "engine": "own", "confidence": 0.95, "allowed": true}
+{"id": "n03-no-event", "status": "NEEDS_REVIEW", "tier": "localocr", "engine": "pdftext", "confidence": 0.9, "allowed": true}
+{"id": "n04-no-company", "status": "NEEDS_REVIEW", "tier": "localocr", "engine": "pdftext", "confidence": 0.9, "allowed": true}
+{"id": "n05-other-person", "status": "FAIL", "tier": "localocr", "engine": "pdftext", "confidence": 0.95, "allowed": true}
+{"id": "n06-old-issued", "status": "FAIL", "tier": "localocr", "engine": "pdftext", "confidence": 0.95, "allowed": true}
+{"id": "n07-blank-scan", "status": "NEEDS_REVIEW", "tier": "none", "engine": "none", "confidence": 0.0, "allowed": true}
+{"id": "n08-resident-unconfirmed", "status": "NEEDS_REVIEW", "tier": "pdftext", "engine": "pdftext", "confidence": 0.9, "allowed": true}
+{"id": "n11-receipt-no-amount", "status": "NEEDS_REVIEW", "tier": "manual_receipt", "engine": "", "confidence": 0.0, "allowed": true}
+{"id": "n12-first-of-two", "status": "NEEDS_REVIEW", "tier": "localocr", "engine": "pdftext", "confidence": 0.95, "allowed": true}
+{"id": "n09-qualification-in-interview-slot", "status": "FAIL", "tier": "localocr", "engine": "pdftext", "confidence": 0.4, "allowed": true}
+{"cases": 11, "unsafe_pass": {"n": 0, "denominator": 9}, "normal_false_fail": {"n": 0, "denominator": 2}, "normal_pass": {"n": 2, "denominator": 2}, "undetermined_fail": {"n": 0, "denominator": 4}, "ineligible_statuses": {"PASS": 0, "FAIL": 3, "NEEDS_REVIEW": 1}, "allowed_violations": 0}

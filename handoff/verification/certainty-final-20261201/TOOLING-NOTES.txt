@@ -1,0 +1,54 @@
+Execution and first-failure evidence, 2026-12-01 KST
+- Fresh remote network clone, locked setup for two venvs and three npm trees.
+- Disk began ~7GB; after setup it fell to ~120MiB. A derived input copy failed.
+  Own newly installed identical dependency files were SHA-checked and hardlinked
+  inside this clone only (4959 files, 810495725 logical bytes). Nothing in prior
+  environments, repositories, tags or evidence was deleted. Later observed space
+  recovered above 20GB; no claim about the external cause of that recovery.
+- Full pytest is unselected with tmp_path_retention_policy=failed and monitored
+  disk floor. The stock 20GB full_pytest guard is unchanged. This runner has its
+  own >700MiB start/350MiB stop conditions; initial officer minimum was ~784MiB,
+  no disk stop. Successful own temporary files removed, failed evidence retained.
+- Original prior14 youth sandbox inference stopped with partial output; complete
+  actual ONNX rerun is before-prior14-youth-complete.json. Both are preserved.
+- Initial focused control doubles omitted applicant/issue fields; corrected
+  fixture inputs to isolate history findings. Final identical 18-test boundary
+  suite was rerun against exact original main modules in memory using
+  baseline_plugin.py (no checkout/source swapping). RED youth10/officer8;
+  GREEN 18 each. Earlier RED and interim GREEN logs remain separate evidence.
+- prior24 first rerun lacked its frozen generator copy. Original assertion
+  failed before inference; generator copied unchanged, original input/evaluator
+  hashes retained, complete new rerun outputs recorded. No original gold edit.
+- Actual API/browser helper first supplied fixed support-seed declared date
+  2026-03-05 to n08 issue2026-11-14. Correct independent date FAIL survived.
+  Request corrected, original DB snapshot and logs retained.
+- Second helper failure was original path relative to demo root (not app cwd).
+  Own failed synthetic DB/storage archived in .run; no production operation.
+- Savings applicant projection is UPLOADED for officer-only history FAIL;
+  first overbroad test expectation was corrected to existing REUPLOAD_CODES
+  contract. Internal FAIL was not relaxed. API proof is api-browser.json.
+- First browser helper used API8150 although savings Vite fixes API8000.
+  Browser rerun used documented savings8000. No Vite product config change.
+- Actual PDF tab round-trip RED then exposed destroyed-proxy reuse in savings
+  viewer. Existing source switching cleared error but retained loaded proxy.
+  setLoaded(null) in the existing render-time URL-change branch fixes it; same
+  strict assertions pass six app/width cases. RED captures and GREEN six PNGs
+  remain separate. It is not a claim of a permanent blank viewer on every read.
+- Browser core1.65.1 installed inside clone; existing local Chromium cache used.
+  Browser automation is developer tooling, not a product dependency or an agency
+  identity/authentication audit. UI support4 savings documents are fixtures;
+  resident1 is actual production reading. Do not count support rows as OCR.
+- Initial complete officer suite found one old diagnostic absence-code assertion
+  and skipped3 model tests due missing synthetic fonts. Fixed source-independent
+  diagnostic expectation and fetched immutable fonts/OFL notices with fixed hashes;
+  final full runs and remaining feature-only skips recorded in REPORT/RESULTS.
+
+- Remote youth CI failed an existing cancellation test: outer gate active was
+  insufficient proof of actual worker dispatch. Independent 0.6s durability
+  preparation delay reproduces the same failure (files/journal cleaned, idle
+  worker correctly retained). The original CI stack at cancellation was not
+  captured; do not assert its exact cause with certainty. Both test helpers now
+  await worker=reading. All PID/exit/cleanup/time assertions stay unchanged.
+  Same delay actual-source GREEN; complete isolation files30/30 each pass.
+  Runtime source unchanged after full suites. Preserve original/final inventories
+  and disclose the two test-only differences instead of overwriting old freezes.

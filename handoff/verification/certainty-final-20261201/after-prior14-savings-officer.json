@@ -1,0 +1,142 @@
+{
+  "app": "savings-officer",
+  "freeze_sha256": "f101a3f7005bfbc008c53604366a98c8cc5883e5044faf8b268c1e19f1e702a2",
+  "summary": {
+    "cases": 3,
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 2
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 1
+    },
+    "normal_pass": {
+      "n": 0,
+      "denominator": 1
+    },
+    "undetermined_fail": {
+      "n": 0,
+      "denominator": 2
+    },
+    "ineligible_statuses": {
+      "PASS": 0,
+      "FAIL": 0,
+      "NEEDS_REVIEW": 0
+    },
+    "allowed_violations": 0
+  },
+  "results": [
+    {
+      "id": "n08-resident-unconfirmed-savings",
+      "app": "savings-officer",
+      "reference": "UNDETERMINED",
+      "input_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "ADDRESS_HISTORY_INCOMPLETE",
+          "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+          "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "불확실",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+        "초본신청인성명": "이서율",
+        "초본신청인생년월일": "1997-04-23",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.9,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.437
+    },
+    {
+      "id": "n09-qualification-normal",
+      "app": "savings-officer",
+      "reference": "ELIGIBLE",
+      "input_sha256": "8215eafd743275341804fe98940ff0db4cacd01ac95056a8081d5c39ebee3fc3",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "성명": "이서율",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "생년월일_consistent, subscriber_matches_first_member, 생년월일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "confidence": 0.4,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.303
+    },
+    {
+      "id": "n10-qualification-no-issue",
+      "app": "savings-officer",
+      "reference": "UNDETERMINED",
+      "input_sha256": "e997936bc63ba4303f95262a096b57fced39692b8bb78400de9b6d31dfc71746",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "성명": "이서율",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "7/13 통과",
+        "판독검증실패": "nhis_issue_location_unique, 생년월일_consistent, 발급일_consistent, subscriber_matches_first_member, 생년월일_required, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "confidence": 0.4,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": null,
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.263
+    }
+  ]
+}
