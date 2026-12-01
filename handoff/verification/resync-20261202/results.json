@@ -1,0 +1,1621 @@
+{
+  "task_date_kst": "2026-12-02",
+  "team": "온잇(ON:IT)",
+  "official_delivery_source": "https://github.com/zohijin-k/26-2-capstone/tree/main",
+  "previous_capstone_sync": "7f283c67a8d4877de88c4fc55dda7267c19116ab",
+  "verified_code_source": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+  "apps": [
+    {
+      "repository": "26-2-savings-officer",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "source_tree": "4e4d4a08168997c81b234bb5125ca5d54f6c3d26",
+      "source_full_tree_sha256": "c72176a5f93351c60a2e4bc879c28a2254e0bb6a066c7c872038d19d047015a6",
+      "normalized_tree_sha256": "3442c4bac0432fa4d8aa170bd4f123f4aa518a9dd8dee04d59cc693fe89f53db",
+      "compared_files": 1203,
+      "byte_and_mode_equal": true,
+      "allowed_modified": [
+        "README.md"
+      ],
+      "allowed_added": [
+        "MONOREPO_SNAPSHOT.json"
+      ],
+      "known_R6_R9_blobs": 0,
+      "main_sha": "05bed427b9beb46a23c4c8d77ffb5405c7736157",
+      "working_source_bytes_and_modes_verified": true
+    },
+    {
+      "repository": "26-2-savings-applicant",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "source_tree": "689278941070e7786876a57687f3b155194a4cc2",
+      "source_full_tree_sha256": "adbab705c21dd740aa76ac7c2488d38cf754b1b45ed9cf96105c6a745d51d91a",
+      "normalized_tree_sha256": "a255a11fc4e40b8a543e87bd77bc5ee40e137232327564aaee272809177aa421",
+      "compared_files": 842,
+      "byte_and_mode_equal": true,
+      "allowed_modified": [
+        "README.md"
+      ],
+      "allowed_added": [
+        ".github/workflows/snapshot-ci.yml",
+        "MONOREPO_SNAPSHOT.json"
+      ],
+      "known_R6_R9_blobs": 0,
+      "main_sha": "cfa12e86c2f9b220251754c3445d8f8218fb3bf4",
+      "working_source_bytes_and_modes_verified": true
+    },
+    {
+      "repository": "26-2-youth",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "source_tree": "259230825b41d66a0570d6c4915ea99f98fc8aff",
+      "source_full_tree_sha256": "5c1be9727536ec3dccf75498632ecd44bf0b59e4919c8dea1feb49d5e3b2c21f",
+      "normalized_tree_sha256": "a389f082f2d20e97f23babd9ee7b0f9a94e181641c0f42a6102e98899fd7c152",
+      "compared_files": 1510,
+      "byte_and_mode_equal": true,
+      "allowed_modified": [
+        "README.md"
+      ],
+      "allowed_added": [
+        "MONOREPO_SNAPSHOT.json"
+      ],
+      "known_R6_R9_blobs": 0,
+      "main_sha": "f6b971600b82bf6366a37619436a182aeab9c2c0",
+      "working_source_bytes_and_modes_verified": true
+    }
+  ],
+  "app_changes": [
+    {
+      "repository": "26-2-savings-officer",
+      "changes": [
+        {
+          "path": ".github/ci/backend.py",
+          "status": "M",
+          "kind": "config",
+          "before": [
+            "100644",
+            "38cccd849d624f93364f34948aa9c09fd099e081"
+          ],
+          "after": [
+            "100644",
+            "e0ec60a9b8924cc1a18e81e3d2481eddddc04a77"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/access-control.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "c04434af73b288f7d6b01b31378bd46f4828959c"
+          ],
+          "after": [
+            "100644",
+            "a78a109ed44118f804a9255d153a222716f21edc"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/officer-summary.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "78fa486d45be92250776ba82857ca39342578487"
+          ],
+          "after": [
+            "100644",
+            "08914b71ea8f9b2833c43ae8f27eeade5a273e5d"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/review-integrity.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "e35a1f67fffd720e4bcba6679387d5d976e2be6e"
+          ],
+          "after": [
+            "100644",
+            "f840b85d2f577afa5a77166fc747bf3736fc191b"
+          ]
+        },
+        {
+          "path": ".trellis/spec/frontend/officer-documents.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "a7e421045bc1c356f728abd68907cdef9cdd63a2"
+          ],
+          "after": [
+            "100644",
+            "e0af649215a9ca864c4823143d22418b781ae7cf"
+          ]
+        },
+        {
+          "path": "demo/backend/api/common.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "3b5424e8ddb4183a30209cc7552011ecbf573412"
+          ],
+          "after": [
+            "100644",
+            "951870df55df1e6f2fb3533fb3b48184b83f60aa"
+          ]
+        },
+        {
+          "path": "demo/backend/api/documents.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "4dba0dbaf343822b1da8ca5fcbde22f80d6e06f9"
+          ],
+          "after": [
+            "100644",
+            "ce3cce5a61dbf9ec33fac71d3a2971a92d025401"
+          ]
+        },
+        {
+          "path": "demo/backend/api/files.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "ab7aa5337b72e7aff22ed92bd700972058f6b99a"
+          ],
+          "after": [
+            "100644",
+            "6cabea8fa7d3566705bba45e17ca48f1d850fde7"
+          ]
+        },
+        {
+          "path": "demo/backend/api/officer.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "84a5522b10e4d0933a88fc439e2c8081d671a9b9"
+          ],
+          "after": [
+            "100644",
+            "8af3318f55ab14168b70946fa2d75410278fafcd"
+          ]
+        },
+        {
+          "path": "demo/backend/document_version.py",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "5ad09ddb73a368e1b124c259964167573813c29c"
+          ]
+        },
+        {
+          "path": "demo/backend/officer_summary.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "7e63bcb973658d1d0ffea068f381d7b356254535"
+          ],
+          "after": [
+            "100644",
+            "f11472f421c14568e8cc44ff49e0dbb462492544"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/run_p9_identity_scenarios.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "9727dcb9fcd29965752643a7dff18c8ca51b827a"
+          ],
+          "after": [
+            "100644",
+            "b1fc6e4c26f1580d7d5b6e5bd288ff7da0bb00d5"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/security_support.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "69bb638e0da99de710db1dcd08b1519d35dc4d22"
+          ],
+          "after": [
+            "100644",
+            "2991d0a6f4bc4c7ab10d77263e7995f85e3549b5"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_access_control.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "8f1c7010c6f5409d5f4b2aa7d4d1716770451779"
+          ],
+          "after": [
+            "100644",
+            "fb29581fad3f415380b43f742d8fbbe13f71fa64"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_applicant_telemetry_privacy.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "1aa36a3874e71d9eaa926316030b798e2e5017a1"
+          ],
+          "after": [
+            "100644",
+            "cdce1faaa5ea7e5de0342acc3348d01f9e99a299"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_db_write_failures.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "f4e41591d30772a428755aed2ff1cdd3bafe73ce"
+          ],
+          "after": [
+            "100644",
+            "c82ca313087f4869329c970dc5a34a7cab3d5a64"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_db_write_transactions.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "d5659a9926c55f5e0a912f3f191808da03a22e75"
+          ],
+          "after": [
+            "100644",
+            "5ddb5c8d076993fc174a316231445f1ed70b437d"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_document_version.py",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "669fd18529c5d1a0721a97babd20880f635d43a7"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_generated_state_sequences.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "994e7251c02c82cda43870915a3c61fdb2cd0b7b"
+          ],
+          "after": [
+            "100644",
+            "07ffffd7722203da33eb3da609d633a0d1c770ed"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_officer_reason_projection.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "a8bb4494df281da7d4c2a30eef6242e4909e49ac"
+          ],
+          "after": [
+            "100644",
+            "e8aa7570f4f6459fd2ec0c1d0a25062c6ab1944b"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_service_audit_summary.py",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "59ef2669f64aa98b45f9dab7647a3780db5f02be"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_storage_path_exposure.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "3027f5296932090016821a30094dcbd0a759c066"
+          ],
+          "after": [
+            "100644",
+            "165e0ce1783bbc911aeb8021db71ce761f8feedf"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_submitted_document_immutability.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "4992f49f9443a313b2c46adbf5564e3eeb1bab86"
+          ],
+          "after": [
+            "100644",
+            "6dadb22476e6fcb06a8d0ebfb8273137ce02b1f0"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_upload_journal.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "16cc0cf90c8f5718ea07598834e24d1602c2e3a5"
+          ],
+          "after": [
+            "100644",
+            "765691f423383cd7f8cf9e2830aa7c8d10d380b7"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/api.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "a34ed4f7e3171b405fa0cf2bd57456ae2416993b"
+          ],
+          "after": [
+            "100644",
+            "86cee41b3bcb707d046672ff685c26ee54a3da7a"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/AiSummaryCard.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "0cc458823478b6ed204aa5fea0a08a354749cd4c"
+          ],
+          "after": [
+            "100644",
+            "f894a7ac1eae2ad3900feb3257162e96a81e1ce6"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/ReviewDetail.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "e740d9ceeb5caf4f91f345da8521d743eeba919e"
+          ],
+          "after": [
+            "100644",
+            "1da691c6b58a87baacd22f29eefcbb710a20732e"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/ocr-field-caution.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "2681647ffed8989ef4b9fd7421020af344664a28"
+          ],
+          "after": [
+            "100644",
+            "f4a429533bed560ad728d6cc2fff40d22378d209"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/ocr-field-caution.test.ts",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "3c861f6f0bb5e3212c7f2b324f18c13990061ad9"
+          ],
+          "after": [
+            "100644",
+            "43b27ae6fbc43e70a68618d114eef064f36a86fe"
+          ]
+        }
+      ],
+      "class_counts": {
+        "config": 1,
+        "documentation": 4,
+        "runtime": 10,
+        "test": 14
+      },
+      "status_counts": {
+        "M": 26,
+        "A": 3
+      },
+      "independent_main_changes": []
+    },
+    {
+      "repository": "26-2-savings-applicant",
+      "changes": [
+        {
+          "path": ".trellis/spec/frontend/applicant-ux-contract.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "3b25835cce8704b0b0fa972bc071ebcc7bbe54e7"
+          ],
+          "after": [
+            "100644",
+            "67dbb10f10badb54fbb78f11b2ed383bc4ae4a8d"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/api.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "f84606b40e4d78c45d198b4741baae1dddd28253"
+          ],
+          "after": [
+            "100644",
+            "3ec5d9f943317c7933f70c2a29691a10ef821864"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/forms/PdfFormsWorkspace.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "090df0549c73865ad80c0764e71bbf4e536a8d16"
+          ],
+          "after": [
+            "100644",
+            "046f7813e3681b4569dd7e119c5862c0c34ef9ea"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/applicant-mutation.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "0d22b86d0ea34923b756fb7bedc781656c0d7b99"
+          ],
+          "after": [
+            "100644",
+            "a0a9d42ec318d238bb7f0742298db255ab869ad7"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/document-version.ts",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "dee79fa24e91d717653fb40525c901270dab3c8f"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/error-copy.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "4a799a766bb33bc1ae34662c9b4af4e7057c38f7"
+          ],
+          "after": [
+            "100644",
+            "ca35f69cb9e4645c20f05f7a265f91f33f033e94"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/retry-after.ts",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "cd0c701d6af007edf88d17630fe4efed0a88b160"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/applicant/DocumentUpload.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "0ca38c7331304e42b087a08b9e9f914d6e5c4d7a"
+          ],
+          "after": [
+            "100644",
+            "b709a6bc61ca6727ab0e0540cfd1b531c5b91d3d"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/applicant/FinalCheck.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "53e4af6f77bf8d2135afbc97b2247ca79d74cc81"
+          ],
+          "after": [
+            "100644",
+            "15d426228bfd01f3587626d138be931f278f015a"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/document-version-delete.test.ts",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "d1d5146075704bd65a8447e798e651791835ec25"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/retry-after.test.ts",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "4417e6f6114f06cfed1a807f7b01a1dc13553dd7"
+          ]
+        }
+      ],
+      "class_counts": {
+        "documentation": 1,
+        "runtime": 8,
+        "test": 2
+      },
+      "status_counts": {
+        "M": 7,
+        "A": 4
+      },
+      "independent_main_changes": []
+    },
+    {
+      "repository": "26-2-youth",
+      "changes": [
+        {
+          "path": ".github/ci/backend.py",
+          "status": "M",
+          "kind": "config",
+          "before": [
+            "100644",
+            "393a551d31b854d44ccd736d5a5df7f746e94779"
+          ],
+          "after": [
+            "100644",
+            "95fae248cea160e0d0b34bd8840b75c2aa4074bd"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/application-access.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "a88d961dec6913d66ac25a4431e463e5a0384c5d"
+          ],
+          "after": [
+            "100644",
+            "25be41fa6f183d643de9254ed5233ef2b8dedacb"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/generic-program-review.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "80a3febf5e8b30b14867c75ce12745d4d37b6a7f"
+          ],
+          "after": [
+            "100644",
+            "3497de84c1d4f13e7edd03c4776dbf1ed2408028"
+          ]
+        },
+        {
+          "path": ".trellis/spec/backend/review-integrity.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "6a5025a2e2ae5f42d14b159a3dff7cd7c7f78880"
+          ],
+          "after": [
+            "100644",
+            "bb779a8601c020477446dcd15fed72407032f66b"
+          ]
+        },
+        {
+          "path": ".trellis/spec/frontend/applicant-ux-contract.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "9e3ff612ab06ef6dd1c2552ae8bf1affaedf7906"
+          ],
+          "after": [
+            "100644",
+            "dfa5564caa210650828990875ab4cb1b6864f8d5"
+          ]
+        },
+        {
+          "path": ".trellis/spec/frontend/officer-modern-design.md",
+          "status": "M",
+          "kind": "documentation",
+          "before": [
+            "100644",
+            "91a1acaacfe420381eb92ee0c26e959859f26011"
+          ],
+          "after": [
+            "100644",
+            "867a653f1b022e619b830b8f3eadcd15048f1208"
+          ]
+        },
+        {
+          "path": "demo/backend/api/common.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "c9d74e01af4879f9abc8505bd02b791a65b253d5"
+          ],
+          "after": [
+            "100644",
+            "3ff1090c8d42bf0f220fa4827df2124dd3b02b25"
+          ]
+        },
+        {
+          "path": "demo/backend/api/documents.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "4123e88e251e8a829f2df1ae185340ef634342c8"
+          ],
+          "after": [
+            "100644",
+            "eb980b55988455c09b210508697b52f629d539c3"
+          ]
+        },
+        {
+          "path": "demo/backend/api/files.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "ab7aa5337b72e7aff22ed92bd700972058f6b99a"
+          ],
+          "after": [
+            "100644",
+            "6cabea8fa7d3566705bba45e17ca48f1d850fde7"
+          ]
+        },
+        {
+          "path": "demo/backend/api/generic_officer.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "65257f99c0c92891c95712d269a70d6d06e87f20"
+          ],
+          "after": [
+            "100644",
+            "5aca212d9ea7131f161be2d5c7a118c5603b4d2d"
+          ]
+        },
+        {
+          "path": "demo/backend/api/officer.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "a76bb9bc0357cb204e11bb6af4f5a124d6ab0355"
+          ],
+          "after": [
+            "100644",
+            "18f033984ed8bb55799d3069e9ce072203e6d49b"
+          ]
+        },
+        {
+          "path": "demo/backend/document_version.py",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "5ad09ddb73a368e1b124c259964167573813c29c"
+          ]
+        },
+        {
+          "path": "demo/backend/generic_review.py",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "a21a77749c2975cc1b76b7a8a686b0c4f7a2dd2b"
+          ],
+          "after": [
+            "100644",
+            "d1035f0684494a4f8df79e184e84131106df2df3"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/run_p9_identity_scenarios.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "53f6a66f81c64bd198716bd832783330c21823e8"
+          ],
+          "after": [
+            "100644",
+            "019a94ca6d1f505c4abc0e7ece8e4369ca0cae9b"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/security_support.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "69bb638e0da99de710db1dcd08b1519d35dc4d22"
+          ],
+          "after": [
+            "100644",
+            "2991d0a6f4bc4c7ab10d77263e7995f85e3549b5"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_account_copy_integrity.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "98960429b2124b4a0baaa7a439018f0ad9099c9c"
+          ],
+          "after": [
+            "100644",
+            "b8650056b7e651609c0e5d2cb29413416dd9d488"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_applicant_telemetry_privacy.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "05efa7db4c4336b5d49adcd62f9a0b9188d88d03"
+          ],
+          "after": [
+            "100644",
+            "84054ad03e85c2462d890fb8c7afa1acf96863f4"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_db_write_failures.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "f4e41591d30772a428755aed2ff1cdd3bafe73ce"
+          ],
+          "after": [
+            "100644",
+            "c82ca313087f4869329c970dc5a34a7cab3d5a64"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_db_write_transactions.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "d5659a9926c55f5e0a912f3f191808da03a22e75"
+          ],
+          "after": [
+            "100644",
+            "5ddb5c8d076993fc174a316231445f1ed70b437d"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_document_version.py",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "669fd18529c5d1a0721a97babd20880f635d43a7"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_generated_state_sequences.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "6a8a3118edb8d7b08521f4d4a65b49d23dfbd937"
+          ],
+          "after": [
+            "100644",
+            "570cc5c2c26291fbefceef4a6ca29c03f555fb41"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_generic_officer.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "a8677d3d3ce8c167d0d7393f9ebb3104dd913865"
+          ],
+          "after": [
+            "100644",
+            "bb525cea36c2fe1f55f1e5abd097e9e691cdc2bd"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_generic_submitted_documents.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "f70a6bd8713905af7184653b95c5a5daea4c8c87"
+          ],
+          "after": [
+            "100644",
+            "6f5e5ce8fb87853506cc5f2940a69fe9dfef82a8"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_officer_reason_projection.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "1f0cb1bdded98a708745e3e73abaa8957c4796ec"
+          ],
+          "after": [
+            "100644",
+            "b5f9bc7632135e3c1a94df6d631a6599996af3d8"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_receipt_manual_review.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "c447210add681178a1b25098bf1f457668a010ee"
+          ],
+          "after": [
+            "100644",
+            "cc094e287735eb15f2b3c572d2632d5683ffaf75"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_service_audit_generic_history.py",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "f1c771e680703e813e991e2e4dc2fdb46c864aba"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_storage_path_exposure.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "3027f5296932090016821a30094dcbd0a759c066"
+          ],
+          "after": [
+            "100644",
+            "165e0ce1783bbc911aeb8021db71ce761f8feedf"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_submitted_document_immutability.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "ac53f02b68a65d11c80bf9814b052985cdf2cd32"
+          ],
+          "after": [
+            "100644",
+            "a626a383a6e591e5905f2f70869e26dccff5068f"
+          ]
+        },
+        {
+          "path": "demo/backend/tests/test_upload_journal.py",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "16cc0cf90c8f5718ea07598834e24d1602c2e3a5"
+          ],
+          "after": [
+            "100644",
+            "765691f423383cd7f8cf9e2830aa7c8d10d380b7"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/api.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "1eef215fc97998142b2b44303415f76f668a30ba"
+          ],
+          "after": [
+            "100644",
+            "af710991d0152a92d65409ff25e10dfcc46b949f"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/forms/AccountInputs.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "952fe819d57742c620788a8bce1279733b2d8f74"
+          ],
+          "after": [
+            "100644",
+            "97c4bb4d8888dd06dda0af67a2e980a2c580496b"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/applicant-mutation.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "6c1f28c29468fe75175cb7d65d022a1ccda00010"
+          ],
+          "after": [
+            "100644",
+            "a0a9d42ec318d238bb7f0742298db255ab869ad7"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/document-version.ts",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "dee79fa24e91d717653fb40525c901270dab3c8f"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/error-copy.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "1c1dd7f547ff4cec009912d25db8a648379cb0a5"
+          ],
+          "after": [
+            "100644",
+            "acb48e289f92f25ef705dd15ef7896f80b5c3ac3"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/http-error.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "6d5403c577d7612460a557dd81c242825256340e"
+          ],
+          "after": [
+            "100644",
+            "2e6d5ebb713cd35a4ecbbf91a5626e7832d82ad8"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/lib/retry-after.ts",
+          "status": "A",
+          "kind": "runtime",
+          "before": null,
+          "after": [
+            "100644",
+            "cd0c701d6af007edf88d17630fe4efed0a88b160"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/applicant/DocumentUpload.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "c0e42cceea19622205836d1d0e536fc12b5ea1c5"
+          ],
+          "after": [
+            "100644",
+            "72f10c5752ba4acb0abb451e1248c06e4b62cdae"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/applicant/applicant-adapters.css",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "1f07beabcb57d4502653c4e3a6dfae3390a8f16c"
+          ],
+          "after": [
+            "100644",
+            "957228d78ee60554b5103a0b713b6464655e9620"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/GenericReviewDetail.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "8257119f034eccceb55c46aafc1129577789b915"
+          ],
+          "after": [
+            "100644",
+            "4f17298119b833a1c1a482d0d2841a13bf62c4a7"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/ProgramPreviewEditor.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "a2c1b1e90b16a873da493cf774178dfda2a30afc"
+          ],
+          "after": [
+            "100644",
+            "8ee6c3af2ccd300bc12ac327678d7529c26c53ca"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/ReviewDetail.tsx",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "4c8e7b9438b84f0596c91b277f7d4d0940896731"
+          ],
+          "after": [
+            "100644",
+            "7347564cad5453d44955c3578e79798dd4c5ea97"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/ocr-field-caution.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "2681647ffed8989ef4b9fd7421020af344664a28"
+          ],
+          "after": [
+            "100644",
+            "f4a429533bed560ad728d6cc2fff40d22378d209"
+          ]
+        },
+        {
+          "path": "demo/frontend/src/pages/officer/officer-modern-model.ts",
+          "status": "M",
+          "kind": "runtime",
+          "before": [
+            "100644",
+            "ae7e552f44707bdf0450917380dba303eaed6b12"
+          ],
+          "after": [
+            "100644",
+            "92bda43159b5332185cad62e1164a336a73920bd"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/document-version-delete.test.ts",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "d1d5146075704bd65a8447e798e651791835ec25"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/ocr-field-caution.test.ts",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "3c861f6f0bb5e3212c7f2b324f18c13990061ad9"
+          ],
+          "after": [
+            "100644",
+            "43b27ae6fbc43e70a68618d114eef064f36a86fe"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/officer-modern.test.ts",
+          "status": "M",
+          "kind": "test",
+          "before": [
+            "100644",
+            "8b6e770157e56d64139cd9e93fdddb615b724367"
+          ],
+          "after": [
+            "100644",
+            "663a9ca9c6418ac10cbe95c67c49c6d984de0f0b"
+          ]
+        },
+        {
+          "path": "demo/frontend/tests/retry-after.test.ts",
+          "status": "A",
+          "kind": "test",
+          "before": null,
+          "after": [
+            "100644",
+            "58f641353d29ee4745089f3c4ec43620009392ee"
+          ]
+        }
+      ],
+      "class_counts": {
+        "config": 1,
+        "documentation": 5,
+        "runtime": 21,
+        "test": 20
+      },
+      "status_counts": {
+        "M": 40,
+        "A": 7
+      },
+      "independent_main_changes": []
+    }
+  ],
+  "snapshot_PRs": [
+    {
+      "baseRefOid": "58c4574d442b74fd75beafcf593e84f4f11a60fb",
+      "headRefOid": "0b3f844ee14e3f1cc31ee794b7f3b0d845861cd4",
+      "isDraft": false,
+      "number": 68,
+      "state": "MERGED",
+      "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/68",
+      "repository": "26-2-savings-officer",
+      "branch": "sync/post-pr58-20261202",
+      "tested_tree": "b28f02fc41811bc1c652840bc2a07879a6fb9eb4",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "main_sha": "05bed427b9beb46a23c4c8d77ffb5405c7736157",
+      "merged_at": "2026-12-01T16:14:13Z",
+      "merged_tree_equals_tested": true
+    },
+    {
+      "baseRefOid": "bf212773e6868ff8e844ce63256e803f345a305e",
+      "headRefOid": "a4f0d7c81596ff5a78763362abf7092c57becee1",
+      "isDraft": false,
+      "number": 31,
+      "state": "MERGED",
+      "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/31",
+      "repository": "26-2-savings-applicant",
+      "branch": "sync/post-pr58-20261202",
+      "tested_tree": "a04df8c0061a11f1fd486ca19abf78c8ff456185",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "main_sha": "cfa12e86c2f9b220251754c3445d8f8218fb3bf4",
+      "merged_at": "2026-12-01T16:14:20Z",
+      "merged_tree_equals_tested": true
+    },
+    {
+      "baseRefOid": "f93d2e4d9516742c08a30760dfc5f653e42cb4c1",
+      "headRefOid": "360cca69c78055e65ba4bf46d4c6849e69396524",
+      "isDraft": false,
+      "number": 65,
+      "state": "MERGED",
+      "url": "https://github.com/zohijin-k/26-2-youth/pull/65",
+      "repository": "26-2-youth",
+      "branch": "sync/post-pr58-20261202",
+      "tested_tree": "2b06a0fc749cfc8546572c25e1cc6aae359ae482",
+      "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "main_sha": "f6b971600b82bf6366a37619436a182aeab9c2c0",
+      "merged_at": "2026-12-01T16:14:29Z",
+      "merged_tree_equals_tested": true
+    }
+  ],
+  "snapshot_main_CI": [
+    {
+      "repository": "26-2-savings-officer",
+      "main_sha": "05bed427b9beb46a23c4c8d77ffb5405c7736157",
+      "runs": [
+        {
+          "id": 46688711900,
+          "url": "https://github.com/zohijin-k/26-2-savings-officer/actions/runs/46688711900",
+          "head_sha": "05bed427b9beb46a23c4c8d77ffb5405c7736157",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "all_success": true
+    },
+    {
+      "repository": "26-2-savings-applicant",
+      "main_sha": "cfa12e86c2f9b220251754c3445d8f8218fb3bf4",
+      "runs": [
+        {
+          "id": 46688731661,
+          "url": "https://github.com/zohijin-k/26-2-savings-applicant/actions/runs/46688731661",
+          "head_sha": "cfa12e86c2f9b220251754c3445d8f8218fb3bf4",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "all_success": true
+    },
+    {
+      "repository": "26-2-youth",
+      "main_sha": "f6b971600b82bf6366a37619436a182aeab9c2c0",
+      "runs": [
+        {
+          "id": 46688764068,
+          "url": "https://github.com/zohijin-k/26-2-youth/actions/runs/46688764068",
+          "head_sha": "f6b971600b82bf6366a37619436a182aeab9c2c0",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "all_success": true
+    }
+  ],
+  "standalone_critical_python": {
+    "savings-officer": {
+      "passed": 1201,
+      "skipped": 2,
+      "source": "standalone .github/ci/backend.py, unchanged required list"
+    },
+    "youth": {
+      "passed": 1098,
+      "skipped": 2,
+      "source": "standalone .github/ci/backend.py, unchanged required list"
+    }
+  },
+  "standalone_frontend": {
+    "savings-officer": {
+      "tests": 81,
+      "types": "PASS",
+      "build": "PASS",
+      "lint": "PASS"
+    },
+    "savings-applicant": {
+      "tests": 115,
+      "types": "PASS",
+      "build": "PASS",
+      "lint": "PASS"
+    },
+    "youth": {
+      "tests": 167,
+      "types": "PASS",
+      "build": "PASS",
+      "lint": "PASS"
+    }
+  },
+  "new_single_capstone_source_checks": {
+    "source_commit": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+    "new_source_links_root_tests_ONNX": "PASS",
+    "full_pytest": "Reused exact app-tree verified service-audit full-frozen-success; not unnecessarily rerun",
+    "full_pytest_source": {
+      "final_main": "a3e3ead33d8e53eb216928015c21b3e57f56dd23",
+      "reviewed_head": "14055de8dacbbed31a8fa792d558a906b29fa76e",
+      "implementation": "4d797e2543d2687e464de072ad7ff528e25597a3",
+      "merged_whole_tree_equals_reviewed_head": true,
+      "all_apps_equal_frozen_full_test_source": true,
+      "apps_git_trees": {
+        "savings-officer": "4e4d4a08168997c81b234bb5125ca5d54f6c3d26",
+        "savings-applicant": "689278941070e7786876a57687f3b155194a4cc2",
+        "youth": "259230825b41d66a0570d6c4915ea99f98fc8aff"
+      }
+    },
+    "previous_full_results": [
+      {
+        "app": "savings-officer",
+        "exit": 0,
+        "disk_stopped": false,
+        "minimum_free_bytes": 7191986176,
+        "seconds": 346.3886354160204,
+        "command": [
+          "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/service-audit-20261201/apps/savings-officer/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-rs",
+          "-o",
+          "tmp_path_retention_policy=failed",
+          "--basetemp=/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/service-audit-20261201/.run/bounded-full-3ssn1au6/savings-officer-aeturnpk/pytest"
+        ]
+      },
+      {
+        "app": "youth",
+        "exit": 0,
+        "disk_stopped": false,
+        "minimum_free_bytes": 7224709120,
+        "seconds": 282.1893857079849,
+        "command": [
+          "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/service-audit-20261201/apps/youth/.venv/bin/python",
+          "-m",
+          "pytest",
+          "-q",
+          "-p",
+          "no:cacheprovider",
+          "-rs",
+          "-o",
+          "tmp_path_retention_policy=failed",
+          "--basetemp=/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/service-audit-20261201/.run/bounded-full-3ssn1au6/youth-mgygt632/pytest"
+        ]
+      }
+    ],
+    "single_clone": "Isolated capstone source clone; no sibling application source dependencies",
+    "dependency_cache": "Lock-identical shared verified dependency cache; pip freeze and model/font SHA verified; no fresh install claim"
+  },
+  "new_single_capstone_actual_HTTP": [
+    {
+      "app": "savings-officer",
+      "official_actual_ONNX_HTTP_SQLite_smoke": "PASS",
+      "missing_if_match": 428,
+      "stale_if_match": 412,
+      "current_explicit_delete": 200,
+      "actual_document_id_reused": true,
+      "old_version_original": 404,
+      "current_original_sha256": "c013394bc373d827dcc60d69e4fa8461796724f27f8d09cee62ef91c8783c7bb",
+      "current_original_bytes_equal": true
+    },
+    {
+      "app": "youth",
+      "official_actual_ONNX_HTTP_SQLite_smoke": "PASS",
+      "missing_if_match": 428,
+      "stale_if_match": 412,
+      "current_explicit_delete": 200,
+      "actual_document_id_reused": true,
+      "old_version_original": 404,
+      "current_original_sha256": "c013394bc373d827dcc60d69e4fa8461796724f27f8d09cee62ef91c8783c7bb",
+      "current_original_bytes_equal": true
+    }
+  ],
+  "new_standalone_actual_HTTP": [
+    {
+      "app": "savings-officer",
+      "official_actual_ONNX_HTTP_SQLite_smoke": "PASS",
+      "missing_if_match": 428,
+      "stale_if_match": 412,
+      "current_explicit_delete": 200,
+      "actual_document_id_reused": true,
+      "old_version_original": 404,
+      "current_original_sha256": "7839eb8401fef5f2e593cfb9e14be59bbf75b6b3b6b2d2019fc997d12ee5e91d",
+      "current_original_bytes_equal": true
+    },
+    {
+      "app": "youth",
+      "official_actual_ONNX_HTTP_SQLite_smoke": "PASS",
+      "missing_if_match": 428,
+      "stale_if_match": 412,
+      "current_explicit_delete": 200,
+      "actual_document_id_reused": true,
+      "old_version_original": 404,
+      "current_original_sha256": "7839eb8401fef5f2e593cfb9e14be59bbf75b6b3b6b2d2019fc997d12ee5e91d",
+      "current_original_bytes_equal": true
+    }
+  ],
+  "reused_full_pytest": {
+    "savings-officer": {
+      "passed": 5848,
+      "skipped": 2,
+      "exit": 0,
+      "disk_stopped": false,
+      "minimum_free_bytes": 7191986176
+    },
+    "youth": {
+      "passed": 4526,
+      "skipped": 2,
+      "exit": 0,
+      "disk_stopped": false,
+      "minimum_free_bytes": 7224709120
+    }
+  },
+  "reused_independent_native_UI": {
+    "savings_full_application": "PASS",
+    "youth_full_application": "PASS",
+    "same_application_officer_review": "PASS",
+    "generic_authoring_and_officer_review": "PASS",
+    "generic_native_applicant": "PASS",
+    "conditional_delete_real_ID_reuse_both_apps": "PASS",
+    "fresh_explicit_confirmation_deletion_both_apps": "PASS",
+    "online5_paper4_online5_preview200": "PASS",
+    "viewport_widths": [
+      360,
+      768,
+      1440
+    ],
+    "keyboard_preview_focus_return": "PASS"
+  },
+  "reused_evidence_checksums": [
+    {
+      "relative_path": "handoff/service-audit-20261201/FINAL.json",
+      "sha256": "14bf71b7cc17cad013e400bb8a1addf5095910700ac4b76b213f8b29f3225f33",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/final-source-tree-proof.json",
+      "sha256": "53f88e6a67c89caf250665669c56184e8511fcee8eb1cd43b8fe09989b3a99de",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/full-frozen-success/results.json",
+      "sha256": "e545c77841b1faf50380fc121be8023b6c1d985370469cd95af3ae7e0f932f38",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/full-frozen-success/full-savings-officer.log",
+      "sha256": "0a740b70b90fdc7651774eafc0d5424d106c445673a212b6e6aaf457be94e97a",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/full-frozen-success/full-youth.log",
+      "sha256": "28dcaea0470e6bbfbb2d4283ee192f5469505bc235e96005803835e97991ee5a",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/frontend-results.json",
+      "sha256": "06878e462fbd6443d20032e1609f0eb61296b9136b8a6af85e017536622bcdd7",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/final-http-smoke.json",
+      "sha256": "6dd29cdda20557e4af15fc0b25f0744dc9b5aef4ef2a8ae075a4f81606f4f0b8",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/independent-officer/savings-real-review.json",
+      "sha256": "a513d4df4715b5a20b15f0d9a55a3106e75c5678d2ab890434fb82400ee4d236",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/independent-officer/youth-real-review.json",
+      "sha256": "7ba786789587aeb1221b6ace7d2413a345700ed7f745e9e63977d0f754520c50",
+      "previous_checksum_matches": true
+    },
+    {
+      "relative_path": "handoff/service-audit-20261201/E/officer/same-record-native-generic.json",
+      "sha256": "1da776c64deb9387ab85455dd686c8b41dbbf22455ddd8cb62af9fceb449303a",
+      "previous_checksum_matches": true
+    }
+  ],
+  "full_pytest_provenance": "Exact app Git trees equal frozen service-audit implementation 4d797e2543d2687e464de072ad7ff528e25597a3. Not a new full-suite PASS. New standalone full run refused before execution by unchanged 6.5 GiB start guard.",
+  "dependency_method": "Lock-identical previously verified Python/Node/model/font cache reused; pip check/freeze, model/font SHA verified. CI performs fresh dependency installs; local fresh install not claimed.",
+  "source_clone_method": "New isolated capstone checkout with shared Git object cache and fresh origin fetch. All application/test source in capstone; no sibling application source reads. Prior independent GitHub single clone and frozen full/UI evidence retained.",
+  "common_ocr_manifest_sha256": "e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
+  "models": {
+    "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+  },
+  "existing_preserves": [
+    {
+      "repository": "26-2-savings-officer",
+      "branch": "preserve/pre-final-sync-20261201",
+      "head_sha": "d539e1523ec08b4fd19dfb7e03396a1ef78d2c96",
+      "is_ancestor_of_previous_main": true,
+      "historical_README_blob": "ec4df8557317592b41b79327a8caeca56f60d3cb",
+      "branch_created_this_run": false
+    },
+    {
+      "repository": "26-2-savings-applicant",
+      "branch": "preserve/pre-final-sync-20261201",
+      "head_sha": "0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25",
+      "is_ancestor_of_previous_main": true,
+      "historical_README_blob": "3149f49d1535b457741e749a9c236b79726e2c61",
+      "branch_created_this_run": false
+    },
+    {
+      "repository": "26-2-youth",
+      "branch": "preserve/pre-final-sync-20261201",
+      "head_sha": "b9a0b90c46347dff90e8f64121a506fccda91e36",
+      "is_ancestor_of_previous_main": true,
+      "historical_README_blob": "43dd4d45cb16281a17e1e8ca9fa4339c04f2bfe9",
+      "branch_created_this_run": false
+    },
+    {
+      "repository": "26-2-capstone",
+      "branch": "preserve/capstone-pre-monorepo-20261130",
+      "head_sha": "82c774d9d3e7678ccb5a648cc6d107bdcd3c6658",
+      "historical_README_blob": "4f744547a08d012decb55dbdbb5fed162481c3e5",
+      "branch_created_this_run": false
+    }
+  ],
+  "branches_before": {
+    "26-2-capstone": 29,
+    "26-2-savings-officer": 36,
+    "26-2-savings-applicant": 12,
+    "26-2-youth": 30
+  },
+  "tags_before": {
+    "26-2-capstone": 9,
+    "26-2-savings-officer": 2,
+    "26-2-savings-applicant": 0,
+    "26-2-youth": 0
+  },
+  "own_snapshot_branches_deleted": [
+    {
+      "repository": "26-2-savings-officer",
+      "branch": "sync/post-pr58-20261202",
+      "before_sha": "0b3f844ee14e3f1cc31ee794b7f3b0d845861cd4",
+      "after_sha": null,
+      "merged_PR": "https://github.com/zohijin-k/26-2-savings-officer/pull/68",
+      "unique_commits": 0,
+      "deleted": true,
+      "before_branch_count": 37,
+      "after_branch_count": 36,
+      "evidence_retained_in_main_and_PR": true
+    },
+    {
+      "repository": "26-2-savings-applicant",
+      "branch": "sync/post-pr58-20261202",
+      "before_sha": "a4f0d7c81596ff5a78763362abf7092c57becee1",
+      "after_sha": null,
+      "merged_PR": "https://github.com/zohijin-k/26-2-savings-applicant/pull/31",
+      "unique_commits": 0,
+      "deleted": true,
+      "before_branch_count": 13,
+      "after_branch_count": 12,
+      "evidence_retained_in_main_and_PR": true
+    },
+    {
+      "repository": "26-2-youth",
+      "branch": "sync/post-pr58-20261202",
+      "before_sha": "360cca69c78055e65ba4bf46d4c6849e69396524",
+      "after_sha": null,
+      "merged_PR": "https://github.com/zohijin-k/26-2-youth/pull/65",
+      "unique_commits": 0,
+      "deleted": true,
+      "before_branch_count": 31,
+      "after_branch_count": 30,
+      "evidence_retained_in_main_and_PR": true
+    }
+  ],
+  "existing_branches_deleted": 0,
+  "final_document_branch_cleanup": "After exact PR/main CI success, delete only this task documentation branch; final remote main SHA/counts recorded in local FINAL.json and GitHub merge commit.",
+  "historical_preserve_READMEs_edited": false,
+  "new_preserve_branches": 0,
+  "tags_changed": false,
+  "PR44_public_history_changed": false,
+  "deployments_or_operating_database_changes": false,
+  "status": [
+    "TECHNICAL_HANDOFF_READY",
+    "RIGHTS_REVIEW_PENDING",
+    "DELIVERY_PENDING"
+  ],
+  "institution_receipt_confirmed": false
+}

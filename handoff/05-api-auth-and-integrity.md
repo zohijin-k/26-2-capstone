@@ -28,6 +28,24 @@ API 목록은 서버를 띄운 뒤 `http://127.0.0.1:8000/docs`(youth 8010)에�
 상세: [upload-recovery '문서 번호 재사용 (11-29)'](../apps/savings-officer/.trellis/spec/backend/upload-recovery.md),
 [stored-path-exposure](../apps/savings-officer/.trellis/spec/backend/stored-path-exposure.md)(응답에 서버 저장 경로를 싣지 않음).
 
+### 문서 버전과 삭제 조건 (PR #58)
+
+문서 응답·목록·체크리스트는 같은 `document_version`과 `?version=...` 원본 URL을 제공합니다.
+`DELETE /api/applications/{application_id}/documents/{document_id}`는 사용자가 확인한 버전을
+`If-Match: "<document_version>"`으로 보내야 합니다. 소유권·신청 소속·초안 여부 확인 뒤,
+기존 쓰기 트랜잭션 안에서 버전을 검사하고 저널·파일·행을 변경합니다.
+
+| 결과 | 의미와 화면 처리 |
+|---|---|
+| 428 | 조건 누락. 현재 목록·원본을 다시 확인하도록 안내 |
+| 412 | 오래되거나 잘못된 조건. 입력·파일을 유지하고 새 버전으로 자동 삭제 재시도 금지 |
+| 200 | 현재 원본을 명시적으로 확인한 뒤 해당 버전 삭제 |
+
+옛 버전 원본 URL은 문서 번호가 재사용돼도 404이며 새 원본을 열지 않습니다. 버전은 권한 토큰이 아니므로
+기존 인증·소유권 검사도 필요합니다. 업로드 응답 유실 뒤에는 ID와 버전을 함께 재조회하고 중복 POST를 피합니다.
+시험: 두 앱의 `test_document_version`, 프런트 `document-version-delete.test.ts`.
+실제 두 탭 검증과 응답 지연 주입의 범위는 [24](24-service-completeness-audit.md)에 있습니다.
+
 ## 3. 담당자 결정: Review CAS
 
 - 신청마다 Review 한 행, `revision`은 1부터 시작해 담당자 쓰기가 성공할 때마다 1 증가.

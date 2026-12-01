@@ -20,7 +20,7 @@ Capstone Team: **온잇(ON:IT)**.
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–23, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서 01–25, 검증 말뭉치 생성기·실행기(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -110,3 +110,5 @@ youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정
 
 2026-12-01 동기화 당시 기준: [23 최종 안정화](handoff/23-final-review-sync.md).
 2026-12-02 실제 신청·담당자 흐름과 삭제 충돌 방지 감사: [24 서비스 전체 흐름 감사](handoff/24-service-completeness-audit.md). 고정 구현의 전체 회귀·독립 UI 검수는 문서와 결과 파일에, 정확한 head CI·최종 반영은 PR #58과 main 검사에 연결합니다.
+
+2026-12-02 PR #58 변경의 세 저장소 재동기화·최종 소스/CI·브랜치 보존 기준선: [25 최종 재동기화 인수인계](handoff/25-final-resync-handoff.md). 기관 전달 소스는 capstone/main이며 수령 전에는 DELIVERY_PENDING입니다.
