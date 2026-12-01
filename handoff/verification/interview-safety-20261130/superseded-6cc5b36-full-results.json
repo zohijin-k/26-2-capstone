@@ -1,0 +1,38 @@
+[
+  {
+    "app": "savings-officer",
+    "head": "6cc5b366dae2a3e6099e6f590ea64ec779e52055",
+    "exit": 0,
+    "disk_stopped": false,
+    "command": [
+      "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/interview-safety-20261130/apps/savings-officer/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-rs",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/interview-safety-20261130/.run/safety-full-tmp/savings-officer"
+    ]
+  },
+  {
+    "app": "youth",
+    "head": "6cc5b366dae2a3e6099e6f590ea64ec779e52055",
+    "exit": 1,
+    "disk_stopped": false,
+    "command": [
+      "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/interview-safety-20261130/apps/youth/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-rs",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/interview-safety-20261130/.run/safety-full-tmp/youth"
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "new_unique_sha256": 28,
+  "new_documents": 28,
+  "prior_fresh28_present": true,
+  "prior_pdf_count": 28,
+  "byte_duplicates_with_prior_fresh28": [],
+  "independent_generation": "No prior builder, PDF, gold, or result imported. Separate evaluator agent authored all documents and labels; synthetic layout family correlations acknowledged."
+}

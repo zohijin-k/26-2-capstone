@@ -1,0 +1,11 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "s01-generic-qualification", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "s02-qualification-no-issue", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "s03-wrong-qualification-kind", "status": "FAIL", "acceptable_status": true}
+{"id": "s04-qualification-date-ambiguous", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "s05-business-partial", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "s06-business-wrong-kind", "status": "FAIL", "acceptable_status": true}
+{"id": "s07-resident-no-issue", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "s08-resident-missing-page", "status": "FAIL", "acceptable_status": true}
+{"n_documents": 8, "app": "savings-officer", "status_distribution": {"NEEDS_REVIEW": 5, "FAIL": 3}, "false_pass": {"INELIGIBLE": {"n": 0, "denominator": 2}, "UNDETERMINED": {"n": 0, "denominator": 5}, "MANUAL": {"n": 0, "denominator": 0}}, "false_fail": {"n": 0, "denominator": 1}, "normal_pass": {"n": 0, "denominator": 1}, "review": {"n": 5, "denominator": 8}, "fields": {}, "absent": {"n": 0, "denominator": 0}, "unexpected": [], "errors": [], "receipt_reader_calls": 0, "api_storage_consistency": {"n": null, "denominator": 0, "reason": "No HTTP/DB tests in this direct assessment runner."}}

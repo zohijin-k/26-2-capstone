@@ -1,0 +1,591 @@
+{
+  "schema": 1,
+  "created_at": "2026-11-30T10:57:31.625170+00:00",
+  "head": "febf8dec999140ab55da1702898a5e9e873444a7",
+  "identity": {
+    "name": "최가상",
+    "birth": "1995-09-26"
+  },
+  "source": "new ReportLab authored cells; no old builders or institution documents",
+  "independence": "prospective post-main single-author synthetic; contract-informed; no independent human labels or institution sampling",
+  "rules": {
+    "normalize": "strip and collapse whitespace only; numeric equality; exact original field keys",
+    "supported": "generic qualification name/birth unsupported; youth receipt extraction intentionally disabled; retain both all-field and supported denominators",
+    "unverified": "confidence missing/nonfinite/<.85 or TEXT_NOT_SHOWN/TEXT_SHOWN_UNCHECKED, same conservative document-level proxy used in UI",
+    "no_evidence": "only explicitly absent annotated fields are scored; other unannotated output is retained, not assumed hallucinated",
+    "auto_pass": "precision null for no PASS; coverage counts only applicable documents; all decisions are document-level",
+    "statistics": "designed correlated cases, not IID; no population confidence claim; same files across apps not double-counted"
+  },
+  "font_source_sha256": "aeab4153b87c3c5a8b6121d3dee69a74afd0c618c7bf70f0c2067473ea414e02",
+  "rows": [
+    {
+      "id": "resident-text",
+      "file": "resident-text.pdf",
+      "sha256": "8a4701f5eb9ac74349b23334c042f875998cb6a6b2da1e15a23f5bd664d983be",
+      "family": "resident",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "resident-scan",
+      "file": "resident-scan.pdf",
+      "sha256": "829ca0e6ef39b420914d37795b51e92665b021754830167c8aac8b232a30ee9b",
+      "family": "resident",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "resident-lowres",
+      "file": "resident-lowres.pdf",
+      "sha256": "aac95838832dee07f045b4f2914f2a4ee82a5b354dcb7bf5d0721aa52e5345a2",
+      "family": "resident",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "resident-missing",
+      "file": "resident-missing.pdf",
+      "sha256": "1e4d7d7697913acf5bb9474aa244da6a6731f979ae5cf7de311bfe147d093b49",
+      "family": "resident",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "resident-wrong",
+      "file": "resident-wrong.pdf",
+      "sha256": "34f8be8984108fe343e5985d41b444ab86ae608c3982b6b4672dea9a40b32fa3",
+      "family": "resident",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "notification-text",
+      "file": "notification-text.pdf",
+      "sha256": "5e0cad20f578ab584b1bac016cbe88f1faebf2d3809404ad19dc9ac64ab8370b",
+      "family": "notification",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "notification-scan",
+      "file": "notification-scan.pdf",
+      "sha256": "9d12099c6ffd8f72fdf237c59dea8257704680609f427beb1f0024b481dd8e28",
+      "family": "notification",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "notification-lowres",
+      "file": "notification-lowres.pdf",
+      "sha256": "9848a4113cc57e0641095c50bfc532e827a8f91c907779bbfdf70fad08c414a1",
+      "family": "notification",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "notification-missing",
+      "file": "notification-missing.pdf",
+      "sha256": "ae9a4a7d19299063c0565146943fc5cf685e91e91530193ddf41d4390158c9b4",
+      "family": "notification",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "notification-wrong",
+      "file": "notification-wrong.pdf",
+      "sha256": "b1b00f333dfdeb83d6214830b2921df93aee0c81fbf5b54e4e72ca699dbe45f6",
+      "family": "notification",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "generic-text",
+      "file": "generic-text.pdf",
+      "sha256": "46ca4a027a2bc86c6a136dca2a3cb3b26a4ae4f77461d3954923ae9e13b6f69c",
+      "family": "generic",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "generic-scan",
+      "file": "generic-scan.pdf",
+      "sha256": "a53d00bb493232fdb61e9982e1cabd73477a5c671f811c439f5db37cb04b622e",
+      "family": "generic",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "generic-lowres",
+      "file": "generic-lowres.pdf",
+      "sha256": "cdde5c54f03e8932cb4c9c88f41987d0b77fa813feeea4dc781403225a8a0191",
+      "family": "generic",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "generic-missing",
+      "file": "generic-missing.pdf",
+      "sha256": "865125a1cdcc5130267639523373c50c062ac8be15ec368362eb0cab48a52c8a",
+      "family": "generic",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "generic-wrong",
+      "file": "generic-wrong.pdf",
+      "sha256": "bf7ff7b2b0ee85d4a020e90e2f7c39b846f8f0601db07ec9930f97c7845fb8f5",
+      "family": "generic",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서"
+    },
+    {
+      "id": "receipt-text",
+      "file": "receipt-text.pdf",
+      "sha256": "c5cb886bae4d1f85cf078b4ff0accdbe76da08a30a8931658ed2ecf8a0c6d25c",
+      "family": "receipt",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증"
+    },
+    {
+      "id": "receipt-scan",
+      "file": "receipt-scan.pdf",
+      "sha256": "42df367759698b1774f4b67a45043d20f1105492f389d2ed766b60800b3f9353",
+      "family": "receipt",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증"
+    },
+    {
+      "id": "receipt-lowres",
+      "file": "receipt-lowres.pdf",
+      "sha256": "f54f9834cfa195637ac505781a0729219da984dae1ed929e33d3eac758b078e4",
+      "family": "receipt",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증"
+    },
+    {
+      "id": "receipt-missing",
+      "file": "receipt-missing.pdf",
+      "sha256": "d7650f0da3225f6b982c148389f498fc5a4ceecb11fcdfb149e707bf896d2dcd",
+      "family": "receipt",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제금액": 44000
+      },
+      "expected_absent": [
+        "결제일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증"
+    },
+    {
+      "id": "receipt-wrong",
+      "file": "receipt-wrong.pdf",
+      "sha256": "9717f12ca54e9e0382fe86637a052486021610bb708747594e37c5bec60702d4",
+      "family": "receipt",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": null
+    },
+    {
+      "id": "interview-text",
+      "file": "interview-text.pdf",
+      "sha256": "97b2cf027ff44bcfcdb6ac722c09d4cfd33f0c3605e7446d5181ed443383b1b3",
+      "family": "interview",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    },
+    {
+      "id": "interview-scan",
+      "file": "interview-scan.pdf",
+      "sha256": "8df2141107f883444d65cc41075878b9ad3a8959ec4330e246103e4318f037e8",
+      "family": "interview",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    },
+    {
+      "id": "interview-lowres",
+      "file": "interview-lowres.pdf",
+      "sha256": "0aa898587e0633de298a463f8310031a81e85717119f6d2226375e057e665e0f",
+      "family": "interview",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    },
+    {
+      "id": "interview-missing",
+      "file": "interview-missing.pdf",
+      "sha256": "165dd29b53de43577641416bdce5382acd0aaa2f703b066ab91b67533ae7f75d",
+      "family": "interview",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [
+        "면접일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    },
+    {
+      "id": "interview-wrong",
+      "file": "interview-wrong.pdf",
+      "sha256": "2a612ab4c1011bed016b4c3aa63d9fa7d1c15c9ef4c0174914bb0e7a947a5ca7",
+      "family": "interview",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    },
+    {
+      "id": "resident-covered",
+      "file": "resident-covered.pdf",
+      "sha256": "8fcd90d3f89aece0b95518972b6010bf2b6798eb599ead63fe1f8361d9a3664c",
+      "family": "resident",
+      "variant": "covered",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "표면인"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본"
+    },
+    {
+      "id": "resident-blank",
+      "file": "resident-blank.pdf",
+      "sha256": "dcee737e78840af721dfd617881393fd0d67fddc4e7fdf052c1935d4f7db3577",
+      "family": "resident",
+      "variant": "blank",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {},
+      "expected_absent": [
+        "성명",
+        "생년월일",
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": null
+    },
+    {
+      "id": "interview-no-issue",
+      "file": "interview-no-issue.pdf",
+      "sha256": "8b912a0514d3f34b5c33782d8ef5907d0eed580535a7d784d85387f32b53ea0c",
+      "family": "interview",
+      "variant": "no-issue",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서"
+    }
+  ]
+}

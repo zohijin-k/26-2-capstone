@@ -1,0 +1,213 @@
+Full suite, no selection. Existing locked dependencies reused. Passed tmp_path files removed by pytest; failures retained until run end.
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+....................................................FF......F........... [ 33%]
+...............F........................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+...............................................................ss....... [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+..................................sss................................... [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+............                                                             [100%]
+=================================== FAILURES ===================================
+_ test_upload_and_submission_share_quality_boundary_and_required_readability[complete-0.6] _
+
+quality = 0.6, variant = 'complete'
+
+    @pytest.mark.parametrize("quality", [.59, .6, .9])
+    @pytest.mark.parametrize("variant", ["complete", "unreadable", "unknown"])
+    def test_upload_and_submission_share_quality_boundary_and_required_readability(quality, variant):
+        req = DocRequirement("work_proof", DocType.FARM_BIZ_CERT, "합성 서류", required_fields=["성명"])
+        read = OcrResult(
+            None if variant == "unknown" else DocType.FARM_BIZ_CERT, .95,
+            image_quality=quality, issue_date=ISSUED, tier="localocr",
+            fields={} if variant == "unreadable" else {"성명": "가상신청"},
+        )
+        result = check_document(req, read, file_format="png")
+        pipeline, converted = pipeline_for(req, read, result)
+        # 11-18 S5: below the threshold the quality grade is NEEDS_REVIEW for every variant (was FAIL).
+        expected = "PASS" if quality >= .6 and variant == "complete" else "NEEDS_REVIEW"
+>       assert result.status == pipeline.stage1.status.value == pipeline.status.value == expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_quality_assessment_parity.py:171: AssertionError
+_ test_upload_and_submission_share_quality_boundary_and_required_readability[complete-0.9] _
+
+quality = 0.9, variant = 'complete'
+
+    @pytest.mark.parametrize("quality", [.59, .6, .9])
+    @pytest.mark.parametrize("variant", ["complete", "unreadable", "unknown"])
+    def test_upload_and_submission_share_quality_boundary_and_required_readability(quality, variant):
+        req = DocRequirement("work_proof", DocType.FARM_BIZ_CERT, "합성 서류", required_fields=["성명"])
+        read = OcrResult(
+            None if variant == "unknown" else DocType.FARM_BIZ_CERT, .95,
+            image_quality=quality, issue_date=ISSUED, tier="localocr",
+            fields={} if variant == "unreadable" else {"성명": "가상신청"},
+        )
+        result = check_document(req, read, file_format="png")
+        pipeline, converted = pipeline_for(req, read, result)
+        # 11-18 S5: below the threshold the quality grade is NEEDS_REVIEW for every variant (was FAIL).
+        expected = "PASS" if quality >= .6 and variant == "complete" else "NEEDS_REVIEW"
+>       assert result.status == pipeline.stage1.status.value == pipeline.status.value == expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_quality_assessment_parity.py:171: AssertionError
+_ test_quality_review_preserves_independent_required_content_failure_in_submission _
+
+    def test_quality_review_preserves_independent_required_content_failure_in_submission():
+        req = DocRequirement("work_proof", DocType.FARM_BIZ_CERT, "합성 서류", required_fields=["성명"])
+        read = OcrResult(DocType.FARM_BIZ_CERT, .95, image_quality=.55,
+                         issue_date=ISSUED, fields={"발급일": ISSUED.isoformat()}, tier="pdftext")
+        result = check_document(req, read)
+        assert result.status == "FAIL"
+>       assert [(f.code, f.severity) for f in result.findings] == [
+            ("MISSING_REQUIRED_FIELD", "FAIL"), ("LOW_IMAGE_QUALITY", "NEEDS_REVIEW"),
+        ]
+E       AssertionError: assert [('MISSING_RE...EEDS_REVIEW')] == [('MISSING_RE...EEDS_REVIEW')]
+E         
+E         At index 1 diff: ('MANUAL_EVIDENCE_REVIEW', 'NEEDS_REVIEW') != ('LOW_IMAGE_QUALITY', 'NEEDS_REVIEW')
+E         Left contains one more item: ('LOW_IMAGE_QUALITY', 'NEEDS_REVIEW')
+E         Use -v to get more diff
+
+demo/backend/tests/test_quality_assessment_parity.py:190: AssertionError
+_______________ test_only_quality_leaves_review_only_vocabulary ________________
+
+    def test_only_quality_leaves_review_only_vocabulary():
+        assert "LOW_IMAGE_QUALITY" not in REVIEW_ONLY_CODES
+        for code in ("LOW_OCR_CONFIDENCE", CODE_SCREEN_CAPTURE, "IDENTITY_UNCERTAIN",
+                     "REQUIRED_FIELD_UNREADABLE", "PAGES_UNREADABLE"):
+            assert code in REVIEW_ONLY_CODES
+        result = check_document(plain_req(), OcrResult(DocType.FARM_BIZ_CERT, .1, image_quality=.9))
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["LOW_OCR_CONFIDENCE"]
+E       AssertionError: assert ['LOW_OCR_CON...DENCE_REVIEW'] == ['LOW_OCR_CONFIDENCE']
+E         
+E         Left contains one more item: 'MANUAL_EVIDENCE_REVIEW'
+E         Use -v to get more diff
+
+demo/backend/tests/test_quality_failure_policy.py:56: AssertionError
+=============================== warnings summary ===============================
+../../../../handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+../../../../handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+demo/backend/tests/test_admin_consent_inner_strong.py: 33 warnings
+demo/backend/tests/test_admin_consent_refusal_certainty.py: 15 warnings
+engine_v2/tests/test_classify_recovery_diag.py: 56 warnings
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/interview-safety-20261130/apps/savings-officer/demo/backend/ocr/admin_consent_scan.py:43: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    dark = sum(1 for value in diff.getdata() if value > 45)
+
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/interview-safety-20261130/apps/savings-officer/demo/backend/api/forms.py:467: DeprecationWarning: 
+          🚨 You probably want to use `session.exec()` instead of `session.query()`.
+  
+          `session.exec()` is SQLModel's own short version with improved type
+          annotations.
+  
+          Otherwise, you might want to use `session.execute()` instead of
+          `session.query()`.
+          
+    rows = session.query(Document).filter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] demo/backend/tests/test_storage_path_exposure.py:183: no query-string search in this backend
+SKIPPED [1] demo/backend/tests/test_storage_path_exposure.py:201: no posting workspace in this backend
+SKIPPED [3] engine_v2/tests/test_own_format_integration.py:26: synthetic font absent; run .venv/bin/python -m engine_v2.tools.fetch_synth_fonts
+4 failed, 5763 passed, 5 skipped, 113 warnings in 370.53s (0:06:10)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+exit=1 disk_stopped=False free_bytes=14720880640

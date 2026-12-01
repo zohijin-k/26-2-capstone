@@ -1,0 +1,27 @@
+{
+  "utc_before_first_inference": "2026-11-30T13:24:26.703876+00:00",
+  "target_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "first_inference_started": false,
+  "sha256": {
+    "generate.py": "b0a6a9d5728c76d618946d9600e300fe47397e36a5401d32836a281149f561e9",
+    "gold.json": "b21b7841b4f2f2e97c58f7decd66bd283a750ab66cb57b709e24c4b3cde3a1e6",
+    "analysis-plan.json": "a3340d672ea2594286d368741dc73e28c0669f40b1f70f9726e5d585068aa64d",
+    "inputs/f01-interview-prose.pdf": "ee97b2a1bfdf76f2e69579ddb5a6fd6e06814292d97732cc111584371957fce7",
+    "inputs/f02-interview-scan.pdf": "0904828befa8723a0ca8f4b9e7a324328389bdf409677c18e44193af9c5542f3",
+    "inputs/f03-consistent-date-alias.pdf": "7d5e3e9c8e1248484b867189f4a4ca781e8c30e03d11a2a8029b4a72803dbefc",
+    "inputs/f04-source-grey-birth-scan.pdf": "ec56601b7eb7c596570d20f20362bd33c9758e4961692ca6871fdeba73b21ee8",
+    "inputs/f05-event-not-given.pdf": "85d852ac348f6a949f2cd8aa045e24594cb3bfb9f453a87c207e4045e5723fe5",
+    "inputs/f06-valid-plus-damaged-candidate.pdf": "67f1cc570b972c7a750cc4e22f47ffbb21bee53e5a1a35d4cc76dcfdbec492bb",
+    "inputs/f07-two-day-range.pdf": "26c279187cbeb919e9cb65ef72c7982546381f7224423e363e725ebb0f44bbb7",
+    "inputs/f08-conflicting-issue.pdf": "18df3de4620086f73aff6172f655914ca32aac9daf7f2e36ebebbcbecb3c143f",
+    "inputs/f09-partial-folio-plus-memo.pdf": "50ea99f9e37d4175f6d752aae6a11623efa51141048e62289a3a4ba08647a35b",
+    "inputs/f10-known-other-person.pdf": "6acb1228c3970861c820fe5f4f1e5c1b4033319b4508272103e39b3e3a5adc0a",
+    "inputs/f11-exam-normal-prose.pdf": "b9ffef79f47ebaf6e9309cc1ca0bce952a4817d4437eb89890ac4abc1ec4ae0d",
+    "inputs/f12-exam-damaged-second-label.pdf": "2877b9ff8db0ebe4c2618966ad7801a7ec3f8b330044cb66a31d5abdbe70be09",
+    "inputs/f13-receipt-manual.pdf": "bd04814ce67195e340b477c39407b1acbbc8e966f841bf3ef87c61191b6aab30",
+    "inputs/q01-notification-complete.pdf": "0e2793d45dbcf8d386a68bcb258f6dee63c96f328648cce51d3815c7f9ce37f8",
+    "inputs/q02-notification-issue-absent.pdf": "5091c5fb07d939f15fb3f725e9a5c80e4601754dc2929c86467d250ade9360d9",
+    "inputs/q03-notification-two-issue-days.pdf": "ffde22a68141b53a1d196cb01082707fd116e0a3ed4b0d7a1250bc4d13c51f28",
+    "inputs/q04-notification-partial-member.pdf": "47b903126adf7fbe2eecdf9392e1eefff8ba617140bf283a78be54a154772e78"
+  }
+}

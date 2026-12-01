@@ -1,0 +1,6 @@
+{
+  "before_first_inference": true,
+  "utc": "2026-11-30T13:11:27.667280+00:00",
+  "evaluate_py_sha256": "657c212c7e951ee35b19e22a1e5aace95c9039df609dce8b05bd2cf2140b9d5e",
+  "input_gold_freeze_sha256": "7ec8ed064f7c86fcb430f497e90cbc4fbd021e321e3f53774dbd4d21fbe0c31b"
+}

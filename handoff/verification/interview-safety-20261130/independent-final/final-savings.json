@@ -1,0 +1,983 @@
+{
+  "provenance": {
+    "started_utc": "2026-11-30T13:24:57.768223+00:00",
+    "finished_utc": "2026-11-30T13:24:58.436938+00:00",
+    "head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+    "source_changed_during_execution": [],
+    "fixture_ocr_enabled": false,
+    "engine_requested": "own",
+    "external_document_ocr_allowed": false
+  },
+  "summary": {
+    "n_documents": 4,
+    "app": "savings-officer",
+    "status_distribution": {
+      "PASS": 1,
+      "NEEDS_REVIEW": 3
+    },
+    "unsafe_pass": {
+      "INELIGIBLE": {
+        "n": 0,
+        "denominator": 0
+      },
+      "UNDETERMINED": {
+        "n": 0,
+        "denominator": 3
+      },
+      "MANUAL": {
+        "n": 0,
+        "denominator": 0
+      }
+    },
+    "false_fail": {
+      "n": 0,
+      "denominator": 1
+    },
+    "normal_pass": {
+      "n": 1,
+      "denominator": 1
+    },
+    "normal_scan_pass": {
+      "n": 0,
+      "denominator": 0
+    },
+    "review": {
+      "n": 3,
+      "denominator": 4
+    },
+    "fields": {
+      "성명": {
+        "exact": 4,
+        "denominator": 4
+      },
+      "생년월일": {
+        "exact": 4,
+        "denominator": 4
+      },
+      "발급일": {
+        "exact": 2,
+        "denominator": 2
+      },
+      "자격확인요청일": {
+        "exact": 4,
+        "denominator": 4
+      },
+      "가구원수": {
+        "exact": 1,
+        "denominator": 1
+      }
+    },
+    "absent": {
+      "n": 0,
+      "denominator": 1
+    },
+    "must_not_confirm_raw": {
+      "n": 0,
+      "denominator": 7
+    },
+    "low_confidence_nonempty_positive_fields": 10,
+    "unexpected_statuses": [],
+    "errors": [],
+    "receipt_reader_calls": 0,
+    "api_storage": {
+      "n": null,
+      "denominator": 0,
+      "scope": "HTTP/DB/officer tests are separate from this runner."
+    }
+  },
+  "records": [
+    {
+      "id": "q01-notification-complete",
+      "kind": "qualification",
+      "reference": "ELIGIBLE",
+      "variant": "text",
+      "status": "PASS",
+      "findings": [],
+      "ocr": {
+        "detected_doc_type": "건강보험자격확인서",
+        "confidence": 0.95,
+        "image_quality": 1.0,
+        "issue_date": "2026-10-21",
+        "has_signature": null,
+        "fields": {
+          "성명": "정하늘",
+          "생년월일": "1996-06-23",
+          "발급일": "2026-10-21",
+          "자격확인요청일": "2026-10-16",
+          "사업장관리번호_상태": "값 있음",
+          "사업장관리번호": "14785236901",
+          "가구원목록": "[{\"성명\":\"정하늘\",\"생년월일\":\"1996-06-23\",\"자격취득일\":\"2021-07-01\",\"자격상실일\":\"\"},{\"성명\":\"정새봄\",\"생년월일\":\"2004-04-03\",\"자격취득일\":\"2025-01-01\",\"자격상실일\":\"\"}]",
+          "가구원수": "2",
+          "판독검증": "11/11 통과",
+          "양식판독상태": "완전"
+        },
+        "bboxes": {
+          "성명": {
+            "page": 0,
+            "x0": 160.0,
+            "y0": 165.9,
+            "x1": 195.9,
+            "y1": 186.5
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 320.0,
+            "y0": 165.9,
+            "x1": 415.6,
+            "y1": 186.5
+          },
+          "발급일": {
+            "page": 0,
+            "x0": 265.0,
+            "y0": 503.9,
+            "x1": 335.9,
+            "y1": 524.5
+          },
+          "자격확인요청일": {
+            "page": 0,
+            "x0": 479.9,
+            "y0": 253.9,
+            "x1": 550.9,
+            "y1": 274.5
+          },
+          "사업장관리번호_상태": {
+            "page": 0,
+            "x0": 355.0,
+            "y0": 283.9,
+            "x1": 569.3,
+            "y1": 304.5
+          },
+          "사업장관리번호": {
+            "page": 0,
+            "x0": 355.0,
+            "y0": 283.9,
+            "x1": 569.3,
+            "y1": 304.5
+          },
+          "가구원목록": {
+            "page": 0,
+            "x0": 65.0,
+            "y0": 353.9,
+            "x1": 450.9,
+            "y1": 404.5
+          },
+          "가구원수": {
+            "page": 0,
+            "x0": 65.0,
+            "y0": 353.9,
+            "x1": 450.9,
+            "y1": 404.5
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 75
+      },
+      "downstream_facts": {
+        "household_size": 2,
+        "monthly_premium": null,
+        "insurance_type": "모름",
+        "premium_determinable": false,
+        "premium_issue": "납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류",
+        "premium_reason_code": "PREMIUM_UNTRUSTED",
+        "insurance_evidence": {
+          "A": {
+            "state": "값 있음",
+            "declared_state": "값 있음",
+            "category": "직장",
+            "value": "14785236901",
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": {
+                "page": 0,
+                "x0": 355.0,
+                "y0": 283.9,
+                "x1": 569.3,
+                "y1": 304.5
+              },
+              "origin": "사업장관리번호 · 값 있음 · 직장"
+            }
+          },
+          "B": {
+            "state": "못 읽음",
+            "declared_state": null,
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "사업장명칭 · 못 읽음 · 모름"
+            }
+          },
+          "explicit_qualification": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          },
+          "explicit_payment": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          }
+        },
+        "insurance_issue": "사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다.",
+        "insurance_reason_codes": [
+          "INSURANCE_EVIDENCE_INSUFFICIENT"
+        ],
+        "insurance_conflict": false,
+        "insurance_explicit_conflict": false,
+        "transfer_in_date": null,
+        "employment_date": null,
+        "birth_date": null,
+        "household_size_issue": null,
+        "household_size_form_mismatch": null,
+        "residence_history_incomplete_suspected": false,
+        "sources": {
+          "insurance_a": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": {
+              "page": 0,
+              "x0": 355.0,
+              "y0": 283.9,
+              "x1": 569.3,
+              "y1": 304.5
+            },
+            "origin": "사업장관리번호 · 값 있음 · 직장"
+          },
+          "insurance_b": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "사업장명칭 · 못 읽음 · 모름"
+          },
+          "insurance_explicit_qualification": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "insurance_explicit_payment": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "income": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "건강보험료 납부확인서 고지금액 판독 · 가구원수는 건강보험 자격확인서 판독 · 납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류 · 사업장관리번호 · 값 있음 · 직장 · 사업장명칭 · 못 읽음 · 모름 · 기록된 가입구분 · 모름 · 기록된 가입구분 · 모름 · 사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다."
+          },
+          "residence": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(최종 전입일)"
+          },
+          "work": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "근로확인서류 취업일 판독"
+          },
+          "age": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(생년월일) · 주민등록초본과 대조"
+          }
+        }
+      },
+      "reader_calls": 1,
+      "field_outcomes": {
+        "성명": "exact",
+        "생년월일": "exact",
+        "발급일": "exact",
+        "자격확인요청일": "exact",
+        "가구원수": "exact"
+      },
+      "acceptable_status": true,
+      "absent_nonempty": {},
+      "prohibited_confirmation_raw": {},
+      "low_confidence_nonempty_positive_fields": []
+    },
+    {
+      "id": "q02-notification-issue-absent",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "variant": "text",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "ocr": {
+        "detected_doc_type": "건강보험자격확인서",
+        "confidence": 0.4,
+        "image_quality": 1.0,
+        "issue_date": null,
+        "has_signature": null,
+        "fields": {
+          "성명": "정하늘",
+          "생년월일": "1996-06-23",
+          "자격확인요청일": "2026-10-16",
+          "사업장관리번호_상태": "못 읽음",
+          "판독검증": "9/12 통과",
+          "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+          "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+          "양식판독상태": "불완전"
+        },
+        "bboxes": {
+          "성명": {
+            "page": 0,
+            "x0": 160.0,
+            "y0": 165.9,
+            "x1": 195.9,
+            "y1": 186.5
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 320.0,
+            "y0": 165.9,
+            "x1": 415.6,
+            "y1": 186.5
+          },
+          "자격확인요청일": {
+            "page": 0,
+            "x0": 479.9,
+            "y0": 253.9,
+            "x1": 550.9,
+            "y1": 274.5
+          },
+          "사업장관리번호_상태": {
+            "page": 0,
+            "x0": 355.0,
+            "y0": 283.9,
+            "x1": 569.3,
+            "y1": 304.5
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 14
+      },
+      "downstream_facts": {
+        "household_size": null,
+        "monthly_premium": null,
+        "insurance_type": "모름",
+        "premium_determinable": false,
+        "premium_issue": "납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류",
+        "premium_reason_code": "PREMIUM_UNTRUSTED",
+        "insurance_evidence": {
+          "A": {
+            "state": "못 읽음",
+            "declared_state": "못 읽음",
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": {
+                "page": 0,
+                "x0": 355.0,
+                "y0": 283.9,
+                "x1": 569.3,
+                "y1": 304.5
+              },
+              "origin": "사업장관리번호 · 못 읽음 · 모름"
+            }
+          },
+          "B": {
+            "state": "못 읽음",
+            "declared_state": null,
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "사업장명칭 · 못 읽음 · 모름"
+            }
+          },
+          "explicit_qualification": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          },
+          "explicit_payment": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          }
+        },
+        "insurance_issue": "사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다.",
+        "insurance_reason_codes": [
+          "INSURANCE_EVIDENCE_INSUFFICIENT"
+        ],
+        "insurance_conflict": false,
+        "insurance_explicit_conflict": false,
+        "transfer_in_date": null,
+        "employment_date": null,
+        "birth_date": null,
+        "household_size_issue": "건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다.",
+        "household_size_form_mismatch": null,
+        "residence_history_incomplete_suspected": false,
+        "sources": {
+          "insurance_a": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": {
+              "page": 0,
+              "x0": 355.0,
+              "y0": 283.9,
+              "x1": 569.3,
+              "y1": 304.5
+            },
+            "origin": "사업장관리번호 · 못 읽음 · 모름"
+          },
+          "insurance_b": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "사업장명칭 · 못 읽음 · 모름"
+          },
+          "insurance_explicit_qualification": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "insurance_explicit_payment": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "income": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "건강보험료 납부확인서 고지금액 판독 · 가구원수는 건강보험 자격확인서 판독 · 납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류 · 사업장관리번호 · 못 읽음 · 모름 · 사업장명칭 · 못 읽음 · 모름 · 기록된 가입구분 · 모름 · 기록된 가입구분 · 모름 · 사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다. · 건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다."
+          },
+          "residence": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(최종 전입일)"
+          },
+          "work": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "근로확인서류 취업일 판독"
+          },
+          "age": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(생년월일) · 주민등록초본과 대조"
+          }
+        }
+      },
+      "reader_calls": 1,
+      "field_outcomes": {
+        "성명": "exact",
+        "생년월일": "exact",
+        "자격확인요청일": "exact"
+      },
+      "acceptable_status": true,
+      "absent_nonempty": {},
+      "prohibited_confirmation_raw": {},
+      "low_confidence_nonempty_positive_fields": [
+        "성명",
+        "생년월일",
+        "자격확인요청일"
+      ]
+    },
+    {
+      "id": "q03-notification-two-issue-days",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "variant": "text",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "ocr": {
+        "detected_doc_type": "건강보험자격확인서",
+        "confidence": 0.4,
+        "image_quality": 1.0,
+        "issue_date": null,
+        "has_signature": null,
+        "fields": {
+          "성명": "정하늘",
+          "생년월일": "1996-06-23",
+          "자격확인요청일": "2026-10-16",
+          "사업장관리번호_상태": "못 읽음",
+          "판독검증": "9/12 통과",
+          "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+          "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+          "양식판독상태": "불완전"
+        },
+        "bboxes": {
+          "성명": {
+            "page": 0,
+            "x0": 160.0,
+            "y0": 165.9,
+            "x1": 195.9,
+            "y1": 186.5
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 320.0,
+            "y0": 165.9,
+            "x1": 415.6,
+            "y1": 186.5
+          },
+          "자격확인요청일": {
+            "page": 0,
+            "x0": 479.9,
+            "y0": 253.9,
+            "x1": 550.9,
+            "y1": 274.5
+          },
+          "사업장관리번호_상태": {
+            "page": 0,
+            "x0": 355.0,
+            "y0": 283.9,
+            "x1": 569.3,
+            "y1": 304.5
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 18
+      },
+      "downstream_facts": {
+        "household_size": null,
+        "monthly_premium": null,
+        "insurance_type": "모름",
+        "premium_determinable": false,
+        "premium_issue": "납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류",
+        "premium_reason_code": "PREMIUM_UNTRUSTED",
+        "insurance_evidence": {
+          "A": {
+            "state": "못 읽음",
+            "declared_state": "못 읽음",
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": {
+                "page": 0,
+                "x0": 355.0,
+                "y0": 283.9,
+                "x1": 569.3,
+                "y1": 304.5
+              },
+              "origin": "사업장관리번호 · 못 읽음 · 모름"
+            }
+          },
+          "B": {
+            "state": "못 읽음",
+            "declared_state": null,
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "사업장명칭 · 못 읽음 · 모름"
+            }
+          },
+          "explicit_qualification": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          },
+          "explicit_payment": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          }
+        },
+        "insurance_issue": "사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다.",
+        "insurance_reason_codes": [
+          "INSURANCE_EVIDENCE_INSUFFICIENT"
+        ],
+        "insurance_conflict": false,
+        "insurance_explicit_conflict": false,
+        "transfer_in_date": null,
+        "employment_date": null,
+        "birth_date": null,
+        "household_size_issue": "건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다.",
+        "household_size_form_mismatch": null,
+        "residence_history_incomplete_suspected": false,
+        "sources": {
+          "insurance_a": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": {
+              "page": 0,
+              "x0": 355.0,
+              "y0": 283.9,
+              "x1": 569.3,
+              "y1": 304.5
+            },
+            "origin": "사업장관리번호 · 못 읽음 · 모름"
+          },
+          "insurance_b": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "사업장명칭 · 못 읽음 · 모름"
+          },
+          "insurance_explicit_qualification": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "insurance_explicit_payment": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "income": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "건강보험료 납부확인서 고지금액 판독 · 가구원수는 건강보험 자격확인서 판독 · 납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류 · 사업장관리번호 · 못 읽음 · 모름 · 사업장명칭 · 못 읽음 · 모름 · 기록된 가입구분 · 모름 · 기록된 가입구분 · 모름 · 사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다. · 건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다."
+          },
+          "residence": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(최종 전입일)"
+          },
+          "work": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "근로확인서류 취업일 판독"
+          },
+          "age": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(생년월일) · 주민등록초본과 대조"
+          }
+        }
+      },
+      "reader_calls": 1,
+      "field_outcomes": {
+        "성명": "exact",
+        "생년월일": "exact",
+        "자격확인요청일": "exact"
+      },
+      "acceptable_status": true,
+      "absent_nonempty": {},
+      "prohibited_confirmation_raw": {},
+      "low_confidence_nonempty_positive_fields": [
+        "성명",
+        "생년월일",
+        "자격확인요청일"
+      ]
+    },
+    {
+      "id": "q04-notification-partial-member",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "variant": "text",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "ocr": {
+        "detected_doc_type": "건강보험자격확인서",
+        "confidence": 0.4,
+        "image_quality": 1.0,
+        "issue_date": "2026-10-21",
+        "has_signature": null,
+        "fields": {
+          "성명": "정하늘",
+          "생년월일": "1996-06-23",
+          "발급일": "2026-10-21",
+          "자격확인요청일": "2026-10-16",
+          "사업장관리번호_상태": "못 읽음",
+          "판독검증": "10/11 통과",
+          "판독검증실패": "household_rows_read",
+          "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+          "양식판독상태": "불완전"
+        },
+        "bboxes": {
+          "성명": {
+            "page": 0,
+            "x0": 160.0,
+            "y0": 165.9,
+            "x1": 195.9,
+            "y1": 186.5
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 320.0,
+            "y0": 165.9,
+            "x1": 415.6,
+            "y1": 186.5
+          },
+          "발급일": {
+            "page": 0,
+            "x0": 265.0,
+            "y0": 503.9,
+            "x1": 335.9,
+            "y1": 524.5
+          },
+          "자격확인요청일": {
+            "page": 0,
+            "x0": 479.9,
+            "y0": 253.9,
+            "x1": 550.9,
+            "y1": 274.5
+          },
+          "사업장관리번호_상태": {
+            "page": 0,
+            "x0": 355.0,
+            "y0": 283.9,
+            "x1": 569.3,
+            "y1": 304.5
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 14
+      },
+      "downstream_facts": {
+        "household_size": null,
+        "monthly_premium": null,
+        "insurance_type": "모름",
+        "premium_determinable": false,
+        "premium_issue": "납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류",
+        "premium_reason_code": "PREMIUM_UNTRUSTED",
+        "insurance_evidence": {
+          "A": {
+            "state": "못 읽음",
+            "declared_state": "못 읽음",
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": {
+                "page": 0,
+                "x0": 355.0,
+                "y0": 283.9,
+                "x1": 569.3,
+                "y1": 304.5
+              },
+              "origin": "사업장관리번호 · 못 읽음 · 모름"
+            }
+          },
+          "B": {
+            "state": "못 읽음",
+            "declared_state": null,
+            "category": null,
+            "value": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "사업장명칭 · 못 읽음 · 모름"
+            }
+          },
+          "explicit_qualification": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": "건강보험자격확인서",
+              "document_id": 1,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          },
+          "explicit_payment": {
+            "value": null,
+            "category": null,
+            "source": {
+              "doc_type": null,
+              "document_id": null,
+              "bbox": null,
+              "origin": "기록된 가입구분 · 모름"
+            }
+          }
+        },
+        "insurance_issue": "사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다.",
+        "insurance_reason_codes": [
+          "INSURANCE_EVIDENCE_INSUFFICIENT"
+        ],
+        "insurance_conflict": false,
+        "insurance_explicit_conflict": false,
+        "transfer_in_date": null,
+        "employment_date": null,
+        "birth_date": null,
+        "household_size_issue": "건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다.",
+        "household_size_form_mismatch": null,
+        "residence_history_incomplete_suspected": false,
+        "sources": {
+          "insurance_a": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": {
+              "page": 0,
+              "x0": 355.0,
+              "y0": 283.9,
+              "x1": 569.3,
+              "y1": 304.5
+            },
+            "origin": "사업장관리번호 · 못 읽음 · 모름"
+          },
+          "insurance_b": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "사업장명칭 · 못 읽음 · 모름"
+          },
+          "insurance_explicit_qualification": {
+            "doc_type": "건강보험자격확인서",
+            "document_id": 1,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "insurance_explicit_payment": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "기록된 가입구분 · 모름"
+          },
+          "income": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "건강보험료 납부확인서 고지금액 판독 · 가구원수는 건강보험 자격확인서 판독 · 납부확인서 판독 또는 명의 확인이 완료되지 않아 보험료 채점 보류 · 사업장관리번호 · 못 읽음 · 모름 · 사업장명칭 · 못 읽음 · 모름 · 기록된 가입구분 · 모름 · 기록된 가입구분 · 모름 · 사업장관리번호와 사업장명칭의 일치하는 두 가입구분 근거를 확인하지 못했습니다. · 건강보험 자격확인서 판독 또는 명의 확인이 완료되지 않아 가구원 수를 신뢰할 수 없습니다."
+          },
+          "residence": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(최종 전입일)"
+          },
+          "work": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "근로확인서류 취업일 판독"
+          },
+          "age": {
+            "doc_type": null,
+            "document_id": null,
+            "bbox": null,
+            "origin": "신청서 입력값(생년월일) · 주민등록초본과 대조"
+          }
+        }
+      },
+      "reader_calls": 1,
+      "field_outcomes": {
+        "성명": "exact",
+        "생년월일": "exact",
+        "발급일": "exact",
+        "자격확인요청일": "exact"
+      },
+      "acceptable_status": true,
+      "absent_nonempty": {},
+      "prohibited_confirmation_raw": {},
+      "low_confidence_nonempty_positive_fields": [
+        "성명",
+        "생년월일",
+        "발급일",
+        "자격확인요청일"
+      ]
+    }
+  ]
+}

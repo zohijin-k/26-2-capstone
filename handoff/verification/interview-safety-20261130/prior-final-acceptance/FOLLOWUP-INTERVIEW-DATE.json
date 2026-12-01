@@ -1,0 +1,36 @@
+{
+  "id": "FRESH-20261130-INTERVIEW-DATE-MISSING",
+  "class": "newly observed existing safety gap; not a failed old regression test",
+  "severity": "requires follow-up before relying on interview automatic PASS",
+  "evidence": [
+    "fresh28-v1/gold.json",
+    "evidence/youth-fresh28.jsonl",
+    "evidence/api-counterexample.json"
+  ],
+  "input_sha256": "165dd29b53de43577641416bdce5382acd0aaa2f703b066ab91b67533ae7f75d",
+  "observed": "No 면접일 field; interview_date_found failure and review-needed warning; confidence .9; stored stage1_status PASS with empty findings in actual API",
+  "source_chain": [
+    "apps/youth/engine_v2/extractors/interview_confirmation.py:123",
+    "apps/youth/demo/backend/ocr/localocr.py:_JOB_REQUIRED/_from_job_doc",
+    "apps/youth/demo/backend/rules/subsidy.py:_INTERVIEW_CONFIRMATION (required_fields empty)",
+    "apps/youth/demo/backend/rules/doc_check.py:required_fields loop"
+  ],
+  "cause_scope": "Extractor marks missing field; high-confidence text absence is .9; active requirement has no mandatory interview date and ordinary issue-date check succeeds. Critical warning not carried into stage1 REVIEW.",
+  "not_established": [
+    "Actual agency eligibility or payment error",
+    "New regression relative to earlier versions",
+    "All malformed/invalid interview date patterns",
+    "Institution authorization for a new auto-FAIL rule"
+  ],
+  "minimal_followup": "Separate isolated change: make absent/uncertain critical interview date propagate to REVIEW under youth-specific contract; retain existing raw fields, explicit issue-date source, confirmed FAIL and normal supported behavior; do not copy savings policy or alter receipt manual path.",
+  "validation_followup": [
+    "Frozen missing-date PDF yields REVIEW with a reason; current observed PASS retained as pre-change evidence",
+    "normal text/scan control stays existing behavior",
+    "missing explicit issue control stays REVIEW",
+    "wrong identity stays confirmed FAIL",
+    "receipt reader stays zero; D10 and unverified-consumer gates unchanged",
+    "existing required CI and product full regression as appropriate; new untouched holdout after tuning"
+  ],
+  "product_changed": false,
+  "institution_decision": "Confirm formal admissibility policy separately; conservative review proposal does not assert an approved FAIL policy"
+}

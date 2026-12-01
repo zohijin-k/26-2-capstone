@@ -1,0 +1,75 @@
+{
+  "scope": "working per-date diff actual PDF visibility bypass",
+  "rows": [
+    {
+      "hidden": false,
+      "unshown_text_pages": [],
+      "confidence": 0.4,
+      "fallback_reason": "",
+      "fields": {
+        "발급일": "2025-01-01",
+        "성명": "김가상",
+        "생년월일": "1999-01-01",
+        "회사명": "온잇합성",
+        "면접일": "2024-12-01",
+        "판독검증": "5/5 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-01-01\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2024-12-01\", \"confidence\": 1.0}}"
+      },
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 1월 1일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-01-01)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        },
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "hidden": true,
+      "unshown_text_pages": [
+        0
+      ],
+      "confidence": 0.4,
+      "fallback_reason": "",
+      "fields": {
+        "발급일": "2025-01-01",
+        "성명": "김가상",
+        "생년월일": "1999-01-01",
+        "회사명": "온잇합성",
+        "면접일": "2024-12-01",
+        "판독검증": "5/5 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-01-01\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2024-12-01\", \"confidence\": 1.0}}"
+      },
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 1월 1일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-01-01)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        },
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

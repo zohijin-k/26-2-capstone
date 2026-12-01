@@ -1,0 +1,272 @@
+{
+  "head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "application_id": 13,
+  "documents": [
+    {
+      "slot": "resident_abstract",
+      "document_id": 46,
+      "api_status": "NEEDS_REVIEW",
+      "stored_status": "NEEDS_REVIEW",
+      "ocr": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.95,
+        "image_quality": 1.0,
+        "issue_date": "2026-03-24",
+        "fields": {
+          "발급일": "2026-03-24",
+          "주소변동내역": "포함",
+          "초본신청인성명": "최가상",
+          "초본신청인생년월일": "1995-09-26",
+          "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 120.8599853515625,
+            "y0": 612.2000122070312,
+            "x1": 143.05999755859375,
+            "y1": 622.2000122070312
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표초본' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 29
+      },
+      "findings": [
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/interview-safety-20261130/handoff/verification/interview-safety-20261130/regression/resident-text.pdf",
+      "original_equal": true
+    },
+    {
+      "slot": "interview_1_confirmation",
+      "document_id": 47,
+      "api_status": "NEEDS_REVIEW",
+      "stored_status": "NEEDS_REVIEW",
+      "ocr": {
+        "detected_doc_type": "면접확인서",
+        "confidence": 0.9,
+        "image_quality": 1.0,
+        "issue_date": "2026-03-24",
+        "fields": {
+          "발급일": "2026-03-24",
+          "성명": "최가상",
+          "생년월일": "1995-09-26",
+          "회사명": "가상산업",
+          "면접장소": "합성 회의실",
+          "확인일": "2026-03-24",
+          "판독검증": "3/4 통과",
+          "판독검증실패": "interview_date_found",
+          "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+          "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 684.2,
+            "x1": 178.6,
+            "y1": 694.2
+          },
+          "성명": {
+            "page": 0,
+            "x0": 103.8,
+            "y0": 207.2,
+            "x1": 136.4,
+            "y1": 217.2
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 279.2,
+            "x1": 178.6,
+            "y1": 289.2
+          },
+          "회사명": {
+            "page": 0,
+            "x0": 113.0,
+            "y0": 351.2,
+            "x1": 154.8,
+            "y1": 361.2
+          },
+          "면접장소": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 495.2,
+            "x1": 175.5,
+            "y1": 505.2
+          },
+          "확인일": {
+            "page": 0,
+            "x0": 118.0,
+            "y0": 630.2,
+            "x1": 169.4,
+            "y1": 640.2
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 23
+      },
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/interview-safety-20261130/handoff/verification/interview-safety-20261130/regression/interview-missing.pdf",
+      "original_equal": true
+    }
+  ],
+  "final_check": {
+    "application_no": "JP-2026-000013",
+    "program_code": "job_package",
+    "program_name": "전북청년 취업지원패키지",
+    "allows_supplement": true,
+    "supplement_days": 7,
+    "selection": "first_come",
+    "first_come": {
+      "enabled": true,
+      "position": 3,
+      "quota": 900,
+      "remaining": 897,
+      "submitted": false,
+      "notice": "이 사업은 선착순입니다. 접수 순번 3번 / 총 지원규모 900건 (예산 소진 시 조기 마감)"
+    },
+    "subsidy": {
+      "lines": [
+        {
+          "item_type": "interview",
+          "label": "면접비 1회차",
+          "index": 1,
+          "unit_cap": 50000,
+          "actual_cost": false,
+          "receipt_amount": null,
+          "granted_amount": 50000,
+          "calculation": "정액 50,000원(회당) → 50,000원 지급",
+          "linked_interview_index": null,
+          "pending": false
+        }
+      ],
+      "total_granted": 50000,
+      "warnings": [],
+      "pending": false
+    },
+    "status": "draft",
+    "can_submit": true,
+    "already_submitted": false,
+    "blockers": [],
+    "warnings": [
+      "서류 미비 시 7일 내 보완 안내가 발송됩니다.",
+      "담당자 확인 예정 서류가 2건 있습니다. 제출은 가능하지만 담당자가 원본을 직접 확인합니다. 더 선명한 파일이 있다면 교체하는 편이 안전합니다."
+    ],
+    "form_summary": [
+      {
+        "label": "신청자 이름",
+        "value": "최가상"
+      },
+      {
+        "label": "생년월일",
+        "value": "1995-09-26"
+      },
+      {
+        "label": "성별",
+        "value": "여"
+      },
+      {
+        "label": "주소",
+        "value": "전북특별자치도 전주시 가상로 1"
+      },
+      {
+        "label": "연락처",
+        "value": "01000000000"
+      },
+      {
+        "label": "입금 받을 계좌",
+        "value": "합성은행 SYNTHETIC-ONLY 최가상"
+      },
+      {
+        "label": "통장 사본(본인 명의)",
+        "value": "합성통장.pdf"
+      }
+    ],
+    "documents": [
+      {
+        "document_id": 46,
+        "slot_key": "resident_abstract",
+        "file_name": "resident-text.pdf",
+        "file_format": "pdf",
+        "file_url": "/api/files/46",
+        "expected_doc_type": "주민등록초본",
+        "detected_doc_type": "주민등록초본",
+        "declared_issue_date": null,
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+            "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+            "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW"
+          }
+        ],
+        "extracted": {
+          "발급일": "2026-03-24"
+        },
+        "page_index": null,
+        "uploaded_at": "2026-12-01T08:55:01"
+      },
+      {
+        "document_id": 47,
+        "slot_key": "interview_1_confirmation",
+        "file_name": "interview-missing.pdf",
+        "file_format": "pdf",
+        "file_url": "/api/files/47",
+        "expected_doc_type": "면접확인서",
+        "detected_doc_type": "면접확인서",
+        "declared_issue_date": null,
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "REQUIRED_FIELD_UNREADABLE",
+            "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+            "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW"
+          }
+        ],
+        "extracted": {
+          "발급일": "2026-03-24",
+          "성명": "최가상"
+        },
+        "page_index": null,
+        "uploaded_at": "2026-12-01T08:55:01"
+      }
+    ]
+  }
+}

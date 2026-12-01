@@ -1,0 +1,24 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "i01-valid-text", "status": "PASS", "acceptable_status": true}
+2026-11-30 22:18:57.159 Python[39668:8280636] 2026-11-30 22:18:57.159157 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+{"id": "i02-valid-scan", "status": "PASS", "acceptable_status": true}
+{"id": "i03-no-interview-date", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i04-impossible-date", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i05-conflicting-labels", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i06-two-values-one-label", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i07-unrelated-dates", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i08-no-applicant-name", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i09-no-company", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i10-other-person-and-missing-date", "status": "FAIL", "acceptable_status": true}
+{"id": "i11-no-issue-date", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i12-future-event", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "i13-unreadable-scan", "status": "FAIL", "acceptable_status": true}
+{"id": "i14-repeated-equal-date", "status": "PASS", "acceptable_status": true}
+{"id": "e01-valid", "status": "PASS", "acceptable_status": true}
+{"id": "e02-no-exam-date", "status": "FAIL", "acceptable_status": true}
+{"id": "e03-ambiguous-exam-date", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "e04-admission-is-not-proof", "status": "FAIL", "acceptable_status": true}
+{"id": "r01-valid-manual", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "r02-no-amount-manual", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"n_documents": 20, "app": "youth", "status_distribution": {"PASS": 4, "NEEDS_REVIEW": 12, "FAIL": 4}, "false_pass": {"INELIGIBLE": {"n": 0, "denominator": 3}, "UNDETERMINED": {"n": 0, "denominator": 11}, "MANUAL": {"n": 0, "denominator": 2}}, "false_fail": {"n": 0, "denominator": 4}, "normal_pass": {"n": 4, "denominator": 4}, "review": {"n": 12, "denominator": 20}, "fields": {"성명": {"exact": 15, "missing": 1, "denominator": 16}, "생년월일": {"exact": 16, "missing": 1, "denominator": 17}, "회사명": {"exact": 12, "missing": 1, "denominator": 13}, "면접일": {"exact": 7, "missing": 1, "denominator": 8}, "발급일": {"exact": 15, "missing": 1, "denominator": 16}, "확인일": {"exact": 13, "missing": 1, "denominator": 14}, "시험명": {"exact": 3, "denominator": 3}, "응시일": {"exact": 1, "denominator": 1}}, "absent": {"n": 0, "denominator": 8}, "unexpected": [], "errors": [], "receipt_reader_calls": 0, "api_storage_consistency": {"n": null, "denominator": 0, "reason": "No HTTP/DB tests in this direct assessment runner."}}

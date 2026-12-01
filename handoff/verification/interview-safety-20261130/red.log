@@ -1,0 +1,253 @@
+FF.FF.FFFFFFFF..                                                         [100%]
+=================================== FAILURES ===================================
+_____________ test_required_interview_date_text[None-NEEDS_REVIEW] _____________
+
+event = None, expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-198/test_required_interview_date_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111950c30>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+_ test_required_interview_date_text[\uba74\uc811\uc77c 2026-02-30-NEEDS_REVIEW] _
+
+event = '면접일 2026-02-30', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-198/test_required_interview_date_t1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111bb3360>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+_ test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01 / 2026-11-02-NEEDS_REVIEW] _
+
+event = '면접일 2026-11-01 / 2026-11-02', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-198/test_required_interview_date_t3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111bdd7b0>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+_ test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01\n\uba74\uc811\uc77c\uc790 2026-11-02-NEEDS_REVIEW] _
+
+event = '면접일 2026-11-01\n면접일자 2026-11-02', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-198/test_required_interview_date_t4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111bddd00>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+_______ test_required_interview_evidence_absent_is_review[\uc131\uba85] ________
+
+missing = '성명'
+
+    @pytest.mark.parametrize('missing', ['성명','회사명','면접일'])
+    def test_required_interview_evidence_absent_is_review(missing):
+        fields={'성명':'합성가상','회사명':'온잇합성','면접일':'2026-11-01','발급일':'2026-11-22'}
+        fields.pop(missing)
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields=fields,tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:45: AssertionError
+____ test_required_interview_evidence_absent_is_review[\ud68c\uc0ac\uba85] _____
+
+missing = '회사명'
+
+    @pytest.mark.parametrize('missing', ['성명','회사명','면접일'])
+    def test_required_interview_evidence_absent_is_review(missing):
+        fields={'성명':'합성가상','회사명':'온잇합성','면접일':'2026-11-01','발급일':'2026-11-22'}
+        fields.pop(missing)
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields=fields,tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:45: AssertionError
+____ test_required_interview_evidence_absent_is_review[\uba74\uc811\uc77c] _____
+
+missing = '면접일'
+
+    @pytest.mark.parametrize('missing', ['성명','회사명','면접일'])
+    def test_required_interview_evidence_absent_is_review(missing):
+        fields={'성명':'합성가상','회사명':'온잇합성','면접일':'2026-11-01','발급일':'2026-11-22'}
+        fields.pop(missing)
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields=fields,tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:45: AssertionError
+_____ test_invalid_raw_date_never_satisfies_required_evidence[2026-02-30] ______
+
+value = '2026-02-30'
+
+    @pytest.mark.parametrize('value', ['2026-02-30','2026-11-01T00:00:00','20261101','garbage'])
+    def test_invalid_raw_date_never_satisfies_required_evidence(value):
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields={'성명':'합성가상','회사명':'온잇합성','면접일':value,'발급일':'2026-11-22'},tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:52: AssertionError
+_ test_invalid_raw_date_never_satisfies_required_evidence[2026-11-01T00:00:00] _
+
+value = '2026-11-01T00:00:00'
+
+    @pytest.mark.parametrize('value', ['2026-02-30','2026-11-01T00:00:00','20261101','garbage'])
+    def test_invalid_raw_date_never_satisfies_required_evidence(value):
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields={'성명':'합성가상','회사명':'온잇합성','면접일':value,'발급일':'2026-11-22'},tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:52: AssertionError
+______ test_invalid_raw_date_never_satisfies_required_evidence[20261101] _______
+
+value = '20261101'
+
+    @pytest.mark.parametrize('value', ['2026-02-30','2026-11-01T00:00:00','20261101','garbage'])
+    def test_invalid_raw_date_never_satisfies_required_evidence(value):
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields={'성명':'합성가상','회사명':'온잇합성','면접일':value,'발급일':'2026-11-22'},tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:52: AssertionError
+_______ test_invalid_raw_date_never_satisfies_required_evidence[garbage] _______
+
+value = 'garbage'
+
+    @pytest.mark.parametrize('value', ['2026-02-30','2026-11-01T00:00:00','20261101','garbage'])
+    def test_invalid_raw_date_never_satisfies_required_evidence(value):
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields={'성명':'합성가상','회사명':'온잇합성','면접일':value,'발급일':'2026-11-22'},tier='localocr',engine='pdftext')
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+demo/backend/tests/test_interview_required_evidence.py:52: AssertionError
+_____________ test_missing_date_does_not_erase_independent_failure _____________
+
+    def test_missing_date_does_not_erase_independent_failure():
+        ocr=OcrResult(DocType.INTERVIEW_CONFIRMATION,.95,fields={'성명':'타인합성','회사명':'온잇합성','발급일':'2026-11-22'},tier='localocr',engine='pdftext')
+        result=check_document(requirement(),ocr,identity=Identity('합성가상',date(2000,5,15)))
+        assert result.status=='FAIL' and 'IDENTITY_MISMATCH' in result.codes
+>       assert any(f.severity=='NEEDS_REVIEW' for f in result.findings)
+E       assert False
+E        +  where False = any(<generator object test_missing_date_does_not_erase_independent_failure.<locals>.<genexpr> at 0x111b37030>)
+
+demo/backend/tests/test_interview_required_evidence.py:60: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+../../../../handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[None-NEEDS_REVIEW]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[None-NEEDS_REVIEW]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[\uba74\uc811\uc77c 2026-02-30-NEEDS_REVIEW]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01 / 2026-11-02-NEEDS_REVIEW]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01\n\uba74\uc811\uc77c\uc790 2026-11-02-NEEDS_REVIEW]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_evidence_absent_is_review[\uc131\uba85]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_evidence_absent_is_review[\ud68c\uc0ac\uba85]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_required_interview_evidence_absent_is_review[\uba74\uc811\uc77c]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_invalid_raw_date_never_satisfies_required_evidence[2026-02-30]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_invalid_raw_date_never_satisfies_required_evidence[2026-11-01T00:00:00]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_invalid_raw_date_never_satisfies_required_evidence[20261101]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_invalid_raw_date_never_satisfies_required_evidence[garbage]
+FAILED demo/backend/tests/test_interview_required_evidence.py::test_missing_date_does_not_erase_independent_failure
+12 failed, 4 passed, 7 warnings in 0.84s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

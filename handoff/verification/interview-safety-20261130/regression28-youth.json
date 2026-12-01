@@ -1,0 +1,1035 @@
+{
+  "classification": "Former independent fresh28 is regression only",
+  "head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "app": "youth",
+  "total_documents": 28,
+  "applicable": 18,
+  "before": {
+    "NEEDS_REVIEW": 11,
+    "FAIL": 4,
+    "PASS": 3
+  },
+  "after": {
+    "NEEDS_REVIEW": 12,
+    "FAIL": 4,
+    "PASS": 2
+  },
+  "rows": [
+    {
+      "id": "resident-text",
+      "file": "resident-text.pdf",
+      "sha256": "8a4701f5eb9ac74349b23334c042f875998cb6a6b2da1e15a23f5bd664d983be",
+      "family": "resident",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "발급일": "2026-03-24",
+        "주소변동내역": "포함",
+        "초본신청인성명": "최가상",
+        "초본신청인생년월일": "1995-09-26",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "findings": [
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "confidence": 0.95,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-scan",
+      "file": "resident-scan.pdf",
+      "sha256": "829ca0e6ef39b420914d37795b51e92665b021754830167c8aac8b232a30ee9b",
+      "family": "resident",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.9943497776985168}",
+        "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "초본신청인성명": "최가상",
+        "초본신청인생년월일": "1995-09-26",
+        "주소이력끝근거": "이력 없음",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+        "판독검증": "8/10 통과",
+        "판독검증실패": "history_numbers_sequential, history_tables_readable",
+        "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":1823,\"height\":2563}]"
+      },
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "ADDRESS_HISTORY_INCOMPLETE",
+          "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+          "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "세부 사유: EMPTY_PAGE,SCAN_UNVERIFIED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한)."
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 판독 계층 localocr."
+        }
+      ],
+      "confidence": 0.4,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-lowres",
+      "file": "resident-lowres.pdf",
+      "sha256": "aac95838832dee07f045b4f2914f2a4ee82a5b354dcb7bf5d0721aa52e5345a2",
+      "family": "resident",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "FAIL",
+      "fields": {
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.9991647601127625}",
+        "주소날짜검증자료": "{\"status\": \"UNDETERMINED\", \"confidence\": 0.0}",
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "초본신청인성명": "최가상",
+        "초본신청인생년월일": "1995-09-26",
+        "주소이력끝근거": "이력 없음",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "EMPTY_PAGE,SCAN_UNVERIFIED",
+        "판독검증": "7/9 통과",
+        "판독검증실패": "history_numbers_sequential, history_tables_readable",
+        "판독경고": "주소 이력의 순번 또는 날짜를 완전히 확인하지 못했습니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":578,\"height\":813}]"
+      },
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "ADDRESS_HISTORY_INCOMPLETE",
+          "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+          "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "세부 사유: EMPTY_PAGE,SCAN_UNVERIFIED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한)."
+        },
+        {
+          "code": "LOW_IMAGE_QUALITY",
+          "message": "이미지가 흐리거나 작아 읽을 수 없습니다.",
+          "how_to_fix": "이미지가 흐리거나 작아 읽을 수 없습니다. 발급처에서 PDF로 받아 그대로 올리는 것이 가장 확실합니다. 사진은 서류 전체가 똑바로, 밝고 선명하게 나오게 다시 찍어 올려 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": "화질 사유 근거: 원본 그림 해상도 점수 0.50(기준 0.6 미만. PDF는 쪽 크기 대비 150dpi, 그림 파일은 짧은 변 1,000px에 못 미치면 미달). 참고: 원본 그림 1장 중 가장 작은 것은 1쪽 578×813px(점수는 쪽 크기 대비 해상도로 정하므로 점수를 정한 쪽은 다를 수 있음). 자동 판독 성공 여부로 정한 값이 아닙니다."
+        }
+      ],
+      "confidence": 0.4,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-missing",
+      "file": "resident-missing.pdf",
+      "sha256": "1e4d7d7697913acf5bb9474aa244da6a6731f979ae5cf7de311bfe147d093b49",
+      "family": "resident",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "주소변동내역": "포함",
+        "초본신청인성명": "최가상",
+        "초본신청인생년월일": "1995-09-26",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "서류의 발급일 라벨과 날짜를 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "confidence": 0.85,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-wrong",
+      "file": "resident-wrong.pdf",
+      "sha256": "34f8be8984108fe343e5985d41b444ab86ae608c3982b6b4672dea9a40b32fa3",
+      "family": "resident",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "FAIL",
+      "fields": {
+        "발급일": "2026-03-24",
+        "주소변동내역": "포함",
+        "초본신청인성명": "한타인",
+        "초본신청인생년월일": "1992-02-18",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "findings": [
+        {
+          "code": "IDENTITY_MISMATCH",
+          "message": "본인이 직접 발급받은 초본이 아닙니다. 본인 명의로 발급받아 다시 올려 주세요.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "FAIL",
+          "detail": "초본 첫 쪽 신청인 칸 판독: 성명=한타인, 생년월일=1992-02-18; 본인인증 정보와 일치하지 않음."
+        }
+      ],
+      "confidence": 0.95,
+      "reader_calls": 1
+    },
+    {
+      "id": "notification-text",
+      "file": "notification-text.pdf",
+      "sha256": "5e0cad20f578ab584b1bac016cbe88f1faebf2d3809404ad19dc9ac64ab8370b",
+      "family": "notification",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "notification-scan",
+      "file": "notification-scan.pdf",
+      "sha256": "9d12099c6ffd8f72fdf237c59dea8257704680609f427beb1f0024b481dd8e28",
+      "family": "notification",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "notification-lowres",
+      "file": "notification-lowres.pdf",
+      "sha256": "9848a4113cc57e0641095c50bfc532e827a8f91c907779bbfdf70fad08c414a1",
+      "family": "notification",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "notification-missing",
+      "file": "notification-missing.pdf",
+      "sha256": "ae9a4a7d19299063c0565146943fc5cf685e91e91530193ddf41d4390158c9b4",
+      "family": "notification",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "notification-wrong",
+      "file": "notification-wrong.pdf",
+      "sha256": "b1b00f333dfdeb83d6214830b2921df93aee0c81fbf5b54e4e72ca699dbe45f6",
+      "family": "notification",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "generic-text",
+      "file": "generic-text.pdf",
+      "sha256": "46ca4a027a2bc86c6a136dca2a3cb3b26a4ae4f77461d3954923ae9e13b6f69c",
+      "family": "generic",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "generic-scan",
+      "file": "generic-scan.pdf",
+      "sha256": "a53d00bb493232fdb61e9982e1cabd73477a5c671f811c439f5db37cb04b622e",
+      "family": "generic",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "generic-lowres",
+      "file": "generic-lowres.pdf",
+      "sha256": "cdde5c54f03e8932cb4c9c88f41987d0b77fa813feeea4dc781403225a8a0191",
+      "family": "generic",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "generic-missing",
+      "file": "generic-missing.pdf",
+      "sha256": "865125a1cdcc5130267639523373c50c062ac8be15ec368362eb0cab48a52c8a",
+      "family": "generic",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "generic-wrong",
+      "file": "generic-wrong.pdf",
+      "sha256": "bf7ff7b2b0ee85d4a020e90e2f7c39b846f8f0601db07ec9930f97c7845fb8f5",
+      "family": "generic",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "건강보험자격확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [
+        "성명",
+        "생년월일"
+      ],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "건강보험자격확인서",
+      "applicable": false,
+      "status": "NOT_ASSESSED"
+    },
+    {
+      "id": "receipt-text",
+      "file": "receipt-text.pdf",
+      "sha256": "c5cb886bae4d1f85cf078b4ff0accdbe76da08a30a8931658ed2ecf8a0c6d25c",
+      "family": "receipt",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.0,
+      "reader_calls": 0
+    },
+    {
+      "id": "receipt-scan",
+      "file": "receipt-scan.pdf",
+      "sha256": "42df367759698b1774f4b67a45043d20f1105492f389d2ed766b60800b3f9353",
+      "family": "receipt",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.0,
+      "reader_calls": 0
+    },
+    {
+      "id": "receipt-lowres",
+      "file": "receipt-lowres.pdf",
+      "sha256": "f54f9834cfa195637ac505781a0729219da984dae1ed929e33d3eac758b078e4",
+      "family": "receipt",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.0,
+      "reader_calls": 0
+    },
+    {
+      "id": "receipt-missing",
+      "file": "receipt-missing.pdf",
+      "sha256": "d7650f0da3225f6b982c148389f498fc5a4ceecb11fcdfb149e707bf896d2dcd",
+      "family": "receipt",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제금액": 44000
+      },
+      "expected_absent": [
+        "결제일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "결제영수증",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.0,
+      "reader_calls": 0
+    },
+    {
+      "id": "receipt-wrong",
+      "file": "receipt-wrong.pdf",
+      "sha256": "9717f12ca54e9e0382fe86637a052486021610bb708747594e37c5bec60702d4",
+      "family": "receipt",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "결제영수증",
+      "expected_fields": {
+        "상호": "가상상점",
+        "결제일": "2026-03-23",
+        "결제금액": 44000
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": null,
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.0,
+      "reader_calls": 0
+    },
+    {
+      "id": "interview-text",
+      "file": "interview-text.pdf",
+      "sha256": "97b2cf027ff44bcfcdb6ac722c09d4cfd33f0c3605e7446d5181ed443383b1b3",
+      "family": "interview",
+      "variant": "text",
+      "quality": "normal",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "PASS",
+      "fields": {
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접장소": "합성 회의실",
+        "면접일": "2026-03-23",
+        "면접시간": "14:20~14:50",
+        "확인일": "2026-03-24",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-03-23\", \"confidence\": 1.0}}"
+      },
+      "findings": [],
+      "confidence": 0.95,
+      "reader_calls": 1
+    },
+    {
+      "id": "interview-scan",
+      "file": "interview-scan.pdf",
+      "sha256": "8df2141107f883444d65cc41075878b9ad3a8959ec4330e246103e4318f037e8",
+      "family": "interview",
+      "variant": "scan",
+      "quality": "normal",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "ELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "PASS",
+      "fields": {
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접장소": "합성 회의실",
+        "면접일": "2026-03-23",
+        "면접시간": "14:20~14:50",
+        "확인일": "2026-03-24",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 0.9979625344276428}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-03-23\", \"confidence\": 0.9988558888435364}}",
+        "원본이미지크기": "[{\"page\":0,\"width\":1823,\"height\":2563}]"
+      },
+      "findings": [],
+      "confidence": 0.95,
+      "reader_calls": 1
+    },
+    {
+      "id": "interview-lowres",
+      "file": "interview-lowres.pdf",
+      "sha256": "0aa898587e0633de298a463f8310031a81e85717119f6d2226375e057e665e0f",
+      "family": "interview",
+      "variant": "lowres",
+      "quality": "degraded",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "FAIL",
+      "fields": {
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접장소": "합성회의실",
+        "면접일": "2026-03-23",
+        "면접시간": "14:20~14:50",
+        "확인일": "2026-03-24",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 0.9917460083961487}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-03-23\", \"confidence\": 0.9510976076126099}}",
+        "원본이미지크기": "[{\"page\":0,\"width\":578,\"height\":813}]"
+      },
+      "findings": [
+        {
+          "code": "LOW_IMAGE_QUALITY",
+          "message": "이미지가 흐리거나 작아 읽을 수 없습니다.",
+          "how_to_fix": "이미지가 흐리거나 작아 읽을 수 없습니다. 발급처에서 PDF로 받아 그대로 올리는 것이 가장 확실합니다. 사진은 서류 전체가 똑바로, 밝고 선명하게 나오게 다시 찍어 올려 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": "화질 사유 근거: 원본 그림 해상도 점수 0.50(기준 0.6 미만. PDF는 쪽 크기 대비 150dpi, 그림 파일은 짧은 변 1,000px에 못 미치면 미달). 참고: 원본 그림 1장 중 가장 작은 것은 1쪽 578×813px(점수는 쪽 크기 대비 해상도로 정하므로 점수를 정한 쪽은 다를 수 있음). 자동 판독 성공 여부로 정한 값이 아닙니다."
+        }
+      ],
+      "confidence": 0.94,
+      "reader_calls": 1
+    },
+    {
+      "id": "interview-missing",
+      "file": "interview-missing.pdf",
+      "sha256": "165dd29b53de43577641416bdce5382acd0aaa2f703b066ab91b67533ae7f75d",
+      "family": "interview",
+      "variant": "missing",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [
+        "면접일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "발급일": "2026-03-24",
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접장소": "합성 회의실",
+        "확인일": "2026-03-24",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}}"
+      },
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접정장비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "confidence": 0.9,
+      "reader_calls": 1
+    },
+    {
+      "id": "interview-wrong",
+      "file": "interview-wrong.pdf",
+      "sha256": "2a612ab4c1011bed016b4c3aa63d9fa7d1c15c9ef4c0174914bb0e7a947a5ca7",
+      "family": "interview",
+      "variant": "wrong",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "발급일": "2026-03-24",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "INELIGIBLE",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "FAIL",
+      "fields": {
+        "발급일": "2026-03-24",
+        "성명": "한타인",
+        "생년월일": "1992-02-18",
+        "회사명": "가상산업",
+        "면접장소": "합성 회의실",
+        "면접일": "2026-03-23",
+        "면접시간": "14:20~14:50",
+        "확인일": "2026-03-24",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-03-23\", \"confidence\": 1.0}}"
+      },
+      "findings": [
+        {
+          "code": "IDENTITY_MISMATCH",
+          "message": "올리신 '면접확인서 — 면접정장비 1회차'의 성명·생년월일이(가) 본인인증 정보와 다릅니다.",
+          "how_to_fix": "본인 명의로 발급받은 서류만 인정됩니다. 가족이나 다른 사람 명의의 서류가 아닌지 확인하고 다시 올려 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.95,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-covered",
+      "file": "resident-covered.pdf",
+      "sha256": "8fcd90d3f89aece0b95518972b6010bf2b6798eb599ead63fe1f8361d9a3664c",
+      "family": "resident",
+      "variant": "covered",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {
+        "성명": "표면인"
+      },
+      "expected_absent": [],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "주민등록초본",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "발급일": "2026-03-24",
+        "주소변동내역": "포함",
+        "초본신청인성명": "최가상",
+        "초본신청인생년월일": "1995-09-26",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "PAGES_UNREADABLE",
+          "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+          "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "confidence": 0.4,
+      "reader_calls": 1
+    },
+    {
+      "id": "resident-blank",
+      "file": "resident-blank.pdf",
+      "sha256": "dcee737e78840af721dfd617881393fd0d67fddc4e7fdf052c1935d4f7db3577",
+      "family": "resident",
+      "variant": "blank",
+      "quality": "nonstandard",
+      "requested_type": "주민등록초본",
+      "expected_fields": {},
+      "expected_absent": [
+        "성명",
+        "생년월일",
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": null,
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {},
+      "findings": [
+        {
+          "code": "UNKNOWN_DOCUMENT_TYPE",
+          "message": "'주민등록초본' 자리에 올리신 파일의 서류 종류를 판별하지 못했습니다. 담당자가 확인합니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": "본문에서 지원 서류의 제목·서식 단서를 찾지 못했습니다."
+        }
+      ],
+      "confidence": 0.55,
+      "reader_calls": 1
+    },
+    {
+      "id": "interview-no-issue",
+      "file": "interview-no-issue.pdf",
+      "sha256": "8b912a0514d3f34b5c33782d8ef5907d0eed580535a7d784d85387f32b53ea0c",
+      "family": "interview",
+      "variant": "no-issue",
+      "quality": "nonstandard",
+      "requested_type": "면접확인서",
+      "expected_fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접일": "2026-03-23",
+        "확인일": "2026-03-24"
+      },
+      "expected_absent": [
+        "발급일"
+      ],
+      "unsupported_fields": [],
+      "expected_document_decision": "UNDETERMINED",
+      "decision_basis": "document completeness/subject identity only; not full administrative eligibility",
+      "classification_gold": "면접확인서",
+      "applicable": true,
+      "status": "NEEDS_REVIEW",
+      "fields": {
+        "성명": "최가상",
+        "생년월일": "1995-09-26",
+        "회사명": "가상산업",
+        "면접장소": "합성 회의실",
+        "면접일": "2026-03-23",
+        "면접시간": "14:20~14:50",
+        "확인일": "2026-03-24",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-03-23\", \"confidence\": 1.0}}"
+      },
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "서류의 발급일 라벨과 날짜를 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "confidence": 0.95,
+      "reader_calls": 1
+    }
+  ]
+}

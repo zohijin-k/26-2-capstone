@@ -18,7 +18,7 @@ import json
 
 from ..engine_adapter import engine_check_single_document, engine_config, engine_models
 from ..ocr.base import OcrResult
-from .document_dates import DATE_FIELDS, document_date, requires_date
+from .document_dates import DATE_FIELDS, document_date, requires_date, decision_date_confidence
 from .doc_types import DocType
 from .identity import Identity, compare, nhis_subscriber_assessment
 from .ocr_trust import unverified_ocr
@@ -240,6 +240,7 @@ def to_engine_document(
         doc_type=str(req.doc_type),
         file_format=file_format,
         ocr_confidence=ocr.confidence,
+        date_confidence=decision_date_confidence(ocr.fields, req.date_basis if date_basis is None else date_basis, ocr.fallback_reason),
         image_quality_score=ocr.image_quality,
         has_signature=ocr.has_signature,
         issue_date=effective_date,
@@ -680,7 +681,7 @@ def _check_document(
                 )
                 finding.how_to_fix = "입력하신 발급일을 서류를 보고 다시 확인해 주세요."
                 finding.detail = (
-                    f"발급일 판독 신뢰도 {ocr.confidence:.2f}; "
+                    f"발급일 판독 신뢰도 {(engine_doc.date_confidence if engine_doc.date_confidence is not None else ocr.confidence):.2f} (전체 OCR {ocr.confidence:.2f}); "
                     f"확정 불일치 기준 {engine_config.OCR_CONFIDENCE_THRESHOLD:.2f} 이상."
                 )
         elif f.code.value == "DOCUMENT_ISSUED_TOO_EARLY" and req.date_basis == "issue_date":
@@ -703,7 +704,8 @@ def _check_document(
             finding.message = finding.message.replace("발급일", date_label).replace("발급분", "기준 날짜")
             finding.how_to_fix = finding.how_to_fix.replace("발급일", date_label).replace("발급분", "기준 날짜")
         if (f.code.value in {"DOCUMENT_ISSUED_TOO_EARLY", "DOCUMENT_ISSUED_AFTER_APPLICATION"}
-                and ocr.confidence < engine_config.OCR_CONFIDENCE_THRESHOLD):
+                and (engine_doc.date_confidence if engine_doc.date_confidence is not None else ocr.confidence)
+                < engine_config.OCR_CONFIDENCE_THRESHOLD):
             _uncertain(finding)
         findings.append(finding)
 
@@ -726,7 +728,26 @@ def _check_document(
     # 서류 종류가 이미 틀렸다면 필드를 따지지 않는다. "엉뚱한 서류다 + 그 서류에
     # 응시일이 없다"를 같이 띄우면 신청자는 무엇부터 고쳐야 할지 헷갈린다.
     if not ocr.is_encrypted and req.accepts(ocr.detected_doc_type):
+        if req.doc_type is DocType.INTERVIEW_CONFIRMATION:
+            from .interview_evidence import review_fields
+
+            # Required evidence is distinct from informational reader warnings.
+            # The old missing-date .9/PASS counterexample must request review,
+            # while the final severity fold still preserves independent FAIL.
+            for name, reason in review_fields(ocr.fields):
+                reading = ("글자층에서 값 미확인" if ocr.engine == "pdftext" else "OCR 미판독") if reason == "missing" else {
+                    "ambiguous": "복수 후보", "invalid": "날짜 형식 오류",
+                }[reason]
+                finding = _finding(CODE_REQUIRED_FIELD_UNREADABLE,
+                    f"'{req.label}'의 필수 {name}을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+                    req, field=name)
+                finding.detail = f"필수 {name}: {reading}. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+                findings.append(finding)
         for name in req.required_fields:
+            if req.doc_type is DocType.INTERVIEW_CONFIRMATION:
+                from .interview_evidence import REQUIRED_FIELDS
+                if name in REQUIRED_FIELDS:
+                    continue  # handled above, including invalid/nonempty dates
             if not str(ocr.fields.get(name) or "").strip():
                 if name == "결제금액" and req.slot_key.endswith("_receipt"):
                     findings.append(CheckFinding(
@@ -968,6 +989,32 @@ def _check_document(
             severity="NEEDS_REVIEW",
             detail=f"세부 사유: {ocr.fields.get('주소이력불확실사유') or '미상'} "
                    f"({RESIDENT_HISTORY_REASON_LEGEND}).",
+        ))
+
+    from .job_pages import JOB_TYPES, incomplete_job_pages
+    if req.accepts(ocr.detected_doc_type) and ocr.detected_doc_type in JOB_TYPES:
+        if incomplete_job_pages(ocr.fields, ocr.page_count):
+            findings.append(CheckFinding("JOB_PAGES_UNCONFIRMED",
+                "추가 증빙의 전체 쪽을 확인하지 못했습니다. 담당자가 원본의 모든 쪽을 확인합니다.",
+                severity="NEEDS_REVIEW"))
+        failed = set(ocr.fields.get("판독검증실패", "").replace(" ", "").split(","))
+        if (ocr.detected_doc_type in {DocType.EXAM_CONFIRMATION, DocType.EXAM_TRANSCRIPT}
+                and (not ocr.fields.get("성명") or failed & {
+                    "exam_date_ambiguous", "exam_date_invalid", "issue_date_ambiguous", "issue_date_invalid"})):
+            findings.append(_finding(CODE_REQUIRED_FIELD_UNREADABLE,
+                "응시 증빙의 신원 또는 날짜를 확실하게 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+                req, field="성명·응시일·발급일"))
+            # An ambiguous date is not a proven absent mandatory exam date.
+            findings = [f for f in findings if not (f.code == CODE_MISSING_REQUIRED_FIELD and
+                        "응시일" in f.message and failed & {"exam_date_ambiguous", "exam_date_invalid"})]
+
+    from .manual_evidence import requires_manual_evidence
+    if req.accepts(ocr.detected_doc_type) and requires_manual_evidence(ocr.detected_doc_type, ocr.tier):
+        findings.append(CheckFinding(
+            "MANUAL_EVIDENCE_REVIEW",
+            f"'{req.label}'의 필수 증빙 내용은 담당자가 원본에서 확인합니다.",
+            severity="NEEDS_REVIEW",
+            detail="현재 자동 판독은 이 증빙의 필수 내용을 검증하지 않습니다. 제목·발급일만으로 적합 처리하지 않습니다.",
         ))
 
     if nhis_review_needed:

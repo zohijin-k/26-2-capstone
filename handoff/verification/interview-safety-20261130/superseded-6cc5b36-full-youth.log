@@ -1,0 +1,145 @@
+HEAD=6cc5b366dae2a3e6099e6f590ea64ec779e52055
+Full suite, no selection. Existing locked dependencies reused. Passed tmp_path files removed by pytest; failures retained until run end.
+........................................................................ [  1%]
+........................................................................ [  3%]
+......................................................F................. [  4%]
+......................................................................s. [  6%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+.............................s.......................................... [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+________ test_same_slot_upload_timeout_then_retry_keeps_every_original _________
+
+workers = <demo.backend.tests.test_db_write_transactions.Workers object at 0x1204f4180>
+
+    def test_same_slot_upload_timeout_then_retry_keeps_every_original(workers):
+        workers.result(workers.start("upload", content=b"synthetic original"), 200)
+        original = common.STORAGE.parent / _documents(workers.aid)[0].file_path
+        entered, release = workers.barrier()
+        first = workers.start("paused_upload", entered=entered, release=release,
+                              content=b"synthetic replacement one")
+        assert entered.wait(15)
+>       workers.result(workers.start("upload", content=b"synthetic replacement two"), 503)
+
+demo/backend/tests/test_db_write_transactions.py:197: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+worker = (<SpawnProcess name='SpawnProcess-12' pid=57763 parent=57358 stopped exitcode=0>, <multiprocessing.queues.Queue object at 0x11fc6bf20>)
+expected = 503
+
+    @staticmethod
+    def result(worker, expected):
+        process, output = worker
+        status, detail = output.get(timeout=20)
+        process.join(10)
+        assert process.exitcode == 0
+>       assert status == expected, (status, detail)
+E       AssertionError: (200, {'document_id': 2, 'slot_key': 'resident_abstract', 'file_name': 'synthetic.pdf', 'file_format': 'pdf', ...})
+E       assert 200 == 503
+
+demo/backend/tests/test_db_write_transactions.py:119: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+----------------------------- Captured stderr call -----------------------------
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+../../../../handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+demo/backend/tests/test_account_attachment.py::test_job_package_identity_forms_upload_submit_api_journey
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/interview-safety-20261130/apps/youth/demo/backend/api/forms.py:482: DeprecationWarning: 
+          🚨 You probably want to use `session.exec()` instead of `session.query()`.
+  
+          `session.exec()` is SQLModel's own short version with improved type
+          annotations.
+  
+          Otherwise, you might want to use `session.execute()` instead of
+          `session.query()`.
+          
+    rows = session.query(Document).filter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+SKIPPED [1] demo/backend/tests/test_fixture_ocr_isolation.py:147: this repository has no officer demo seed
+SKIPPED [1] demo/backend/tests/test_storage_path_exposure.py:158: savings-officer applicant projection
+1 failed, 4449 passed, 2 skipped, 9 warnings in 269.11s (0:04:29)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+exit=1 disk_stopped=False free_bytes=14331228160

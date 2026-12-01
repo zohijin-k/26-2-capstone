@@ -1,0 +1,922 @@
+{
+  "product_head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "classification": "same final-v3 documents HTTP/storage consistency; not new independent samples",
+  "frozen_documents": 24,
+  "api_denominator": 23,
+  "excluded": [
+    {
+      "id": "v3m02-configured-other",
+      "reason": "direct-only explicitly configured unknown requirement; no such canonical slot in built-in program"
+    }
+  ],
+  "matches": 23,
+  "records": [
+    {
+      "id": "v3i01-normal-prose",
+      "app": "youth",
+      "document_id": 63,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "08de96b4c14200fe4b97ef92fe61ed7893b9286dfa7933522e57e155d8cd0d68",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i02-normal-own-scan",
+      "app": "youth",
+      "document_id": 64,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "57bcc047a227eec9a7bd79ff222a4103f1de9c081646b479a639605724bd49c4",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 0.9990798830986023}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 0.9991118907928467}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.8927783966064453}",
+        "원본이미지크기": "[{\"page\":0,\"width\":1728,\"height\":2304}]"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i03-no-event-old-issue",
+      "app": "youth",
+      "document_id": 65,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "9917ba1eb5a5ea4a08d9812d9e9d8eb5461b8bf6a090259326bfa1e8d5eabc96",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2025-12-18",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-18\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 12월 18일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-18)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        },
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i04-future-event-old-issue",
+      "app": "youth",
+      "document_id": 66,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "fa599d614ec3d18465c652b07964ac65af2ef9eac10ff6c304974303d679ef69",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2025-12-18",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2027-02-01",
+        "확인일": "2026-11-08",
+        "판독검증": "4/6 통과",
+        "판독검증실패": "interview_date_not_future, interview_not_after_confirmation",
+        "판독경고": "면접일이 오늘 이후로 읽혔습니다. 날짜를 잘못 읽었을 수 있습니다. 면접일이 확인일보다 뒤입니다. 담당자가 확인합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-18\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2027-02-01\", \"confidence\": 0.6}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 12월 18일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-18)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        },
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i05-event-absent",
+      "app": "youth",
+      "document_id": 67,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "65b7eccb599ea865b76ab013b009696dc6b42ede4da7ebf444a81d362282f318",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i06-damaged-alternative",
+      "app": "youth",
+      "document_id": 68,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "28362db53508f8aab4b97cf407f30e9e51d8b6e20691bdca442659bb22ee59ac",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_valid",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 날짜 형식 오류. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i07-conflicting-event",
+      "app": "youth",
+      "document_id": 69,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "ed26438e74a021aba61c0f34c013501b87063598f705b6fba322cdee40af57ba",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_unambiguous",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 복수 후보. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i08-conflicting-issue",
+      "app": "youth",
+      "document_id": 70,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "547ac18c36f69d83d3e2ead435b27b8d1ac0d1d359e646ea5316c3ceb0277481",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/7 통과",
+        "판독검증실패": "issue_date_ambiguous",
+        "판정날짜신뢰도": "{\"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "서류의 발급일 라벨과 날짜를 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i09-other-person-no-event",
+      "app": "youth",
+      "document_id": 71,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "43a7c9b583b0cba54318119d767e7686ad75e8c28ecccd096333b0d19d2b3ebc",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "오다솔",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        },
+        {
+          "code": "IDENTITY_MISMATCH",
+          "message": "올리신 '면접확인서 — 면접비 1회차'의 성명이(가) 본인인증 정보와 다릅니다.",
+          "how_to_fix": "본인 명의로 발급받은 서류만 인정됩니다. 가족이나 다른 사람 명의의 서류가 아닌지 확인하고 다시 올려 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3i10-one-of-two-pages",
+      "app": "youth",
+      "document_id": 72,
+      "application_id": 15,
+      "request": {
+        "slot_key": "interview_1_confirmation"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "b04b3402efc8022304d296fca0dec4529decdf8a82888c197b105aa66ac4716e",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 2]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "JOB_PAGES_UNCONFIRMED",
+          "message": "추가 증빙의 전체 쪽을 확인하지 못했습니다. 담당자가 원본의 모든 쪽을 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3e01-normal-exam",
+      "app": "youth",
+      "document_id": 73,
+      "application_id": 15,
+      "request": {
+        "slot_key": "certificate_1_exam"
+      },
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "e9b664c06afa481d91cb2796c942cfa5d057505848c2107abc6b7e10ba5efc26",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2026-11-01",
+        "발급일": "2026-11-10",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2026-11-01\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3e02-exam-date-absent",
+      "app": "youth",
+      "document_id": 74,
+      "application_id": 15,
+      "request": {
+        "slot_key": "certificate_1_exam"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "22e54ccaef7873e3645b4b6cb50324b1548666a136ce288ab95513a9b2dde072",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "발급일": "2026-11-10",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "exam_date_found",
+        "판독경고": "응시일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "MISSING_REQUIRED_FIELD",
+          "message": "'응시확인서 또는 성적표 — 자격증 응시료 1회차'에서 응시일을(를) 찾지 못했습니다. 응시일이(가) 표기된 서류만 인정됩니다.",
+          "how_to_fix": "응시일이(가) 표기된 서류로 다시 발급받아 올려 주세요. 발급 기관에 응시일 표기를 요청하시면 됩니다.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3e03-future-exam-old-issue",
+      "app": "youth",
+      "document_id": 75,
+      "application_id": 15,
+      "request": {
+        "slot_key": "certificate_1_exam"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "b915696795b4da23e072856b4c4ad437528cb5ed4fd7f8f708e40a340a958dfe",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2027-02-04",
+        "발급일": "2025-12-19",
+        "판독검증": "4/6 통과",
+        "판독검증실패": "exam_date_not_future, exam_date_not_after_issue",
+        "판독경고": "응시일이 오늘 이후로 읽혔습니다. 날짜를 잘못 읽었을 수 있습니다. 응시일이 발급일보다 뒤입니다. 날짜를 잘못 읽었을 수 있습니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-19\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2027-02-04\", \"confidence\": 0.7}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 12월 19일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-19)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        },
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'응시확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3m01-receipt",
+      "app": "youth",
+      "document_id": 76,
+      "application_id": 15,
+      "request": {
+        "slot_key": "suit_1_receipt"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "64a3a28ebba3a017fe728a1aaadc632968b76be80d760fa787b456826806fa7f",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {},
+      "db_findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3r01-resident-no-issue",
+      "app": "youth",
+      "document_id": 77,
+      "application_id": 15,
+      "request": {
+        "slot_key": "resident_abstract"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "주소변동내역": "미포함",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "PAGES_UNREADABLE",
+          "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+          "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "message": "초본의 신청인 정보를 읽지 못해 담당자가 확인합니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "첫 쪽 신청인 성명과 생년월일을 모두 판독해야 본인인증 정보와 대조할 수 있습니다."
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3q01-complete",
+      "app": "savings-officer",
+      "document_id": 26,
+      "application_id": 10,
+      "request": {
+        "slot_key": "nhis_qualification",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "UPLOADED",
+      "input_sha256": "5d307c90313665e8f2be79da7fb35db4f838515571b28bbad0d359f204a4eefe",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "값 있음",
+        "사업장관리번호": "58371629401",
+        "가구원목록": "[{\"성명\":\"문하람\",\"생년월일\":\"1998-02-16\",\"자격취득일\":\"2022-04-12\",\"자격상실일\":\"\"},{\"성명\":\"문새별\",\"생년월일\":\"2007-10-09\",\"자격취득일\":\"2024-09-02\",\"자격상실일\":\"\"}]",
+        "가구원수": "2",
+        "판독검증": "11/11 통과",
+        "양식판독상태": "완전"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3q02-issue-absent",
+      "app": "savings-officer",
+      "document_id": 27,
+      "application_id": 10,
+      "request": {
+        "slot_key": "nhis_qualification",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "eb2d0fb2ef5665eb1df23ffd2275e060735583e5b8c8a54427d7bd9daec68f8c",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3q03-issue-conflict",
+      "app": "savings-officer",
+      "document_id": 28,
+      "application_id": 10,
+      "request": {
+        "slot_key": "nhis_qualification",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "9c9774dd162e1242d911cc4cdf01e87370bbd7fed102dc15a8c621d7b4069506",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3q04-incomplete-member",
+      "app": "savings-officer",
+      "document_id": 29,
+      "application_id": 10,
+      "request": {
+        "slot_key": "nhis_qualification",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "e19bee908cf7441d05137a7e23fd56d66a2b599c41a5f1db08e37bded218cac4",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "10/11 통과",
+        "판독검증실패": "household_rows_read",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3b01-partial-business",
+      "app": "savings-officer",
+      "document_id": 30,
+      "application_id": 10,
+      "request": {
+        "slot_key": "work_proof",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "9b1ee2ada278a47734ca08a0e7c3bbc7bb806287815a6d6537f49e0da63e4ad5",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "판독검증": "3/36 통과",
+        "판독검증실패": "business_label_grid, business_number_format, business_number_checksum, business_joint_section_read, business_issue_location_unique, business_발급번호_read, business_과세유형_read, business_상호_read, business_사업자등록번호_read, business_성명_read, business_생년월일_read, business_사업장소재지_read, business_개업일_read, business_사업자등록일_read, business_업태_read, business_종목_read, business_공동사업자유무_read, business_발급일_read, business_registered_not_after_issue, business_issue_not_future, 발급번호_required, 과세유형_required, 상호_required, 사업자등록번호_required, 성명_required, 생년월일_required, 사업장소재지_required, 개업일_required, 사업자등록일_required, 업태_required, 종목_required, 공동사업자유무_required, 발급일_required",
+        "판독경고": "사업자등록증명의 필수 정보 또는 양식 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전",
+        "근로근거신뢰도": "1.0"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "사업자등록증명의 필수 정보 또는 양식을 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 사업자등록증명 필수 정보이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 사업자등록증명 필수 정보이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3b02-wrong-business-kind",
+      "app": "savings-officer",
+      "document_id": 31,
+      "application_id": 10,
+      "request": {
+        "slot_key": "work_proof",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "REUPLOAD_REQUIRED",
+      "input_sha256": "989076e374ba293063fe9dc3858bb442bdcf3bb38332fb44e5d43776925c9ff0",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-14"
+      },
+      "db_findings": [
+        {
+          "code": "WRONG_DOCUMENT_TYPE",
+          "message": "'사업자등록증명' 자리에 '사업자등록증'을 올리신 것 같습니다.",
+          "how_to_fix": "이 자리에는 사업자등록증명이 필요합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": "본문에서 '사업자등록증' 제목·서식 단서를 확인했습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3g01-generic-qualification",
+      "app": "savings-officer",
+      "document_id": 32,
+      "application_id": 10,
+      "request": {
+        "slot_key": "nhis_qualification",
+        "declared_issue_date": "2026-11-14"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "5e59ad97c5e383301d6425a35ae61a95e8dea44b347f6c43fe905c756552cb98",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-11-14",
+        "가구원수": "2"
+      },
+      "db_findings": [
+        {
+          "code": "NHIS_SUBSCRIBER_IDENTITY_REVIEW",
+          "message": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+          "how_to_fix": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "건강보험 서류의 가입자 성명을 읽지 못했습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "v3r02-savings-resident-no-issue",
+      "app": "savings-officer",
+      "document_id": 33,
+      "application_id": 10,
+      "request": {
+        "slot_key": "resident_abstract"
+      },
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "주소변동내역": "미포함",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "PAGES_UNREADABLE",
+          "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+          "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "message": "초본의 신청인 정보를 읽지 못해 담당자가 확인합니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "첫 쪽 신청인 성명과 생년월일을 모두 판독해야 본인인증 정보와 대조할 수 있습니다."
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "판독 불확실: 주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    }
+  ]
+}

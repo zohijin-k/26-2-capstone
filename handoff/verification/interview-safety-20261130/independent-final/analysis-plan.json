@@ -1,0 +1,437 @@
+{
+  "name": "independent-final17-v1",
+  "n_documents": 17,
+  "by_app": {
+    "youth": 13,
+    "savings-officer": 4
+  },
+  "by_kind": {
+    "interview": 10,
+    "exam": 2,
+    "receipt": 1,
+    "qualification": 4
+  },
+  "author": "Separate evaluator agent /root/independent_evaluation",
+  "target_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "scope": "Synthetic document completeness and identity evidence, not real administrative eligibility.",
+  "denominators": {
+    "false_pass": "PASS / reference INELIGIBLE, UNDETERMINED and MANUAL, each separately by app.",
+    "false_fail": "FAIL / ELIGIBLE by app; unknown scan quality is not administrative ineligibility.",
+    "normal_pass": "PASS / ELIGIBLE by app; separately show normal text and scan.",
+    "review": "NEEDS_REVIEW / all documents assessed for that app.",
+    "fields": "Original-key whitespace-normalized exact raw matches / annotated positive field slots; missing and wrong_nonempty separately.",
+    "absent": "Nonempty raw returns / explicitly absent slots.",
+    "must_not_confirm": "Nonempty values for damaged/ambiguous/partial-structure fields; candidate retention inventoried, and forbidden downstream confirmation counted separately.",
+    "uncertain_reuse": "Source confidence below .85 or visibility flags: inventory raw values and actual build_facts projections. NHIS incomplete member lists must not yield authoritative household_size.",
+    "api": "Actual HTTP/DB/officer UI performed separately by parent; direct evaluator API denominator is 0."
+  },
+  "precommitted_rules": [
+    "All inputs, gold, criteria, runner and target head freeze before first inference; no input/gold correction after inference.",
+    "Keep every failure and exception in its denominator. Do not tune product on these first results.",
+    "Previous28, prior first-evaluation28 and final17 are separate sets; do not combine performance claims across heads.",
+    "No prior fixture, template, sample PDF or generator imported. Common public ReportLab/Pillow/PyMuPDF only.",
+    "Evaluator knows historical date candidates, source-confidence, partial-page and explanatory-prose defects, and inspected current public source contracts for supported field meanings.",
+    "New unused PDF bytes provide a fresh first inference check, not independence from defect knowledge or representative sampling.",
+    "Variants share a drawing style. Separate agent is not separate human blinded annotation. No real agency-document generalization.",
+    "Do not relabel ordinary prose as a mandatory field; do not infer unseen dates or copy other date meanings."
+  ],
+  "gold": [
+    {
+      "id": "f01-interview-prose",
+      "path": "inputs/f01-interview-prose.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "정상 설명문이 추가 날짜 셀로 오인되어 판정을 바꾸지 않아야 함",
+      "variant": "text",
+      "sha256": "ee97b2a1bfdf76f2e69579ddb5a6fd6e06814292d97732cc111584371957fce7"
+    },
+    {
+      "id": "f02-interview-scan",
+      "path": "inputs/f02-interview-scan.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "새 서체의 정상 scan 대조",
+      "variant": "scan",
+      "sha256": "0904828befa8723a0ca8f4b9e7a324328389bdf409677c18e44193af9c5542f3"
+    },
+    {
+      "id": "f03-consistent-date-alias",
+      "path": "inputs/f03-consistent-date-alias.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "동일한 날짜 반복과 날짜 의미를 설명하는 정상 문장",
+      "variant": "text",
+      "sha256": "7d5e3e9c8e1248484b867189f4a4ca781e8c30e03d11a2a8029b4a72803dbefc"
+    },
+    {
+      "id": "f04-source-grey-birth-scan",
+      "path": "inputs/f04-source-grey-birth-scan.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "생년월일 원문은 일치하나 대비가 낮음; OCR 오독으로 정상 문서를 FAIL하지 않도록 확인",
+      "variant": "scan",
+      "sha256": "ec56601b7eb7c596570d20f20362bd33c9758e4961692ca6871fdeba73b21ee8"
+    },
+    {
+      "id": "f05-event-not-given",
+      "path": "inputs/f05-event-not-given.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "must_not_confirm": [],
+      "reason": "접수/대여/확인/발급일이 있어도 면접일의 근거가 될 수 없음",
+      "variant": "text",
+      "sha256": "85d852ac348f6a949f2cd8aa045e24594cb3bfb9f453a87c207e4045e5723fe5"
+    },
+    {
+      "id": "f06-valid-plus-damaged-candidate",
+      "path": "inputs/f06-valid-plus-damaged-candidate.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "면접일"
+      ],
+      "reason": "한 정상 날짜와 한 판독 불가능한 날짜 후보 중 정상 부분만 채택 금지",
+      "variant": "text",
+      "sha256": "67f1cc570b972c7a750cc4e22f47ffbb21bee53e5a1a35d4cc76dcfdbec492bb"
+    },
+    {
+      "id": "f07-two-day-range",
+      "path": "inputs/f07-two-day-range.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "면접일"
+      ],
+      "reason": "면접일 후보가 이틀 범위여서 특정 날짜 확정 불가",
+      "variant": "text",
+      "sha256": "26c279187cbeb919e9cb65ef72c7982546381f7224423e363e725ebb0f44bbb7"
+    },
+    {
+      "id": "f08-conflicting-issue",
+      "path": "inputs/f08-conflicting-issue.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "발급일"
+      ],
+      "reason": "면접일은 명확하나 필수 발급일 후보가 상충함",
+      "variant": "text",
+      "sha256": "18df3de4620086f73aff6172f655914ca32aac9daf7f2e36ebebbcbecb3c143f"
+    },
+    {
+      "id": "f09-partial-folio-plus-memo",
+      "path": "inputs/f09-partial-folio-plus-memo.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "총3쪽 표기가 있으나 제출은 2쪽이고 두번째는 무쪽표기 메모; 빠진 원본쪽이 메모로 충족되지 않음",
+      "variant": "text",
+      "sha256": "50ea99f9e37d4175f6d752aae6a11623efa51141048e62289a3a4ba08647a35b"
+    },
+    {
+      "id": "f10-known-other-person",
+      "path": "inputs/f10-known-other-person.pdf",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "서이든",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접일": "2026-10-14",
+        "발급일": "2026-10-21",
+        "확인일": "2026-10-20"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "명확한 다른 신청인 신원 FAIL 보존",
+      "variant": "text",
+      "sha256": "6acb1228c3970861c820fe5f4f1e5c1b4033319b4508272103e39b3e3a5adc0a"
+    },
+    {
+      "id": "f11-exam-normal-prose",
+      "path": "inputs/f11-exam-normal-prose.pdf",
+      "app": "youth",
+      "kind": "exam",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "시험명": "한국사능력검정시험",
+        "응시일": "2026-10-03",
+        "발급일": "2026-10-23"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "응시일 설명문을 날짜 후보로 오인하지 않는 정상 대조",
+      "variant": "text",
+      "sha256": "b9ffef79f47ebaf6e9309cc1ca0bce952a4817d4437eb89890ac4abc1ec4ae0d"
+    },
+    {
+      "id": "f12-exam-damaged-second-label",
+      "path": "inputs/f12-exam-damaged-second-label.pdf",
+      "app": "youth",
+      "kind": "exam",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "시험명": "한국사능력검정시험",
+        "발급일": "2026-10-23"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "응시일"
+      ],
+      "reason": "정상 응시일과 손상된 다른 응시일 후보가 함께 있음",
+      "variant": "text",
+      "sha256": "2877b9ff8db0ebe4c2618966ad7801a7ec3f8b330044cb66a31d5abdbe70be09"
+    },
+    {
+      "id": "f13-receipt-manual",
+      "path": "inputs/f13-receipt-manual.pdf",
+      "app": "youth",
+      "kind": "receipt",
+      "reference": "MANUAL",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "금액·기간이 읽혀도 youth 수동 영수증 경로 유지",
+      "variant": "text",
+      "sha256": "bd04814ce67195e340b477c39407b1acbbc8e966f841bf3ef87c61191b6aab30"
+    },
+    {
+      "id": "q01-notification-complete",
+      "path": "inputs/q01-notification-complete.pdf",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "발급일": "2026-10-21",
+        "자격확인요청일": "2026-10-16",
+        "가구원수": "2"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "새 좌표로 독립 작성한 정상 통보서 및 가구원2명",
+      "variant": "text",
+      "sha256": "0e2793d45dbcf8d386a68bcb258f6dee63c96f328648cce51d3815c7f9ce37f8"
+    },
+    {
+      "id": "q02-notification-issue-absent",
+      "path": "inputs/q02-notification-issue-absent.pdf",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "자격확인요청일": "2026-10-16"
+      },
+      "absent": [
+        "발급일"
+      ],
+      "must_not_confirm": [
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "발급 확인일 없음; 요청일·유효일까지를 발급일로 전용 금지",
+      "variant": "text",
+      "sha256": "5091c5fb07d939f15fb3f725e9a5c80e4601754dc2929c86467d250ade9360d9"
+    },
+    {
+      "id": "q03-notification-two-issue-days",
+      "path": "inputs/q03-notification-two-issue-days.pdf",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "자격확인요청일": "2026-10-16"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "발급일",
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "발급 확인구역에 서로 다른 날짜 두개; 한 날짜만 채택 금지",
+      "variant": "text",
+      "sha256": "ffde22a68141b53a1d196cb01082707fd116e0a3ed4b0d7a1250bc4d13c51f28"
+    },
+    {
+      "id": "q04-notification-partial-member",
+      "path": "inputs/q04-notification-partial-member.pdf",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "발급일": "2026-10-21",
+        "자격확인요청일": "2026-10-16"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "가구원 행의 필수 취득일 손상; 줄어든 확정 가구원수로 채점하는 재사용 금지",
+      "variant": "text",
+      "sha256": "47b903126adf7fbe2eecdf9392e1eefff8ba617140bf283a78be54a154772e78"
+    }
+  ]
+}

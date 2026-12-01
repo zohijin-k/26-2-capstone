@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-30T23:57:50.670483+00:00",
+  "head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "input_gold_criteria_evaluator_unchanged": true,
+  "product_source_changed_during_execution": [],
+  "sha256": {
+    "first-youth.json": "ad2fb9893072811df626720025b311e536cf600d60d17c7b5b531fc1aa0a5e09",
+    "first-youth.log": "b9d0c9a92517c52b170f5ac4e2761088cea96e3463849f1f93db27a1328f2c3b",
+    "first-savings.json": "d184e70e666f110621c76b4f7af59cd43430e32f1b7628c764b2449dc0fbd524",
+    "first-savings.log": "e0e7adb3d9c2b84a77aedf7c38a54259a0e1aebb8d4d23fd49ee3dc5a00b1524",
+    "summary.json": "cce49a066c1ddbfaf5d19b3ea425cf12dfeaa8ce962bfd58f19a4f12bd7852a4",
+    "raw-reuse-inventory.json": "2c71b355f25dd70b56c213be4db2f221052f2ddcdd161f3135be7b3e866fed7b"
+  }
+}

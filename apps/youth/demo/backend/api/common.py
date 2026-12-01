@@ -273,6 +273,7 @@ def document_fact(d: Document) -> dict[str, Any]:
         "doc_type": d.doc_type,
         "expected_doc_type": d.expected_doc_type,
         "confidence": ocr.get("confidence"),
+        "page_count": ocr.get("page_count") or 1,
         "image_quality": ocr.get("image_quality"),
         "has_signature": ocr.get("has_signature"),
         "issue_date": parsed_issue,

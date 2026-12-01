@@ -1,0 +1,3098 @@
+{
+  "scope": "28 unique single-author prospective synthetic documents; 56 app applications are paired, not independent samples; no institution/human efficiency inference",
+  "gold_sha256": "b8fdcdd34a50924326dbb6d82dd76e08c2e5eaf8c563c9fb4d8879e35008b29a",
+  "apps": {
+    "savings-officer": {
+      "meta": {
+        "meta": true,
+        "head": "febf8dec999140ab55da1702898a5e9e873444a7",
+        "gold_sha256": "b8fdcdd34a50924326dbb6d82dd76e08c2e5eaf8c563c9fb4d8879e35008b29a",
+        "app": "savings-officer",
+        "program": "double_savings",
+        "models": {
+          "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+          "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+        },
+        "status": "",
+        "started_at": "2026-11-30T11:03:30.516043+00:00",
+        "measurement": "single sequential direct read_document+assess_upload; includes first model load; no HTTP/UI/human time"
+      },
+      "overall": {
+        "n": 28,
+        "applicable": 17,
+        "not_applicable": 11,
+        "production_manual": 0,
+        "status_distribution_all": {
+          "NEEDS_REVIEW": 14,
+          "FAIL": 1,
+          "PASS": 2,
+          "NOT_ASSESSED": 11
+        },
+        "status_distribution_applicable": {
+          "NEEDS_REVIEW": 14,
+          "FAIL": 1,
+          "PASS": 2
+        },
+        "reference_documents": {
+          "ELIGIBLE": 6,
+          "UNDETERMINED": 8,
+          "INELIGIBLE": 3
+        },
+        "classification_applicable_auto": {
+          "n": 16,
+          "denominator": 16,
+          "rate": 1.0
+        },
+        "supported_fields_applicable_auto": {
+          "성명": {
+            "gold": 11,
+            "exact": 7,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 3,
+            "exact_rate": 0.6363636363636364,
+            "missing_rate": 0.36363636363636365
+          },
+          "생년월일": {
+            "gold": 10,
+            "exact": 6,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 0.6,
+            "missing_rate": 0.4
+          },
+          "발급일": {
+            "gold": 12,
+            "exact": 12,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 4,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          }
+        },
+        "all_fields_applicable_auto": {
+          "성명": {
+            "gold": 16,
+            "exact": 7,
+            "missing": 9,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 3,
+            "exact_rate": 0.4375,
+            "missing_rate": 0.5625
+          },
+          "생년월일": {
+            "gold": 15,
+            "exact": 6,
+            "missing": 9,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 0.4,
+            "missing_rate": 0.6
+          },
+          "발급일": {
+            "gold": 12,
+            "exact": 12,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 4,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          }
+        },
+        "unsupported_gold_slots_applicable": 10,
+        "extraction_any_supported": {
+          "n": 13,
+          "denominator": 15,
+          "rate": 0.8666666666666667
+        },
+        "complete_verified_supported_extraction": {
+          "n": 6,
+          "denominator": 15,
+          "rate": 0.4
+        },
+        "unverified_auxiliary_documents": {
+          "n": 5,
+          "denominator": 15,
+          "rate": 0.3333333333333333
+        },
+        "absent_annotated_field_returned": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "absent_field_observations": [
+          {
+            "id": "resident-missing",
+            "field": "발급일",
+            "returned": null
+          },
+          {
+            "id": "notification-missing",
+            "field": "발급일",
+            "returned": null
+          },
+          {
+            "id": "generic-missing",
+            "field": "발급일",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "성명",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "생년월일",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "발급일",
+            "returned": null
+          }
+        ],
+        "pass_precision_document_only": {
+          "n": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "automatic_pass_coverage": {
+          "n": 2,
+          "denominator": 17,
+          "rate": 0.11764705882352941
+        },
+        "automatic_decision_coverage": {
+          "n": 3,
+          "denominator": 17,
+          "rate": 0.17647058823529413
+        },
+        "false_pass_ineligible": {
+          "n": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "unsafe_pass_undetermined": {
+          "n": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "false_fail_eligible": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "review_conversion": {
+          "n": 14,
+          "denominator": 17,
+          "rate": 0.8235294117647058
+        },
+        "undetermined_with_FAIL": [],
+        "policy_violations": [],
+        "errors": [],
+        "timing_all_direct_s": {
+          "n": 28,
+          "mean": 0.240494425604993,
+          "median": 0.02305764598713722,
+          "p95_nearest_rank": 1.1768488340021577,
+          "max": 1.3079893749963958,
+          "sum": 6.733843916939804
+        }
+      },
+      "by_family": {
+        "generic": {
+          "n": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 5
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 5
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 2,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 5,
+              "exact": 0,
+              "missing": 5,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.0,
+              "missing_rate": 1.0
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 0,
+              "missing": 5,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.0,
+              "missing_rate": 1.0
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 10,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 2,
+            "denominator": 4,
+            "rate": 0.5
+          },
+          "unverified_auxiliary_documents": {
+            "n": 2,
+            "denominator": 4,
+            "rate": 0.5
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "generic-missing",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.1621611331938766,
+            "median": 0.01574066700413823,
+            "p95_nearest_rank": 0.5710900419799145,
+            "max": 0.5710900419799145,
+            "sum": 0.810805665969383
+          }
+        },
+        "interview": {
+          "n": 6,
+          "applicable": 0,
+          "not_applicable": 6,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NOT_ASSESSED": 6
+          },
+          "status_distribution_applicable": {},
+          "reference_documents": {},
+          "classification_applicable_auto": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "supported_fields_applicable_auto": {},
+          "all_fields_applicable_auto": {},
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 6,
+            "mean": 0.16217901399553133,
+            "median": 0.01596027149935253,
+            "p95_nearest_rank": 0.6575847499771044,
+            "max": 0.6575847499771044,
+            "sum": 0.973074083973188
+          }
+        },
+        "notification": {
+          "n": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "PASS": 2,
+            "NEEDS_REVIEW": 3
+          },
+          "status_distribution_applicable": {
+            "PASS": 2,
+            "NEEDS_REVIEW": 3
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 2,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 4,
+            "denominator": 5,
+            "rate": 0.8
+          },
+          "unverified_auxiliary_documents": {
+            "n": 1,
+            "denominator": 5,
+            "rate": 0.2
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "notification-missing",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "automatic_pass_coverage": {
+            "n": 2,
+            "denominator": 5,
+            "rate": 0.4
+          },
+          "automatic_decision_coverage": {
+            "n": 2,
+            "denominator": 5,
+            "rate": 0.4
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 3,
+            "denominator": 5,
+            "rate": 0.6
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.3584482917969581,
+            "median": 0.024078708986053243,
+            "p95_nearest_rank": 1.1768488340021577,
+            "max": 1.1768488340021577,
+            "sum": 1.7922414589847904
+          }
+        },
+        "receipt": {
+          "n": 5,
+          "applicable": 0,
+          "not_applicable": 5,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NOT_ASSESSED": 5
+          },
+          "status_distribution_applicable": {},
+          "reference_documents": {},
+          "classification_applicable_auto": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "supported_fields_applicable_auto": {},
+          "all_fields_applicable_auto": {},
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.17724172520102002,
+            "median": 0.01688170901616104,
+            "p95_nearest_rank": 0.6171424170024693,
+            "max": 0.6171424170024693,
+            "sum": 0.8862086260051001
+          }
+        },
+        "resident": {
+          "n": 7,
+          "applicable": 7,
+          "not_applicable": 0,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 6,
+            "FAIL": 1
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 6,
+            "FAIL": 1
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 4,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 2,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 1,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.2,
+              "missing_rate": 0.8
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 2,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 1,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.2,
+              "missing_rate": 0.8
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "unverified_auxiliary_documents": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "resident-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "성명",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "생년월일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 1,
+            "denominator": 7,
+            "rate": 0.14285714285714285
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 6,
+            "denominator": 7,
+            "rate": 0.8571428571428571
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 7,
+            "mean": 0.3245020117153347,
+            "median": 0.09374145799665712,
+            "p95_nearest_rank": 1.3079893749963958,
+            "max": 1.3079893749963958,
+            "sum": 2.271514082007343
+          }
+        }
+      },
+      "by_quality": {
+        "degraded": {
+          "n": 5,
+          "applicable": 3,
+          "not_applicable": 2,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 3,
+            "NOT_ASSESSED": 2
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 3
+          },
+          "reference_documents": {
+            "UNDETERMINED": 3
+          },
+          "classification_applicable_auto": {
+            "n": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 2,
+              "exact": 1,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 3,
+              "exact": 2,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.6666666666666666,
+              "missing_rate": 0.3333333333333333
+            },
+            "생년월일": {
+              "gold": 3,
+              "exact": 1,
+              "missing": 2,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 2,
+          "extraction_any_supported": {
+            "n": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333
+          },
+          "unverified_auxiliary_documents": {
+            "n": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 3,
+            "denominator": 3,
+            "rate": 1.0
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.32000884978915567,
+            "median": 0.25550629099598154,
+            "p95_nearest_rank": 0.5564566660032142,
+            "max": 0.5564566660032142,
+            "sum": 1.6000442489457782
+          }
+        },
+        "nonstandard": {
+          "n": 13,
+          "applicable": 8,
+          "not_applicable": 5,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 7,
+            "FAIL": 1,
+            "NOT_ASSESSED": 5
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 7,
+            "FAIL": 1
+          },
+          "reference_documents": {
+            "UNDETERMINED": 5,
+            "INELIGIBLE": 3
+          },
+          "classification_applicable_auto": {
+            "n": 7,
+            "denominator": 7,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 5,
+              "exact": 2,
+              "missing": 3,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.4,
+              "missing_rate": 0.6
+            },
+            "생년월일": {
+              "gold": 4,
+              "exact": 2,
+              "missing": 2,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 7,
+              "exact": 2,
+              "missing": 5,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.2857142857142857,
+              "missing_rate": 0.7142857142857143
+            },
+            "생년월일": {
+              "gold": 6,
+              "exact": 2,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 4,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "complete_verified_supported_extraction": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "unverified_auxiliary_documents": {
+            "n": 1,
+            "denominator": 6,
+            "rate": 0.16666666666666666
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "resident-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "notification-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "generic-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "성명",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "생년월일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 8,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 1,
+            "denominator": 8,
+            "rate": 0.125
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 7,
+            "denominator": 8,
+            "rate": 0.875
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 13,
+            "mean": 0.049471038463077724,
+            "median": 0.01688170901616104,
+            "p95_nearest_rank": 0.42573412499041297,
+            "max": 0.42573412499041297,
+            "sum": 0.6431235000200104
+          }
+        },
+        "normal": {
+          "n": 10,
+          "applicable": 6,
+          "not_applicable": 4,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 4,
+            "PASS": 2,
+            "NOT_ASSESSED": 4
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 4,
+            "PASS": 2
+          },
+          "reference_documents": {
+            "ELIGIBLE": 6
+          },
+          "classification_applicable_auto": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "생년월일": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "발급일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 3,
+              "missing": 3,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "생년월일": {
+              "gold": 6,
+              "exact": 3,
+              "missing": 3,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "발급일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 4,
+          "extraction_any_supported": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 3,
+            "denominator": 6,
+            "rate": 0.5
+          },
+          "unverified_auxiliary_documents": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "automatic_pass_coverage": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "automatic_decision_coverage": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 10,
+            "mean": 0.4490676167974016,
+            "median": 0.3324157499882858,
+            "p95_nearest_rank": 1.3079893749963958,
+            "max": 1.3079893749963958,
+            "sum": 4.490676167974016
+          }
+        }
+      },
+      "diagnostic_fields_all_requested_including_nonapplicable": {
+        "성명": {
+          "gold": 22,
+          "exact": 13,
+          "missing": 9,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 3,
+          "exact_rate": 0.5909090909090909,
+          "missing_rate": 0.4090909090909091
+        },
+        "생년월일": {
+          "gold": 21,
+          "exact": 12,
+          "missing": 9,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 2,
+          "exact_rate": 0.5714285714285714,
+          "missing_rate": 0.42857142857142855
+        },
+        "발급일": {
+          "gold": 17,
+          "exact": 17,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 4,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "상호": {
+          "gold": 5,
+          "exact": 5,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "결제일": {
+          "gold": 4,
+          "exact": 4,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "결제금액": {
+          "gold": 5,
+          "exact": 5,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "회사명": {
+          "gold": 6,
+          "exact": 6,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "면접일": {
+          "gold": 5,
+          "exact": 5,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "확인일": {
+          "gold": 6,
+          "exact": 6,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        }
+      }
+    },
+    "youth": {
+      "meta": {
+        "meta": true,
+        "head": "febf8dec999140ab55da1702898a5e9e873444a7",
+        "gold_sha256": "b8fdcdd34a50924326dbb6d82dd76e08c2e5eaf8c563c9fb4d8879e35008b29a",
+        "app": "youth",
+        "program": "job_package",
+        "models": {
+          "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+          "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+          "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+        },
+        "status": "",
+        "started_at": "2026-11-30T11:03:37.984192+00:00",
+        "measurement": "single sequential direct read_document+assess_upload; includes first model load; no HTTP/UI/human time"
+      },
+      "overall": {
+        "n": 28,
+        "applicable": 18,
+        "not_applicable": 10,
+        "production_manual": 5,
+        "status_distribution_all": {
+          "NEEDS_REVIEW": 11,
+          "FAIL": 4,
+          "NOT_ASSESSED": 10,
+          "PASS": 3
+        },
+        "status_distribution_applicable": {
+          "NEEDS_REVIEW": 11,
+          "FAIL": 4,
+          "PASS": 3
+        },
+        "reference_documents": {
+          "ELIGIBLE": 6,
+          "UNDETERMINED": 9,
+          "INELIGIBLE": 3
+        },
+        "classification_applicable_auto": {
+          "n": 12,
+          "denominator": 12,
+          "rate": 1.0
+        },
+        "supported_fields_applicable_auto": {
+          "성명": {
+            "gold": 12,
+            "exact": 8,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 0.6666666666666666,
+            "missing_rate": 0.3333333333333333
+          },
+          "생년월일": {
+            "gold": 11,
+            "exact": 7,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 1,
+            "exact_rate": 0.6363636363636364,
+            "missing_rate": 0.36363636363636365
+          },
+          "발급일": {
+            "gold": 9,
+            "exact": 9,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "회사명": {
+            "gold": 6,
+            "exact": 6,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "면접일": {
+            "gold": 5,
+            "exact": 5,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "확인일": {
+            "gold": 6,
+            "exact": 6,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          }
+        },
+        "all_fields_applicable_auto": {
+          "성명": {
+            "gold": 12,
+            "exact": 8,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 0.6666666666666666,
+            "missing_rate": 0.3333333333333333
+          },
+          "생년월일": {
+            "gold": 11,
+            "exact": 7,
+            "missing": 4,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 1,
+            "exact_rate": 0.6363636363636364,
+            "missing_rate": 0.36363636363636365
+          },
+          "발급일": {
+            "gold": 9,
+            "exact": 9,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 2,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "회사명": {
+            "gold": 6,
+            "exact": 6,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "면접일": {
+            "gold": 5,
+            "exact": 5,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          },
+          "확인일": {
+            "gold": 6,
+            "exact": 6,
+            "missing": 0,
+            "wrong_nonempty": 0,
+            "unverified_nonempty": 0,
+            "exact_rate": 1.0,
+            "missing_rate": 0.0
+          }
+        },
+        "unsupported_gold_slots_applicable": 0,
+        "extraction_any_supported": {
+          "n": 10,
+          "denominator": 12,
+          "rate": 0.8333333333333334
+        },
+        "complete_verified_supported_extraction": {
+          "n": 6,
+          "denominator": 12,
+          "rate": 0.5
+        },
+        "unverified_auxiliary_documents": {
+          "n": 2,
+          "denominator": 12,
+          "rate": 0.16666666666666666
+        },
+        "absent_annotated_field_returned": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "absent_field_observations": [
+          {
+            "id": "resident-missing",
+            "field": "발급일",
+            "returned": null
+          },
+          {
+            "id": "interview-missing",
+            "field": "면접일",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "성명",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "생년월일",
+            "returned": null
+          },
+          {
+            "id": "resident-blank",
+            "field": "발급일",
+            "returned": null
+          },
+          {
+            "id": "interview-no-issue",
+            "field": "발급일",
+            "returned": null
+          }
+        ],
+        "pass_precision_document_only": {
+          "n": 2,
+          "denominator": 3,
+          "rate": 0.6666666666666666
+        },
+        "automatic_pass_coverage": {
+          "n": 3,
+          "denominator": 18,
+          "rate": 0.16666666666666666
+        },
+        "automatic_decision_coverage": {
+          "n": 7,
+          "denominator": 18,
+          "rate": 0.3888888888888889
+        },
+        "false_pass_ineligible": {
+          "n": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "unsafe_pass_undetermined": {
+          "n": 1,
+          "denominator": 9,
+          "rate": 0.1111111111111111
+        },
+        "false_fail_eligible": {
+          "n": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "review_conversion": {
+          "n": 11,
+          "denominator": 18,
+          "rate": 0.6111111111111112
+        },
+        "undetermined_with_FAIL": [
+          {
+            "id": "resident-lowres",
+            "findings": [
+              {
+                "code": "LOW_OCR_CONFIDENCE",
+                "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+              },
+              {
+                "code": "ADDRESS_HISTORY_INCOMPLETE",
+                "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다."
+              },
+              {
+                "code": "LOW_IMAGE_QUALITY",
+                "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+              }
+            ]
+          },
+          {
+            "id": "interview-lowres",
+            "findings": [
+              {
+                "code": "LOW_IMAGE_QUALITY",
+                "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+              }
+            ]
+          }
+        ],
+        "policy_violations": [],
+        "errors": [],
+        "timing_all_direct_s": {
+          "n": 28,
+          "mean": 0.1927118631429039,
+          "median": 0.02082897898799274,
+          "p95_nearest_rank": 0.9847643340181094,
+          "max": 1.1235554160084575,
+          "sum": 5.395932168001309
+        }
+      },
+      "by_family": {
+        "generic": {
+          "n": 5,
+          "applicable": 0,
+          "not_applicable": 5,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NOT_ASSESSED": 5
+          },
+          "status_distribution_applicable": {},
+          "reference_documents": {},
+          "classification_applicable_auto": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "supported_fields_applicable_auto": {},
+          "all_fields_applicable_auto": {},
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.16396322500659152,
+            "median": 0.015433916007168591,
+            "p95_nearest_rank": 0.5770890830026474,
+            "max": 0.5770890830026474,
+            "sum": 0.8198161250329576
+          }
+        },
+        "interview": {
+          "n": 6,
+          "applicable": 6,
+          "not_applicable": 0,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "PASS": 3,
+            "FAIL": 2,
+            "NEEDS_REVIEW": 1
+          },
+          "status_distribution_applicable": {
+            "PASS": 3,
+            "FAIL": 2,
+            "NEEDS_REVIEW": 1
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 3,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "발급일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "발급일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 5,
+              "exact": 5,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 6,
+              "exact": 6,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "interview-missing",
+              "field": "면접일",
+              "returned": null
+            },
+            {
+              "id": "interview-no-issue",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666
+          },
+          "automatic_pass_coverage": {
+            "n": 3,
+            "denominator": 6,
+            "rate": 0.5
+          },
+          "automatic_decision_coverage": {
+            "n": 5,
+            "denominator": 6,
+            "rate": 0.8333333333333334
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 1,
+            "denominator": 6,
+            "rate": 0.16666666666666666
+          },
+          "undetermined_with_FAIL": [
+            {
+              "id": "interview-lowres",
+              "findings": [
+                {
+                  "code": "LOW_IMAGE_QUALITY",
+                  "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+                }
+              ]
+            }
+          ],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 6,
+            "mean": 0.15696953483469164,
+            "median": 0.01641560449206736,
+            "p95_nearest_rank": 0.6292615420243237,
+            "max": 0.6292615420243237,
+            "sum": 0.9418172090081498
+          }
+        },
+        "notification": {
+          "n": 5,
+          "applicable": 0,
+          "not_applicable": 5,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NOT_ASSESSED": 5
+          },
+          "status_distribution_applicable": {},
+          "reference_documents": {},
+          "classification_applicable_auto": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "supported_fields_applicable_auto": {},
+          "all_fields_applicable_auto": {},
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.3175397501909174,
+            "median": 0.023584707989357412,
+            "p95_nearest_rank": 0.9847643340181094,
+            "max": 0.9847643340181094,
+            "sum": 1.587698750954587
+          }
+        },
+        "receipt": {
+          "n": 5,
+          "applicable": 5,
+          "not_applicable": 0,
+          "production_manual": 5,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 5
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 5
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 2,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "supported_fields_applicable_auto": {},
+          "all_fields_applicable_auto": {},
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 0,
+            "denominator": 5,
+            "rate": 0.0
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 5,
+            "denominator": 5,
+            "rate": 1.0
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.0003008084080647677,
+            "median": 0.00028004200430586934,
+            "p95_nearest_rank": 0.0003982500056736171,
+            "max": 0.0003982500056736171,
+            "sum": 0.0015040420403238386
+          }
+        },
+        "resident": {
+          "n": 7,
+          "applicable": 7,
+          "not_applicable": 0,
+          "production_manual": 0,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 5,
+            "FAIL": 2
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 5,
+            "FAIL": 2
+          },
+          "reference_documents": {
+            "ELIGIBLE": 2,
+            "UNDETERMINED": 4,
+            "INELIGIBLE": 1
+          },
+          "classification_applicable_auto": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 2,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 1,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.2,
+              "missing_rate": 0.8
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 2,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 0.3333333333333333,
+              "missing_rate": 0.6666666666666666
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 1,
+              "missing": 4,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.2,
+              "missing_rate": 0.8
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 2,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "complete_verified_supported_extraction": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "unverified_auxiliary_documents": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "resident-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "성명",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "생년월일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 7,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 2,
+            "denominator": 7,
+            "rate": 0.2857142857142857
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 4,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 2,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 5,
+            "denominator": 7,
+            "rate": 0.7142857142857143
+          },
+          "undetermined_with_FAIL": [
+            {
+              "id": "resident-lowres",
+              "findings": [
+                {
+                  "code": "LOW_OCR_CONFIDENCE",
+                  "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+                },
+                {
+                  "code": "ADDRESS_HISTORY_INCOMPLETE",
+                  "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다."
+                },
+                {
+                  "code": "LOW_IMAGE_QUALITY",
+                  "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+                }
+              ]
+            }
+          ],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 7,
+            "mean": 0.29215657728075584,
+            "median": 0.08431820798432454,
+            "p95_nearest_rank": 1.1235554160084575,
+            "max": 1.1235554160084575,
+            "sum": 2.0450960409652907
+          }
+        }
+      },
+      "by_quality": {
+        "degraded": {
+          "n": 5,
+          "applicable": 3,
+          "not_applicable": 2,
+          "production_manual": 1,
+          "status_distribution_all": {
+            "FAIL": 2,
+            "NOT_ASSESSED": 2,
+            "NEEDS_REVIEW": 1
+          },
+          "status_distribution_applicable": {
+            "FAIL": 2,
+            "NEEDS_REVIEW": 1
+          },
+          "reference_documents": {
+            "UNDETERMINED": 3
+          },
+          "classification_applicable_auto": {
+            "n": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 2,
+              "exact": 1,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "발급일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "생년월일": {
+              "gold": 2,
+              "exact": 1,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "발급일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 1,
+              "exact": 1,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "unverified_auxiliary_documents": {
+            "n": 1,
+            "denominator": 2,
+            "rate": 0.5
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "automatic_pass_coverage": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "automatic_decision_coverage": {
+            "n": 2,
+            "denominator": 3,
+            "rate": 0.6666666666666666
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 1,
+            "denominator": 3,
+            "rate": 0.3333333333333333
+          },
+          "undetermined_with_FAIL": [
+            {
+              "id": "resident-lowres",
+              "findings": [
+                {
+                  "code": "LOW_OCR_CONFIDENCE",
+                  "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+                },
+                {
+                  "code": "ADDRESS_HISTORY_INCOMPLETE",
+                  "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다."
+                },
+                {
+                  "code": "LOW_IMAGE_QUALITY",
+                  "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+                }
+              ]
+            },
+            {
+              "id": "interview-lowres",
+              "findings": [
+                {
+                  "code": "LOW_IMAGE_QUALITY",
+                  "message": "이미지가 흐리거나 작아 읽을 수 없습니다."
+                }
+              ]
+            }
+          ],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 5,
+            "mean": 0.26921535019064324,
+            "median": 0.25084462499944493,
+            "p95_nearest_rank": 0.5442241669807117,
+            "max": 0.5442241669807117,
+            "sum": 1.346076750953216
+          }
+        },
+        "nonstandard": {
+          "n": 13,
+          "applicable": 9,
+          "not_applicable": 4,
+          "production_manual": 2,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 6,
+            "FAIL": 2,
+            "NOT_ASSESSED": 4,
+            "PASS": 1
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 6,
+            "FAIL": 2,
+            "PASS": 1
+          },
+          "reference_documents": {
+            "UNDETERMINED": 6,
+            "INELIGIBLE": 3
+          },
+          "classification_applicable_auto": {
+            "n": 6,
+            "denominator": 6,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 3,
+              "missing": 3,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 3,
+              "missing": 2,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.6,
+              "missing_rate": 0.4
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 6,
+              "exact": 3,
+              "missing": 3,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.5,
+              "missing_rate": 0.5
+            },
+            "생년월일": {
+              "gold": 5,
+              "exact": 3,
+              "missing": 2,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 0.6,
+              "missing_rate": 0.4
+            },
+            "발급일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 3,
+              "exact": 3,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "complete_verified_supported_extraction": {
+            "n": 3,
+            "denominator": 6,
+            "rate": 0.5
+          },
+          "unverified_auxiliary_documents": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "absent_field_observations": [
+            {
+              "id": "resident-missing",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "interview-missing",
+              "field": "면접일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "성명",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "생년월일",
+              "returned": null
+            },
+            {
+              "id": "resident-blank",
+              "field": "발급일",
+              "returned": null
+            },
+            {
+              "id": "interview-no-issue",
+              "field": "발급일",
+              "returned": null
+            }
+          ],
+          "pass_precision_document_only": {
+            "n": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "automatic_pass_coverage": {
+            "n": 1,
+            "denominator": 9,
+            "rate": 0.1111111111111111
+          },
+          "automatic_decision_coverage": {
+            "n": 3,
+            "denominator": 9,
+            "rate": 0.3333333333333333
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "unsafe_pass_undetermined": {
+            "n": 1,
+            "denominator": 6,
+            "rate": 0.16666666666666666
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "review_conversion": {
+            "n": 6,
+            "denominator": 9,
+            "rate": 0.6666666666666666
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 13,
+            "mean": 0.046155397538453914,
+            "median": 0.015433916007168591,
+            "p95_nearest_rank": 0.4058718750020489,
+            "max": 0.4058718750020489,
+            "sum": 0.6000201679999009
+          }
+        },
+        "normal": {
+          "n": 10,
+          "applicable": 6,
+          "not_applicable": 4,
+          "production_manual": 2,
+          "status_distribution_all": {
+            "NEEDS_REVIEW": 4,
+            "NOT_ASSESSED": 4,
+            "PASS": 2
+          },
+          "status_distribution_applicable": {
+            "NEEDS_REVIEW": 4,
+            "PASS": 2
+          },
+          "reference_documents": {
+            "ELIGIBLE": 6
+          },
+          "classification_applicable_auto": {
+            "n": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "supported_fields_applicable_auto": {
+            "성명": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "생년월일": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "all_fields_applicable_auto": {
+            "성명": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "생년월일": {
+              "gold": 4,
+              "exact": 3,
+              "missing": 1,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 0.75,
+              "missing_rate": 0.25
+            },
+            "발급일": {
+              "gold": 4,
+              "exact": 4,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 1,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "회사명": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "면접일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            },
+            "확인일": {
+              "gold": 2,
+              "exact": 2,
+              "missing": 0,
+              "wrong_nonempty": 0,
+              "unverified_nonempty": 0,
+              "exact_rate": 1.0,
+              "missing_rate": 0.0
+            }
+          },
+          "unsupported_gold_slots_applicable": 0,
+          "extraction_any_supported": {
+            "n": 4,
+            "denominator": 4,
+            "rate": 1.0
+          },
+          "complete_verified_supported_extraction": {
+            "n": 2,
+            "denominator": 4,
+            "rate": 0.5
+          },
+          "unverified_auxiliary_documents": {
+            "n": 1,
+            "denominator": 4,
+            "rate": 0.25
+          },
+          "absent_annotated_field_returned": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "absent_field_observations": [],
+          "pass_precision_document_only": {
+            "n": 2,
+            "denominator": 2,
+            "rate": 1.0
+          },
+          "automatic_pass_coverage": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "automatic_decision_coverage": {
+            "n": 2,
+            "denominator": 6,
+            "rate": 0.3333333333333333
+          },
+          "false_pass_ineligible": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "unsafe_pass_undetermined": {
+            "n": 0,
+            "denominator": 0,
+            "rate": null
+          },
+          "false_fail_eligible": {
+            "n": 0,
+            "denominator": 6,
+            "rate": 0.0
+          },
+          "review_conversion": {
+            "n": 4,
+            "denominator": 6,
+            "rate": 0.6666666666666666
+          },
+          "undetermined_with_FAIL": [],
+          "policy_violations": [],
+          "errors": [],
+          "timing_all_direct_s": {
+            "n": 10,
+            "mean": 0.3449835249048192,
+            "median": 0.05395145798684098,
+            "p95_nearest_rank": 1.1235554160084575,
+            "max": 1.1235554160084575,
+            "sum": 3.449835249048192
+          }
+        }
+      },
+      "diagnostic_fields_all_requested_including_nonapplicable": {
+        "성명": {
+          "gold": 22,
+          "exact": 13,
+          "missing": 9,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 3,
+          "exact_rate": 0.5909090909090909,
+          "missing_rate": 0.4090909090909091
+        },
+        "생년월일": {
+          "gold": 21,
+          "exact": 12,
+          "missing": 9,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 2,
+          "exact_rate": 0.5714285714285714,
+          "missing_rate": 0.42857142857142855
+        },
+        "발급일": {
+          "gold": 17,
+          "exact": 17,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 4,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "회사명": {
+          "gold": 6,
+          "exact": 6,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "면접일": {
+          "gold": 5,
+          "exact": 5,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        },
+        "확인일": {
+          "gold": 6,
+          "exact": 6,
+          "missing": 0,
+          "wrong_nonempty": 0,
+          "unverified_nonempty": 0,
+          "exact_rate": 1.0,
+          "missing_rate": 0.0
+        }
+      }
+    }
+  }
+}

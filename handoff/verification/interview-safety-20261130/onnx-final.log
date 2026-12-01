@@ -1,0 +1,11 @@
+savings-officer c5f7930 dirty=1 rows=3
+youth c5f7930 dirty=1 rows=3
+savings-officer: models == pinned
+  OK  초본-글자층.pdf: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=pdftext/pdftext ocr_calls=0 findings=RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-스캔.png: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=localocr/own ocr_calls=1 findings=ADDRESS_HISTORY_INCOMPLETE,LOW_OCR_CONFIDENCE,PAGES_UNREADABLE,RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-글자층-타인신원.pdf: FAIL (expect FAIL) tier=pdftext/pdftext ocr_calls=0 findings=IDENTITY_MISMATCH
+youth: models == pinned
+  OK  초본-글자층.pdf: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=pdftext/pdftext ocr_calls=0 findings=RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-스캔.png: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=localocr/own ocr_calls=1 findings=ADDRESS_HISTORY_INCOMPLETE,LOW_OCR_CONFIDENCE,PAGES_UNREADABLE,RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-글자층-타인신원.pdf: FAIL (expect FAIL) tier=pdftext/pdftext ocr_calls=0 findings=IDENTITY_MISMATCH
+ONNX_SMOKE_OK

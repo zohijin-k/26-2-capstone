@@ -52,5 +52,9 @@ def test_event_date_does_not_establish_an_unobserved_issue_date(
     assert [finding.code for finding in result.findings] == ["REQUIRED_FIELD_UNREADABLE"]
     # A separately observed issue field is different evidence. Existing normal
     # behavior remains available without inventing an issue date in the reader.
-    observed = replace(ocr, fields={**ocr.fields, "발급일": "2026-04-30"})
+    import json
+    evidence = json.loads(ocr.fields.get("판정날짜신뢰도", "{}"))
+    evidence["발급일"] = {"value": "2026-04-30", "confidence": .95}
+    observed = replace(ocr, fields={**ocr.fields, "발급일": "2026-04-30",
+                                  "판정날짜신뢰도": json.dumps(evidence)})
     assert check_document(slot, observed, None, "pdf", owner).status == "PASS"

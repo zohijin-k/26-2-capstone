@@ -1,0 +1,94 @@
+{
+  "phase": "PRE_MERGE_VALIDATED",
+  "started_remote_main": "febf8dec999140ab55da1702898a5e9e873444a7",
+  "product_head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "pr": "https://github.com/zohijin-k/26-2-capstone/pull/50",
+  "merge_record": "https://api.github.com/repos/zohijin-k/26-2-capstone/pulls/50",
+  "post_merge_sha_location": "GitHub merge_commit_sha and final delivery receipt; no future SHA is inferred",
+  "pytest": {
+    "savings-officer": {
+      "passed": 5786,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 4467,
+      "skipped": 2
+    },
+    "total_passed": 10253,
+    "total_skipped": 4
+  },
+  "root_unittest_passed": 13,
+  "ci_required": {
+    "savings-officer": {
+      "passed": 1139,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 1039,
+      "skipped": 2
+    }
+  },
+  "frontend_node": {
+    "savings-officer": 77,
+    "youth": 153,
+    "savings-applicant": 106
+  },
+  "test_all_steps_passed": 9,
+  "actual_onnx_smoke": {
+    "documents": 3,
+    "apps": 2,
+    "result": "PASS"
+  },
+  "independent_final": {
+    "unique_pdf": 23,
+    "program_cases": 24,
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 20
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 4
+    },
+    "normal_pass": {
+      "n": 4,
+      "denominator": 4
+    },
+    "undetermined_fail": {
+      "n": 1,
+      "denominator": 11
+    },
+    "independent_date_fail_preserved": {
+      "n": 3,
+      "denominator": 3
+    }
+  },
+  "api": {
+    "frozen_cases": 24,
+    "actual_http_cases": 23,
+    "matched": 23,
+    "excluded_direct_only_unknown": 1
+  },
+  "browser": {
+    "app": "youth",
+    "widths": [
+      360,
+      768,
+      1440
+    ],
+    "workflow": "PASS",
+    "mock": false,
+    "assertion": "PASS",
+    "document_status": "NEEDS_REVIEW"
+  },
+  "independent_code_review": {
+    "head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+    "r5_passed": 21,
+    "r6_passed": 5,
+    "blocking_new_code_findings": 0
+  },
+  "known_policy_issue": "Pre-existing youth address-history FAIL conflicts with no-history requirement documentation; institution policy not verified, no inferred policy change.",
+  "deployment": false,
+  "production_db_operations": false,
+  "institution_delivery_confirmed": false
+}

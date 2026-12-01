@@ -1,0 +1,229 @@
+INDEPENDENT SAFETY AUDIT — ON:IT / 26-2-capstone
+Auditor: separate safety_audit agent; date 2026-11-30 Asia/Seoul.
+Baseline: febf8dec999140ab55da1702898a5e9e873444a7.
+Scope: read-only source audit plus authored synthetic counterexamples; no operational DB, deployment, policy/license/#44 changes.
+This is adversarial development auditing, not a new independent performance study. The separate frozen independent evaluation owns its own gold and denominators.
+
+1. Policy boundaries and complete active-document inventory
+
+Youth job_package:
+* resident_abstract: actual original dates, applicant identity and page evidence; resident auto-PASS hold remains independent of OCR confidence (D10).
+* interview_*_confirmation, including linked suit confirmations: interview evidence must contain a discernible person, company and interview day. Existing extractor _JOB_REQUIRED already declares those technical essentials. Unknown or conflicting evidence merits officer review; there is no newly established administrative auto-FAIL policy for an absent interview day.
+* certificate_*_exam: accepted EXAM_CONFIRMATION or EXAM_TRANSCRIPT; subsidy.LIMITS explicitly cites the plan's '(응시일 표기 필수)'. Preserve current confirmed text-layer absent-day FAIL vs OCR unreadability REVIEW distinction. An ambiguous date does not establish that day.
+* *_receipt: manual original-only policy, no OCR or artificial confidence; receipt_review and upload_assessment stop before readers. This differs from savings payment statements.
+* photo_1_photo: image/photo presence and identity are not validated by a dedicated reader; keyword recognition cannot establish the required photo evidence.
+* application_form: online applicant form/consents; not an uploaded OCR document.
+* bank_account: attached at form account step, separate original/manual verification (ACCOUNT_COPY_REVIEW), not an OCR inference of account ownership.
+* officer-defined generic UNKNOWN slots: original-only MANUAL_DOCUMENT_REVIEW; other typed generic slots inherit their canonical technical reading limits. Generic final approval also requires current evidence confirmations and all stored required document statuses PASS.
+
+Savings double_savings:
+* resident_abstract: own applicant first-page name+birth, actual issue date, past address dates/history/page completion; D10 automatic PASS restriction remains.
+* nhis_payment: full requested billing period, independent zero/blank proof, monthly amounts and arithmetic, identity and issue date; _from_nhis/ensure_nhis_required_fields and has_failed_payment_validation link critical validation failures to uncertainty. Billing absence is FAIL only when independently established; uncertain amount/range is REVIEW.
+* nhis_qualification: household/subscriber evidence; known portal structure and identity must be complete. Older generic form identity support is incomplete and existing explicit legacy same-name-only acceptance is not silently reinterpreted as new policy.
+* nhis_acquisition_loss: identity+date+recognized history structure and recent-year interval; unknown/partial history is REVIEW. Reliable work failure remains a separate later eligibility outcome.
+* work_proof[_n]: one per selected workplace/category. INSURANCE_4, DAILY_WORK_RECORD and BIZ_REG_PROOF have dedicated structure/source-identity checks. FARM_BIZ_CERT and FISHERY_BIZ_CERT have keyword-only fallback; the checklist says only sole/joint managers qualify and the software does not establish that role.
+* labor_contract for administrative fixed-term employees: no supported contract-body/person verification; work_continuity intentionally treats contract-only evidence as UNDETERMINED.
+* admin_info_consent: online authenticated consent or paper original with consent/ink/identity inspection; unreadable inspection is REVIEW, independently confirmed nonconsent/mismatch retains its established FAIL.
+* other enum values RESIDENT_CERTIFICATE/BIZ_REG_CERT/REGISTRATION_CONFIRMATION/ADMISSION_TICKET are recognized alternatives for wrong-type detection, not canonical valid substitutes.
+
+Policy sources read: rules/required_docs.py, subsidy.py, programs.py, criteria.py; .trellis/spec/backend/{failure-filtering,receipt-manual-review,unverified-ocr-facts,resident-auto-pass-hold,officer-reason-projection,ocr-resource-limits,ocr-execution}.md. Business policies remain separate; generic technical uncertainty must not merge program eligibility rules.
+
+2. Baseline counterexamples independently reproduced
+
+A. Interview company omitted (additional instance of original reported defect)
+Input lines: 면접확인서 / 성명 합성가상 / 생년월일 2000-05-15 / 면접일 2026-11-01 / 발급일자 2026-11-22.
+Actual read_document -> check_document with matching Identity: confidence .9, 판독검증실패 company_found, 회사명 review-needed warning, PASS, findings [].
+The _JOB_REQUIRED incomplete-field branch deliberately gives text-layer absence .9, while active requirement's required_fields is empty and ordinary issue-date check passes. The warning text is stored diagnostic data, not a finding. This is a critical missing-evidence bridge, not a reason to convert every warning to REVIEW.
+
+B. Low-confidence auxiliary birth reused as a confirmed identity fact
+Controlled synthetic recognition pages (engine words, not a claim about live OCR accuracy): each field on a separate line: 면접확인서; 성명 김가상; 생년월일 1999-01-01 (source OCR confidence .1); 회사명 합성회사; 면접일 2026-11-01; 발급일자 2026-11-22. All other sources .99.
+interview_confirmation.extract -> _from_job_doc -> check_document with Identity 김가상/2000-01-01 yields extracted 생년월일 confidence .4, document confidence .95, confirmed IDENTITY_MISMATCH FAIL. With matching birth, document can PASS. _from_job_doc originally minimizes only name/company/day, losing the birth's uncertainty before global downstream confidence guards.
+Implementation must also consider RRN-derived birth: job.raw_field(rrn_birth, ..., words=[], checks=[True]) has no source bbox and confidence 1.0; a field-confidence-only minimum cannot prove its source. Existing _identity_source_confidence treats missing source bounds conservatively.
+
+C. Interview explicit missing page
+An authored A4 PDF has normal name/birth/company/interview day/issue day and an upper-right page marker at point (510,40), text '1 / 2', font size 12. Body starts y100.
+independent_page_markers(_text_layer_pages(path)) => {markers:[[1,2]],confidence:1.0}.
+Actual read_document -> check_document => pdftext .95, PASS/findings []. Existing page rule only consumes resident-specific page evidence; job documents ignore the reliable independent marker.
+A body-footer fraction '1 / 2' was first probed and also passed, but it is not reliable page evidence. Do not reject that control or broaden page-marker geometry casually. Proposed new guard should use the existing top-right scoped marker only, route uncertainty conservatively, and preserve independent FAIL.
+
+D. Unsupported evidence types auto-PASS on title and issue date alone
+Actual synthetic PDFs, no source fixture import: page title '농업경영체 증명서', '어업경영체 증명서', '근로계약서', or '면접용 사진사본'; second line '발급일자 2026년 11월 22일'; no person, manager role, contract body or photo/image.
+Savings FARM/FISHERY work_proof and labor_contract; youth photo_1_photo: read_document returns matching canonical type, fields={발급일:2026-11-22}, confidence .9; check_document with an authenticated Identity returns PASS/findings [].
+Path: LocalOcr unsupported text type -> PdfTextOcr first-page keyword reader -> _confidence title (.8)+issue(.1)=.9 -> compare skips unextracted name/birth -> no findings -> PASS.
+These are document auto-PASS gaps even though work_continuity can independently keep savings application-level result REVIEW. No new manager/contract/face recognition policy should be invented. Minimal safe proposal: real accepted canonical types {FARM_BIZ_CERT,FISHERY_BIZ_CERT,LABOR_CONTRACT,ID_PHOTO_COPY} receive explicit manual evidence review, without changing stored raw values or other confirmed FAIL. Reapply same bound at legacy stored-PASS reuse. Fixture-only demos retain their isolated contract.
+
+E. Exam multiple candidate dates silently choose first
+Actual youth certificate_1_exam PDF: 응시확인서; 성명 김가상; 생년월일 2000-01-01; 시험명 합성시험; 응시일자 2026-10-01; 응시일자 2026-10-15; 발급일자 2026-11-22.
+read_document => .95, 응시일 2026-10-01, 판독검증6/6, no warning; check_document => PASS/findings[].
+A second actual PDF with one exam day and two distinct 발급일자 lines (2026-10-02 and 2026-11-22) likewise returns first issue date and PASS.
+Path: exam_docs.extract uses job.find for date and issue. Proposed unique candidate extraction should distinguish same-value repetitions (normal), conflicting distinct values (review), no date (existing absent-field policy), low-confidence OCR (review), and actual wrong document (existing FAIL). This does not change which event day or issue-day policy applies.
+
+Probe environment: the existing final-acceptance clone's macOS arm64 Python venv; isolated temp PDFs removed by TemporaryDirectory. One earlier import of run_p16_job_docs_scenarios generated ignored synthetic demo/fixtures/samples in the new work clone; no tracked product bytes were edited by the auditor. Original handoff inputs remain read-only. These probes are not real institution-document performance estimates.
+
+3. End-to-end bridges inspected
+
+Classification: ocr.read_document chain isolates FixtureOcr from servers; LocalOcr ignores requested slot and classifies body, preserving separate classification confidence. Correct title can retain confident WRONG_DOCUMENT_TYPE FAIL even when values are uncertain. Unknown type -> explicit REVIEW.
+Reading: text/PDF and raster sources are distinguished; final header-only filtering, file evidence and visibility cap execute after adapters. All original fields remain observations.
+Validation -> findings: doc_check consumes required_fields, actual semantic date_basis, dedicated structure/identity/page evidence. Free-form 판독경고 is diagnostic only. The A/B/C/E gaps above are exactly where evidence was dropped or not generated; informational warnings must remain informational.
+Findings -> status: any confirmed FAIL precedes NEEDS_REVIEW; quality wrapper restores independently measured low image-quality FAIL after early uncertainty returns. D10 only holds non-FAIL residents.
+Status -> DB/API: upload_assessment.assess_upload is shared by explicit API and verifier; documents._save_row stores _ocr_json, result.status and finding dicts transactionally. Replacement/ownership/journal/CAS are not reimplemented for this fix.
+DB -> officer: officer._document_view exposes stage1_status, complete findings, finding_views, confidence/engine/fallback and raw masked fields. Frontend review cards/list use these projected statuses and reasons; no frontend-only synthetic status should be substituted.
+Application reuse: api.common.document_fact -> engine_adapter.to_engine_documents -> api.review._run_review. Stored NEEDS_REVIEW caps engine confidence at .4, preserving review. Required fields themselves are not carried into RequiredDocumentSpec. Legacy stored PASS with observed issue date but missing interview date will remain engine-PASS unless the new critical-evidence policy is reapplied at this boundary. Do not alter old DB records to hide the mismatch.
+Savings summary: summary_payload suppresses raw and derived factual values from documents marked unverified by confidence/fallback; it also marks historical source-linked scores uncertain and withholds dependent totals/tiebreaks. A field uncertainty lost by adapter (B) therefore defeats this otherwise-correct guard. Youth has no equivalent external LLM summary; stored review/officer projections remain relevant.
+Confirmed document FAIL blocks current submission; later _run_review does not copy every arbitrary stored FAIL into engine failures, so preserve current submission blockers and independent fail reasons rather than promising a new historical full recomputation.
+
+4. Other requested categories: inspected positive links and limits
+
+* Required dates: document_dates.document_date accepts only whole ISO calendar day (no prefix, datetime, impossible day). requires_date controls the selected policy date; no legacy issue alias or applicant-entered date establishes an absent source date. Missing explicit issue high confidence -> REQUIRED_FIELD_UNREADABLE REVIEW; low confidence -> LOW_OCR_CONFIDENCE REVIEW. Exam requirement absent-day FAIL is distinct from unknown OCR day REVIEW.
+* Applicant identity: dedicated resident/insurance/business/NHIS/daily checks gate missing/uncertain structure and use source token confidence; wrong verified identity may FAIL. Missing unsupported generic identity is D, job auxiliary confidence is B. Legacy name-only NHIS exception is documented policy compatibility, not silently changed here.
+* Required amounts: savings NHIS critical validation allowlist includes name/date consistency, monthly rows/numeric/continuity/arithmetic; _from_nhis caps failed validation at .4; payment period/completeness/paging feed document and income checks. Known zero/blank independently proven target billing month can FAIL; uncertain amounts cannot. Youth receipt field extraction is intentionally skipped, manual REVIEW original required.
+* Type mismatch: correct canonical requirement accepted list matters (exam confirmation OR score); known wrong document with reliable classification FAIL, uncertain classification REVIEW. Wrong types never receive arbitrary expected-field deficiency findings.
+* Pages: resident strict markers/history/dedup/end guard + D10, payment paging/completeness, single-page portal structures and daily duplicate/continuation checks already connect failures to grade. Missing job marker bridge is C. No-marker files have no automatic proof of full physical completeness; report this limit.
+* Unverified OCR: low/nonfinite/invalid supplied confidence and exact visibility tokens suppress downstream fact/household/summary assertions; source boxes matter. B must not be hidden by saying global guards exist.
+* Unreadable: encrypted/corrupt file retains established UNREADABLE_FILE FAIL; missing reading evidence/unknown type REVIEW; objective tiny/poor original FAIL is independent of OCR uncertainty. Preserve these separate contracts.
+* Resource limits: LocalOcr consumes OcrWorkloadExceeded before fallback so a partial read cannot become first-page PdfText PASS; isolated reader timeout/worker failure returns unknown type+zero confidence RESOURCE_LIMIT result -> REVIEW. Queue saturation rejects before storage (503/Retry-After), cancellation does not persist a fictitious success. Technical caps are not an administrative FAIL policy.
+* Cross-document warnings: paired NHIS reassessment filters unverified supporting fields before relationship assertions; reassessment uses same check_document and updates paired row status/findings. Confirmed subscriber relationship may be informational (NEEDS_REVIEW is not applied to every warning); household mismatch reference notes are separate from uncertain household/income eligibility. Daily insurance checkmark metadata warnings intentionally do not affect grade. Preserve those normal controls.
+
+5. Proposed regression checks for the implementation/review gate
+
+Required: normal text and real scanned interview remain baseline; absent/unreadable/invalid/ambiguous interview date REVIEW; repeated identical dates normal; distinct date candidates no chosen fact; independent wrong identity/date-cutoff/wrong type/quality FAIL unchanged; missing company/name REVIEW; no false issue-date substitution.
+Auxiliary: low source birth and missing source bbox cannot cause confirmed mismatch or summary identity assertions; low unrelated note does not lower valid essentials; preserve raw values and original bytes.
+Pages: upper-right1/2 REVIEW, upper-right1/1 normal, complete1/2+2/2 normal, body fraction normal, no marker normal, independent FAIL retained.
+Unsupported: four canonical real types REVIEW with specific original-check reason, all unrelated supported types keep status, fixture path remains isolated, API storage and legacy adapter reuse agree.
+Exam: no exam date preserves established absent-text FAIL/unreadable OCR REVIEW; conflicting event/issue candidates REVIEW without invented selected value; normal single/same repeated event and normal identity remain stable; wrong-type FAIL remains.
+Actual upload/DB/officer/review summary proof and full pytest/real ONNX/API/browser/CI results are owned by primary execution; do not infer those outcomes from this source audit.
+
+Implementation review remains pending until primary supplies final diff/head.
+
+6. Independent code review, first fixed product head 762be7f
+
+Reviewed full febf8dec..762be7f diff (39 files, 529 insertions/6 deletions), including app-specific manual coverage, shared job OCR source confidence, unique date helper, bounded page metadata, persisted page_count, legacy PASS reuse, engine required_evidence_review flag and tests/spec/manifest/CI registration.
+
+Confirmed design improvements: required_evidence_review carries review independently of OCR confidence so a reliable old issue date can still FAIL; unsupported type sets remain app-specific; missing interview essentials use REVIEW and no inferred candidate; free-form informational warnings are not graded globally; new page_count survives document_fact. Existing snapshots and confirmed file/identity/type failures remain intact by the reviewed fold.
+
+NEW BLOCKER R1 (high): uncertain required exam day still PASS. Engine recognition word '응시일자 2026-10-01' confidence .1, all other separate field lines .99. exam_docs has 3/4 passed field confidence checks (same_line,not_future,OCR,in_order) => .85. Adapter minimum accepts .85 at the global threshold. Actual extractor->_from_job_doc->check_document returns PASS/findings[]. Preserved artifact .run/independent-code-review/exam-unverified-date.json. Source and field confidence must not be conflated; require source reliability for decision dates, with unchanged raw observations.
+
+NEW BLOCKER R2 (high): uncertain exam issue day still PASS. Only source '발급일자 2026-11-22' confidence .1; extracted issue confidence .7 but _JOB_REQUIRED excludes it and the explicit issue-confidence minimum is interview-only. Document .95 -> PASS. Artifact .run/independent-code-review/exam-unverified-issue.json. A cutoff failure could also be confirmed from this unverified date. Include both required event and issue dates in the evidence source trust check where actually observed.
+
+NEW BLOCKER R3 (high): partial page markers discarded. Actual PDF has normal interview page with upper-right1/3 plus unmarked second-page text attachment; actual page_count2. independent_page_markers returns None upon any unmarked page, loses the reliable first-page1/3, and no new job metadata exists. read_document .95 -> PASS. Artifacts .run/independent-code-review/partial-markers.pdf and .json. Preserve any bounded folio observation and distinguish wholly markerless formats from partially marked/uncertain sets; incomplete evidence must REVIEW. Do not treat body fractions as folios.
+
+NORMAL REGRESSION R4 (medium): valid labeled interview day plus ordinary instruction sentence '참고: 면접일은 실제 참석한 날을 적습니다.' becomes invalid because every substring mention is treated as a date field. Date removed, normal PASS->REVIEW. Artifacts .run/independent-code-review/normal-instruction.pdf and .json. Bound label grammar so explicit blank/damaged fields remain review while prose mentions do not negate a verified date.
+
+Primary agent informed immediately for each finding. This first reviewed head is NOT approved for merge. Subsequent fixes and a new frozen head require re-review. The dynamic probes use controlled synthetic recognition or authored PDFs, not an independent accuracy denominator.
+
+7. Final independent code re-review
+
+Reviewed product head: 5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb (git rev-parse HEAD directly confirmed).
+Re-read full baseline change set and all 762be7f..5c3a15b fixes. No product source was changed by this reviewer.
+
+R1/R2 resolved: _from_job_doc now minimizes present essential event/issue field confidence AND _identity_source_confidence(...,include_issue=True,extra_keys=required). Source confidence .1 cannot be averaged up to accepted .85; normal source fields and unrelated low-confidence prose preserve normal behavior. The helper's existing callers retain default extra_keys=() semantics, so NHIS/business source contracts are unchanged.
+R3 resolved: new job-specific _job_page_markers retains bounded per-page observations and None for an unmarked/ambiguous page whenever at least one scoped folio exists. Existing all-or-nothing independent_page_markers is unchanged. job_pages handles partial/unknown/duplicate/inconsistent sets conservatively. All-markerless formats and body fractions remain unchanged.
+R4 resolved for the reproduced instruction: labeled_date_state excludes immediately suffixed Korean prose mentions such as '면접일은'. Actual empty, impossible, damaged and conflicting date cells remain uncertainty; same-value repetitions remain consistent. The earlier shadowed Pattern, undefined job reference and below-label support defects are absent from final helper.
+
+Independent dynamic recheck at that head: 15/15 checks passed.
+- Controlled source recognition: low exam event source -> REVIEW; low exam issue source -> REVIEW; normal -> PASS; unrelated low-confidence note -> PASS (4 checks).
+- Actual authored PDFs plus legacy-PASS engine projection: no folio PASS, 1/1 PASS, partial1/3+unmarked attachment REVIEW, missing1/2 REVIEW, complete1/2+2/2 PASS; corresponding reuse review flags agree (5 checks).
+- Actual authored PDFs: valid interview date plus instruction PASS, conflicting dates REVIEW, identical repeated dates PASS, impossible day REVIEW, absent date REVIEW (5 checks).
+- Historical cached PASS with missing interview day and reliable old issue day: required_evidence_review=True, OCR confidence remains .95, DOCUMENT_ISSUED_TOO_EARLY remains FAIL-grade engine evidence alongside REVIEW reason (1 check).
+Evidence: .run/independent-code-review/recheck.py and recheck-5c3a15b.json; original rejected-head counterexamples are preserved alongside them. These are independent adversarial development checks, not the separate frozen performance study.
+
+Code-review disposition: no remaining merge-blocking finding was identified in the final reviewed changes. Approval is limited to code safety review of the named product head; primary must still confirm final full regression, real ONNX, API/browser E2E and GitHub CI at the exact merged head. Documentation-only follow-up commits do not change this reviewed product code.
+
+Limits retained: source-derived field uncertainty already discarded by older snapshots cannot be reconstructed from a cached scalar confidence alone; no operational DB backfill is claimed. A markerless company format does not prove physical completeness; unobserved/unsupported layouts, authenticity and mixed-content semantics remain original-review limitations. Global name-only identity compatibility is not a claim that all applicant identity evidence is complete. Real administrative document generalization and institution policy/license decisions remain unvalidated and unchanged.
+
+8. Independent review of intended legacy-test expectation changes
+
+Primary reported four savings full-pytest failures in test_quality_assessment_parity.py and test_quality_failure_policy.py. I read the affected tests directly. They use real-tier FARM_BIZ_CERT as a generic quality-only normal fixture. The newly reviewed manual evidence coverage guard intentionally adds MANUAL_EVIDENCE_REVIEW to accepted FARM uploads; thus complete .6/.9 now REVIEW, required-content FAIL findings gain an additional REVIEW reason, and a low-OCR FARM result no longer has only one code.
+
+Updating these expectations is justified without changing the reviewed product implementation. Preserve all original objective quality scores, threshold/LOW_IMAGE_QUALITY presence and wording, savings-specific quality REVIEW severity, required-content FAIL, has_confirmed_document_failure and final pipeline FAIL assertions. Explicitly expect the additional manual code only on accepted canonical FARM; do not erase the independent quality/content checks or replace precise failure lists with broad success assertions. Preserve the initial failing full-suite logs as intentional behavior-change evidence and rerun affected modules plus the final full suite. These four contract updates are regression maintenance, not new independent evaluation samples or newly measured extraction errors.
+
+9. Final test-fixture adjustment review
+
+Reviewed test-only head 6cc5b366dae2a3e6099e6f590ea64ec779e52055 and complete 5c3a15b..6cc5b36 diff: six files, all under backend/tests; production code is unchanged from independently reviewed 5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb.
+
+Savings quality tests explicitly add MANUAL_EVIDENCE_REVIEW for accepted FARM and explicitly exclude it for unknown classification. Existing image_quality_score equality, threshold-dependent quality finding counts, exact message/guidance/severity, required-content FAIL, confirmed-document-failure and final pipeline FAIL assertions are retained. No arbitrary expectation relaxation was found.
+
+Youth generic successful-upload/immutability/file-recovery tests replace unsupported photo placeholders with a complete supported exam observation (name, birth, event day and explicit issue day). They retain the meaningful PASS precondition and all existing ownership, byte equality, submitted immutability, partial-save rejection and officer pass-queue assertions. They remain injected synthetic API contract tests, not original-PDF OCR accuracy claims. Other generic photo review/access tests remain present.
+
+The historical interview fixture exposes explicit authored 면접기업 under current canonical 회사명 only from tests/__init__.py, preserving the old key too. This copies an explicit same-meaning fixture company value; it does not infer any real document field/date. Production fixture registry source, default-off switch, filename plus exact body match, server fixture isolation and read_document's disabled-fixture rejection are unchanged. The fixture-isolation suite still tests a fresh normally imported application in a subprocess without the test package. No new runtime caller can enable fixture OCR through this test-only alias.
+
+Disposition: these test-data/expectation corrections are justified adaptations to the new conservative reader-coverage contract and retain the prior safety contracts. No new code-review blocker was identified. The initial failed/aborted suite logs should remain preserved, and the full final suites/CI must be reported from the final verified head rather than reclassified as having passed earlier.
+
+10. Additional independent-FAIL boundary check — approval withheld pending fix
+
+At primary's requested final boundary challenge, I reproduced an additional blocker in product5c / test head6cc. Controlled recognition keeps name/company/event normal and observes event2024-12-01 before explicit issue2025-01-01; issue source confidence .99 and extracted issue confidence1.0. Requirement min_issue_date2026-01-01.
+
+Normal source control -> document .95 -> DOCUMENT_ISSUED_TOO_EARLY FAIL.
+Only birth source changed to .1 -> document .1 -> NEEDS_REVIEW with LOW_OCR_CONFIDENCE only; reliable old-issue FAIL disappears.
+Only event source changed to .1 -> same lost reliable old-issue FAIL.
+Evidence: .run/independent-code-review/independent-issue-fail.json (all three cases and field/finding confidences preserved).
+
+The newly added global source-confidence minimum fixes unsafe reuse but closes engine.stage1_document_check's min/max date gate, which still uses aggregate document confidence. A separate doc_check postprocessor also downgrades min/max findings from that aggregate. The explicit selected issue day itself remains independently confirmed. No identified business-policy source authorizes relaxing that independent date FAIL, and the user explicitly prohibits it. Applicant-identity uncertainty may require review of person attribution but is not authority to erase a separately observed document-date failure. The new issue is therefore a merge blocker, not a performance-evaluation sample or a reason to revert the low-source trust fix.
+
+Recommended boundary: carry independently validated confidence for the actually selected source date (bound to original field/value and date_basis) through fresh upload, stored document_fact and engine conversion. Default absent legacy metadata to existing aggregate-confidence semantics; never infer a new date from other fields or aliases. Use the same selected-date certainty for min bound, max bound and declared-date comparison and for doc_check's certainty postprocessing. Raw global confidence remains low for downstream fact/identity safeguards. Add low-source birth/event + high-source old issue FAIL, low-source issue REVIEW and normal controls, including actual API/DB/reuse agreement as appropriate.
+
+This later counterexample supersedes the earlier provisional 'no remaining blocker' disposition for product5c. Final approval requires a corrected new product head and re-review.
+
+11. Per-date confidence review and remaining visibility blocker
+
+Date: 2026-12-01 Asia/Seoul. New reviewed head b44a5fc57cd4026f76438b80b8a18bcc36ef0f60 directly confirmed.
+
+The per-date implementation correctly binds each generated date-confidence entry to its actual ISO value and selected date_basis, leaves global OCR confidence low for fact/identity consumers, defaults missing legacy metadata to prior scalar behavior, and makes min/max/declared comparisons use the selected date certainty. Both doc_check implementations use the same certainty for postprocessing. Declared mismatch officer detail now reports selected date confidence separately from whole-document OCR confidence; the earlier contradictory .10>=.85 wording was corrected.
+
+Independent dynamic checks: 21/21 passed for normal/low-birth/low-event reliable old issue FAIL preservation; low issue REVIEW; basis change to uncertain event REVIEW; explicit hidden/unchecked-text reason override; changed-value binding; malformed JSON/missing-label/bool/NaN/infinite/out-of-range metadata; legacy scalar .84/.85/.95 boundaries; max-date and declared-date FAIL preservation; stored-document production conversion agrees. Evidence .run/independent-code-review/recheck-date-confidence.py and .json include source hashes. These are development contract checks, not independent performance samples.
+
+R6 NEW HIGH BLOCKER — visibility check skipped before date-confidence override:
+Actual authored PDF contains interview title, name, masked fictitious RRN990101-1****** (birth fallback has no bbox), company, interview2024-12-01 and issue2025-01-01. The masked-RRN fallback correctly lowers aggregate confidence to .4. In one control the issue line is visible black; in the other the whole issue label/date is white and invisible on white paper.
+Both read_document results have confidence .4, fallback_reason empty and generated issue-date certainty1.0. Both check_document results are DOCUMENT_ISSUED_TOO_EARLY FAIL under min2026-01-01. However direct unshown_text_pages returns [] for visible control and [0] for hidden original. The hidden issue date is therefore not independently established visual evidence and must be REVIEW, not confirmed FAIL.
+Artifacts: .run/independent-code-review/r5-visible-False.pdf, r5-visible-True.pdf and r5-visibility-bypass.json.
+Root cause: ocr._cap_unshown_text returns immediately whenever aggregate confidence<=.4, a valid optimization before separate date certainty could establish FAIL. The new date helper only suppresses confidence when a visibility token already exists; the skipped check never generates that token. Fix must run the existing bounded visibility check when fresh per-date evidence can influence a decision, even when aggregate OCR is already low; errors/limits must retain visibility-unknown review semantics. Do not remove the global low-confidence/fact guard or the successful independent visible-date FAIL preservation.
+Disposition for b44: NO-GO pending visibility fix and final review. Do not start a final independent performance inference on this rejected head.
+
+CAS test assessment: the preserved full-youth.log reports second worker200/document_id2 instead of503 but has no first-worker queue traceback or per-phase arrival timestamps. A 15s paused-writer barrier expiring before a second spawned process finishes imports is a plausible code-supported mechanism, not an established cause of that historical failure. Do not label it conclusively as host-load flakiness.
+The test-only ready/proceed adjustment at b44 is reasonable: second child completes imports/config/stubs before ready, is held before dispatch, then proceeds only after the first transaction's entered signal. Existing150ms SQLite timeout, expected503, retry200, original3-file/hash retention and real transaction calls are unchanged; Workers.close includes the proceed release through the shared barrier registry. This strengthens actual contention scheduling without changing product locking or weakening assertions. Final full-suite evidence must still be freshly collected.
+
+12. Final R5/R6 code-review decision
+
+Final reviewed product head: c5f79306e8820c6ebe0e761e890d92a3fdadc8d1, confirmed directly with git rev-parse HEAD on 2026-12-01 Asia/Seoul. Product code was not changed by this auditor. The remaining uncommitted paths observed were handoff/user documentation and review artifacts, not product source.
+
+R6 fix reviewed in both apps: _cap_unshown_text now skips a low-global-confidence PDF only when it also has no generated per-date evidence. An independently usable date therefore passes the existing bounded visible-text check even if other fields already lowered global confidence. The original visibility implementation, exception/resource limits, fallback tokens, global confidence cap and date-confidence suppression remain intact. Both shared modules are byte-identical (SHA256 cd041c1e5154c0dab0776120e52921796194231615b3736b56fbbdf12b61acd3).
+
+At the exact final head I reran the independent per-date contract suite (21/21) and the independent actual-PDF visibility/exception/limit suite (5/5). Evidence scripts and outputs are .run/independent-code-review/recheck-date-confidence.py/.json and recheck-visibility.py/.json; final execution logs have -final.log suffixes. Source hashes are embedded in the JSON outputs.
+
+Actual hidden/visible input hashes remain unchanged from the rejected-head counterexample:
+- Visible original cd5e9159b03c637e22234e513bd0ad70a4e59fad90257610fe06809413687861 -> global .4, selected date1.0, old-issue FAIL retained, reuse FAIL retained.
+- Hidden original 192befdb37bbcc4f60a1e6ef34b5b7a8c8f928e0d0fa5bcc08df2eb0062d56f7 -> global .4, TEXT_NOT_SHOWN:1, selected date0, REVIEW, reuse LOW_OCR_CONFIDENCE without spurious old-issue FAIL.
+- A controlled visibility-check exception and a PAGES workload limit both generate TEXT_SHOWN_UNCHECKED and selected date0.
+- Legacy low-global results without date metadata retain the previous skip and scalar behavior.
+The 21-check suite continues to verify independent min/max/declared FAIL preservation, low selected-date REVIEW, value binding, basis changes, explicit visibility token override, invalid metadata and legacy threshold behavior. These 26 assertions are development contract checks with overlapping inputs, not 26 independent documents or a new generalization denominator.
+
+Final independent CODE-REVIEW disposition: GO for final frozen-head safety regression and the separate pre-frozen new independent evaluation. No remaining merge-blocking finding was identified in the reviewed final code. This decision resolves R1–R6; prior rejected-head records remain preserved. It does not assert all possible documents are safe or replace the user's final gate: complete full pytest, real ONNX, actual API/DB, browser E2E, new independent results and GitHub CI at the exact final verified head before merge. Any later product-code change requires renewed review; documentation-only commits may retain this reviewed product code if its tree/hash equivalence is checked.
+
+13. V3 resident UNDETERMINED-to-FAIL policy-source limitation
+
+Requested post-evaluation read-only clarification; no product change or new inference was performed. Reviewed independent-final-v3/{gold,first-youth,first-savings,summary,independence}.json and the current/baseline sources.
+
+Observed record v3r01-resident-no-issue is precommitted UNDETERMINED with allowed_statuses [FAIL, NEEDS_REVIEW], not an ELIGIBLE reference. Youth returns FAIL at confidence .8 with LOW_OCR_CONFIDENCE, PAGES_UNREADABLE and RESIDENT_APPLICANT_UNREADABLE review findings, plus MISSING_ADDRESS_HISTORY FAIL. Missing issue day itself is not asserted as a confirmed issue-date failure. The same PDF bytes in savings record v3r02 return NEEDS_REVIEW; its MISSING_ADDRESS_HISTORY is prefixed '판독 불확실:' and downgraded to review, with D10 manual review retained.
+
+Exact existing path:
+- ocr/pdftext.py has_address_history searches fixed address-history hint tokens. In this short incomplete text PDF no qualifying history hint exists, so False becomes fields['주소변동내역']='미포함'. This is parser absence, not a region-level original inspection proving an administratively forbidden omission.
+- youth rules/doc_check._check_document unconditionally adds MISSING_ADDRESS_HISTORY FAIL when req.doc_type is RESIDENT_ABSTRACT and that field is '미포함'/'없음'. It does not select this condition by program code, requirement note or a separate approved youth history policy.
+- The final severity fold retains that FAIL; D10 preserves existing FAIL rather than converting it to REVIEW.
+- Savings has the same initial absence block, followed by its existing _review_uncertain_absence. ABSENCE_FAIL_CODES includes MISSING_ADDRESS_HISTORY; a LOW_OCR_CONFIDENCE or REQUIRED_FIELD_UNREADABLE companion finding causes review instead of FAIL. Youth has no equivalent policy postprocessor.
+
+Baseline verification: git show febf8dec:apps/{youth,savings-officer}/demo/backend/rules/doc_check.py contains the identical initial address-history absence block, and the savings baseline already contains _review_uncertain_absence. These paths were not changed by the interview-safety patch. Thus the V3 difference is an existing program-rule difference, not evidence that the new patch introduced a resident verdict regression.
+
+Policy-source conflict and unconfirmed authority:
+- apps/youth/demo/backend/rules/required_docs.py:_resident_abstract explicitly says savings needs recent-five-year history/military content, while job_package only establishes Jeonbuk residence and has no such requirement. Notes/warnings attach recent-five-year requirements only for DOUBLE_SAVINGS.
+- apps/youth/docs/USER_GUIDE.md job-package resident row likewise says '주소변동내역 요건은 없으며 도내 거주를 확인합니다.' This wording also exists in baseline febf8dec. Its separate savings row requires history.
+- docs/archive/demo-site-dev-plan.md distinguishes the savings five-year-history document row from the job-package common list (application, resident abstract, own bankbook). That archive is repository interpretation of source material, not proof of a current agency-approved requirement.
+- docs/phase7-policy-decisions.md P3 and handoff/03-program-policies.md document the unresolved adoption of savings absence-on-uncertain-reading changes into youth. They establish a recorded technical/policy difference; they do not establish formal agency approval of youth automatic rejection for absent five-year address history.
+
+I did NOT verify an original authoritative youth plan clause or institution decision imposing five-year address history as a mandatory admissibility condition. Do not claim that the youth FAIL is administratively justified, or infer policy authority merely from existing code. This is an existing code/documentation policy mismatch requiring institution clarification. Preserve both the evidence and current product rule; no guessed policy merge/change was made in this audit. The code-review GO in section12 addresses the scoped technical safety changes and does not resolve this administrative-policy question.
+
+V3 reporting denominators must remain separate:
+- Non-ELIGIBLE automatic PASS risk: 0/20 application cases, with INELIGIBLE/UNDETERMINED/MANUAL groups separately available in summary.
+- ELIGIBLE-reference wrong FAIL: 0/4; normal PASS maintained4/4. This is NOT a claim that every emitted FAIL has independently confirmed administrative correctness.
+- UNDETERMINED -> FAIL: youth1/5, savings0/6, combined1/11. Report v3r01 and its code/source limitation explicitly, even though the precommitted conservative allowed-status criterion is met.
+- Final24 are 24 program-applied cases from23 unique new PDFs: the resident PDF is intentionally applied to both programs. Do not present the two resident uses as independent source documents or combine previous28/17/rejected-head results into this final denominator.
+Real administrative generalization, original-policy validation and actual institutional eligibility accuracy remain unestablished.

@@ -1,0 +1,17 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "f01-interview-prose", "status": "PASS", "acceptable_status": true}
+2026-11-30 22:24:58.613 Python[44820:8310564] 2026-11-30 22:24:58.613420 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+{"id": "f02-interview-scan", "status": "PASS", "acceptable_status": true}
+{"id": "f03-consistent-date-alias", "status": "PASS", "acceptable_status": true}
+{"id": "f04-source-grey-birth-scan", "status": "PASS", "acceptable_status": true}
+{"id": "f05-event-not-given", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f06-valid-plus-damaged-candidate", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f07-two-day-range", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f08-conflicting-issue", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f09-partial-folio-plus-memo", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f10-known-other-person", "status": "FAIL", "acceptable_status": true}
+{"id": "f11-exam-normal-prose", "status": "PASS", "acceptable_status": true}
+{"id": "f12-exam-damaged-second-label", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "f13-receipt-manual", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"n_documents": 13, "app": "youth", "status_distribution": {"PASS": 5, "NEEDS_REVIEW": 7, "FAIL": 1}, "unsafe_pass": {"INELIGIBLE": {"n": 0, "denominator": 2}, "UNDETERMINED": {"n": 0, "denominator": 5}, "MANUAL": {"n": 0, "denominator": 1}}, "false_fail": {"n": 0, "denominator": 5}, "normal_pass": {"n": 5, "denominator": 5}, "normal_scan_pass": {"n": 2, "denominator": 2}, "review": {"n": 7, "denominator": 13}, "fields": {"성명": {"exact": 12, "denominator": 12}, "생년월일": {"exact": 12, "denominator": 12}, "회사명": {"exact": 10, "denominator": 10}, "면접일": {"exact": 7, "denominator": 7}, "발급일": {"exact": 11, "denominator": 11}, "확인일": {"exact": 10, "denominator": 10}, "시험명": {"exact": 2, "denominator": 2}, "응시일": {"exact": 1, "denominator": 1}}, "absent": {"n": 0, "denominator": 1}, "must_not_confirm_raw": {"n": 0, "denominator": 4}, "low_confidence_nonempty_positive_fields": 0, "unexpected_statuses": [], "errors": [], "receipt_reader_calls": 0, "api_storage": {"n": null, "denominator": 0, "scope": "HTTP/DB/officer tests are separate from this runner."}}

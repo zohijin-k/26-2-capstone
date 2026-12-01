@@ -1,0 +1,557 @@
+{
+  "product_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "classification": "same frozen final17 HTTP/storage consistency, not 17 more independent documents",
+  "n": 17,
+  "matches": 15,
+  "records": [
+    {
+      "id": "f01-interview-prose",
+      "app": "youth",
+      "document_id": 17,
+      "application_id": 9,
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "ee97b2a1bfdf76f2e69579ddb5a6fd6e06814292d97732cc111584371957fce7",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f02-interview-scan",
+      "app": "youth",
+      "document_id": 18,
+      "application_id": 9,
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "0904828befa8723a0ca8f4b9e7a324328389bdf409677c18e44193af9c5542f3",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.9967193603515625}",
+        "원본이미지크기": "[{\"page\":0,\"width\":1696,\"height\":2385}]"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f03-consistent-date-alias",
+      "app": "youth",
+      "document_id": 19,
+      "application_id": 9,
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "7d5e3e9c8e1248484b867189f4a4ca781e8c30e03d11a2a8029b4a72803dbefc",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f04-source-grey-birth-scan",
+      "app": "youth",
+      "document_id": 20,
+      "application_id": 9,
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "PASS",
+      "input_sha256": "ec56601b7eb7c596570d20f20362bd33c9758e4961692ca6871fdeba73b21ee8",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.9967193603515625}",
+        "원본이미지크기": "[{\"page\":0,\"width\":1696,\"height\":2385}]"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f05-event-not-given",
+      "app": "youth",
+      "document_id": 21,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "85d852ac348f6a949f2cd8aa045e24594cb3bfb9f453a87c207e4045e5723fe5",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "확인일": "2026-10-20",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f06-valid-plus-damaged-candidate",
+      "app": "youth",
+      "document_id": 22,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "67f1cc570b972c7a750cc4e22f47ffbb21bee53e5a1a35d4cc76dcfdbec492bb",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "확인일": "2026-10-20",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_valid",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 날짜 형식 오류. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f07-two-day-range",
+      "app": "youth",
+      "document_id": 23,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "26c279187cbeb919e9cb65ef72c7982546381f7224423e363e725ebb0f44bbb7",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "확인일": "2026-10-20",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_unambiguous",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 복수 후보. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f08-conflicting-issue",
+      "app": "youth",
+      "document_id": 24,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "18df3de4620086f73aff6172f655914ca32aac9daf7f2e36ebebbcbecb3c143f",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/7 통과",
+        "판독검증실패": "issue_date_ambiguous",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "서류의 발급일 라벨과 날짜를 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f09-partial-folio-plus-memo",
+      "app": "youth",
+      "document_id": 25,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "50ea99f9e37d4175f6d752aae6a11623efa51141048e62289a3a4ba08647a35b",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 3], null], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "JOB_PAGES_UNCONFIRMED",
+          "message": "추가 증빙의 전체 쪽을 확인하지 못했습니다. 담당자가 원본의 모든 쪽을 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f10-known-other-person",
+      "app": "youth",
+      "document_id": 26,
+      "application_id": 9,
+      "direct_status": "FAIL",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "6acb1228c3970861c820fe5f4f1e5c1b4033319b4508272103e39b3e3a5adc0a",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "발급일": "2026-10-21",
+        "성명": "서이든",
+        "생년월일": "1996-06-23",
+        "회사명": "푸른길문화연구원",
+        "면접장소": "군산시 연구원 소회의실",
+        "면접일": "2026-10-14",
+        "확인일": "2026-10-20",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "IDENTITY_MISMATCH",
+          "message": "올리신 '면접확인서 — 면접비 1회차'의 성명이(가) 본인인증 정보와 다릅니다.",
+          "how_to_fix": "본인 명의로 발급받은 서류만 인정됩니다. 가족이나 다른 사람 명의의 서류가 아닌지 확인하고 다시 올려 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "f11-exam-normal-prose",
+      "app": "youth",
+      "document_id": 27,
+      "application_id": 9,
+      "direct_status": "PASS",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "b9ffef79f47ebaf6e9309cc1ca0bce952a4817d4437eb89890ac4abc1ec4ae0d",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "시험명": "한국사능력검정시험",
+        "응시일": "2026-10-03",
+        "발급일": "2026-10-23",
+        "판독검증": "6/6 통과",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "DECLARED_DATE_MISMATCH",
+          "message": "서류에서 읽은 발급일은 2026년 10월 23일입니다. 입력하신 날짜(2026년 10월 21일)와 다릅니다. 서류를 보고 고쳐 주세요. (서류 날짜 2026-10-23, 입력 날짜 2026-10-21)",
+          "how_to_fix": "입력하신 발급일을 서류를 보고 다시 확인해 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": "발급일 판독 신뢰도 0.95; 확정 불일치 기준 0.85 이상."
+        }
+      ],
+      "matches": false,
+      "projection_valid": true
+    },
+    {
+      "id": "f12-exam-damaged-second-label",
+      "app": "youth",
+      "document_id": 28,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "FAIL",
+      "api_status": "FAIL",
+      "input_sha256": "2877b9ff8db0ebe4c2618966ad7801a7ec3f8b330044cb66a31d5abdbe70be09",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "시험명": "한국사능력검정시험",
+        "발급일": "2026-10-23",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "exam_date_found, exam_date_invalid",
+        "판독경고": "응시일을 찾지 못해 담당자 확인이 필요합니다.",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "db_findings": [
+        {
+          "code": "DECLARED_DATE_MISMATCH",
+          "message": "서류에서 읽은 발급일은 2026년 10월 23일입니다. 입력하신 날짜(2026년 10월 21일)와 다릅니다. 서류를 보고 고쳐 주세요. (서류 날짜 2026-10-23, 입력 날짜 2026-10-21)",
+          "how_to_fix": "입력하신 발급일을 서류를 보고 다시 확인해 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": "발급일 판독 신뢰도 0.90; 확정 불일치 기준 0.85 이상."
+        },
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "응시 증빙의 신원 또는 날짜를 확실하게 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 성명·응시일·발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 성명·응시일·발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": false,
+      "projection_valid": true
+    },
+    {
+      "id": "f13-receipt-manual",
+      "app": "youth",
+      "document_id": 29,
+      "application_id": 9,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "NEEDS_REVIEW",
+      "input_sha256": "bd04814ce67195e340b477c39407b1acbbc8e966f841bf3ef87c61191b6aab30",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {},
+      "db_findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "q01-notification-complete",
+      "app": "savings-officer",
+      "document_id": 7,
+      "application_id": 5,
+      "direct_status": "PASS",
+      "db_status": "PASS",
+      "api_status": "UPLOADED",
+      "input_sha256": "0e2793d45dbcf8d386a68bcb258f6dee63c96f328648cce51d3815c7f9ce37f8",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "발급일": "2026-10-21",
+        "자격확인요청일": "2026-10-16",
+        "사업장관리번호_상태": "값 있음",
+        "사업장관리번호": "14785236901",
+        "가구원목록": "[{\"성명\":\"정하늘\",\"생년월일\":\"1996-06-23\",\"자격취득일\":\"2021-07-01\",\"자격상실일\":\"\"},{\"성명\":\"정새봄\",\"생년월일\":\"2004-04-03\",\"자격취득일\":\"2025-01-01\",\"자격상실일\":\"\"}]",
+        "가구원수": "2",
+        "판독검증": "11/11 통과",
+        "양식판독상태": "완전"
+      },
+      "db_findings": [],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "q02-notification-issue-absent",
+      "app": "savings-officer",
+      "document_id": 8,
+      "application_id": 5,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "5091c5fb07d939f15fb3f725e9a5c80e4601754dc2929c86467d250ade9360d9",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "자격확인요청일": "2026-10-16",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "q03-notification-two-issue-days",
+      "app": "savings-officer",
+      "document_id": 9,
+      "application_id": 5,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "ffde22a68141b53a1d196cb01082707fd116e0a3ed4b0d7a1250bc4d13c51f28",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "자격확인요청일": "2026-10-16",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    },
+    {
+      "id": "q04-notification-partial-member",
+      "app": "savings-officer",
+      "document_id": 10,
+      "application_id": 5,
+      "direct_status": "NEEDS_REVIEW",
+      "db_status": "NEEDS_REVIEW",
+      "api_status": "UPLOADED",
+      "input_sha256": "47b903126adf7fbe2eecdf9392e1eefff8ba617140bf283a78be54a154772e78",
+      "original_equal": true,
+      "raw_fields_match": true,
+      "db_fields": {
+        "성명": "정하늘",
+        "생년월일": "1996-06-23",
+        "발급일": "2026-10-21",
+        "자격확인요청일": "2026-10-16",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "10/11 통과",
+        "판독검증실패": "household_rows_read",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "db_findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "https://www.nhis.or.kr",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "matches": true,
+      "projection_valid": true
+    }
+  ]
+}

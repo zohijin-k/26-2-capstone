@@ -1,0 +1,326 @@
+최종 기술 인수인계 확인 및 객관적 성능 평가
+확인일: 2026-11-30 (Asia/Seoul)
+대상: zohijin-k/26-2-capstone
+증거 경로는 이 보고서가 있는 final-acceptance-20261130 폴더 기준이다.
+
+가장 중요한 결과
+하나의 GitHub clone으로 소스·신규 설치·모델 확보·필수 회귀·실제 API 실행이 재현됐다.
+그러나 신규 합성 평가에서 youth 면접확인서의 면접일 누락 경고가 최종 서류 PASS를 막지 못하는 사례를 발견했고 실제 API에서도 재현했다.
+기존 회귀 시험 통과와 별개의, 현재 main에 존재하는 안전성 공백이다. 제품이나 모델을 수정해 이 평가를 통과시키지 않았다.
+따라서 재현 가능한 기술 자료는 준비돼 있지만, 안전성까지 포함한 무조건적인 최종 준비 완료 판정은 유보한다.
+실기관 문서 정확도, 신청 전체의 행정 판정 정확도, 실사용자 업무 효율, 기관 전달·수령은 완료되지 않았다.
+
+A. 기준 SHA 및 시작 상태
+
+기준·시작·종료 원격 main: febf8dec999140ab55da1702898a5e9e873444a7.
+PR #49는 2026-11-30 19:36:37 KST 병합됐다. PR 6개 체크와 main 6개 체크 모두 SUCCESS를 GitHub에서 직접 확인했다.
+PR: https://github.com/zohijin-k/26-2-capstone/pull/49
+main CI: https://github.com/zohijin-k/26-2-capstone/actions/runs/46401622434
+증거: evidence/pr49.json, main-checks.json, remote-main.json, remote-main-final.txt.
+
+작업 공간 최상위는 Git 저장소가 아니다. repositories/26-2-capstone은 1b198c34d01601b96790f11bb8fecfc7e10192f0의 옛 checkout이다.
+이 폴더를 현재 통합 main으로 오인하지 않았고 갱신하거나 이동하지 않았다.
+기존 final-regression worktree의 로컬 clone 시도는 기준 merge commit이 복제된 참조에서 도달되지 않아 checkout이 실패했다.
+이를 독립 clone 성공으로 세지 않았고, GitHub에서 별도 github-clone을 받아 기준 SHA를 확인했다.
+증거: evidence/clone.log, github-clone.log, clone-audit.json, preserved-repositories.json.
+
+기존 전체 pytest 결과는 officer 5763 passed/2 skipped, youth 4417 passed/2 skipped다.
+원본 로그를 포함한 기존 로그 15개 모두 기록된 SHA-256과 일치했다.
+전체 시험의 런타임 commit 6ba557d7ae0b10a1e1e6f003786d1ff12b7d7113과 기준 main 사이 앱·스크립트의 실행 코드 차이는 없다.
+차이는 CI의 zsh 설치와 Trellis task 상태 기록이다. 이로써 기존 결과를 재사용했고 전체 pytest·과거 36개·Chrome 8화면을 다시 실행하지 않았다.
+증거: evidence/prior-evidence-check.json, prior-runtime-equivalence.json;
+github-clone/handoff/verification/results/final-regression-20261130/verification.json.
+
+B. 모노레포 자기완결성 검증 결과
+
+판정: 단순 문서 허브나 링크 모음이 아닌, 실행 소스를 포함한 자기완결형 개발 모노레포다.
+단, 외부 패키지·모델 다운로드 또는 기관이 별도 준비한 오프라인 사본이 필요한 구조이며, 모든 바이너리가 Git 안에 있다는 뜻은 아니다.
+현재 추적 파일 4319개, Git submodule 0개, 추적 symlink 0개, clone의 objects alternates 0개다.
+공식 실행 경로의 개인 PC 절대경로·형제 저장소 의존은 발견하지 않았다. 검색된 형제 경로 문자열은 이를 금지하는 검사기의 설명뿐이다.
+증거: evidence/clone-audit.json, sources.log, dependency-directory-isolation.json, SOURCE-SHA256SUMS.txt.
+
+구성 요소와 확인 위치:
+- 두배적금 신청자 프런트: apps/savings-applicant/demo/frontend.
+- 두배적금 담당자 프런트·공용 백엔드: apps/savings-officer/demo/frontend, demo/backend.
+- 취업지원패키지·범용 청년사업의 독립 프런트·백엔드: apps/youth/demo/frontend, demo/backend.
+- OCR·Document AI: 각 실행 앱 engine_v2와 demo/backend/ocr. 공통 OCR 일치와 사업별 제외 블록을 함께 보존한다.
+- 모델 확보·무결성: scripts/fetch-models.sh, verify-models.sh, engine_v2/tools/fetch_own_models.py, common_ocr_manifest.json, apps/SOURCES.json.
+- DB schema: 두 앱 demo/backend/models.py의 SQLModel 정의.
+- migration: init_db/create_all + _add_missing_columns의 추가형 SQLite migration. 중복 심사·비정상 revision·기존 trigger 불일치는 중단하며 임의 삭제로 복구하지 않는다.
+  운영용 버전 관리 migration 체계가 완성됐다는 뜻은 아니다. 운영 OS·DB 이관 설계는 기관 후속 범위이며 이번 개발 재현의 차단 조건으로 삼지 않았다.
+- 환경변수: 각 앱 .env.example. 새 비밀값은 setup이 생성하고 Git에서 제외한다.
+- 설치·시작·종료·검증: scripts/setup.sh, run-savings.sh, run-youth.sh, stop.sh, test-all.sh, full_pytest.sh, e2e_smoke.py.
+- README와 handoff 01–17: 존재와 현재 링크 405개 확인.
+
+원본 출처(고정 commit과 tree를 원격 API 및 오프라인 출처 검사로 대조):
+officer: https://github.com/zohijin-k/26-2-savings-officer
+  39bdb38ed08f13b35393a18f9a822dc9c84e3ae2
+applicant: https://github.com/zohijin-k/26-2-savings-applicant
+  a4fb1c59a9bcd321744e285111f1014e3b01088c
+youth: https://github.com/zohijin-k/26-2-youth
+  7ddf281a4f5b03443dc1f96ddf5011133a1f956c
+증거: github-clone/apps/SOURCES.json, evidence/component-inventory.json, public-refs-recheck.json.
+
+분리 전 보존: preserve/capstone-pre-monorepo-20261130 = 82c774d9d3e7678ccb5a648cc6d107bdcd3c6658.
+archive/* 태그 9개와 원본 세 저장소를 보존했다. 원본 세 저장소는 조회 시 공개·미보관 상태다.
+applicant 안의 보존 백엔드와 legacy/capstone-pre-split은 실행하지 않는다. 공식 실행기는 officer/youth 백엔드만 쓴다.
+모노레포 구조 완성을 위해 필요한 제품 수정은 이번 범위에서 발견하지 않았다.
+
+C. 독립 clone 및 실행·검증 결과
+
+GitHub 신규 clone, 같은 Mac의 별도 HOME/TMPDIR, 새 venv 2개와 새 node_modules 3개로 설치했다.
+기존 worktree, venv, 모델, node_modules를 symlink로 연결하지 않았다. 사용자 pip 설정과 npm userconfig는 /dev/null로 분리했다.
+시스템 Python/Node/Git/zsh는 이 기기의 설치본을 사용했다. 따라서 새 호스트·VM·Linux에서의 완전 독립 재현 실험으로 표현하지 않는다.
+환경: macOS 26.6.2 arm64, CPython 3.14.6, Node v26.13.1. Python hash lock 설치와 pip check, npm ci 성공.
+다른 OS의 운영 의존성 잠금은 여전히 기관/후임 개발자의 후속 작업이다.
+
+새로 실행한 검증:
+- scripts/check_sources.py: SOURCES_OK, 공통 OCR 동일, 제외 원본 blob 현재 트리 0.
+- check_handoff_links.py: 405 links, failures 0.
+- 루트 unittest: 13 passed.
+- scripts/test-all.sh --onnx: 9개 단계 모두 PASS.
+- 필수 backend: officer 1116 passed/2 skipped; youth 989 passed/2 skipped.
+- 프런트 3개: 타입·build·lint 통과; Node officer 77, youth 153, applicant 106 passed.
+- 실제 ONNX: 두 앱×3건, 스캔 own 호출·초본 D10 REVIEW·타인 신원 FAIL 확인.
+- 실서버 API E2E: 두 앱×3건, 원본 바이트·교체 원본 접근 차단·소유권·미인증/다른 소유자 차단·로그인 확인. E2E_SMOKE_OK.
+- 실제 개발 화면 localhost:5173/5174/5183 HTTP 200. 이번에는 브라우저 화면의 시각 검수를 다시 수행하지 않았다.
+- stop.sh 실행 후 IPv4·IPv6의 개발 포트 5개 모두 닫힘, pid 파일 0개.
+증거: evidence/setup.log, fetch-models.log, sources.log, handoff-links.log, root-tests.log, test-all.log,
+api-e2e.log, frontend-http.json, ui-stop.log, ports-after-stop.json.
+
+모델 고정값(신규 다운로드, 종료 때 재검증):
+det.onnx: 4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae
+rec.onnx: cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b
+korean_dict.txt: a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7
+공통 manifest: e99bee9c6896892c6d4de64922d062a696d5698e8a14288241d7fa3e1011c033.
+
+실행 도구가 한 호출을 끝낸 뒤 서버가 유지되지 않아 첫 추가 API 재현 시 연결이 거절됐다.
+같은 실행 수명 안에서 시작→추가 API 확인→종료로 재현했다. 첫 거절을 제품 안전성 실패나 평가 표본으로 세지 않았다.
+Vite는 localhost에 바인딩됐으므로 127.0.0.1 전용 HTTP 점검의 거절 뒤 문서에 적힌 localhost로 확인했다.
+이 과정에서 제품 실행 코드·포트·안전 한도를 변경하지 않았다.
+
+D. 기존 시험과 독립 성능 평가 데이터의 분류
+
+1) 개발 회귀 데이터: pytest/CI/E2E, 과거 수동 36개 모듈, smoke 문서. 계약·회귀 근거다. 추출/행정 정확도의 독립 표본이 아니다.
+2) 기존 합성 28건: 최초 평가 이후 오류 분석과 개선에 사용됐다. 최종 main에서는 회귀·과거 평가로 분류한다.
+3) 후속 합성 18건: 첫 판독 전 gold를 고정했으나 날짜 추출 개선의 전후 평가에 사용됐다. 최종 main의 미사용 holdout으로 세지 않는다.
+   두 세트의 기존 원본 결과·정답·분모를 보존했고 field_quality_compare.py 재집계가 공개 comparison.json과 정확히 같았다.
+4) 이번 신규 fresh28-v1: 기존 생성기를 import하지 않고 ReportLab으로 새로 작성한 28개 문서. 기준 main 병합 뒤, 첫 추론 전에 정답·입력·분석 코드를 해시 고정했다.
+   초본7, 통보서5, 일반 자격확인서5, 영수증5, 면접확인서6. 정상10, 저화질5, 비정형/부정대조13.
+   text/205dpi scan/65dpi blur, 필수 날짜 없음, 다른 사람, 가림, 내용 없는 문서 등의 설계 표본이다.
+   이전 28·18건 및 현재 추적 문서/이미지와 바이트 해시 중복은 각각 0이다.
+   지원 계약과 과거 결함을 아는 단일 작성자이며 별도 사람 주석 검수·블라인드 표집은 없다. 양식·내용 변형 간 상관도 있다.
+   두 앱에 같은 문서를 적용한 56개 실행을 독립 문서 56건으로 합산하지 않는다.
+5) 기관이 적법하게 제공한 실제 평가 문서: 조사한 평가 묶음에는 없고 별도 제공·동의·정답 확보를 확인하지 못했다.
+6) 정답 없는 문서: UI fixture·무정답 과거 자료·일부 원본 서식 등은 정확도 분모로 사용하지 않았다.
+
+gold SHA256: b8fdcdd34a50924326dbb6d82dd76e08c2e5eaf8c563c9fb4d8879e35008b29a.
+증거: fresh28-v1/gold.json, evidence/freeze.json, analysis-plan.json, independence.json, render/contact.png, final-state.json.
+첫 추론 전 평가기 preflight에서 youth 영수증을 실제 수동 경로로 수정했다. 이전 코드 사본과 해시를 보존했고 gold/PDF는 바꾸지 않았다.
+이전 평가기의 직접 read_document 호출은 youth 영수증 수동 업로드 계약을 거치지 않은 추출 진단이다.
+과거 영수증 추출 수치를 실제 youth 서비스의 자동 판독 성능으로 설명해서는 안 된다.
+
+E. 실행 가능한 객관적 성능 평가 항목
+
+실행 완료: 사업·유형·품질별 고정 정답 필드 일치/누락/비어 있지 않은 오답, 지원/미지원 구분,
+분류 성공, 추출 성공, 미확인 보조값, 명시적으로 없는 것으로 주석한 필드의 값 반환,
+문서 수용 기준의 PASS 정밀도/위험 PASS/정상 FAIL/REVIEW/자동화 적용 범위, 직접 판독 벽시계 시간.
+분석은 원래 필드 키와 공백 정규화만 사용한다. 대상자·신청인·가입자 및 발급일·결제일·확인일·면접일을 치환하지 않는다.
+youth 영수증은 원본 검증→REVIEW, reader 0회로 평가한다. 해당 필드를 자동 추출 정확도 분모에 넣지 않는다.
+일반 자격확인서의 성명·생년월일 미지원은 별도로 기록한다. 사업에 없는 유형은 NOT_ASSESSED로 남긴다.
+
+이번에 완료하지 못한 범위: 신청 전체의 실제 적격/부적격/판정 불가 정답, 실제 기관 접수 문서 정확도,
+나머지 지원 서류(납부확인서·4대보험·사업자등록증명·일용근로·응시확인/성적표 등)의 신규 holdout 성능,
+모든 unannotated 출력값의 근거 전수 주석, 실제 담당자의 수정·채택·심사 시간.
+이는 없음/미확인으로 보고하며 합성 결과로 추정해 채우지 않는다.
+구체적인 기관 데이터·정답 검수·고정 평가·업무 효율 실험 절차: EVALUATION-PROTOCOL.txt.
+
+F. 실제 평가 결과 및 통계적 한계
+
+주 분모는 해당 사업에 적용되는 문서와 지원 필드다. 같은 입력이라도 사업 적용 범위가 다르다.
+officer: 28건 중 적용17, 미적용11. youth: 적용18, 미적용10; 적용18 중 영수증5는 자동 판독하지 않는다.
+실행 예외는 두 앱 각각 0/28이다. 상세 원본과 유형·품질별 결과는 evidence/*-fresh28.jsonl, fresh28-summary.json.
+
+문서 판정 분포:
+                         officer             youth
+PASS                     2                   3
+FAIL                     1                   4
+NEEDS_REVIEW             14                  11
+자동 PASS 적용률         2/17 (11.8%)        3/18 (16.7%)
+PASS 또는 FAIL 적용률    3/17 (17.6%)        7/18 (38.9%)
+REVIEW 전환율            14/17 (82.4%)       11/18 (61.1%; 수동 영수증5 포함)
+정상 문서 PASS/전체 PASS 2/2                 2/3
+부적합 기준 문서의 PASS 0/3                 0/3
+판정불가 기준 문서 PASS 0/8                 1/9
+정상 기준 문서의 FAIL   0/6                 0/6
+
+위 정답은 사전 설계한 문서 완전성·문서 대상자 기준이며 기관의 실제 행정 적격 정답이 아니다.
+officer의 PASS 2건은 통보서 text/scan이다. youth의 정상 PASS 2건은 면접확인서 text/scan이다.
+두 앱의 초본 자동 PASS는 각각 0/7, PASS 정밀도는 분모0이므로 N/A다. 이를 정확도100%로 설명하지 않는다.
+youth 영수증5/5는 REVIEW이고 reader0회다. D10·영수증 수동 정책 위반은 이번 표본에서 발견되지 않았다.
+youth의 판정불가→FAIL 2건은 저화질 초본/면접확인서의 LOW_IMAGE_QUALITY다. 행정 내용의 확정 부적격이나 정상 문서의 오FAIL로 바꿔 세지 않는다.
+
+주요 안전성 반례:
+interview-missing.pdf에는 면접일이 없다. 추출 결과도 면접일 없음, interview_date_found 실패,
+"면접일을 찾지 못해 담당자 확인이 필요합니다." 경고와 confidence .9를 반환한다.
+그런데 실제 youth API의 interview_1_confirmation 슬롯에 저장된 stage1_status는 PASS, findings는 빈 목록이다.
+정상 대조 PASS 및 명시적 발급일 누락 대조 REVIEW도 같은 API에서 관측했고 업로드 원본3개 모두 입력 해시와 같았다.
+따라서 이 평가의 판정불가 기준에 대한 위험 자동 PASS는 1건이다. 기관의 실제 지급 오류가 발생했다고 주장하지 않는다.
+원인은 추출기의 필수 면접일 경고가 해당 활성 요구사항(required_fields가 비어 있음)의 REVIEW 사유로 이어지지 않는 경계다.
+신규 발견된 기존 결함/계약 공백으로 분류하며 과거16 실패 분류에 섞지 않는다. 이전 버전 대비 새로 생긴 회귀인지는 확인하지 않았다.
+증거: evidence/api-counterexample.json, api-counterexample.log; FOLLOWUP-INTERVIEW-DATE.json.
+
+필드별 정확 일치/정답 수 (지원·사업 적용·자동 판독 경로):
+성명       officer 7/11; youth 8/12. 누락 각각4, 비어 있지 않은 오답0.
+생년월일   officer 6/10; youth 7/11. 누락 각각4, 비어 있지 않은 오답0.
+발급일     officer 12/12; youth 9/9. 누락0. 이 소표본 밖의 100%를 뜻하지 않는다.
+회사명     youth 6/6; 면접일 5/5; 확인일 6/6. 없는 면접일은 positive-field 분모에서 빼고 별도 부정대조/안전성에 남겼다.
+일반 자격확인서의 미지원 신원10슬롯은 officer 지원필드 분모에서 제외했으나 all_fields 결과에는 포함했다.
+영수증 금액·결제일·상호는 officer 사업 미적용, youth 수동 정책이므로 주 자동 추출 지표 N/A다.
+초본만 보면 두 앱 모두 성명2/6, 생년월일1/5, 발급일4/4다. 대상자 대신 신청인 이름을 정답으로 치환하지 않았다.
+통보서는 officer 성명5/5·생년월일5/5·발급일4/4이나, 구조와 품질이 설계된 소표본이다.
+
+지원 정답 필드가 한 개 이상 있는 문서의 추출 성공(지원필드 하나 이상 반환): officer13/15, youth10/12.
+해당 문서의 주석된 지원필드가 모두 일치하고 confidence/가시성 기준도 충족한 기술 지표: officer6/15, youth6/12.
+이 지표는 누락된 필수 필드·미지원 필드까지 채웠거나 실제 담당자가 채택했다는 뜻이 아니다.
+지원 정답 필드의 미확인 반환이 있는 문서: officer5/15, youth2/12.
+가림 문서의 숨은 신청인·날짜까지 포함하는 사후 raw 반환 목록은 officer6/17, youth3/18이다.
+두 분모·범위를 구분하며, 이 사후 목록으로 사전 지표를 대체하지 않았다.
+부재를 명시한 field 부정대조의 값 생성: 두 앱 각각0/6. 전체 출력의 무근거 생성이0이라고 확대하지 않는다.
+특히 가림 문서에는 미확인 날짜·신청인 값이 남는다. 추출값의 보존과 자동 사실 근거 사용을 구분한다.
+증거: fresh28-summary.json, unverified-raw-inventory.json, raw JSONL.
+
+통계적 한계: 28개 의도 설계·변형 표본, 동일 저자·글꼴·양식 지식, 독립 사람 주석 없음, 실제 접수 표집 아님.
+정상/비정상 비율도 실제 접수 분포가 아니다. 문서 간 상관이 있고 두 사업 실행도 짝지어진다.
+따라서 모집단 정확도·업무 절감률·운영 오PASS 확률이나 대표성 있는 신뢰구간을 산출하지 않는다.
+PASS 2/2와 zero-error 몇 건은 안전성 완전성의 증거가 아니다. 새 반례가 기존 회귀/CI의 한계를 실제로 보여 준다.
+평가 도중/후 제품·모델 튜닝, 정답 변경, 표본 삭제, 기존 기대값 변경은 하지 않았다.
+
+G. 업무 효율 검증 결과 또는 측정 가능 범위
+
+측정한 것은 같은 기기의 직렬 read_document+assess_upload 벽시계 시간이다. 최초 모델 적재가 포함되며 반복 부하·동시성·실제 API 대기 시간 측정이 아니다.
+전체28 요청의 평균/p95: officer0.240/1.177초, youth0.193/0.985초.
+여기에는 미적용 직접 추출 진단과 youth 수동 영수증이 섞이므로 사업 간 속도 우열을 비교하지 않는다.
+적용 자동 판독 문서만 따로 보면 officer17건 평균0.287/p95 1.308초, youth13건 평균0.230/p95 1.124초다.
+증거: evidence/fresh28-summary.json, applicable-timing.json, 각 raw JSONL.
+
+기존 UI 자료는 script가 의도적으로 수행한 문서 전환3회/클릭3회 등의 기록이다.
+이는 최소 화면 이동 수, 실제 담당자 수정 수, 업무시간 절감의 증거가 아니다.
+실제 담당자 참여, 수동 대비 교차 실험, 추출값 실제 채택률·수정률 측정은 없다.
+따라서 실사용자 효율은 미평가이며, 기술적 필드 일치 지표를 실제 업무 활용률로 치환하지 않는다.
+후속 실험의 시작/종료 정의·무작위/교차 배정·기억 효과 방지·품질 동시 측정은 EVALUATION-PROTOCOL.txt에 준비했다.
+
+H. 기관 전달 목록 및 문서 정합성
+
+검토용 기술 자료: 고정 SHA의 apps/ 실행 소스·시험·spec·docs, scripts/, 루트 CI,
+README·handoff 01–17·기존 합성 결과, apps/SOURCES.json, 모델 주소·고정 해시·의존성 잠금·제3자 고지.
+이번 별도 부록: REPORT.txt, EVALUATION-PROTOCOL.txt, SOURCE-SHA256SUMS.txt, fresh28-v1/gold와 합성 PDF,
+고정 평가/집계/실제 API 재현 스크립트, 결과 JSONL·요약·FOLLOWUP-INTERVIEW-DATE.json, 수령 확인서 초안.
+기관에 실제 보내거나 GitHub에 추가하지 않았다. 새 .env·개발 DB·캐시·venv·node_modules는 전달 기본 대상에서 제외한다.
+모델 오프라인 파일과 R7 비공개 증거는 권리·전달 매체·범위 검토 후 별도 제공 대상이다.
+R8 비공개 스냅샷은 기존 문서상 복구 불가이며 이번에는 복구·검증하지 않았다. 존재하는 인도물로 표시하지 않는다.
+
+현재 문서01–17은 실행 구조·사업별 정책·안전 불변 조건과 대체로 정합하며 링크 검사도 통과했다.
+다만 최소 문서 보완 사항은 있다: 기존28/18의 개발 노출 이력, 영수증 직접 추출 진단과 실제 수동 경로의 차이,
+이번 고정 main의 신규 결과·반례와 미평가 범위를 부록으로 명시해야 한다.
+실행 코드를 바꾸지 않고 이 보고서로 보완했으며, 원 저장소 README/handoff에 연결하는 후속 문서 변경은 아직 하지 않았다.
+증거: evidence/document-consistency.json. 기존 결과·태그·Trellis는 보존했다.
+
+과거 실패16의 현재 영향:
+- OUTDATED_EXPECTATION10: P2/P8/P9/P15/P18 × 두 앱. 옛 초본 PASS 기대가 D10 REVIEW와 다르다.
+- RIGHTS_DEPENDENT6: P7/P14/P16 × 두 앱. 기관 원본의 제목·좌표·앵커가 없는 합성 대체본으로는 원본 동등성 시험을 재현하지 못한다.
+  P16은 초기 생성기 실패 뒤의 검증까지 도달하지 못한다. 현재 합성 roundtrip/발급일 출처 CI가 일부 안전 경로를 별도 검증한다.
+- 기존36의20 통과/16 실패 기록은 유지했고 분류된 모듈16개 소스 해시가 현재 파일과 모두 같다.
+  이16개 안에서 새 회귀/실제 결함이0이었다는 과거 분류를 시스템 전체 무결함으로 확대하지 않는다.
+  이번 면접일 누락 PASS는 별도 신규 평가의 안전성 반례다.
+증거: evidence/legacy-source-check.json;
+github-clone/handoff/verification/results/final-regression-20261130/legacy-classification.json, current-manual36.json.
+
+I. 라이선스·공개 이력·기관 결정 사항
+
+프로젝트 자체 LICENSE는 여전히 없다. 전달·수정·재배포 권한을 임의 확정하지 않았다.
+새 설치 메타데이터: fastapi0.162.2, onnxruntime1.31.1(MIT), PyMuPDF2.1(AGPL/Artifex 상용 이중 표기).
+Python 배포56개씩과 npm lock의 라이선스 표기를 목록화했다. pymupdf4llm/pymupdf_layout의 독립 표기는 빈 항목이 있어 추가 확인 대상으로 남긴다.
+metadata/lock 표기는 고지 완결성·이용 허락의 최종 법적 판단을 대신하지 않는다.
+PyMuPDF 방침은 기관 권리 담당이 결정해야 한다. 공급자 공식 안내: https://artifex.com/licensing
+RapidOCR/PaddleOCR 코드 저장소 Apache-2.0은 확인했으나, ModelScope 페이지에서 변환 가중치 자체의 조건은 읽어 확인하지 못했다.
+모델 파일 해시 일치와 가중치 재배포 권리 확인은 서로 다르다.
+글꼴 서브셋 OFL 예약 이름, PDF.js/기타 제3자 고지의 앱별 보완, onnxruntime 외부 통신 방침도 미결이다.
+증거: evidence/dependency-licenses.json, license-source-notes.json;
+github-clone/handoff/10-rights-and-licences.md, THIRD_PARTY_NOTICES.md.
+
+R6·R9 현재 트리 원본 blob0과 과거 공개 잔존을 구분했다.
+재확인: preserve 브랜치 제외 blob10, 대체 feat/monorepo-20261130 브랜치162,
+공개 포크 hcw889/2026-2-capstone main10. PR44는 CLOSED/unmerged, head638ea594d45bafd4e3c2f7f4519b568660eeb36c.
+원본 세 저장소는 그대로 공개로 남았다. 태그·공개 PR 참조·GitHub 캐시·미확인 포크가 모두 제거됐다고 주장하지 않는다.
+증거: evidence/public-refs-recheck.json, pr44.json, forks.json, clone-audit.json;
+github-clone/handoff/audit/rights-inventory-20261130.json.
+
+현재 추적 파일4319개를 알려진 GitHub/OpenAI/AWS/private-key 서명으로 검사해 발견0,
+.env/DB/key 파일 추적0이었다. 기존 보안 검사도 통과했다.
+이것은 모든 종류의 비밀정보나 개인정보가 없다는 증명이 아니다. 이미지·전체 Git 이력의 사람 전수 검수는 이번에 다시 하지 않았다.
+기존 handoff14의 이력·이미지 감사 범위와 한계를 그대로 유지한다. 이번 새 입력은 직접 만든 가상 값이며 실제 신청자 자료를 추가하지 않았다.
+새 비밀값·합성 DB·로컬 로그는 공개 저장소에 올리지 않았다.
+증거: evidence/current-safety-scan.json, sources.log; github-clone/handoff/14-public-materials-audit.md.
+
+기관 별도 결정: R1 저장소 인수 계정/방식, R2 귀속·프로젝트 라이선스, R3 PyMuPDF, R4 모델 조건·매체,
+R6/R9 원본·공개 이력 처리, R7 비공개 증거 범위, R8 대체 자료 수용, R10 로컬 보관/처분,
+R11 운영 OS 잠금, R12 실문서 평가. D10 초본 보류·D10-b 다른 글자층 문서 정책과 youth 사업 정책도 기관 소관이다.
+보존기간·로그/개인정보 처리·계정/RBAC·외부 OCR/LLM 승인·운영 복구/보안·실문서 검증은 운영 전 기관 후속 검증이다.
+실제 배포·운영 DB·운영 서버 설정을 이번 작업의 차단 조건으로 삼지 않았고 해당 작업은 하지 않았다.
+
+J. 실제 기술 인수인계를 위해 남은 필수 작업
+
+기술 후속(별도 격리 단계):
+1. 면접일 누락 경고가 PASS를 막지 못하는 경계를 보완한다. 미확인/부재를 REVIEW로 전파하는 최소 변경 후보를 검토한다.
+   자동 FAIL이라는 새 기관 정책은 임의 도입하지 않는다. 사업별 정책을 복사·통합하지 않는다.
+   이번 입력·원래 PASS·대조 결과를 보존하고 회귀로 옮긴 뒤 개선 평가는 새 holdout으로 수행한다.
+   상세 범위·회귀 조건: FOLLOWUP-INTERVIEW-DATE.json.
+2. 현재 결과와 미평가/개발 노출 범위를 기관 전달 문서에 정식 연결한다. 과거 결과는 덮어쓰지 않는다.
+3. 기관 수령 기기의 모델 해시·설치·합성 업로드·필수 회귀 재현과 안전 조건 설명을 실제 수행하고 담당자가 기록한다.
+
+기관/권리자 후속:
+4. 위 권리·귀속·공개 이력·전달 매체 결정과 실제 수령 담당자/계정을 확정한다.
+5. 적법한 실문서 표본과 독립 정답을 마련해 전체 사업의 객관적 평가를 수행한다. 실제 담당자 효율 실험도 별도 시행한다.
+6. 실제 보낸 목록·해시·날짜·수령자·잔여 이슈 수용 조건을 기록해 수령 확인을 받는다.
+
+신규 개발자가 유지할 조건: 사업별 Document AI 분리, 초본 auto-PASS 보류, 영수증 reader0 수동 검토,
+미확인 보조값의 신원/가구/심사점수/후속 요약 근거 재사용 차단, 확정 FAIL 보존,
+원본 불변·소유권·교체 접근 차단·CAS revision·복구 저널·판독 격리/자원 한도, fixture 외부 사용 차단,
+민감 값 응답/로그 경계, 기존 실패/원본 이력/백업 보존. 신청인과 대상자, 발급일과 사건 날짜를 대체하지 않는다.
+기관 수령 초안: RECEIPT-TEMPLATE.txt. 서명·날짜·수령 확인을 대신 작성하지 않았다.
+
+K. 변경 파일, 검증 명령, 증거 경로, 최종 Git 상태
+
+제품 변경 파일0, 새 제품 commit0, push0. 기준 main과 원본 저장소/팀원 worktree의 HEAD·상태를 보존했다.
+새 clone main HEAD febf8dec999140ab55da1702898a5e9e873444a7, git status --porcelain 빈 값, diff/check 정상.
+추적 파일4319개 SHA-256 재대조 불일치0. 모델·gold·입력28·평가기·사전 집계기 해시 고정 상태 확인.
+공식 서버 종료, pid0, 개발 포트5개 해제. 배포·운영 DB 접근/변경·외부 메시지 전송 없음.
+증거: evidence/final-state.json, models-final.log, ports-after-stop.json, preserved-repositories.json.
+
+이번 생성물은 기존 저장소 밖 handoff/final-acceptance-20261130 아래에만 있다:
+REPORT.txt, EVALUATION-PROTOCOL.txt, RECEIPT-TEMPLATE.txt, FOLLOWUP-INTERVIEW-DATE.json,
+SOURCE-SHA256SUMS.txt, study.py, summarize.py, api_counterexample.py, fresh28-v1/, evidence/.
+github-clone/은 신규 검증 checkout, eval-venv/은 제품과 다른 PDF 생성 전용 환경,
+isolated-home/isolated-tmp는 이번 설치·실행의 기기 설정 격리 영역이다. 이 환경 디렉터리는 소스 인도물로 세지 않는다.
+완료 증거 파일의 별도 해시 목록은 EVIDENCE-SHA256SUMS.txt다.
+실제 검증 명령과 cwd·환경 구분은 evidence/commands.txt에 있다.
+긴 실패 출력은 숨기지 않고 보존했으며 API 최초 연결 거절·IPv4 전용 UI probe 실패는 평가 결과에서 따로 구분했다.
+
+L. 최종 판단
+
+1) 기술 인수인계 준비 상태: 조건부 준비 / 안전성 보완 필요.
+   자기완결형 개발 소스, 새 설치·고정 모델·필수 회귀·실제 API·종료의 재현은 확인했다.
+   다만 면접일 없는 확인서의 자동 PASS를 실제 경로에서 확인했으므로, 안전하게 활용 가능한 최종 완료라고 무조건 승인하지 않는다.
+   이미 있는 소스·문서·이 반례를 포함한 기술 검토 전달은 가능하나, 수정/기관 검토 조건을 인수 문서에 남겨야 한다.
+   근거: B/C, evidence/api-counterexample.json, FOLLOWUP-INTERVIEW-DATE.json.
+
+2) 객관적 성능 평가 완료 상태: 신규 고정 main 합성 평가 일부 완료 / 전체 완료 아님.
+   독립 신규28건의 추출·문서 판정·기술 시간 평가는 실행·보존했다. 잘못된 안전 PASS1건을 포함해 보고한다.
+   실기관 문서, 전체 행정 적격, 모든 서류 유형, 독립 사람 정답, 실제 담당자 효율은 미평가다.
+   근거: D/E/F/G, fresh28-v1/gold.json, evidence/fresh28-summary.json, EVALUATION-PROTOCOL.txt.
+
+3) 기관 전달 및 수령 상태: DELIVERY_PENDING / 수령 확인 근거 없음.
+   검토 목록·해시·수령 양식은 준비했지만 기관에 전송하거나 관리권을 이전하지 않았다.
+   RIGHTS_REVIEW_PENDING을 유지한다. 기술 자료 준비와 운영 준비/운영 승인 완료를 혼동하지 않는다.
+   근거: H/I/J, RECEIPT-TEMPLATE.txt, 기존 handoff09/12의 미확인 수령 체크.

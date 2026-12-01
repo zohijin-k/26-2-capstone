@@ -1,0 +1,1 @@
+Byte-identical copies of the requested original evaluation and its input/gold. The original external folder remains unchanged. Historical study.py paths refer to the earlier experiment; use ../replay28.py to replay as regression on this checkout. Do not call these old28 new independent performance data.

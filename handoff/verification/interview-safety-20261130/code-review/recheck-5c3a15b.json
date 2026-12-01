@@ -1,0 +1,125 @@
+{
+  "reviewed_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "checks": [
+    {
+      "case": "event_low",
+      "source": "controlled recognition",
+      "confidence": 0.1,
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "ok": true
+    },
+    {
+      "case": "issue_low",
+      "source": "controlled recognition",
+      "confidence": 0.1,
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "ok": true
+    },
+    {
+      "case": "normal",
+      "source": "controlled recognition",
+      "confidence": 0.95,
+      "status": "PASS",
+      "expected": "PASS",
+      "ok": true
+    },
+    {
+      "case": "unrelated_note_low",
+      "source": "controlled recognition",
+      "confidence": 0.95,
+      "status": "PASS",
+      "expected": "PASS",
+      "ok": true
+    },
+    {
+      "case": "page None attachment=False",
+      "source": "actual PDF",
+      "status": "PASS",
+      "expected": "PASS",
+      "reuse_review": false,
+      "ok": true
+    },
+    {
+      "case": "page 1 / 1 attachment=False",
+      "source": "actual PDF",
+      "status": "PASS",
+      "expected": "PASS",
+      "reuse_review": false,
+      "ok": true
+    },
+    {
+      "case": "page 1 / 3 attachment=True",
+      "source": "actual PDF",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "reuse_review": true,
+      "ok": true
+    },
+    {
+      "case": "page 1 / 2 attachment=False",
+      "source": "actual PDF",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "reuse_review": true,
+      "ok": true
+    },
+    {
+      "case": "page 1 / 2 attachment=True",
+      "source": "actual PDF",
+      "status": "PASS",
+      "expected": "PASS",
+      "reuse_review": false,
+      "ok": true
+    },
+    {
+      "case": "면접일 2026-11-01 참고: 면접일은 실제 참석한 날을 적습니다.",
+      "source": "actual PDF",
+      "status": "PASS",
+      "expected": "PASS",
+      "ok": true
+    },
+    {
+      "case": "면접일 2026-11-01 면접일자 2026-11-02",
+      "source": "actual PDF",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "ok": true
+    },
+    {
+      "case": "면접일 2026-11-01 면접일자 2026-11-01",
+      "source": "actual PDF",
+      "status": "PASS",
+      "expected": "PASS",
+      "ok": true
+    },
+    {
+      "case": "면접일 2026-02-30 ",
+      "source": "actual PDF",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "ok": true
+    },
+    {
+      "case": "None ",
+      "source": "actual PDF",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "ok": true
+    },
+    {
+      "case": "legacy PASS missing interview plus old issue",
+      "codes": [
+        "DECLARED_DATE_MISMATCH",
+        "DOCUMENT_ISSUED_TOO_EARLY",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "review_flag": true,
+      "confidence": 0.95,
+      "ok": true
+    }
+  ],
+  "passed": 15,
+  "total": 15
+}
