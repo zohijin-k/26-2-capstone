@@ -1,0 +1,18 @@
+{
+  "error": "ENOSPC during own derived-copy preparation; no inference attempted",
+  "files": {
+    "inputs/n07-blank-scan.pdf": 22286,
+    "inputs/n02-normal-scan.pdf": 99736,
+    "inputs/n12-first-of-two.pdf": 0,
+    "inputs/n03-no-event.pdf": 0,
+    "inputs/n11-receipt-no-amount.pdf": 0,
+    "inputs/n09-qualification-normal.pdf": 0,
+    "inputs/n04-no-company.pdf": 0,
+    "inputs/n05-other-person.pdf": 0,
+    "inputs/n01-normal-text.pdf": 0,
+    "inputs/n10-qualification-no-issue.pdf": 0,
+    "inputs/n06-old-issued.pdf": 0,
+    "inputs/n08-resident-unconfirmed.pdf": 0
+  },
+  "cleanup": "only partial new copies removed; original source inputs and all results retained"
+}

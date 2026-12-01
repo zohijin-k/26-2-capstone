@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/handoff/verification/certainty-final-20261201/prior24/evaluate.py", line 15, in <module>
+    for name,sha in inputs['sha256'].items():assert hashlib.sha256((BASE/name).read_bytes()).hexdigest()==sha,name
+                                                                   ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 777, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/pathlib/__init__.py", line 771, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/handoff/verification/certainty-final-20261201/prior24/generate.py'

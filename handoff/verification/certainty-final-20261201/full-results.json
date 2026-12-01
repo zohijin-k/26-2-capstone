@@ -1,0 +1,40 @@
+[
+  {
+    "app": "savings-officer",
+    "exit": 1,
+    "disk_stopped": false,
+    "min_free_bytes": 821870592,
+    "command": [
+      "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-rs",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/certainty-final-20261201/.run/certainty-full/savings-officer"
+    ]
+  },
+  {
+    "app": "youth",
+    "exit": 0,
+    "disk_stopped": false,
+    "min_free_bytes": 38187970560,
+    "command": [
+      "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/certainty-final-20261201/apps/youth/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "-q",
+      "-p",
+      "no:cacheprovider",
+      "-rs",
+      "-o",
+      "tmp_path_retention_policy=failed",
+      "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/certainty-final-20261201/.run/certainty-full/youth"
+    ]
+  }
+]

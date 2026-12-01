@@ -1,0 +1,41 @@
+독립 후속 코드 리뷰 — 2026-12-01
+결론: 검토된 최소 수정에 병합 차단 수준의 코드 결함을 발견하지 못했다.
+검토 범위: 양사업 pdftext.py/doc_check.py 및 새 test_address_history_certainty.py,
+helper 전 호출자, 판독 결과 저장·투영·엔진 재사용 경계, D10 최종 가드.
+전체 회귀/실제 ONNX/API·브라우저/CI 완료를 대신하는 승인은 아니다.
+
+확인 사항
+1. has_address_history bool|None은 실제 호출자 read_page_text에서 세 값 모두 명시 처리된다.
+   None을 단순 False로 취급하는 다른 제품 호출자는 rg 검색에서 없다.
+2. 새 국소 부재 regex는 주소변동내역 라벨 바로 뒤 없음/미포함만 False로 취급한다.
+   주소표 머리/다른 구역의 병역사항 없음으로 False가 되던 반례를 방지한다.
+   True는 기존 힌트일 뿐 이력 완전성의 보증이 아니며 그 의미를 docstring으로 제한했다.
+3. 미관측 raw는 불확실 및 HISTORY_NOT_OBSERVED로 남고 기존 ADDRESS_HISTORY_INCOMPLETE를 발생시킨다.
+   전역 OCR confidence와 발급일/신원 등 다른 추출값은 변경하지 않는다.
+4. doc_check의 새 guard는 이력누락 finding만 REVIEW로 만든다.
+   고신뢰 명시 누락은 FAIL 유지, 불확실 영역/저신뢰/visibility 실패는 확정 누락으로 단정하지 않는다.
+   다른 finding을 지우거나 결과 전체를 일괄 완화하지 않는다.
+5. D10 가드는 기존 FAIL을 그대로 두며, 이력 미관측이 REVIEW가 되어도 자동 PASS로 승격하지 않는다.
+6. 사업별 판정 파일과 기존 차이는 분리 유지된다. 공통 블록 parity manifest 갱신이 필요하며 main 검증의 일부로 확인해야 한다.
+7. 기존 저장 raw=미포함의 원인은 복구 불가하므로 historical rows를 자동 backfill하지 않는 경계가 적절하다.
+   과거 FAIL이 즉시 사라진다고 문서에 쓰면 안 된다. 새 판독/재업로드 경계 적용과 과거 재검토 결정을 구분해야 한다.
+
+독립 실행 근거 (제품·시험 변경 없음)
+- independent-controlled-extra-youth.json: 7개 통제 사례 모두 기대값 일치.
+  고신뢰 명시누락 FAIL; 저신뢰/visibility/영역불확실 REVIEW;
+  영역불확실+확정 옛발급일 FAIL; 암호파일 FAIL; youth 객관 화질 FAIL.
+- independent-controlled-extra-savings.json: 6개 통제 사례 모두 기대값 일치.
+  위 6개 공통 사례(사업별 화질 규칙은 강제로 합치지 않음).
+- 모든 통제 사례에서 입력 confidence가 검사 뒤 그대로다.
+- independent-n08-youth.json: 기존 고유 PDF를 실제 read_document로 다시 읽어 confidence .9 유지,
+  raw 불확실, ADDRESS_HISTORY_INCOMPLETE + D10 NEEDS_REVIEW, MISSING_ADDRESS_HISTORY 없음 확인.
+이 통제 결과는 OCR 성능 표본이나 새 독립 평가셋 분모가 아니다.
+첫 추가 실행은 추론 성공 후 결과 파일 쓰기가 ENOSPC로 실패했고,
+공간 회복 후 새 파일로 재실행했다. 기존 증거를 덮어쓰지 않았다.
+
+추가 권고
+- visibility fallback_reason 고신뢰 미포함과 주소영역 불확실+독립 발급일 FAIL 보존을 지속 회귀에 포함한다.
+  독립 통제 실행에서는 둘 다 기대대로 동작한다. 구현자에게 전달했다.
+- apps/SOURCES.json의 전체 들여쓰기 변경은 기능상 무관하지만 최소 diff를 위해 원래 포맷 복구를 권고했다.
+- 최종 문서에서 과거 기록(19번 감사)의 실행 불변 결론과 이번 기술 수정 결론의 시점을 구분한다.
+- 기관의 youth 주소이력 범위·실제 누락/미확인 업무처리 승인은 본 기술 검토로 확정되지 않는다.

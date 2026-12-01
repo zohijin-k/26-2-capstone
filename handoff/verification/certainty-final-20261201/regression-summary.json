@@ -1,0 +1,65 @@
+{
+  "prior14": {
+    "cases": 14,
+    "status_counts": {
+      "PASS": 2,
+      "NEEDS_REVIEW": 9,
+      "FAIL": 3
+    },
+    "status_changes": [
+      {
+        "app": "youth",
+        "id": "n08-resident-unconfirmed",
+        "before": "FAIL",
+        "after": "NEEDS_REVIEW"
+      },
+      {
+        "app": "savings",
+        "id": "n08-resident-unconfirmed-savings",
+        "before": "FAIL",
+        "after": "NEEDS_REVIEW"
+      }
+    ],
+    "undetermined_fail": {
+      "n": 0,
+      "denominator": 6
+    },
+    "normal_pass": 2
+  },
+  "prior24": {
+    "cases": 24,
+    "status_counts": {
+      "PASS": 4,
+      "FAIL": 6,
+      "NEEDS_REVIEW": 14
+    },
+    "status_changes": [
+      {
+        "app": "youth",
+        "id": "v3r01-resident-no-issue",
+        "before": "FAIL",
+        "after": "NEEDS_REVIEW"
+      }
+    ],
+    "undetermined_fail": {
+      "n": 0,
+      "denominator": 11
+    },
+    "normal_pass": 4
+  },
+  "new_controls": {
+    "unique_pdfs": 8,
+    "program_cases": 16,
+    "counts_by_app": {
+      "youth": {
+        "NEEDS_REVIEW": 6,
+        "FAIL": 2
+      },
+      "savings-officer": {
+        "NEEDS_REVIEW": 6,
+        "FAIL": 2
+      }
+    },
+    "classification": "new authored controls; not independent population samples"
+  }
+}

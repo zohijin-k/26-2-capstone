@@ -2,6 +2,8 @@
 
 [← START HERE](README.md)
 
+이 문서는 이전 감사 시점의 기록입니다. 이후 입증된 주소이력 미확인→미포함 실행 결함의 수정과 현재 동작은 [20](20-reading-certainty-audit.md), 기관 회신은 [21](21-institution-decision-request.md)을 따릅니다.
+
 2026-12-01, 온잇(ON:IT). 시작 원격 main은 `26423701fe5345ec9abbf37f715331e3ff0d046e`이며 [해당 CI](https://github.com/zohijin-k/26-2-capstone/actions/runs/46543193631)는 성공이었다. 이 SHA에서 별도 clone·격리 브랜치를 만들었다. 기존 Git·stash·worktree·태그·최초 실패·증거는 보존했다. 실행 코드의 판정은 변경하지 않았다. 변경한 Python 두 파일은 docstring·주석뿐이며 [실행 AST 대조](verification/policy-final-20261201/executable-equivalence.json)로 확인했다.
 
 ## A. youth 주소이력 불일치: 원인과 근거

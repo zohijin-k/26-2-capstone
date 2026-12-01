@@ -1,0 +1,105 @@
+{
+  "classification": "independent controlled rule check, not OCR performance or fresh samples",
+  "cases": [
+    {
+      "case": "high",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "findings": [
+        [
+          "MISSING_ADDRESS_HISTORY",
+          "FAIL"
+        ]
+      ],
+      "confidence_after": 1.0
+    },
+    {
+      "case": "low",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "findings": [
+        [
+          "LOW_OCR_CONFIDENCE",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "MISSING_ADDRESS_HISTORY",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "NEEDS_REVIEW"
+        ]
+      ],
+      "confidence_after": 0.4
+    },
+    {
+      "case": "visibility",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "findings": [
+        [
+          "MISSING_ADDRESS_HISTORY",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "NEEDS_REVIEW"
+        ]
+      ],
+      "confidence_after": 1.0
+    },
+    {
+      "case": "region",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "findings": [
+        [
+          "MISSING_ADDRESS_HISTORY",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "NEEDS_REVIEW"
+        ]
+      ],
+      "confidence_after": 1.0
+    },
+    {
+      "case": "old-date",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "findings": [
+        [
+          "DOCUMENT_ISSUED_TOO_EARLY",
+          "FAIL"
+        ],
+        [
+          "MISSING_ADDRESS_HISTORY",
+          "NEEDS_REVIEW"
+        ],
+        [
+          "ADDRESS_HISTORY_INCOMPLETE",
+          "NEEDS_REVIEW"
+        ]
+      ],
+      "confidence_after": 1.0
+    },
+    {
+      "case": "encrypted",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "findings": [
+        [
+          "UNREADABLE_FILE",
+          "FAIL"
+        ]
+      ],
+      "confidence_after": 1.0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "kind": "new authored synthetic controls; correlated normal text/scan",
+  "gold_sha256": "4063be0e0a79a2a10abd2190878723f315cb5f12157abd6bbc7a6947635d9596",
+  "runner_sha256": "a15b5b5ae426bfe20c779681b956d061acbbd4098803feff5c0a0be654ce2053",
+  "source_sha256": {
+    "apps/youth/demo/backend/ocr/pdftext.py": "e6c62238436d878d4a9114ec2a57da3d992f5742935a7ff74f2602b6b5642f29",
+    "apps/youth/demo/backend/ocr/localocr.py": "37223ff682d08206da9190fc2338a08c3dfd137d157431536f23b86b37f0859d",
+    "apps/youth/demo/backend/rules/doc_check.py": "cf40b5a0451593c3a0b582973361e5151e3131ea44c350a4a47faed65b0b997c",
+    "apps/youth/demo/backend/upload_assessment.py": "33c0c2b13d45e13a052e9acb39eff884bd2812b2744c71c3ca9f2c38da2d226b",
+    "apps/savings-officer/demo/backend/ocr/pdftext.py": "20740e253bfcfbf3197d82160a4765607f3b92daf4bc0e8d8b69e38c536d28aa",
+    "apps/savings-officer/demo/backend/ocr/localocr.py": "1f6970d6c04a2304d4b37e882ac6d03ad2273e5eedf6a2de85b15c4ae8155309",
+    "apps/savings-officer/demo/backend/rules/doc_check.py": "9e661d999114a2e3d3131e52bdedd0ed57d1aa32f7d3d2b6a26081b13a5e9852",
+    "apps/savings-officer/demo/backend/upload_assessment.py": "c2643a2fbe0d0888a653d4697e8849e68204c5be37daa82fcede6747dbdbf1b5"
+  }
+}

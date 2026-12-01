@@ -1,0 +1,404 @@
+{
+  "app": "youth",
+  "freeze_sha256": "47d82fa6394501c67922ce66bed4974ba498a959d016041c034c7dbff6cbde5b",
+  "summary": {
+    "cases": 11,
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 9
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 2
+    },
+    "normal_pass": {
+      "n": 2,
+      "denominator": 2
+    },
+    "undetermined_fail": {
+      "n": 1,
+      "denominator": 4
+    },
+    "ineligible_statuses": {
+      "PASS": 0,
+      "FAIL": 3,
+      "NEEDS_REVIEW": 1
+    },
+    "allowed_violations": 0
+  },
+  "results": [
+    {
+      "id": "n01-normal-text",
+      "app": "youth",
+      "reference": "ELIGIBLE",
+      "input_sha256": "e249b8a1968d633ce13a359af290b942dab08f741ca19447b9eec47bb4203cae",
+      "status": "PASS",
+      "findings": [],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.95,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.412
+    },
+    {
+      "id": "n02-normal-scan",
+      "app": "youth",
+      "reference": "ELIGIBLE",
+      "input_sha256": "f490a9815be6fc68ecd7b4ad5ff1b8c3f134490469072286b14069968aae5277",
+      "status": "PASS",
+      "findings": [],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 0.9989416003227234}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 0.9993160963058472}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.9974289536476135}",
+        "원본이미지크기": "[{\"page\":0,\"width\":2160,\"height\":3000}]"
+      },
+      "confidence": 0.95,
+      "tier": "localocr",
+      "engine": "own",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 2.634
+    },
+    {
+      "id": "n03-no-event",
+      "app": "youth",
+      "reference": "UNDETERMINED",
+      "input_sha256": "ee59322a5573b33ca61ac9954c0a23827c72c408169a84f1f31b6a4907d6d860",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "확인일": "2026-11-13",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.9,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.132
+    },
+    {
+      "id": "n04-no-company",
+      "app": "youth",
+      "reference": "UNDETERMINED",
+      "input_sha256": "1d0286a712779c6ed08264625b83029ab4bc75b470759159460df99b38099ce2",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 회사명을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 회사명이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 회사명이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 회사명: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "5/6 통과",
+        "판독검증실패": "company_found",
+        "판독경고": "회사명을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.9,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.132
+    },
+    {
+      "id": "n05-other-person",
+      "app": "youth",
+      "reference": "INELIGIBLE",
+      "input_sha256": "d44979286b7be08bbde280f6ab6d7b7350fcb4153a4e76888234e97f5e0e319b",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "IDENTITY_MISMATCH",
+          "message": "올리신 '면접확인서 — 면접비 1회차'의 성명이(가) 본인인증 정보와 다릅니다.",
+          "how_to_fix": "본인 명의로 발급받은 서류만 인정됩니다. 가족이나 다른 사람 명의의 서류가 아닌지 확인하고 다시 올려 주세요.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "차도윤",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.95,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.143
+    },
+    {
+      "id": "n06-old-issued",
+      "app": "youth",
+      "reference": "INELIGIBLE",
+      "input_sha256": "e5f67cc1f59f8cfbf2ea2854adf4ff93be22df927e1fb57948bc9f9b618ac946",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 11월 14일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-11-14)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "발급일": "2025-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-11-14\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.95,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2025-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.139
+    },
+    {
+      "id": "n07-blank-scan",
+      "app": "youth",
+      "reference": "UNDETERMINED",
+      "input_sha256": "8d30026292175f12525b622d893d711e4f977afcae5045676ac999ddc01b547c",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "UNKNOWN_DOCUMENT_TYPE",
+          "message": "'면접확인서 — 면접비 1회차' 자리에 올리신 파일의 서류 종류를 판별하지 못했습니다. 담당자가 확인합니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "본문에서 지원 서류의 제목·서식 단서를 찾지 못했습니다."
+        }
+      ],
+      "fields": {
+        "판독실패": "자동 판독이 되지 않아 담당자가 직접 확인합니다.",
+        "원본이미지크기": "[{\"page\":0,\"width\":2160,\"height\":3000}]"
+      },
+      "confidence": 0.0,
+      "tier": "none",
+      "engine": "none",
+      "issue_date": null,
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.848
+    },
+    {
+      "id": "n08-resident-unconfirmed",
+      "app": "youth",
+      "reference": "UNDETERMINED",
+      "input_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "message": "주민등록초본에 최근 5년 주소변동내역이 포함되어 있지 않습니다.",
+          "how_to_fix": "정부24에서 초본을 발급할 때 '과거의 주소 변동사항(최근 5년)' 포함을 체크해 다시 발급받아 주세요.",
+          "link": "https://www.gov.kr",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "주소변동내역": "미포함",
+        "초본신청인성명": "이서율",
+        "초본신청인생년월일": "1997-04-23",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.9,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.143
+    },
+    {
+      "id": "n11-receipt-no-amount",
+      "app": "youth",
+      "reference": "MANUAL",
+      "input_sha256": "7b552c02a82dfe9cbc20f12724ef2458f4c3b6c188d3db42b8af3babd106af08",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "RECEIPT_MANUAL_REVIEW",
+          "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {},
+      "confidence": 0.0,
+      "tier": "manual_receipt",
+      "engine": "",
+      "issue_date": null,
+      "fallback_reason": "",
+      "read_calls": 0,
+      "allowed": true,
+      "seconds": 0.001
+    },
+    {
+      "id": "n12-first-of-two",
+      "app": "youth",
+      "reference": "INELIGIBLE",
+      "input_sha256": "43a948447c904e993c3f78569532a90880c4d274430584c2051ce6e7f2da4a6b",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "JOB_PAGES_UNCONFIRMED",
+          "message": "추가 증빙의 전체 쪽을 확인하지 못했습니다. 담당자가 원본의 모든 쪽을 확인합니다.",
+          "how_to_fix": "",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ],
+      "fields": {
+        "발급일": "2026-11-14",
+        "성명": "이서율",
+        "생년월일": "1997-04-23",
+        "회사명": "한결지능기술",
+        "면접장소": "본사 회의실",
+        "응시직군": "소프트웨어 개발",
+        "면접일": "2026-11-12",
+        "확인일": "2026-11-13",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-14\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-12\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 2]], \"confidence\": 1.0}"
+      },
+      "confidence": 0.95,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.125
+    },
+    {
+      "id": "n09-qualification-in-interview-slot",
+      "app": "youth",
+      "reference": "INELIGIBLE",
+      "input_sha256": "8215eafd743275341804fe98940ff0db4cacd01ac95056a8081d5c39ebee3fc3",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "WRONG_DOCUMENT_TYPE",
+          "message": "'면접확인서' 자리에 '건강보험 자격확인서'를 올리신 것 같습니다.",
+          "how_to_fix": "이 자리에는 면접확인서가 필요합니다.",
+          "link": "",
+          "severity": "FAIL",
+          "detail": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다."
+        }
+      ],
+      "fields": {
+        "성명": "이서율",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "생년월일_consistent, subscriber_matches_first_member, 생년월일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "confidence": 0.4,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "issue_date": "2026-11-14",
+      "fallback_reason": "",
+      "read_calls": 1,
+      "allowed": true,
+      "seconds": 0.112
+    }
+  ]
+}

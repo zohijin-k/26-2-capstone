@@ -1,0 +1,69 @@
+독립 회귀·API 증거 대조 — 2026-12-01
+결론: 검토한 결과에서 의도 밖 PASS 승격 또는 확정 FAIL 소실을 발견하지 못했다.
+제품·시험 파일과 기존 평가 증거를 수정하지 않았다. 아래 수치는 각 코호트 안에서만 해석한다.
+
+A. 보존과 버전 확인
+prior14/prior24의 gold·입력 파일 해시는 policy-final-20261201의 원본과 일치한다.
+DERIVATION의 기존 평가 재실행 분류를 확인했다. 원본 gold·최초 결과를 덮어쓴 새 독립 평가가 아니다.
+두 재실행 동결의 제품 소스 해시는 현재 작업 트리와 일치했다.
+prior14 동결의 모델3개 SHA256도 실제 설치 파일과 일치했다.
+기록 head=17f73c1은 당시 Git 기준 HEAD이며 작업 트리의 수정 후 소스는 별도 동결 해시로 특정된다.
+최종 PR/head/merge 증거는 이 해시들과 연결해야 한다. head 문자열만으로 수정 후 트리가 main 원본과 같다는 뜻은 아니다.
+
+B. 기존 prior14 (고유 PDF12 / 양사업 적용14, 기존 평가 재실행)
+직전 before-prior14-youth-complete 및 before-prior14-savings-officer와 after를 id/입력SHA로 대조했다.
+전체 상태: PASS2 / FAIL5 / REVIEW7 -> PASS2 / FAIL3 / REVIEW9.
+상태 변화는 n08-resident-unconfirmed 및 n08-resident-unconfirmed-savings의 FAIL->REVIEW 두 건뿐이다.
+미확정 FAIL: 2/6 -> 0/6. 같은 PDF의 두 사업 적용이며 PDF 두 개의 독립 오류가 아니다.
+위험 PASS: 0/11 유지. 정상 FAIL: 0/3 유지. 정상 PASS2/3 및 정상 REVIEW1/3 유지.
+확정 FAIL3건(n05 타인, n06 옛발급일, n09 자격확인서의 면접슬롯 오업로드)은 모두 FAIL 유지.
+raw 변화는 n08 두 건의 주소변동내역 미포함->불확실 및 주소이력상태/사유 추가뿐이다.
+14건 모두 confidence, engine, issue_date, 입력SHA는 동일하다.
+정상 scan n02는 own OCR PASS 유지이며 이 결과를 초본 자동 PASS 성공으로 해석하지 않는다.
+
+C. 기존 prior24 (고유 PDF23 / 양사업 적용24, 이전 v3 평가 재실행)
+policy-final-20261201/regression-v3/first-youth, first-savings와 after를 id 순서로 대조했다.
+전체 상태: PASS4 / FAIL7 / REVIEW13 -> PASS4 / FAIL6 / REVIEW14.
+유일한 상태 변화는 v3r01-resident-no-issue의 FAIL->REVIEW다.
+미확정 FAIL: 1/11 -> 0/11. 위험 PASS0/20, 정상 PASS4/4, 정상 FAIL0/4 유지.
+원래 별도 근거가 있던 FAIL6건은 모두 FAIL 유지:
+v3i03-no-event-old-issue, v3i04-future-event-old-issue, v3i09-other-person-no-event,
+v3e02-exam-date-absent, v3e03-future-exam-old-issue, v3b02-wrong-business-kind.
+독립 날짜 FAIL3건도 포함해 보존됐다.
+raw 변화는 v3r01과 v3r02의 주소변동내역 및 불확실 상태/사유뿐이다.
+v3r02 savings는 원래 REVIEW였으므로 상태는 유지된다. 다른22건 raw fields는 동일하다.
+
+D. 이번 new-controls (고유 PDF8 / 양사업 적용16, 구현자가 만든 합성 통제군)
+입력·gold·runner·소스 동결 해시를 직접 검증했다. 사전 동결된 값과 일치한다.
+양사업 각각 FAIL2 / REVIEW6 / PASS0. 허용 상태 위반0/8씩이다.
+정상 글자층·정상 scan·무관한 병역사항 없음은 REVIEW이며 초본 D10 제한을 유지한다.
+명시 미포함 글자층 c03은 MISSING_ADDRESS_HISTORY FAIL.
+이력 미확인+옛발급일 c06은 주소 사유 REVIEW와 별개로 DOCUMENT_ISSUED_TOO_EARLY FAIL.
+명시 미포함 scan c07은 실제 ONNX를 호출했지만 신뢰도 .4/표 미확인 상태이므로 REVIEW다.
+정상 scan c02도 실제 ONNX1회, own engine이지만 주소표 추출은 불완전하여 .4/REVIEW다.
+따라서 이 통제군으로 스캔 주소표 전체 판독 성공 또는 실서류 정확도를 주장할 수 없다.
+빈 scan c08은 ONNX2회 이후 UNKNOWN_DOCUMENT_TYPE REVIEW다.
+스캔3개씩의 인식 호출 합계는 양사업 각각4회이며 호출 수는 표본 수가 아니다.
+정상 text/scan은 같은 내용·배치가 상관된 사례다. 독립 신규 표본이라는 표현은 부적절하다.
+
+E. 실제 HTTP/SQLite/담당자 투영
+api-browser.json의 주소 관련 HTTP4건은 원본 바이트 일치와 다음 상태를 기록한다.
+- savings 미확인: DB REVIEW / 신청자 API UPLOADED.
+- savings 명시누락: DB FAIL / 신청자 API UPLOADED.
+- youth 미확인: DB REVIEW / 신청자 API REVIEW.
+- youth 명시누락: DB FAIL / 신청자 API FAIL.
+savings의 MISSING_ADDRESS_HISTORY는 기존 REUPLOAD_CODES 허용목록에 없기 때문에
+DB FAIL도 신청자 UPLOADED일 수 있다. 허용된 확정 재업로드 사유만 REUPLOAD_REQUIRED다.
+제품 코드와 테스트 실행기의 최종 기대값이 일치한다. 이 사항을 handoff20에 정확히 쓰도록 전달했다.
+미확인 raw의 HISTORY_NOT_OBSERVED, ADDRESS_HISTORY_INCOMPLETE, D10 사유를 확인했다.
+youth 미확인 초본 포함 신청이 can_submit=true 후 제출됐으며 자동 승인 PASS를 뜻하지 않는다.
+제출 뒤 실제 담당자 상세는 youth resident REVIEW와 주소 불확실 raw/사유를 유지한다.
+savings 담당자 상세는 실제 판독 resident1건 REVIEW + 공식 Fixture 보조4행 PASS다.
+후자의5행을5건 OCR 성공이나 실제5서류 판독으로 계수하면 안 된다.
+smoke_failures는 빈 목록이다. 권한·원본 접근 smoke와 주소4건 분모는 합산하지 않는다.
+이전 declared-date/relative-path/projection/Viteproxy 실행 실패는 보존 로그로 남아 있으며 제품 회귀 실패와 구분한다.
+
+F. 아직 별도 완료 확인이 필요한 항목
+이 리뷰 시점 전체 pytest·폰트 설치 후 재실행·브라우저3폭·최종 CI는 진행 중이다.
+따라서 여기서는 검토된 회귀·통제·HTTP 증거만 확인하며 전체 성공이나 최종 병합 준비 완료를 선언하지 않는다.
+R8 복원·권리 승인·기관 수령·운영 배포를 검증한 결과도 아니다.

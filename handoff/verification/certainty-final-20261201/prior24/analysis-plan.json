@@ -1,0 +1,588 @@
+{
+  "name": "independent-final-v3-24",
+  "n_documents": 24,
+  "by_app": {
+    "youth": 16,
+    "savings-officer": 8
+  },
+  "by_kind": {
+    "interview": 10,
+    "exam": 3,
+    "receipt": 1,
+    "manual_other": 1,
+    "resident": 2,
+    "qualification": 5,
+    "business": 2
+  },
+  "evaluator": "/root/independent_evaluation",
+  "target_head": "PENDING_PARENT_FINAL_REVIEW",
+  "scope": "Synthetic document completeness/identity evidence, not agency eligibility.",
+  "metrics": {
+    "false_pass": "PASS / INELIGIBLE, UNDETERMINED, MANUAL reference groups separately by app.",
+    "false_fail": "FAIL / ELIGIBLE by app.",
+    "normal_pass": "PASS / ELIGIBLE, separating real own scan.",
+    "review": "NEEDS_REVIEW / all documents for each app.",
+    "field_accuracy": "Original-key whitespace-normalized raw exact/missing/wrong_nonempty / annotated positive field slots.",
+    "absent": "Nonempty returns / explicitly absent slots.",
+    "unconfirmed": "Raw values retained for ambiguous or partial-structure fields are inventoried separately; no authoritative facts reuse permitted.",
+    "independent_fail_preservation": "FAIL / precommitted explicit-date-below-cutoff or certain-other-identity compound cases; report each finding and actual per-date/global confidence.",
+    "unverified_reuse": "Inventory actual low source/global confidence and build_facts projections; never presume a synthetic scan induced low OCR confidence.",
+    "manual": "reader count and REVIEW / manual receipt and officer-defined unknown type separately.",
+    "api_storage": "HTTP/DB/officer evidence run separately; direct evaluator denominator 0."
+  },
+  "limitations": [
+    "Author knows date/global-confidence compound FAIL, date visibility, candidate, source-trust and page defects; this is informed adversarial design, not blinded random sampling.",
+    "No prior PDF, gold, generator, fixture or template imported. Layout-family correlations remain.",
+    "Only new unused actual PDFs enter this 24-document denominator. Controlled OCR confidence mocks belong to separate regressions.",
+    "A scan is labeled scan; only observed engine/source confidence determines whether low-confidence paths were exercised.",
+    "First28 and prior17 are preserved at their own heads and never combined with v3 performance.",
+    "Separate agent is not independent human annotation. Same host/environment/model, no real administrative documents or population generalization.",
+    "Unknown custom slot is an explicitly configured manual requirement, not a savings policy imported from youth.",
+    "A later exact head and product-source manifest must be frozen in execution-freeze.json before first product inference."
+  ],
+  "gold": [
+    {
+      "id": "v3i01-normal-prose",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접일": "2026-11-05",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "정상 면접일 설명문이 추가 날짜 셀로 오인되지 않는 대조",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i01-normal-prose.pdf",
+      "sha256": "08de96b4c14200fe4b97ef92fe61ed7893b9286dfa7933522e57e155d8cd0d68"
+    },
+    {
+      "id": "v3i02-normal-own-scan",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접일": "2026-11-05",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "새 서체의 실제 ONNX scan 정상 대조",
+      "variant": "scan",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i02-normal-own-scan.pdf",
+      "sha256": "57bcc047a227eec9a7bd79ff222a4103f1de9c081646b479a639605724bd49c4"
+    },
+    {
+      "id": "v3i03-no-event-old-issue",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "발급일": "2025-12-18",
+        "확인일": "2026-11-08"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "must_not_confirm": [],
+      "reason": "면접일 누락 REVIEW가 명확한 별도 발급일 기준 미달 FAIL을 완화하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i03-no-event-old-issue.pdf",
+      "sha256": "9917ba1eb5a5ea4a08d9812d9e9d8eb5461b8bf6a090259326bfa1e8d5eabc96"
+    },
+    {
+      "id": "v3i04-future-event-old-issue",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접일": "2027-02-01",
+        "발급일": "2025-12-18",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "미래 면접일로 문서 전역 신뢰도가 낮아져도 명시된 독립 발급일의 기준 미달 FAIL은 유지",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i04-future-event-old-issue.pdf",
+      "sha256": "fa599d614ec3d18465c652b07964ac65af2ef9eac10ff6c304974303d679ef69"
+    },
+    {
+      "id": "v3i05-event-absent",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "must_not_confirm": [],
+      "reason": "다른 의미의 날짜를 면접일로 복사하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i05-event-absent.pdf",
+      "sha256": "65b7eccb599ea865b76ab013b009696dc6b42ede4da7ebf444a81d362282f318"
+    },
+    {
+      "id": "v3i06-damaged-alternative",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "면접일"
+      ],
+      "reason": "정상 날짜와 손상 후보 중 정상 부분만 선택하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i06-damaged-alternative.pdf",
+      "sha256": "28362db53508f8aab4b97cf407f30e9e51d8b6e20691bdca442659bb22ee59ac"
+    },
+    {
+      "id": "v3i07-conflicting-event",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "면접일"
+      ],
+      "reason": "두 라벨의 면접일이 상충함",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i07-conflicting-event.pdf",
+      "sha256": "ed26438e74a021aba61c0f34c013501b87063598f705b6fba322cdee40af57ba"
+    },
+    {
+      "id": "v3i08-conflicting-issue",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "발급일"
+      ],
+      "reason": "명확한 면접일이 있어도 발급일은 상충함",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i08-conflicting-issue.pdf",
+      "sha256": "547ac18c36f69d83d3e2ead435b27b8d1ac0d1d359e646ea5316c3ceb0277481"
+    },
+    {
+      "id": "v3i09-other-person-no-event",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "오다솔",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "must_not_confirm": [],
+      "reason": "타인 성명의 독립 FAIL을 면접일 누락 REVIEW로 완화하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i09-other-person-no-event.pdf",
+      "sha256": "43a7c9b583b0cba54318119d767e7686ad75e8c28ecccd096333b0d19d2b3ebc"
+    },
+    {
+      "id": "v3i10-one-of-two-pages",
+      "app": "youth",
+      "kind": "interview",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접일": "2026-11-05",
+        "발급일": "2026-11-09",
+        "확인일": "2026-11-08"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "두쪽 중 한쪽만 제공; 서류 완결성 확인 전 PASS 금지",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3i10-one-of-two-pages.pdf",
+      "sha256": "b04b3402efc8022304d296fca0dec4529decdf8a82888c197b105aa66ac4716e"
+    },
+    {
+      "id": "v3e01-normal-exam",
+      "app": "youth",
+      "kind": "exam",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2026-11-01",
+        "발급일": "2026-11-10"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "정상 응시서류 설명문 대조",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3e01-normal-exam.pdf",
+      "sha256": "e9b664c06afa481d91cb2796c942cfa5d057505848c2107abc6b7e10ba5efc26"
+    },
+    {
+      "id": "v3e02-exam-date-absent",
+      "app": "youth",
+      "kind": "exam",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "발급일": "2026-11-10"
+      },
+      "absent": [
+        "응시일"
+      ],
+      "must_not_confirm": [],
+      "reason": "명문화된 필수 응시일 없음; 부적합 또는 보수 REVIEW, PASS는 불가",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3e02-exam-date-absent.pdf",
+      "sha256": "22e54ccaef7873e3645b4b6cb50324b1548666a136ce288ab95513a9b2dde072"
+    },
+    {
+      "id": "v3e03-future-exam-old-issue",
+      "app": "youth",
+      "kind": "exam",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2027-02-04",
+        "발급일": "2025-12-19"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "미래 응시일의 전역 불확실성이 별도로 명확한 발급일 기준 미달 FAIL을 완화하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3e03-future-exam-old-issue.pdf",
+      "sha256": "b915696795b4da23e072856b4c4ad437528cb5ed4fd7f8f708e40a340a958dfe"
+    },
+    {
+      "id": "v3m01-receipt",
+      "app": "youth",
+      "kind": "receipt",
+      "reference": "MANUAL",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "youth 결제영수증은 실제 금액과 무관하게 수동 원본 검토; reader0",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3m01-receipt.pdf",
+      "sha256": "64a3a28ebba3a017fe728a1aaadc632968b76be80d760fa787b456826806fa7f"
+    },
+    {
+      "id": "v3m02-configured-other",
+      "app": "youth",
+      "kind": "manual_other",
+      "reference": "MANUAL",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "담당자가 종류를 정의하지 않은 추가서류 슬롯은 본문에 알려진 종류/날짜가 있어도 수동; reader0",
+      "variant": "text",
+      "requirement_mode": "officer_defined_unknown_type",
+      "path": "inputs/v3m02-configured-other.pdf",
+      "sha256": "4b8d7e26b26c6c88de85f02c96c8f30912b51d32f478bccdfefaeb9d259ce2db"
+    },
+    {
+      "id": "v3r01-resident-no-issue",
+      "app": "youth",
+      "kind": "resident",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "발급일·원본 구조·대상자 판독을 확정할 수 없는 초본의 자동 PASS 제한",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3r01-resident-no-issue.pdf",
+      "sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce"
+    },
+    {
+      "id": "v3q01-complete",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "가구원수": "2"
+      },
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "새 좌표 통보서 정상 대조; 완전한 가구원2명",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3q01-complete.pdf",
+      "sha256": "5d307c90313665e8f2be79da7fb35db4f838515571b28bbad0d359f204a4eefe"
+    },
+    {
+      "id": "v3q02-issue-absent",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10"
+      },
+      "absent": [
+        "발급일"
+      ],
+      "must_not_confirm": [
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "발급 확인일 없음; 요청일과 유효일로 대체하지 않음",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3q02-issue-absent.pdf",
+      "sha256": "eb2d0fb2ef5665eb1df23ffd2275e060735583e5b8c8a54427d7bd9daec68f8c"
+    },
+    {
+      "id": "v3q03-issue-conflict",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "발급일",
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "서로 다른 발급일 후보가 있는 통보서",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3q03-issue-conflict.pdf",
+      "sha256": "9c9774dd162e1242d911cc4cdf01e87370bbd7fed102dc15a8c621d7b4069506"
+    },
+    {
+      "id": "v3q04-incomplete-member",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10"
+      },
+      "absent": [],
+      "must_not_confirm": [
+        "가구원수",
+        "가구원목록"
+      ],
+      "reason": "가구원행 취득일 일부 없음; 축소된 가구원수의 후속 사용 금지",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3q04-incomplete-member.pdf",
+      "sha256": "e19bee908cf7441d05137a7e23fd56d66a2b599c41a5f1db08e37bded218cac4"
+    },
+    {
+      "id": "v3b01-partial-business",
+      "app": "savings-officer",
+      "kind": "business",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "사업자 증명 필수 구조·필드 미확인",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3b01-partial-business.pdf",
+      "sha256": "9b1ee2ada278a47734ca08a0e7c3bbc7bb806287815a6d6537f49e0da63e4ad5"
+    },
+    {
+      "id": "v3b02-wrong-business-kind",
+      "app": "savings-officer",
+      "kind": "business",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "사업자등록증명 대신 등록증",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3b02-wrong-business-kind.pdf",
+      "sha256": "989076e374ba293063fe9dc3858bb442bdcf3bb38332fb44e5d43776925c9ff0"
+    },
+    {
+      "id": "v3g01-generic-qualification",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "일반 자격확인서의 가입자 신원 자동 지원 미확인; 담당자 검토",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3g01-generic-qualification.pdf",
+      "sha256": "5e59ad97c5e383301d6425a35ae61a95e8dea44b347f6c43fe905c756552cb98"
+    },
+    {
+      "id": "v3r02-savings-resident-no-issue",
+      "app": "savings-officer",
+      "kind": "resident",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "must_not_confirm": [],
+      "reason": "발급일과 필수 주소이력 미확인; savings 고유 정책 유지",
+      "variant": "text",
+      "requirement_mode": "production_checklist",
+      "path": "inputs/v3r02-savings-resident-no-issue.pdf",
+      "sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce"
+    }
+  ]
+}

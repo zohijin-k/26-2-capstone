@@ -135,7 +135,7 @@
     "extract_payment_amount": "111deb12622372b089966826b56d7ae1e96ecb079faea144102ab388528d8181",
     "extract_premium": "9934516fc8264cb986dda5a29753f2d4e75af670a14e73b45c028764e11fa9d5",
     "extract_transfer_in": "ac5d9d8fd6cb8f4c75b8ae1547c7c4ffd1dc1b552306d4b50258e226ab47e1aa",
-    "has_address_history": "a048bcea57cd3dd64c08ad39a1a9794d8cba6b6382cba652ca1c85058f331a78",
+    "has_address_history": "81eecd9ae001693a682ed1b08702e5f68994694a596d3eb71d221d8eff752418",
     "split_pdf_pages": "7330662a27b25f71abfb152cd7cffe43a5b6f691708846a033a728c0d07a64ad"
    },
    "excluded": [
@@ -152,7 +152,7 @@
     "CODE_RESIDENT_ABSTRACT_MANUAL_REVIEW": "54e7a18c01cad8e61571158b2c73e97e9512b94131542f721e1f335f163116fc",
     "RESIDENT_ABSTRACT_AUTO_PASS_HOLD": "1f666e4219c3746f77d7bde660ab8bcffe85128f3a1d0f1eae96b2419a87b9e1",
     "RESIDENT_ABSTRACT_HOLD_DETAIL": "c20fffeef5754b61b1f3653babd7dfc71ba0ee1577c31fdb008d519c54408106",
-    "RESIDENT_HISTORY_REASON_LEGEND": "e193d48bda2ffd9c8271eace72730f87d23d4703550068008fa62b26416aae63",
+    "RESIDENT_HISTORY_REASON_LEGEND": "32ec2d8299549ac663effa5720d97b811ecf278f1632942fbec518e751ab2487",
     "_check_resident_pages": "3628ab55e9379ba4767f2d53bd5cb649903f7ea6cf57f640fbefeba475851b4a",
     "_repeats_from_shared_image": "4de8c54a10df555f01002a79b570cacb576919a7447d3bfe863497abd049e41b",
     "_resident_abstract_hold": "b771fa43604580bb9a3b60e15f7eac8b777e44f52405d9e08568dea4d34c833f"

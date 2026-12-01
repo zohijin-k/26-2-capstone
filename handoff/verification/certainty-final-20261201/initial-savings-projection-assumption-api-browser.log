@@ -1,0 +1,121 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+  P9_4대보험가입내역_직장가입_합성.pdf
+  P9_4대보험가입내역_합성.pdf
+  P9_건강보험료납부확인서_부모명의.pdf
+  P9_건강보험자격확인서_부모명의_본인미포함.pdf
+  P9_건강보험자격확인서_부모명의_본인포함.pdf
+  S10_결제영수증_사진18000.pdf
+  S10_결제영수증_응시료43000.pdf
+  S10_결제영수증_정장35000.pdf
+  S10_결제영수증_정장70000.pdf
+  S10_면접용사진사본_적합.pdf
+  S10_면접확인서_1회차.pdf
+  S10_면접확인서_2회차.pdf
+  S10_면접확인서_정장.pdf
+  S10_성적표_적합.pdf
+  S10_응시확인서_응시일없음.pdf
+  S10_응시확인서_적합.pdf
+  S10_주민등록초본_취업패키지.pdf
+  S11_주민등록초본_주소이력없음.pdf
+  S12_주민등록초본_화면캡처.pdf
+  S2_4대보험가입내역확인서_적합.pdf
+  S2_건강보험료납부확인서_적합.pdf
+  S2_건강보험자격득실확인서_적합.pdf
+  S2_건강보험자격확인서_적합.pdf
+  S2_주민등록초본_적합.pdf
+  S3_주민등록등본_오제출.pdf
+  S4_주민등록초본_발급일이전.pdf
+  S5_주민등록초본_발급일불일치.pdf
+  S6_주민등록초본_암호.pdf
+  S7_건강보험료납부확인서_소득초과.pdf
+  S8_주민등록초본_저해상도.pdf
+
+30개 생성 → /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/demo/fixtures/samples
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+MIXED_SAVINGS_UI_ACTOR_CREATED 1
+INFO:     Loading environment from '.env'
+INFO:     Loading environment from '.env'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 2684 ms
+
+  ➜  Local:   http://127.0.0.1:8151/
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 3170 ms
+
+  ➜  Local:   http://127.0.0.1:8161/
+INFO:     Started server process [53223]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: live_owner_skipped=1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8150 (Press CTRL+C to quit)
+INFO:     Started server process [53225]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8160 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60813 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60814 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60821 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60822 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60824 - "GET /api/health HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/.run/e2e-smoke/초본-글자층.pdf /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/.run/e2e-smoke/초본-스캔.png 성명=김전북 생년월일=1999-01-01
+INFO:     127.0.0.1:60826 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60828 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60828 - "POST /api/applications/2/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60828 - "PUT /api/applications/2/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:60828 - "POST /api/applications/2/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60828 - "POST /api/applications/2/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60830 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60830 - "POST /api/applications/3/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60830 - "PUT /api/applications/3/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60830 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60828 - "GET /api/files/6 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60828 - "GET /api/files/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60830 - "GET /api/files/7 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60831 - "GET /api/files/7 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60831 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60831 - "GET /api/files/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60832 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "POST /api/applications/1/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "PUT /api/applications/1/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:60833 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "POST /api/applications/2/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "PUT /api/applications/2/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "POST /api/applications/2/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60833 - "GET /api/files/1 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60833 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60834 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60835 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:60835 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60835 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications/4/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "PUT /api/applications/4/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications/4/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications/5/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "PUT /api/applications/5/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60836 - "POST /api/applications/5/documents HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53225]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [53223]

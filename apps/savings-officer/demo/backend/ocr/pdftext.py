@@ -200,12 +200,16 @@ def extract_payment_amount(text: str) -> str | None:
     return m.group(1).replace(",", "") if m else None
 
 
-def has_address_history(text: str) -> bool:
-    """초본에 과거 주소이력이 들어 있는가. 공고문이 지목한 미비 사유 ②."""
-    flat = _squeeze(text)
-    if "주소변동내역" in flat and ("없음" in flat or "미포함" in flat):
+def has_address_history(text: str) -> bool | None:
+    """Return a history hint, explicit local absence, or unobserved evidence.
+
+    False requires the address-history label's own negative value. Missing hints
+    are None, never proof of omission. True is only the existing positive hint;
+    it does not prove completeness or authorize automatic approval (D10).
+    """
+    if re.search(r"주소\s*변동\s*내역\s*[:：]?\s*(?:없\s*음|미\s*포\s*함)(?![가-힣])", text):
         return False
-    return sum(1 for h in _ADDRESS_HISTORY_HINTS if h in flat) >= 1
+    return True if any(h in _squeeze(text) for h in _ADDRESS_HISTORY_HINTS) else None
 
 
 def _locate(page, needle: str, page_index: int) -> BBox | None:
@@ -277,7 +281,11 @@ def read_page_text(text: str, page, page_index: int) -> OcrResult:
             bboxes["건강보험료"] = box
 
     if doc_type is DocType.RESIDENT_ABSTRACT:
-        fields["주소변동내역"] = "포함" if has_address_history(text) else "미포함"
+        history = has_address_history(text)
+        fields["주소변동내역"] = {True: "포함", False: "미포함", None: "불확실"}[history]
+        if history is None:
+            fields["주소이력상태"] = "불확실"
+            fields["주소이력불확실사유"] = "HISTORY_NOT_OBSERVED"
         applicant = extract_applicant(text)
         if applicant:
             name, birth = applicant

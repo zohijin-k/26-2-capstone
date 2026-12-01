@@ -1,0 +1,120 @@
+
+=== 출처·공통 OCR·모델 고정값 (check_sources.py)
+OK   savings-officer: fetch_own_models.ASSETS == SOURCES.json models
+OK   savings-officer: common_ocr_manifest models == SOURCES.json models
+OK   youth: fetch_own_models.ASSETS == SOURCES.json models
+OK   youth: common_ocr_manifest models == SOURCES.json models
+OK   savings-officer: squash commit records source 39bdb38ed08f
+OK   savings-officer: imported tree recorded (ea1d60f91859)
+OK   savings-officer: imported tree + 12 excluded entries == source tree ef8486725a14 (offline proof)
+OK   savings-officer: integration-time edits (15 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/savings-officer/demo/backend/llm_client.py: AST identical to the imported source (comments/docstrings only)
+OK   apps/savings-officer/engine_v2/tests/test_classify_recovery_diag.py: recorded test adaptation — skip only with the synthetic 서식5 (needs the official form's printed box ink, R6)
+OK   apps/savings-officer/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO savings-officer: 62 files changed after integration (normal development, not part of provenance)
+OK   savings-applicant: squash commit records source a4fb1c59a9bc
+OK   savings-applicant: imported tree recorded (400f5646a143)
+OK   savings-applicant: imported tree + 12 excluded entries == source tree 8b13bd2cd08f (offline proof)
+OK   savings-applicant: integration-time edits (12 files) are exactly the listed path/doc edits and synthetic stand-ins
+INFO savings-applicant: 0 files changed after integration (normal development, not part of provenance)
+OK   youth: squash commit records source 7ddf281a4f5b
+OK   youth: imported tree recorded (eca89403ffda)
+OK   youth: imported tree + 221 excluded entries == source tree 7169ef6255be (offline proof)
+OK   youth: integration-time edits (14 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/youth/demo/backend/tests/test_security_access.py: recorded test adaptation — public-asset access test serves manifest-named synthetic HWP placeholders from tmp (original HWP excluded, R6)
+OK   apps/youth/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO youth: 71 files changed after integration (normal development, not part of provenance)
+OK   none of the 162 excluded rights-unconfirmed blobs is in the current tree
+OK   savings-officer: COMMON_OCR_MATCHES_MANIFEST sha256=f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c
+OK   youth: COMMON_OCR_MATCHES_MANIFEST sha256=f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c
+OK   savings-officer vs youth: COMMON_OCR_IDENTICAL
+OK   common OCR manifest sha256 == SOURCES.json (f41910bc14a0)
+OK   official scripts/docs need no sibling clone (../26-2-*)
+OK   savings-officer: security.py {"files_checked": 1192, "findings": []}
+OK   savings-applicant: security.py {"files_checked": 839, "findings": []}
+OK   youth: security.py {"files_checked": 1495, "findings": []}
+OK   no tracked symlink/.env/database/key file in the whole repository
+OK   .github/workflows/monorepo-ci.yml: SHA-pinned actions, no secrets, read-only permissions
+SOURCES_OK
+
+=== 합성 대체 서식·로고 (make_synthetic_assets.py --check)
+OK   apps/savings-officer/demo/fixtures/templates/서식1.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식2.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식3.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식4.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식5.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_application.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_consent.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/savings-officer/demo/frontend/src/assets/brand/jb-logo.png
+OK   apps/savings-applicant/demo/fixtures/templates/서식1.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식2.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식3.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식4.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식5.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_application.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_consent.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/savings-applicant/demo/frontend/src/assets/brand/jb-logo.png
+OK   apps/youth/demo/fixtures/templates/서식1.pdf
+OK   apps/youth/demo/fixtures/templates/서식2.pdf
+OK   apps/youth/demo/fixtures/templates/서식3.pdf
+OK   apps/youth/demo/fixtures/templates/서식4.pdf
+OK   apps/youth/demo/fixtures/templates/서식5.pdf
+OK   apps/youth/demo/fixtures/templates/job_application.pdf
+OK   apps/youth/demo/fixtures/templates/job_consent.pdf
+OK   apps/youth/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png
+SYNTHETIC_ASSETS_OK
+
+=== savings-officer CI 필수 백엔드 시험
+VERIFIED_SOURCE_TREE=5aac65bd940b627573d9a907605ae8aac1814f3e
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+.........ss............................................................. [ 31%]
+........................................................................ [ 37%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fitz/__init__.py:17
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+engine_v2/tests/test_classify_recovery_diag.py: 37 warnings
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/certainty-final-20261201/apps/savings-officer/demo/backend/ocr/admin_consent_scan.py:43: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    dark = sum(1 for value in diff.getdata() if value > 45)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1157 passed, 2 skipped, 44 warnings in 223.97s (0:03:43)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+=== youth CI 필수 백엔드 시험
+VERIFIED_SOURCE_TREE=5aac65bd940b627573d9a907605ae8aac1814f3e
+........................................................................ [  6%]
+..........................................

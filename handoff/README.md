@@ -7,7 +7,9 @@
 이 시스템은 학교 캡스톤디자인 과제의 결과물입니다. 운영 배포·운영 DB·실서류 정확도 보정은 이 인수인계 범위가 아닙니다
 ([남은 제한](08-limitations-and-decisions.md)).
 
-## 0. 지금 상태 (2026-11-30)
+최신 기술 확인은 [20 판독 확실성 감사](20-reading-certainty-audit.md), 기관 회신은 [21 결정 요청서](21-institution-decision-request.md)를 확인하세요.
+
+## 0. 지금 상태 (2026-12-01)
 
 | 표시 | 상태 |
 |---|---|
@@ -67,7 +69,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | `apps/savings-officer` ← 26-2-savings-officer | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` (main after PR #65 (D10 초본 auto-PASS hold)) |
 | `apps/savings-applicant` ← 26-2-savings-applicant | `a4fb1c59a9bcd321744e285111f1014e3b01088c` (main after PR #28 (unchanged in this integration)) |
 | `apps/youth` ← 26-2-youth | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` (main after PR #62 (D10 초본 auto-PASS hold)) |
-| 공통 OCR manifest (두 앱 같은 파일) | sha256 `2d4eb7635a8d8c256168d11e4b9a790733391d8a09a5cc96e81a04cbb2fd5349` |
+| 공통 OCR manifest (두 앱 같은 파일) | sha256 `f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
