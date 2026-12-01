@@ -2,9 +2,9 @@
   "schema": 1,
   "apps": {
     "savings-officer": {
-      "file_count": 1200,
-      "full_tree_sha256": "ab9d91fd324700ab1408b121a8355d0bb20e7fb1bcafb4d0f885c20015954f7a",
-      "normalized_tree_sha256": "4f3a39caaed386daa22501df59b64df1944bafdbc3a7f522dccb93e260f51bb4",
+      "file_count": 1201,
+      "full_tree_sha256": "c260f82f54c0726e36660dce67df00060df43978d21aca3fc93b9df8537214d6",
+      "normalized_tree_sha256": "c8b7feea153e7c6bbd2193e077e61bf0a6a57a9045b318a6a278a9f9bc89e000",
       "normalization": "Exclude only root README.md for standalone navigation adaptation; all other tracked source files, modes and bytes must agree. Additional snapshot metadata and applicant CI are declared separately.",
       "files": [
         {
@@ -515,7 +515,7 @@
         {
           "path": ".trellis/spec/backend/address-history-certainty.md",
           "mode": "100644",
-          "sha256": "8b0a19695f8b422e2bd3a91de8eab29e2360554fb28485aa1533484b6228e39e"
+          "sha256": "bb8543d3542d935630c4d5e2b02c7c33210260047ce298ab4a07a9534c008ee2"
         },
         {
           "path": ".trellis/spec/backend/applicant-submission.md",
@@ -3378,6 +3378,11 @@
           "sha256": "0457f25943e2be1a9f5abfe12d581ee1da6943f9a1231a78f013dd95c6915601"
         },
         {
+          "path": "demo/backend/tests/fixtures/n08-resident-unconfirmed.pdf",
+          "mode": "100644",
+          "sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa"
+        },
+        {
           "path": "demo/backend/tests/isolation_jobs.py",
           "mode": "100644",
           "sha256": "5bda5d5520059417e861f1497da6276485066af660cde44eba6c5c49e58aea1a"
@@ -3500,7 +3505,7 @@
         {
           "path": "demo/backend/tests/test_address_history_certainty.py",
           "mode": "100644",
-          "sha256": "edb84ce6433faf14819838b3609554a8a17ec110ec58e321b9cad630a03eebc0"
+          "sha256": "241e10c59aa821119c23d437dfed156882d0886eb0a7114419222c8a27e78337"
         },
         {
           "path": "demo/backend/tests/test_address_resolution_failures.py",
@@ -10213,9 +10218,9 @@
       ]
     },
     "youth": {
-      "file_count": 1503,
-      "full_tree_sha256": "022955b07138586274ef16b8c33254efcd9e37fbebdc7143df90cc3f007df0cf",
-      "normalized_tree_sha256": "513b4db3f889648f8ca4ac54d52c1ed852078b637067fe972a01531000047bd9",
+      "file_count": 1504,
+      "full_tree_sha256": "eeb599ec1cd09f26516596a871ee32f20884f6c737d5e36f1232fb66d218272a",
+      "normalized_tree_sha256": "c59626933f856a6c59e66ee4f7562887cf43dca2a7137d89b83accfbc32a4a52",
       "normalization": "Exclude only root README.md for standalone navigation adaptation; all other tracked source files, modes and bytes must agree. Additional snapshot metadata and applicant CI are declared separately.",
       "files": [
         {
@@ -10721,7 +10726,7 @@
         {
           "path": ".trellis/spec/backend/address-history-certainty.md",
           "mode": "100644",
-          "sha256": "8b0a19695f8b422e2bd3a91de8eab29e2360554fb28485aa1533484b6228e39e"
+          "sha256": "bb8543d3542d935630c4d5e2b02c7c33210260047ce298ab4a07a9534c008ee2"
         },
         {
           "path": ".trellis/spec/backend/application-access.md",
@@ -14729,6 +14734,11 @@
           "sha256": "5a92aad587fc5947542138f028f6626ad496b96cf110e87f1137e84235a392ac"
         },
         {
+          "path": "demo/backend/tests/fixtures/n08-resident-unconfirmed.pdf",
+          "mode": "100644",
+          "sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa"
+        },
+        {
           "path": "demo/backend/tests/isolation_jobs.py",
           "mode": "100644",
           "sha256": "5bda5d5520059417e861f1497da6276485066af660cde44eba6c5c49e58aea1a"
@@ -14866,7 +14876,7 @@
         {
           "path": "demo/backend/tests/test_address_history_certainty.py",
           "mode": "100644",
-          "sha256": "edb84ce6433faf14819838b3609554a8a17ec110ec58e321b9cad630a03eebc0"
+          "sha256": "86e593655d4f85e48c5a1812d3da051250bbf763322e8a5bfbea91680c556237"
         },
         {
           "path": "demo/backend/tests/test_address_resolution_failures.py",
@@ -17737,5 +17747,5 @@
     }
   },
   "common_ocr_manifest_sha256": "e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
-  "provenance": "App file bytes in this PR; resolve containing commit from Git. Final remote source/merge SHAs recorded after merge."
+  "provenance": "App bytes in the containing commit, including hash-bound portable synthetic regression fixtures."
 }

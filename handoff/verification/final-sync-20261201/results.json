@@ -69,5 +69,16 @@
   "operations_db_or_deployment_changed": false,
   "rights": "RIGHTS_REVIEW_PENDING",
   "delivery": "DELIVERY_PENDING",
-  "evidence_retained": "Full logs, before/after screenshots, synthetic HTTP/SQLite snapshots and source manifests retained in private working evidence; not copied into individual repositories."
+  "evidence_retained": "Full logs, before/after screenshots, synthetic HTTP/SQLite snapshots and source manifests retained in private working evidence; not copied into individual repositories.",
+  "portability_follow_up": {
+    "base_full_suite_main": "675da95b09da489e051e63ac243b3b42d709a65d",
+    "standalone_reproduction": "One failure / 74 passed: missing monorepo-only n08 fixture; separate protected full run stopped below six GiB. Both logs retained.",
+    "fix": "App-local identical synthetic fixture with SHA assertion; explicit per-app test program. No runtime code or policy change.",
+    "targeted_tests": {
+      "savings-officer": 18,
+      "youth": 18
+    },
+    "fixture_sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+    "independent_full_suite": "Pending final frozen-source standalone execution"
+  }
 }

@@ -1,5 +1,6 @@
 """History absence needs field evidence; a reading miss is never an omission."""
 from datetime import date
+import hashlib
 from pathlib import Path
 
 import pymupdf
@@ -16,7 +17,7 @@ from ..rules.required_docs import _resident_abstract
 
 
 def requirement():
-    program = 'job_package' if 'youth' in Path(__file__).parts else 'double_savings'
+    program = 'double_savings'
     return _resident_abstract(PROGRAMS[program])
 
 
@@ -75,8 +76,10 @@ def test_history_region_uncertainty_does_not_erase_independent_identity_failure(
 
 
 def test_preserved_n08_counterexample_is_reviewed():
-    root = Path(__file__).resolve().parents[5]
-    path = root / 'handoff/verification/policy-final-20261201/new-independent/inputs/n08-resident-unconfirmed.pdf'
+    # Frozen authored synthetic counterexample; keep standalone tests inside the app.
+    path = Path(__file__).with_name('fixtures') / 'n08-resident-unconfirmed.pdf'
+    assert path.is_file(), 'The pinned synthetic n08 regression fixture is missing'
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == 'e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa'
     ocr = read_document(str(path), DocType.RESIDENT_ABSTRACT)
     result = check_document(requirement(), ocr, identity=Identity('이서율', date(1997, 4, 23)))
     assert result.status == 'NEEDS_REVIEW'
