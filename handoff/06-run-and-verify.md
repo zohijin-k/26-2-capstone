@@ -205,3 +205,12 @@ init가 필요합니다. init 없는 컨테이너에서 이미 종료된 좀비�
 다른 작업이 5173·5174를 쓰면 해당 서버를 그대로 두고
 `APPLICANT_UI_PORT=8273 OFFICER_UI_PORT=8274 scripts/run-savings.sh`로 실행합니다.
 API는 기존 프록시와 일치하는 8000을 유지합니다. 종료는 이 clone에서 `scripts/stop.sh savings`입니다.
+
+## 제한된 디스크에서 전체 회귀
+
+기본 `scripts/full_pytest.sh`의 시작 20GiB·중단 6GiB 보호는 유지합니다. 새 합성 clone에서
+`PYTEST_ADDOPTS="-o tmp_path_retention_policy=failed" scripts/test-all.sh --onnx` 뒤
+`python3 scripts/bounded_full_pytest.py`를 실행하면 통과한 시험의 tmp_path를 즉시 정리합니다.
+시작 여유 6.5GiB, 중단 6GiB를 1초마다 확인하고 앱을 순서대로 실행하며 같은 full-pytest 잠금을 씁니다.
+각 실행의 자체 basetemp만 종료 뒤 지우고 `.run/bounded-full-*/`의 로그·결과는 보존합니다.
+전체 시험 전에 두 앱의 `python -m engine_v2.tools.fetch_synth_fonts`로 고정 SHA/OFL 합성 글꼴을 준비합니다.

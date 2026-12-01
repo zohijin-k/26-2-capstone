@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "source_commit": "3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088",
   "apps": {
     "savings-officer": {
       "file_count": 1201,
@@ -17747,5 +17748,5 @@
     }
   },
   "common_ocr_manifest_sha256": "e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
-  "provenance": "App bytes in the containing commit, including hash-bound portable synthetic regression fixtures."
+  "note": "Final handoff commit changes root docs/verification only; apps trees are identical to this tested implementation commit."
 }

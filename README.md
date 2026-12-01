@@ -40,6 +40,8 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 ```
 
 - 화면 포트가 사용 중이면 `APPLICANT_UI_PORT=8273 OFFICER_UI_PORT=8274 scripts/run-savings.sh`로 바꿉니다. 두배적금 API는 8000을 유지하고 다른 서버를 종료하지 않습니다.
+- 전체 pytest에 필요한 기본 여유 공간은 20GiB입니다. 공간이 제한된 새 합성 개발 clone에서는 먼저 `tmp_path` 즉시 정리를 쓰는 `PYTEST_ADDOPTS="-o tmp_path_retention_policy=failed" scripts/test-all.sh --onnx`를 실행하고, `python3 scripts/bounded_full_pytest.py`로 전체 시험을 순차 실행합니다(시작 6.5GiB, 1초 간격 6GiB 하한, 자체 임시 폴더 정리·동일 잠금). 기존 증거는 정리하지 않습니다.
+- 전체 시험의 실제 ONNX 글꼴 검증까지 실행하려면 `(cd apps/savings-officer && .venv/bin/python -m engine_v2.tools.fetch_synth_fonts)`와 `(cd apps/youth && .venv/bin/python -m engine_v2.tools.fetch_synth_fonts)`로 고정 SHA/OFL 합성 글꼴을 먼저 받습니다.
 - 담당자 비밀번호: 각 앱의 `.env` `OFFICER_PASSWORD`(setup.sh가 임의 값으로 만든다, 저장소에 올리지 않음).
 - 합성 데이터만 씁니다. 실서류·주민번호·운영 DB를 넣지 않습니다. 외부 전송(전북AI OCR·LLM)은 scripts가 항상 끕니다.
 - 다른 OS: 해시 잠금은 macOS arm64 전용입니다. `ONIT_UNLOCKED=1 scripts/setup.sh`는 잠금 없는 설치입니다. Linux 핵심 경로의 별도 검증 범위는 [최종 평가](handoff/13-final-quality-evaluation.md)에 기록합니다.
@@ -61,6 +63,8 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 | `apps/savings-officer` | [26-2-savings-officer](https://github.com/zohijin-k/26-2-savings-officer) | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` | main after PR #65 (D10 초본 auto-PASS hold) |
 | `apps/savings-applicant` | [26-2-savings-applicant](https://github.com/zohijin-k/26-2-savings-applicant) | `a4fb1c59a9bcd321744e285111f1014e3b01088c` | main after PR #28 (unchanged in this integration) |
 | `apps/youth` | [26-2-youth](https://github.com/zohijin-k/26-2-youth) | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` | main after PR #62 (D10 초본 auto-PASS hold) |
+
+세 원본 저장소 main도 검증된 최신 앱 스냅샷으로 동기화했습니다. 동기화 SHA·preserve·PR/CI·파일 동일성은 [최종 안정화 기록](handoff/23-final-review-sync.md)에 있습니다. 공식 개발 기준은 계속 capstone/main입니다.
 
 공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
