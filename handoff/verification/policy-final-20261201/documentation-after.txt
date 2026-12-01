@@ -1,0 +1,5 @@
+Documentation audit after correction: PASS.
+Unsupported fixed-policy phrase removed from required_docs and USER_GUIDE.
+Observed legacy FAIL and unresolved authority explicitly recorded.
+Youth receipt original-only manual review, photo manual evidence boundary, exam OCR uncertainty and official-submission discrepancy now explicit.
+No administrative eligibility rule changed; no runtime failing test claimed. See executable-equivalence.json.

@@ -952,6 +952,9 @@ def _check_document(
                         )
                     )
 
+    # Existing youth policy conflict: this FAIL is not gated by program or OCR trust.
+    # Missing OCR history hints can also produce "미포함"; it is not proof of omission.
+    # Do not infer a policy change or lift D10 here; see handoff/19-final-policy-audit.md.
     if (
         req.doc_type is DocType.RESIDENT_ABSTRACT
         and ocr.fields.get("주소변동내역") in {"미포함", "없음"}

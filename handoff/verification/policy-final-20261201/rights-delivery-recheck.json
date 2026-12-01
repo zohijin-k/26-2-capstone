@@ -1,0 +1,61 @@
+{
+  "checked_date_kst": "2026-12-01",
+  "start_main": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+  "original_rights_inventory": "handoff/audit/rights-inventory-20261130.json",
+  "original_unique_blobs": 162,
+  "present_in_current_tree": 0,
+  "pr44": {
+    "state": "closed",
+    "merged": false,
+    "head": "638ea594d45bafd4e3c2f7f4519b568660eeb36c",
+    "url": "https://github.com/zohijin-k/26-2-capstone/pull/44"
+  },
+  "visible_forks": [
+    {
+      "full_name": "hcw889/2026-2-capstone",
+      "observed_live": true
+    }
+  ],
+  "local_evidence_link_checks": [
+    {
+      "link_name": "phase8-finalization-20261123",
+      "target_available": false
+    },
+    {
+      "link_name": "final-private-source",
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-project-closeout-20261123",
+      "target_available": false
+    },
+    {
+      "link_name": "historical-private-source",
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-20261123",
+      "target_available": false
+    },
+    {
+      "link_name": "jeonbuk-integration-evidence",
+      "target_available": false
+    },
+    {
+      "link_name": "jeonbuk-phase2-20261122-evidence",
+      "target_available": false
+    },
+    {
+      "link_name": "phase8-github-finalization-20261123",
+      "target_available": false
+    }
+  ],
+  "R8": "NOT_TRANSFERABLE; missing targets rechecked, no USB/key restoration evidence",
+  "project_license": "UNDECIDED",
+  "PyMuPDF": "UNDECIDED",
+  "model_weight_license": "NOT_VERIFIED",
+  "R6_R9": "PUBLIC_RIGHTS_UNCONFIRMED; historical records retained",
+  "institution_received": false,
+  "delivery_status": "DELIVERY_PENDING",
+  "scope": "This audit rechecked current tree, live PR44 metadata and fork list. It did not repeat historical93 branch trees or verify all private media."
+}

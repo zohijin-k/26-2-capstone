@@ -1,0 +1,11 @@
+User-authorized final policy and handoff audit, 2026-12-01 Asia/Seoul.
+Official repo zohijin-k/26-2-capstone; remote start main 26423701fe5345ec9abbf37f715331e3ff0d046e.
+Isolated --no-hardlinks clone, branch audit/final-policy-handoff-20261201.
+1 Read official notices; classify conflict vs confirmed implementation defects.
+2 Trace both programs required-document -> upload -> stored row -> engine -> officer projection.
+3 Preserve known FAILs/D10; correct only established documentation errors.
+4 Re-run full pytest, CI bundle, actual ONNX, old24 regression, actual API/DB/browser.
+5 Separate agent frozen new synthetic evaluation and independent code/doc review.
+6 Verify source/model/dependency/license/public-history/delivery records; PR+CI then merge only after gates.
+No deployment, production DB, message to institution, deletion of old evidence or history rewrite.
+Existing locked dependency/model environment reused; this is not an independent fresh install.

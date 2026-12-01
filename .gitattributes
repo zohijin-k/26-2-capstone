@@ -4,3 +4,9 @@ handoff/verification/interview-safety-20261130/** -text
 handoff/verification/interview-safety-20261130/**/*.pdf binary
 handoff/verification/interview-safety-20261130/**/*.log -whitespace
 handoff/verification/interview-safety-20261130/prior-final-acceptance/** -whitespace
+
+# Final policy audit: keep frozen inputs, upstream notice and captured stdout exact.
+handoff/verification/policy-final-20261201/** -text
+handoff/verification/policy-final-20261201/**/*.pdf binary
+handoff/verification/policy-final-20261201/**/*.log -whitespace
+handoff/verification/policy-final-20261201/new-independent/DROID-NOTICE.txt -whitespace

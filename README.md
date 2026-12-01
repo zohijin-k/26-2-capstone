@@ -83,3 +83,7 @@ OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
 권리 자료의 파일별 공개 범위: [R6·R9 감사](handoff/14-public-materials-audit.md).
 
 최종 수동 시험 분류·보조값 후속 사용 감사·현재 회귀 근거: [17 최종 회귀 감사](handoff/17-final-regression-audit.md).
+
+최종 정책·필수 증빙 감사와 전달 기준: [19 최종 정책 감사](handoff/19-final-policy-audit.md).
+youth 초본 주소이력 `미포함`·`없음`의 기존 FAIL은 유지되며, 공개 공고의 명시 요건과 업무 적용은 기관 확인이 필요합니다.
+기관 수령 확인 전까지 `DELIVERY_PENDING`입니다.

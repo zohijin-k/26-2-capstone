@@ -1,0 +1,200 @@
+{
+  "classification": "Regression of former independent v3; no new independent documents",
+  "unique_pdf": 23,
+  "program_cases": 24,
+  "all_status_and_fields_identical": true,
+  "records": [
+    {
+      "app": "youth",
+      "id": "v3i01-normal-prose",
+      "old_status": "PASS",
+      "new_status": "PASS",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i02-normal-own-scan",
+      "old_status": "PASS",
+      "new_status": "PASS",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i03-no-event-old-issue",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i04-future-event-old-issue",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i05-event-absent",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i06-damaged-alternative",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i07-conflicting-event",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i08-conflicting-issue",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i09-other-person-no-event",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3i10-one-of-two-pages",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3e01-normal-exam",
+      "old_status": "PASS",
+      "new_status": "PASS",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3e02-exam-date-absent",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3e03-future-exam-old-issue",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3m01-receipt",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3m02-configured-other",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "youth",
+      "id": "v3r01-resident-no-issue",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3q01-complete",
+      "old_status": "PASS",
+      "new_status": "PASS",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3q02-issue-absent",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3q03-issue-conflict",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3q04-incomplete-member",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3b01-partial-business",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3b02-wrong-business-kind",
+      "old_status": "FAIL",
+      "new_status": "FAIL",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3g01-generic-qualification",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "v3r02-savings-resident-no-issue",
+      "old_status": "NEEDS_REVIEW",
+      "new_status": "NEEDS_REVIEW",
+      "status_match": true,
+      "raw_fields_match": true
+    }
+  ]
+}

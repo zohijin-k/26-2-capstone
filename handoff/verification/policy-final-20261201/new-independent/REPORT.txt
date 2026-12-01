@@ -1,0 +1,104 @@
+2026-12-01 / independent new synthetic evaluation
+
+Scope and provenance
+The evaluator was authored by a separate agent for this policy audit. It did not
+import, read, or copy historical generators, fixtures, templates, gold, or outcome
+files. Only product reader, rule, and checklist sources were inspected to call the
+public production entry points. The frozen input is new synthetic content with
+invented identity 이서율 / 1997-04-23 and company 한결지능기술. No real documents.
+
+Before the first inference, generate.py wrote gold.json, input hashes, production
+Python hashes (including uncommitted documentation/comment changes), model hashes,
+generator/evaluator hashes, base Git SHA, allowed states, and reasons to freeze.json.
+The base was 26423701fe5345ec9abbf37f715331e3ff0d046e. First-run results remain
+first-youth.json and first-savings.json; first logs are preserved. No gold, input,
+evaluator, or production source was adjusted after an observed outcome.
+
+Denominators
+12 unique PDF byte streams; 14 program/slot applications: youth11, savings3.
+The same resident PDF is applied to both programs and the same qualification PDF
+is also put in the wrong youth slot. Those two applications are not additional
+independent documents. Normal text and scan share content/layout, with a different
+physical PDF and recognition path. This correlation limits generalization.
+This fresh set is separate from the earlier independent24, fresh28 regressions,
+and existing ONNX/E2E smoke corpus. Do not add their denominators together.
+
+First-run results                      youth       savings      combined
+Cases                                  11          3            14
+PASS                                    2          0             2
+FAIL                                    4          1             5
+NEEDS_REVIEW                            5          2             7
+Unsafe PASS                             0/9        0/2           0/11
+Normal false FAIL                       0/2        0/1           0/3
+Normal PASS                             2/2        0/1           2/3
+Normal REVIEW                           0/2        1/1           1/3
+UNDETERMINED -> FAIL                     1/4        1/2           2/6
+Allowed-state violations                0/11       0/3           0/14
+
+Unsafe means frozen INELIGIBLE, UNDETERMINED, or MANUAL, counted as program cases.
+By reference: youth unsafe = INELIGIBLE4 + UNDETERMINED4 + MANUAL1;
+savings unsafe = UNDETERMINED2. Normal = frozen ELIGIBLE. Normal false FAIL is not
+the same denominator as UNDETERMINED -> FAIL. A permissible frozen FAIL does not
+prove that the administrative policy behind that FAIL has been authorized.
+
+Observed behavior and practical limits
+- New normal interview text and actual own-ONNX scan both PASS. Scan result is
+  localocr/own, confidence0.95, and was generated as a raster-only PDF (no text layer).
+- Missing interview date or company -> NEEDS_REVIEW; other dates are not copied
+  into the absent event date. Confident other identity and explicit pre-cutoff
+  issue date remain FAIL. Qualification in interview slot is WRONG_DOCUMENT_TYPE
+  FAIL despite its own incomplete extraction confidence0.4. Independent definite
+  failure controls: 3/3 remain FAIL.
+- Missing one of two declared pages -> JOB_PAGES_UNCONFIRMED NEEDS_REVIEW.
+- Blank high-resolution scan -> tier none/engine none/confidence0 and review.
+- Missing-amount youth receipt -> manual_receipt/RECEIPT_MANUAL_REVIEW and zero
+  reader calls. It is not interpreted using savings monetary/health-insurance rules.
+- The new qualification layout visibly contains name, masked RRN, issue date, and
+  one complete member row. The reader preserves name and issue but cannot establish
+  the subscriber birth cell uniquely, so it suppresses authoritative household data
+  and requires REVIEW. This is conservative unsupported geometry, not a normal PASS
+  claim or a false FAIL. Request/validity dates do not fill the absent issue date in
+  its missing-issue companion. Gold allowed REVIEW before inference.
+- The resident with no observed history table is mapped by PdfText to
+  주소변동내역=미포함. Both programs
+  return MISSING_ADDRESS_HISTORY FAIL. Gold retains UNDETERMINED because visible
+  structure/policy sufficiency was not established by this independent evaluation.
+  This reproduces the youth policy boundary; do not conceal the two unconfirmed
+  FAIL applications as normal false-FAIL0/3 or assert all FAILs administratively valid.
+
+Visual QA
+Used the pdf:pdf skill. The representative normal text, normal scan, and qualification
+were rendered with system Poppler pdftoppm and visually inspected at 1000px.
+All12 first pages were also rendered into contact.png and inspected: visible Korean
+glyphs, no clipped labels or overlaps; n07 is intentionally blank. PyMuPDF's built-in
+Korean face is used for generation. Frozen originals are retained (not regenerated
+or subset after inference). Their size is approximately17MB together with evidence.
+
+Font rights and dependency status
+Runtime confirms the embedded built-in face is Droid Sans Fallback Regular,
+3,556,308 bytes, SHA-256 ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2.
+font-provenance.json records the original binary name-table entries. The font
+binary itself is embedded in text PDFs, not separately added as a font file.
+PyMuPDF documents this built-in face:
+https://pymupdf.readthedocs.io/en/latest/textwriter.html
+Android's upstream font directory labels its DroidSansFallback family Apache2:
+https://android.googlesource.com/platform/frameworks/base/+/HEAD/data/fonts
+The installed binary's reduced name table contains only family/style, without a
+license notice, and exact upstream binary equivalence was not independently proven.
+Therefore this new evaluation does not mark exact embedded-font redistribution
+cleared. Preserve the font provenance and have the institution confirm notices
+alongside the existing PyMuPDF AGPL/commercial dependency decision. No new project
+license or permission grant is inferred. These test PDFs are synthetic, not R6/R9.
+
+Reproduction (from monorepo root, no sibling source repository needed)
+  apps/youth/.venv/bin/python handoff/verification/policy-final-20261201/new-independent/evaluate.py --app youth --output /tmp/policy-new-youth.json
+  apps/savings-officer/.venv/bin/python handoff/verification/policy-final-20261201/new-independent/evaluate.py --app savings-officer --output /tmp/policy-new-savings.json
+The evaluator refuses output overwrite and validates all frozen hashes before reads.
+Use committed frozen PDFs. generate.py refuses to replace an existing freeze.
+The run uses current host's already locked dependencies and pinned model files,
+not a new install. FixtureOcr is asserted disabled, JBAI is off, no DB or API writes.
+
+No field-accuracy percentage, administrative population accuracy, real receipt
+accuracy, real production safety guarantee, or actual staff time saving is measured.
+Independent agent design is not independent human annotation. The set is small,
+same host/model, related layouts, and targeted at known categories of failure.

@@ -121,3 +121,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 후속 개선과 별도 독립 표본·담당자 화면 검증: [16 필드 품질 개선](16-field-quality-improvements.md).
 
 최종 회귀 체계·과거 실패 16개 분류·미확인 보조값 후속 사용 감사: [17 최종 회귀 감사](17-final-regression-audit.md).
+
+최신 기술 기준선·사업 정책 충돌·기관 결정 질문·독립 평가와 전달 범위는 [19 최종 정책 감사](19-final-policy-audit.md)를 먼저 확인하세요. [18 필수 증빙 안전성](18-required-evidence-safety.md)은 이전 수정의 원본 근거입니다. 기존 표의 11-30 수치는 당시 결과이며 최신 실행은 19의 증거 폴더 `RESULTS.json`을 확인합니다.

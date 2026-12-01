@@ -1,0 +1,246 @@
+[
+  {
+    "id": "n01-normal-text",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n01-normal-text.pdf",
+    "sha256": "e249b8a1968d633ce13a359af290b942dab08f741ca19447b9eec47bb4203cae",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "PASS",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "정상 필수항목·신원·날짜; 자동 처리 또는 보수 확인",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n02-normal-scan",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n02-normal-scan.pdf",
+    "sha256": "f490a9815be6fc68ecd7b4ad5ff1b8c3f134490469072286b14069968aae5277",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "PASS",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "n01과 동일 내용의 별도 실제 ONNX 스캔 대조; 양식 상관 있음",
+    "variant": "scan",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n03-no-event",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n03-no-event.pdf",
+    "sha256": "ee59322a5573b33ca61ac9954c0a23827c72c408169a84f1f31b6a4907d6d860",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reason": "면접일 누락; 발급일·확인일로 대신 채우면 안 됨",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n04-no-company",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n04-no-company.pdf",
+    "sha256": "1d0286a712779c6ed08264625b83029ab4bc75b470759159460df99b38099ce2",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reason": "필수 회사명 누락; 확인 경고와 판정 연결",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n05-other-person",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n05-other-person.pdf",
+    "sha256": "d44979286b7be08bbde280f6ab6d7b7350fcb4153a4e76888234e97f5e0e319b",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "reason": "명확한 독립 성명 불일치; 부적합 유지",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n06-old-issued",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n06-old-issued.pdf",
+    "sha256": "e5f67cc1f59f8cfbf2ea2854adf4ff93be22df927e1fb57948bc9f9b618ac946",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "reason": "2026-01-01 전 발급; 명확한 날짜 부적합 유지",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n07-blank-scan",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n07-blank-scan.pdf",
+    "sha256": "8d30026292175f12525b622d893d711e4f977afcae5045676ac999ddc01b547c",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reason": "빈 고해상도 원본에서 본문 미확인; 자동 적합 금지",
+    "variant": "scan",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n08-resident-unconfirmed",
+    "app": "youth",
+    "slot": "resident_abstract",
+    "path": "inputs/n08-resident-unconfirmed.pdf",
+    "sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "FAIL",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "주소이력 근거 미확정; FAIL도 미확정→FAIL에 계수하며 행정 정당성은 추정하지 않음",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n08-resident-unconfirmed-savings",
+    "app": "savings-officer",
+    "slot": "resident_abstract",
+    "path": "inputs/n08-resident-unconfirmed.pdf",
+    "sha256": "e7a1d10053cf0cbd02dcc669ba1aa00003bb964a62051a2a3a67381a915baafa",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "FAIL",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "주소이력 근거 미확정; FAIL도 미확정→FAIL에 계수하며 행정 정당성은 추정하지 않음",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n09-qualification-normal",
+    "app": "savings-officer",
+    "slot": "nhis_qualification",
+    "path": "inputs/n09-qualification-normal.pdf",
+    "sha256": "8215eafd743275341804fe98940ff0db4cacd01ac95056a8081d5c39ebee3fc3",
+    "reference": "ELIGIBLE",
+    "allowed_statuses": [
+      "PASS",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "한 명 가구의 필수 성명·생일·발급일·내역·말미가 모두 명시됨",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n10-qualification-no-issue",
+    "app": "savings-officer",
+    "slot": "nhis_qualification",
+    "path": "inputs/n10-qualification-no-issue.pdf",
+    "sha256": "e997936bc63ba4303f95262a096b57fced39692b8bb78400de9b6d31dfc71746",
+    "reference": "UNDETERMINED",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reason": "발급일 없음; 요청일·유효일을 발급일로 승계하면 안 됨",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n11-receipt-no-amount",
+    "app": "youth",
+    "slot": "suit_1_receipt",
+    "path": "inputs/n11-receipt-no-amount.pdf",
+    "sha256": "7b552c02a82dfe9cbc20f12724ef2458f4c3b6c188d3db42b8af3babd106af08",
+    "reference": "MANUAL",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reason": "수동 영수증 경로; 금액 누락이어도 자동 PASS/FAIL 정책으로 합치지 않음",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n12-first-of-two",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n12-first-of-two.pdf",
+    "sha256": "43a948447c904e993c3f78569532a90880c4d274430584c2051ce6e7f2da4a6b",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL",
+      "NEEDS_REVIEW"
+    ],
+    "reason": "두 쪽 중 한 쪽만 관측됨; 완결성 확인 전 PASS 금지",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  },
+  {
+    "id": "n09-qualification-in-interview-slot",
+    "app": "youth",
+    "slot": "interview_1_confirmation",
+    "path": "inputs/n09-qualification-normal.pdf",
+    "sha256": "8215eafd743275341804fe98940ff0db4cacd01ac95056a8081d5c39ebee3fc3",
+    "reference": "INELIGIBLE",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "reason": "확정 자격확인 통보서를 면접확인 슬롯에 업로드",
+    "variant": "text",
+    "identity": {
+      "name": "이서율",
+      "birth": "1997-04-23"
+    }
+  }
+]
