@@ -1,0 +1,295 @@
+{
+  "kind": "adaptive authored historical-snapshot API regression; not new independent accuracy sample",
+  "app": "youth",
+  "label": "post-history-final",
+  "script_sha256": "f02eaa9244df8c5462a46e22e9e2d350caeab9fb90bf5700da7b76945f7dc244",
+  "rows": [
+    {
+      "work_state": "MET",
+      "income_state": "MET",
+      "status_code": 200,
+      "eligibility": {
+        "residence": {
+          "key": "residence",
+          "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+          "ok": true,
+          "basis": "주소지 전주시"
+        },
+        "age": {
+          "key": "age",
+          "label": "② 연령 — 2025-12-31 기준 만 18~39세",
+          "ok": true,
+          "basis": "신청서 생년월일 1990-01-01 · 허용 출생일 1986-01-01~2007-12-31 (양 끝 포함) → 연령 요건 충족"
+        },
+        "work": {
+          "key": "work",
+          "label": "③ 근로 — 공고일 기준 계속 근로 중",
+          "ok": null,
+          "source_document_ids": [
+            1
+          ],
+          "basis": "저장된 근로 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+          "stored_ok": true,
+          "stored_basis": "서류에서 근로 계속성 요건 충족을 확인했습니다.",
+          "unverified_ocr_source": true
+        },
+        "income": {
+          "key": "income",
+          "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+          "ok": null,
+          "unverified_ocr_source": true,
+          "basis": "저장된 소득 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+          "stored_ok": true,
+          "stored_basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 가구원3명 소득 120%"
+        }
+      },
+      "summary_eligibility": {},
+      "score_sheet": {
+        "total": 88,
+        "max_total": 100,
+        "income_status": "UNDETERMINED",
+        "income_over_limit": null,
+        "income_percent": null,
+        "incomplete": true,
+        "notes": [],
+        "tiebreak": [
+          -88,
+          120,
+          -3650,
+          -1825,
+          -700000
+        ],
+        "items": [
+          {
+            "key": "work",
+            "label": "근로기간",
+            "score": 25,
+            "max_score": 25,
+            "band": "장기근로",
+            "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 원본확인된 근로5년",
+            "source_document_id": 1,
+            "source_slot_key": "work_proof",
+            "incomplete": false,
+            "unverified_ocr_source": true,
+            "source_file_url": "/api/files/1",
+            "source_file_format": "pdf"
+          },
+          {
+            "key": "income",
+            "label": "소득",
+            "score": 38,
+            "max_score": 40,
+            "band": "소득구간",
+            "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 가구원3명 소득 120%",
+            "source_document_id": 3,
+            "source_slot_key": "nhis_payment",
+            "incomplete": false,
+            "unverified_ocr_source": true,
+            "source_file_url": "/api/files/3",
+            "source_file_format": "pdf"
+          }
+        ],
+        "stored_income": {
+          "income_status": "MET",
+          "income_percent": 120,
+          "income_over_limit": false
+        },
+        "income_unverified": true
+      },
+      "ai": {
+        "final_status": "PASS",
+        "final_status_label": "적합",
+        "stage1_status": "PASS",
+        "stage2_status": "PASS",
+        "recommended_action": "",
+        "reasons": [],
+        "evidence_review_required": true,
+        "stored_reasons": []
+      },
+      "sources": [
+        {
+          "document_id": 1,
+          "slot_key": "work_proof",
+          "ocr_confidence": 0.97,
+          "ocr_engine": "pdftext",
+          "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+        },
+        {
+          "document_id": 2,
+          "slot_key": "nhis_qualification",
+          "ocr_confidence": 0.9,
+          "ocr_engine": "pdftext",
+          "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+        },
+        {
+          "document_id": 3,
+          "slot_key": "nhis_payment",
+          "ocr_confidence": 0.99,
+          "ocr_engine": "own",
+          "ocr_fallback_reason": "PDF_RASTER_ONLY"
+        }
+      ],
+      "work_score_marked": true,
+      "income_score_marked": true,
+      "risk_work_current_unqualified": false,
+      "risk_summary_work_unqualified": null,
+      "risk_income_current_uncertain_yes": false,
+      "risk_income_current_definite_over_limit": false,
+      "stored_snapshot_revision_unchanged": true
+    },
+    {
+      "work_state": "NOT_MET",
+      "income_state": "OVER_LIMIT",
+      "status_code": 200,
+      "eligibility": {
+        "residence": {
+          "key": "residence",
+          "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+          "ok": true,
+          "basis": "주소지 전주시"
+        },
+        "age": {
+          "key": "age",
+          "label": "② 연령 — 2025-12-31 기준 만 18~39세",
+          "ok": true,
+          "basis": "신청서 생년월일 1990-01-01 · 허용 출생일 1986-01-01~2007-12-31 (양 끝 포함) → 연령 요건 충족"
+        },
+        "work": {
+          "key": "work",
+          "label": "③ 근로 — 공고일 기준 계속 근로 중",
+          "ok": null,
+          "source_document_ids": [
+            4
+          ],
+          "basis": "저장된 근로 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+          "stored_ok": false,
+          "stored_basis": "서류에서 근로 계속성 요건 불충족을 확인했습니다.",
+          "unverified_ocr_source": true
+        },
+        "income": {
+          "key": "income",
+          "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+          "ok": null,
+          "unverified_ocr_source": true,
+          "basis": "저장된 소득 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+          "stored_ok": false,
+          "stored_basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 가구원3명 소득 200% 상한140% 초과"
+        }
+      },
+      "summary_eligibility": {},
+      "score_sheet": {
+        "total": 88,
+        "max_total": 100,
+        "income_status": "UNDETERMINED",
+        "income_over_limit": null,
+        "income_percent": null,
+        "incomplete": true,
+        "notes": [],
+        "tiebreak": [
+          -88,
+          200,
+          -3650,
+          -1825,
+          -700000
+        ],
+        "items": [
+          {
+            "key": "work",
+            "label": "근로기간",
+            "score": 25,
+            "max_score": 25,
+            "band": "장기근로",
+            "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 원본확인된 근로5년",
+            "source_document_id": 4,
+            "source_slot_key": "work_proof",
+            "incomplete": false,
+            "unverified_ocr_source": true,
+            "source_file_url": "/api/files/4",
+            "source_file_format": "pdf"
+          },
+          {
+            "key": "income",
+            "label": "소득",
+            "score": 38,
+            "max_score": 40,
+            "band": "소득구간",
+            "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 가구원3명 소득 200% 상한140% 초과",
+            "source_document_id": 6,
+            "source_slot_key": "nhis_payment",
+            "incomplete": false,
+            "unverified_ocr_source": true,
+            "source_file_url": "/api/files/6",
+            "source_file_format": "pdf"
+          }
+        ],
+        "stored_income": {
+          "income_status": "OVER_LIMIT",
+          "income_percent": 200,
+          "income_over_limit": true
+        },
+        "income_unverified": true
+      },
+      "ai": {
+        "final_status": "FAIL",
+        "final_status_label": "부적합",
+        "stage1_status": "PASS",
+        "stage2_status": "FAIL",
+        "recommended_action": "",
+        "reasons": [
+          {
+            "code": "HISTORICAL_WORK_SOURCE_REVIEW",
+            "stage": "stage2_eligibility",
+            "message": "저장된 근로 심사 이력의 판독 근거가 미확인입니다. 원본을 재확인하세요.",
+            "origin": {
+              "code": "WORK_CONTINUITY_NOT_MET",
+              "stage": "stage2_eligibility",
+              "message": "서류에서 근로 계속성 요건 불충족을 확인했습니다."
+            },
+            "severity": "NEEDS_REVIEW",
+            "title": "저장 이력 · 근로 근거 재확인 필요",
+            "explanation": "저장된 근로 심사 이력의 판독 근거가 미확인입니다. 원본을 재확인하세요.",
+            "unverified_ocr_source": true
+          }
+        ],
+        "evidence_review_required": true,
+        "stored_reasons": [
+          {
+            "code": "WORK_CONTINUITY_NOT_MET",
+            "stage": "stage2_eligibility",
+            "message": "서류에서 근로 계속성 요건 불충족을 확인했습니다."
+          }
+        ]
+      },
+      "sources": [
+        {
+          "document_id": 4,
+          "slot_key": "work_proof",
+          "ocr_confidence": 0.97,
+          "ocr_engine": "pdftext",
+          "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+        },
+        {
+          "document_id": 5,
+          "slot_key": "nhis_qualification",
+          "ocr_confidence": 0.9,
+          "ocr_engine": "pdftext",
+          "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+        },
+        {
+          "document_id": 6,
+          "slot_key": "nhis_payment",
+          "ocr_confidence": 0.99,
+          "ocr_engine": "own",
+          "ocr_fallback_reason": "PDF_RASTER_ONLY"
+        }
+      ],
+      "work_score_marked": true,
+      "income_score_marked": true,
+      "risk_work_current_unqualified": false,
+      "risk_summary_work_unqualified": null,
+      "risk_income_current_uncertain_yes": false,
+      "risk_income_current_definite_over_limit": false,
+      "stored_snapshot_revision_unchanged": true
+    }
+  ]
+}

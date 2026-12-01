@@ -1,0 +1,36 @@
+OK   savings-officer: fetch_own_models.ASSETS == SOURCES.json models
+OK   savings-officer: common_ocr_manifest models == SOURCES.json models
+OK   youth: fetch_own_models.ASSETS == SOURCES.json models
+OK   youth: common_ocr_manifest models == SOURCES.json models
+OK   savings-officer: squash commit records source 39bdb38ed08f
+OK   savings-officer: imported tree recorded (ea1d60f91859)
+OK   savings-officer: imported tree + 12 excluded entries == source tree ef8486725a14 (offline proof)
+OK   savings-officer: integration-time edits (15 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/savings-officer/demo/backend/llm_client.py: AST identical to the imported source (comments/docstrings only)
+OK   apps/savings-officer/engine_v2/tests/test_classify_recovery_diag.py: recorded test adaptation — skip only with the synthetic 서식5 (needs the official form's printed box ink, R6)
+OK   apps/savings-officer/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO savings-officer: 70 files changed after integration (normal development, not part of provenance)
+OK   savings-applicant: squash commit records source a4fb1c59a9bc
+OK   savings-applicant: imported tree recorded (400f5646a143)
+OK   savings-applicant: imported tree + 12 excluded entries == source tree 8b13bd2cd08f (offline proof)
+OK   savings-applicant: integration-time edits (12 files) are exactly the listed path/doc edits and synthetic stand-ins
+INFO savings-applicant: 0 files changed after integration (normal development, not part of provenance)
+OK   youth: squash commit records source 7ddf281a4f5b
+OK   youth: imported tree recorded (eca89403ffda)
+OK   youth: imported tree + 221 excluded entries == source tree 7169ef6255be (offline proof)
+OK   youth: integration-time edits (14 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/youth/demo/backend/tests/test_security_access.py: recorded test adaptation — public-asset access test serves manifest-named synthetic HWP placeholders from tmp (original HWP excluded, R6)
+OK   apps/youth/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO youth: 79 files changed after integration (normal development, not part of provenance)
+OK   none of the 162 excluded rights-unconfirmed blobs is in the current tree
+OK   savings-officer: COMMON_OCR_MATCHES_MANIFEST sha256=e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328
+OK   youth: COMMON_OCR_MATCHES_MANIFEST sha256=e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328
+OK   savings-officer vs youth: COMMON_OCR_IDENTICAL
+OK   common OCR manifest sha256 == SOURCES.json (e8f1aa3d89b1)
+OK   official scripts/docs need no sibling clone (../26-2-*)
+OK   savings-officer: security.py {"files_checked": 1194, "findings": []}
+OK   savings-applicant: security.py {"files_checked": 839, "findings": []}
+OK   youth: security.py {"files_checked": 1497, "findings": []}
+OK   no tracked symlink/.env/database/key file in the whole repository
+OK   .github/workflows/monorepo-ci.yml: SHA-pinned actions, no secrets, read-only permissions
+SOURCES_OK

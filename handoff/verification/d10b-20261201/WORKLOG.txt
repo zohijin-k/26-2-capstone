@@ -1,0 +1,46 @@
+온잇(ON:IT) D10-b 감사, 2026-12-01
+시작: 원격 main 34c6b75300102adff3ad6023ef09ebee4b0b3245, Monorepo CI success.
+원본 repositories/26-2-capstone에는 git fetch만 수행. 원본 worktree/branch/tag,
+기존 검증 파일은 보존. 별도 no-hardlinks clone과 새 audit 브랜치를 사용했다.
+
+검증 설계
+- 두 사업의 category/복수사업장/기간제/종이동의/지원항목 조합 checklist 전수 열거.
+- 기존 합성 템플릿과 기존 평가 원본은 회귀로만 사용.
+- 새 독립 표본은 별도 리뷰어가 기존 generator import 없이 생성/정답/hash를 고정.
+- 반례 발견 후 원본 main을 별도 git archive로 export하여 동일 입력 비교.
+- 원본 PDF/PNG/출력/첫 실패를 보존, field와 raw verdict 이력을 임의로 수정하지 않음.
+
+최초 실패 및 보정 기록
+1. sandbox의 github DNS가 막혀 git/gh 읽기를 허용된 네트워크 실행으로 재시도했다.
+2. venv/model COW 준비 시 parent 디렉터리 누락을 보정했다. 제품 결함 아님.
+3. 최초 red pytest는 .run parent 부재로 setup 실패. red-real-youth가 실제 red다.
+4. full-first-youth는 root cwd라 일부 CLI import가 실패했다. 이 결과와 로그는 보존했고
+   최종 전체시험은 반드시 app cwd로 실행했다. 최초91fail을 제품결함 수로 세지 않는다.
+5. 기존 normal PASS/기존 술어 시험은 새 보류와 충돌한다. test-isolation.json의 모듈만
+   명시적으로 기존 술어를 분리했다. 새 safety/API/독립 표본은 default-on이다.
+6. 최초 supplement 숨김은 TextWriter의 0 Tr 재설정 때문에 가시성 검사가 이미 막았다.
+   이 첫 실패/성공 결과를 보존하고 corrected-coverage를 별도 생성/고정했다.
+   종이동의 첫 control은 제목/발급일 힌트 부족(.55/.8)이었다. 기존 판독 신뢰도가
+   충분한 발급일 control은 consent-issued에 별도 보존했다. 독립 표본으로 세지 않는다.
+7. 독립 최초 render3 세 건도 렌더 상태 재설정으로 실제 숨김이 아니었다. 리뷰어는
+   정상 글자층 control로 재분류하고 extra corrected3를 별도 고정했다(독립 REPORT).
+8. 독립 리뷰는 old mixed/own cached PASS, 근로 fact 재사용, 과거 eligibility/소득 상한,
+   incoming/outgoing household 이력, partial score 누락 경로를 추가 재현했다.
+   단계별 red/fixed-first/final 결과를 덮어쓰지 않았다.
+9. 최초 test-all의 savings frontend 한 시험은 localhost listen EPERM(sandbox)으로
+   실패했다. assertion을 낮추지 않고 허용된 localhost 실행에서 전체 묶음을 재검증한다.
+
+정책/권한/실데이터 경계
+기관 권리·정책·배포·운영 DB는 변경하지 않았다. 원문 기관 서식을 새로 복원하거나
+배포하지 않았다. 모든 새 문서와 DB actor는 합성이다. 원격 OCR/LLM은 비활성화했다.
+과거 미병합 PR은 재개/병합하지 않는다. 이번 새 PR과 그 head만 검증 후 병합한다.
+
+최종 보완 기록
+- 실제 PDF.js의 초기 daily 숨김시도는 값이 보여 위험분모에서 제외했다. daily-corrected
+  새 입력/정답/hash를 고정하고 baseline PASS→REVIEW 및 실제 PDF.js 빈 화면을 확인했다.
+- 최종 historical 화면에서 raw PASS가 초록색으로 보이던 표시를 원본재확인으로 투영했다.
+  Python은 변경하지 않았고, 전체 프런트 재검증·독립104경계·실제컴포넌트SSR·9개 화면을 확인했다.
+- browser seed의 첫 비교 실패는 commit 후 만료된 ORM 객체를 비교한 실행기 오류였다.
+  refresh 후 원래 actor의 DB 스냅샷 불변을 확인했다. 최초 로그와 새 actor는 보존했다.
+- pytest에서 빠진 앱별3개 합성글꼴 실제ONNX 시험은 고정 OFL 글꼴/고지를 검증한 뒤
+  각3개 모두 통과했다. 백엔드에 없는 기능의 앱별2개 비적용 분기는 그대로다.

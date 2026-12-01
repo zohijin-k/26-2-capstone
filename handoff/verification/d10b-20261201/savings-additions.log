@@ -1,0 +1,227 @@
+............................FF..FFFF.................................... [ 34%]
+...................F.................................................... [ 69%]
+........F...................F.................................           [100%]
+=================================== FAILURES ===================================
+_ test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[government24] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-savings-additions/test_L_actual_synthetic_text_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10dc6d480>
+form = 'government24'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    def test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review(tmp_path, monkeypatch, form):
+        from demo.backend.ocr import read_document
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        path = text_pdf(tmp_path / "FAKE-insurance.pdf", synthetic_cells(form, [NAME, OTHER, NAME, NAME]))
+        ocr = read_document(str(path))
+        result = check_document(req(), ocr, identity=Identity(PERSON, date(1990, 1, 1)))
+        assert ocr.engine == "pdftext"
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == [contract.CODE]
+E       AssertionError: assert ['INSURANCE_W...T_UNVERIFIED'] == ['INSURANCE_W...INCONSISTENT']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+demo/backend/tests/test_insurance_workplace_consistency.py:91: AssertionError
+___ test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[portal] ____
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-savings-additions/test_L_actual_synthetic_text_p1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10daba190>
+form = 'portal'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    def test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review(tmp_path, monkeypatch, form):
+        from demo.backend.ocr import read_document
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        path = text_pdf(tmp_path / "FAKE-insurance.pdf", synthetic_cells(form, [NAME, OTHER, NAME, NAME]))
+        ocr = read_document(str(path))
+        result = check_document(req(), ocr, identity=Identity(PERSON, date(1990, 1, 1)))
+        assert ocr.engine == "pdftext"
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == [contract.CODE]
+E       AssertionError: assert ['INSURANCE_W...T_UNVERIFIED'] == ['INSURANCE_W...INCONSISTENT']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+demo/backend/tests/test_insurance_workplace_consistency.py:91: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-government24] _
+
+form = 'government24', acquired = '2020-01-01', expected = 'MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'MET'
+E         
+E         - MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-portal] _
+
+form = 'portal', acquired = '2020-01-01', expected = 'MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'MET'
+E         
+E         - MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-government24] _
+
+form = 'government24', acquired = '2026-01-01', expected = 'NOT_MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'NOT_MET'
+E         
+E         - NOT_MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-portal] _
+
+form = 'portal', acquired = '2026-01-01', expected = 'NOT_MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'NOT_MET'
+E         
+E         - NOT_MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_________ test_actual_text_pdf_upload_route_checks_printed_total[1/1] __________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-savings-additions/test_actual_text_pdf_upload_ro0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10dd647c0>
+marker = '1/1'
+
+    @pytest.mark.parametrize("marker", ["1/1", "1/2"])
+    def test_actual_text_pdf_upload_route_checks_printed_total(tmp_path, monkeypatch, marker):
+        cells, size = base.payment()
+        cells.append(base.cell(1770, 35, 1930, 82, marker, 1))
+        path = _text_pdf(tmp_path / "FAKE-payment-folio.pdf", cells, size)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        from demo.backend.rules.doc_types import DocType
+        ocr = read_document(str(path), DocType.NHIS_PAYMENT)
+        verdict = check_document(requirement(), ocr)
+>       assert verdict.status == ("PASS" if marker == "1/1" else "FAIL")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_payment_paging.py:99: AssertionError
+_ test_real_pdf_routes_share_payment_completeness_policy[None-False-PASS-False] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-savings-additions/test_real_pdf_routes_share_pay0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10e25b350>
+image = False, marker = None, broken = False, expected = 'PASS'
+
+    @pytest.mark.parametrize('image',[False,True])
+    @pytest.mark.parametrize('marker,broken,expected',[(None,False,'PASS'),('1/2',False,'FAIL'),('1/1',True,'NEEDS_REVIEW')])
+    def test_real_pdf_routes_share_payment_completeness_policy(tmp_path,monkeypatch,image,marker,broken,expected):
+        from demo.backend.ocr import read_document
+        from demo.backend.rules.doc_types import DocType
+        from demo.backend.tests.test_p2_nhis_uploads import image_pdf,use_own_words
+        from engine_v2.tests import p2_payment_samples as base
+        from engine_v2.tests.test_income_payment_evidence import _text_pdf
+        cells,size=base.payment()
+        if broken:
+            cells=[c for c in cells if not (c[4]=='소득월액' and c[0]>1700)]
+        if marker:
+            cells.append(base.cell(size[0]*.84,size[1]*.93,size[0]*.94,size[1]*.93+28,marker,1))
+        path=tmp_path/'FAKE-policy.pdf'
+        if image:
+            use_own_words(monkeypatch,cells,size)
+            image_pdf(path,size)
+        else:
+            monkeypatch.setenv('ENGINE_V2_OCR','off')
+            _text_pdf(path,cells,size)
+        result=read_document(str(path),DocType.NHIS_PAYMENT)
+        verdict=check_document(requirement(),result)
+>       assert verdict.status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_payment_paging_refinement.py:122: AssertionError
+_______ test_measure_uses_original_classification_extraction_and_verdict _______
+
+source_pdf = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-savings-additions/test_measure_uses_original_cla0/FAKE-source.pdf')
+fake_own = [('own', 114830, (2480, 3509))]
+
+    def test_measure_uses_original_classification_extraction_and_verdict(source_pdf, fake_own):
+        from engine_v2.tests.nhis_form_samples import NAME, BIRTH
+        result = bench.measure(source_pdf, "nhis_acquisition_loss", {
+            "성명": NAME, "생년월일": BIRTH, "발급일": "2026-03-03", "가입구분": "직장",
+        }, identity={"name": NAME, "birth": BIRTH}, rasterize=True)
+        assert len(fake_own) == 1
+        assert result["failed"] == "X" and result["detected"] == "nhis_acquisition_loss"
+>       assert result["type_match"] == "O" and result["status"] == "PASS"
+E       AssertionError: assert ('O' == 'O'
+E         
+E           O and 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW)
+
+engine_v2/tests/test_documentai_bench.py:94: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+demo/backend/tests/test_insurance_workplace_consistency.py::test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[government24]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_insurance_workplace_consistency.py::test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[government24]
+FAILED demo/backend/tests/test_insurance_workplace_consistency.py::test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[portal]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-government24]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-portal]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-government24]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-portal]
+FAILED demo/backend/tests/test_payment_paging.py::test_actual_text_pdf_upload_route_checks_printed_total[1/1]
+FAILED demo/backend/tests/test_payment_paging_refinement.py::test_real_pdf_routes_share_payment_completeness_policy[None-False-PASS-False]
+FAILED engine_v2/tests/test_documentai_bench.py::test_measure_uses_original_classification_extraction_and_verdict
+9 failed, 197 passed, 7 warnings in 8.57s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

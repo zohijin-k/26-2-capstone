@@ -1,0 +1,34 @@
+{
+  "reviewed_product_files": 573,
+  "changed_production_files": [
+    "apps/savings-officer/demo/frontend/src/pages/officer/ReviewDetail.tsx",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ScoreSheet6.tsx",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ocr-field-caution.ts",
+    "apps/youth/demo/frontend/src/pages/officer/ReviewDetail.tsx",
+    "apps/youth/demo/frontend/src/pages/officer/ocr-field-caution.ts"
+  ],
+  "changed_python_files": [],
+  "new_production_files": [],
+  "boundaries": [
+    {
+      "app": "savings-officer",
+      "independent_status_cases": 52,
+      "repository_node_tests_exit": 0
+    },
+    {
+      "app": "youth",
+      "independent_status_cases": 52,
+      "repository_node_tests_exit": 0
+    }
+  ],
+  "score_sheet_actual_component_ssr": {
+    "normal_confirmed_banner_preserved": true,
+    "unknown_current_income_no_confirmed_banner": true,
+    "uncertain_band_not_highlighted": true,
+    "independent_age_band_highlight_preserved": true,
+    "saved_total_label": true
+  },
+  "product_unchanged_during_review": true,
+  "backend_verification_reused_because_python_identical": true,
+  "browser_visual_validation": "Parent final browser run remains the visual evidence"
+}

@@ -1,0 +1,98 @@
+FFFF..                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_text_pdf_never_auto_passes_without_visible_value_verification[True-False] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-red-real-youth/test_text_pdf_never_auto_passe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111922c40>
+hidden = True, mixed = False
+
+    @pytest.mark.parametrize('hidden,mixed',[(True,False),(False,False),(False,True)])
+    def test_text_pdf_never_auto_passes_without_visible_value_verification(tmp_path,monkeypatch,hidden,mixed):
+        monkeypatch.setenv('ENGINE_V2_OCR','own' if mixed else 'off')
+        ocr=read_document(str(pdf(tmp_path/'FAKE.pdf',hidden=hidden,mixed=mixed)))
+        assert ocr.fields['응시일']=='2026-10-01'
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+apps/youth/demo/backend/tests/test_nonresident_text_pdf.py:54: AssertionError
+_ test_text_pdf_never_auto_passes_without_visible_value_verification[False-False] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-red-real-youth/test_text_pdf_never_auto_passe1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111922ea0>
+hidden = False, mixed = False
+
+    @pytest.mark.parametrize('hidden,mixed',[(True,False),(False,False),(False,True)])
+    def test_text_pdf_never_auto_passes_without_visible_value_verification(tmp_path,monkeypatch,hidden,mixed):
+        monkeypatch.setenv('ENGINE_V2_OCR','own' if mixed else 'off')
+        ocr=read_document(str(pdf(tmp_path/'FAKE.pdf',hidden=hidden,mixed=mixed)))
+        assert ocr.fields['응시일']=='2026-10-01'
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'PASS' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + PASS
+
+apps/youth/demo/backend/tests/test_nonresident_text_pdf.py:54: AssertionError
+_ test_text_pdf_never_auto_passes_without_visible_value_verification[False-True] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-red-real-youth/test_text_pdf_never_auto_passe2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111d1a7b0>
+hidden = False, mixed = True
+
+    @pytest.mark.parametrize('hidden,mixed',[(True,False),(False,False),(False,True)])
+    def test_text_pdf_never_auto_passes_without_visible_value_verification(tmp_path,monkeypatch,hidden,mixed):
+        monkeypatch.setenv('ENGINE_V2_OCR','own' if mixed else 'off')
+        ocr=read_document(str(pdf(tmp_path/'FAKE.pdf',hidden=hidden,mixed=mixed)))
+        assert ocr.fields['응시일']=='2026-10-01'
+>       assert check_document(requirement(),ocr).status=='NEEDS_REVIEW'
+E       AssertionError: assert 'FAIL' == 'NEEDS_REVIEW'
+E         
+E         - NEEDS_REVIEW
+E         + FAIL
+
+apps/youth/demo/backend/tests/test_nonresident_text_pdf.py:54: AssertionError
+----------------------------- Captured stderr call -----------------------------
+2026-12-01 17:46:37.598 Python[67060:9752210] 2026-12-01 17:46:37.598852 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+__________ test_old_cached_pass_is_reviewed_without_mutating_snapshot __________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-red-real-youth/test_old_cached_pass_is_review0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11b1ce140>
+
+    def test_old_cached_pass_is_reviewed_without_mutating_snapshot(tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        ocr=read_document(str(pdf(tmp_path/'FAKE.pdf')))
+        ocr.fallback_reason=''
+        row=stored(ocr); frozen=deepcopy(row.ocr_json)
+        fact=document_fact(row)
+>       assert unverified_ocr(fact['confidence'],fact['fallback_reason'])
+E       AssertionError: assert False
+E        +  where False = unverified_ocr(0.95, '')
+
+apps/youth/demo/backend/tests/test_nonresident_text_pdf.py:68: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+apps/youth/demo/backend/tests/test_nonresident_text_pdf.py::test_text_pdf_never_auto_passes_without_visible_value_verification[True-False]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apps/youth/demo/backend/tests/test_nonresident_text_pdf.py::test_text_pdf_never_auto_passes_without_visible_value_verification[True-False]
+FAILED apps/youth/demo/backend/tests/test_nonresident_text_pdf.py::test_text_pdf_never_auto_passes_without_visible_value_verification[False-False]
+FAILED apps/youth/demo/backend/tests/test_nonresident_text_pdf.py::test_text_pdf_never_auto_passes_without_visible_value_verification[False-True]
+FAILED apps/youth/demo/backend/tests/test_nonresident_text_pdf.py::test_old_cached_pass_is_reviewed_without_mutating_snapshot
+4 failed, 2 passed, 6 warnings in 27.29s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

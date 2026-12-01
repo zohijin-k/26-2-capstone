@@ -1,0 +1,171 @@
+INFO:     Loading environment from '.env'
+INFO:     Loading environment from '.env'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 336 ms
+
+  ➜  Local:   http://127.0.0.1:8171/
+
+  VITE v8.3.0  ready in 336 ms
+
+  ➜  Local:   http://127.0.0.1:8181/
+INFO:     Started server process [35589]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: unreferenced_files=3
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8180 (Press CTRL+C to quit)
+INFO:     Started server process [35587]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: unreferenced_files=3
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56352 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56353 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56372 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56374 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56376 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56380 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56392 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56394 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56400 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56410 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56402 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56404 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56399 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56412 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56416 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56421 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56442 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56444 - "GET /api/files/29 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56450 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56466 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56468 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56473 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56480 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56475 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56476 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56474 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56484 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56488 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56492 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56502 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56504 - "GET /api/files/29 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56514 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56530 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56532 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56540 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56544 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56539 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56541 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56542 - "GET /api/officer/applications/12?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56548 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56552 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56556 - "GET /api/officer/applications/12/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56566 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56568 - "GET /api/files/29 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56572 - "GET /api/files/29 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56576 - "GET /api/files/29 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56591 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56592 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56593 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56611 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56612 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56613 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56614 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56615 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56616 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56621 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56629 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56637 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56634 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56630 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56623 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56631 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56649 - "GET /api/files/14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56650 - "GET /api/files/14 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56655 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56658 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56673 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56674 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56675 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56676 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56677 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56678 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56690 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56691 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56696 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56699 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56693 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56692 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56689 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56702 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56711 - "GET /api/files/14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56712 - "GET /api/files/14 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56717 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56720 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56731 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56732 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56733 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56734 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56737 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56740 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56753 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56752 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56758 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56755 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56761 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56751 - "GET /api/officer/applications/11?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56754 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56764 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56773 - "GET /api/files/14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56774 - "GET /api/files/14 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56777 - "GET /api/files/14 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:56782 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56785 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56801 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56803 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:56805 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56823 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56825 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56834 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56837 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56832 - "GET /api/officer/applications/14?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56833 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56835 - "GET /api/officer/applications/14?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56841 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56845 - "GET /api/officer/applications/14/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56849 - "GET /api/officer/applications/14/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56859 - "GET /api/files/34 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56861 - "GET /api/files/34 HTTP/1.1" 206 Partial Content
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /확인필요/. Input:
+
+'3판독 결과근로확인서류(고용·산재보험 일용근로내역서)'
+
+    at file:///Users/zohijin/Desktop/%EC%A0%84%EB%B6%81%EC%B2%AD%EB%85%84%EC%A0%95%EC%B1%85-%EC%BA%A1%EC%8A%A4%ED%86%A4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/pdf_review.e2e.mjs:41:16 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '3판독 결과근로확인서류(고용·산재보험 일용근로내역서)',
+  expected: /확인필요/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v26.13.1
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35587]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [35589]

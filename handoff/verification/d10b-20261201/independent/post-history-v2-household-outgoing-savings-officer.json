@@ -1,0 +1,49 @@
+{
+  "kind": "authored historical household edge response regression; not new accuracy sample",
+  "app": "savings-officer",
+  "label": "post-history-v2",
+  "source_document": {
+    "ocr_confidence": 0.9,
+    "ocr_engine": "pdftext",
+    "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+  },
+  "target_warnings": [
+    {
+      "code": "HISTORICAL_HOUSEHOLD_SOURCE_REVIEW",
+      "severity": "NEEDS_REVIEW",
+      "message": "연관 신청 SYNTHETIC-HOUSEHOLD-SOURCE의 가구 연관 기록은 저장 이력입니다. 판독 근거가 미확인이므로 원본 재확인이 필요합니다.",
+      "unverified_ocr_source": true,
+      "related_application_id": 1
+    }
+  ],
+  "stored_raw_edge_revision_unchanged": true,
+  "source_current_reasons": [
+    {
+      "code": "HISTORICAL_HOUSEHOLD_SOURCE_REVIEW",
+      "stage": "stage2_eligibility",
+      "message": "저장된 가구 연관 심사 이력의 판독 근거가 미확인입니다. 원본을 재확인하세요.",
+      "related_application_id": 2,
+      "title": "저장 이력 · 가구 연관 근거 재확인 필요",
+      "origin": {
+        "code": "HEALTH_INSURANCE_HOUSEHOLD_OVERLAP",
+        "stage": "stage2_eligibility",
+        "message": "건강보험 자격확인서에서 같은 성명과 생년월일의 가구원 중복을 확인했습니다.",
+        "related_application_id": 2,
+        "title": "같은 건강보험 가구의 다른 신청 있음"
+      },
+      "severity": "NEEDS_REVIEW",
+      "explanation": "저장된 가구 연관 심사 이력의 판독 근거가 미확인입니다. 원본을 재확인하세요.",
+      "unverified_ocr_source": true
+    }
+  ],
+  "source_stored_reasons": [
+    {
+      "code": "HEALTH_INSURANCE_HOUSEHOLD_OVERLAP",
+      "stage": "stage2_eligibility",
+      "message": "건강보험 자격확인서에서 같은 성명과 생년월일의 가구원 중복을 확인했습니다.",
+      "related_application_id": 2,
+      "title": "같은 건강보험 가구의 다른 신청 있음"
+    }
+  ],
+  "script_sha256": "07c4c6015b4c6a4ef85d59c1d4a549c403f36c8ac08bd3cc86ab31fecb14228a"
+}

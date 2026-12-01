@@ -1,0 +1,4 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+youth PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING [{'code': 'HISTORICAL_HOUSEHOLD_SOURCE_REVIEW', 'severity': 'NEEDS_REVIEW', 'message': '연관 신청 SYNTHETIC-HOUSEHOLD-SOURCE의 가구 연관 기록은 저장 이력입니다. 판독 근거가 미확인이므로 원본 재확인이 필요합니다.', 'unverified_ocr_source': True, 'related_application_id': 1}]

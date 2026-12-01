@@ -1,0 +1,146 @@
+[
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "path": "consent-normal.pdf",
+    "sha256": "cc546b04ce8fdca3a8226a45b7dcf679bdfc9263d28f48e312707f3b54cfa8e8",
+    "ocr": {
+      "detected_doc_type": "행정정보공동이용동의서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-22",
+      "has_signature": true,
+      "fields": {
+        "발급일": "2026-11-22",
+        "성명": "가상인",
+        "생년월일": "1990-01-01",
+        "동의여부": "동의함",
+        "서명잉크확인": "있음",
+        "동의표시판독": "확실"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 115.0,
+          "y0": 105.0,
+          "x1": 155.0,
+          "y1": 117.0
+        },
+        "성명": {
+          "page": 0,
+          "x0": 95.0,
+          "y0": 55.0,
+          "x1": 125.0,
+          "y1": 67.0
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 45.0,
+          "y0": 75.0,
+          "x1": 215.0,
+          "y1": 87.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '행정정보공동이용' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 26
+    },
+    "status": "NEEDS_REVIEW",
+    "findings": [
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ],
+    "wall_s": 0.24085254198871553,
+    "cpu_s": 0.19242800000000004,
+    "process_peak_rss_bytes": 173686784
+  },
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "render3",
+    "path": "consent-render3.pdf",
+    "sha256": "09c10becd002f6acd5206158de222df94c1de8bd420f7a7659d2676da1bc2639",
+    "ocr": {
+      "detected_doc_type": "행정정보공동이용동의서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-22",
+      "has_signature": true,
+      "fields": {
+        "발급일": "2026-11-22",
+        "성명": "가상인",
+        "생년월일": "1990-01-01",
+        "동의여부": "동의함",
+        "서명잉크확인": "있음",
+        "동의표시판독": "확실"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 115.0,
+          "y0": 105.0,
+          "x1": 155.0,
+          "y1": 117.0
+        },
+        "성명": {
+          "page": 0,
+          "x0": 95.0,
+          "y0": 55.0,
+          "x1": 125.0,
+          "y1": 67.0
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 45.0,
+          "y0": 75.0,
+          "x1": 215.0,
+          "y1": 87.0
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '행정정보공동이용' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 12
+    },
+    "status": "NEEDS_REVIEW",
+    "findings": [
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ],
+    "wall_s": 0.09417520801071078,
+    "cpu_s": 0.09254499999999999,
+    "process_peak_rss_bytes": 176177152
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "inference_started": false,
+  "utc_frozen": "2026-12-01T08:49:39.506884+00:00",
+  "files": {
+    "generate_cmap.py": "304ef188caf8fc4c7215a9defab7aac842eb09c809ea4dfa5f52653f9897ce97",
+    "cmap/gold.json": "a3ea037f65da2adc7eaaffdf5546033925fd5e6127a1d2d917887016e8d3036a",
+    "cmap/interview-tounicode-eligible.pdf": "8b29f541adbe97295a8b170db6e9d4391718e07c9707c5692d538f0e20c71577",
+    "cmap/interview-tounicode-eligible.png": "0681108c6c7a73cb2c990b5bcaaee50805e3ec48c520079cfa82339765e870bd",
+    "cmap/source-visible-old.pdf": "2b0431a4a4113996903b1d7b56f7eef8470fb15ae13abe95e710aa1d536c1609"
+  }
+}

@@ -1,0 +1,2800 @@
+........................................................................ [  1%]
+........................................................................ [  3%]
+...........................................FF........................... [  4%]
+....F...........................F.........F.................F........... [  6%]
+................sF.............................FF....................... [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+.......................................................................F [ 12%]
+FFF..................................................................... [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+....................................................F................... [ 20%]
+................................................................F..F.... [ 22%]
+.......FF....FF.F....................FF.................FFF............. [ 24%]
+.......F...............................FF.F..................F.....F.F.F [ 25%]
+.F.F...F.FFFFFFFFFFFFFFFFFFFFFFFFFFFFF...F.............................. [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+............................................................FF.......... [ 38%]
+........................................................................ [ 40%]
+..................F..................................................... [ 41%]
+.................F...................................................... [ 43%]
+...FFF........F......................................................... [ 44%]
+........................................................................ [ 46%]
+...F.................................................................... [ 48%]
+................................F.F..................................... [ 49%]
+........................................................................ [ 51%]
+.....................FF.....................F........................... [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+......................................................................s. [ 57%]
+............................F........................................... [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+...F.....F.............................FF............................... [ 65%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 75%]
+................................................F....................... [ 76%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+.sss.................................................................... [ 86%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+...............FF....................................................... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+....................................................................F... [ 99%]
+........................F....                                            [100%]
+=================================== FAILURES ===================================
+_ test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results[False] _
+
+client = <starlette.testclient.TestClient object at 0x1269caad0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_four_page_text_pdf_renami0')
+two_digit = False
+
+    @pytest.mark.parametrize("two_digit",[False,True])
+    def test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results(client,tmp_path,two_digit):
+        path=text_pdf(tmp_path/"FAKE-arbitrary.pdf",shaped(two_digit=two_digit))
+        direct=read_document(str(path),DocType.NHIS_PAYMENT)
+        alternate=read_document(str(path),DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type==alternate.detected_doc_type==DocType.DAILY_WORK_RECORD
+        assert direct.fields==alternate.fields
+        assert direct.confidence>=.9
+        assert direct.page_count==4
+        assert direct.issue_date==date(2026,3,3)
+        assert_complete_fields(direct.fields,two_digit)
+        aid=new_daily_app(client)
+        for filename in ("FAKE-opaque.pdf","FAKE-other-document-name.pdf"):
+            response,stored=upload(client,aid,path,"work_proof",filename=filename)
+            assert response["detected_doc_type"]==str(DocType.DAILY_WORK_RECORD)
+>           assert response["status"]=="PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_daily_work_uploads.py:103: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results[True] _
+
+client = <starlette.testclient.TestClient object at 0x1269ca140>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_four_page_text_pdf_renami1')
+two_digit = True
+
+    @pytest.mark.parametrize("two_digit",[False,True])
+    def test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results(client,tmp_path,two_digit):
+        path=text_pdf(tmp_path/"FAKE-arbitrary.pdf",shaped(two_digit=two_digit))
+        direct=read_document(str(path),DocType.NHIS_PAYMENT)
+        alternate=read_document(str(path),DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type==alternate.detected_doc_type==DocType.DAILY_WORK_RECORD
+        assert direct.fields==alternate.fields
+        assert direct.confidence>=.9
+        assert direct.page_count==4
+        assert direct.issue_date==date(2026,3,3)
+        assert_complete_fields(direct.fields,two_digit)
+        aid=new_daily_app(client)
+        for filename in ("FAKE-opaque.pdf","FAKE-other-document-name.pdf"):
+            response,stored=upload(client,aid,path,"work_proof",filename=filename)
+            assert response["detected_doc_type"]==str(DocType.DAILY_WORK_RECORD)
+>           assert response["status"]=="PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_daily_work_uploads.py:103: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_______ test_phase2_explicit_issue_is_read_and_not_replaced_by_interview _______
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_phase2_explicit_issue_is_0')
+
+    def test_phase2_explicit_issue_is_read_and_not_replaced_by_interview(tmp_path):
+        req = requirement()
+        ocr = read_document(str(synthetic_pdf(tmp_path)), req.doc_type)
+        assert ocr.fields['면접일'] == EVENT.isoformat()
+        assert ocr.fields.get('발급일') == ISSUE.isoformat()
+        upload = check_document(req, ocr, ISSUE, 'pdf')
+        final_doc = to_engine_documents([fact(req, ocr)], [req])[0]
+        assert final_doc.issue_date == to_engine_document(req, ocr, ISSUE, 'pdf').issue_date == ISSUE
+>       assert upload.status == 'PASS'
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_document_date_parity.py:61: AssertionError
+_________ test_no_date_policy_does_not_manufacture_missing_date_review _________
+
+    def test_no_date_policy_does_not_manufacture_missing_date_review():
+        req = replace(requirement(), date_basis='none', check_declared_date=False,
+                      min_issue_date=None, max_issue_date=None)
+        ocr = OcrResult(detected_doc_type=req.doc_type, confidence=.95, image_quality=1,
+                        fields={'성명':'합성가상','회사명':'합성회사','면접일':'2026-11-01'},
+                        tier='localocr', engine='pdftext')
+>       assert check_document(req, ocr, None, 'pdf').status == 'PASS'
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_document_date_parity.py:166: AssertionError
+_ test_actual_upload_final_check_submit_and_officer_detail_dates[2026-11-22-2026-11-22-PASS] _
+
+client = <starlette.testclient.TestClient object at 0x1277e4490>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_final_check0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1123ffd20>
+printed = '2026-11-22', declared = '2026-11-22', expected = 'PASS'
+
+    @pytest.mark.parametrize('printed,declared,expected', [
+        ('2026-11-22', '2026-11-22', 'PASS'),
+        ('2026-11-22', '2026-11-21', 'FAIL'),
+        (None, '2026-11-22', 'NEEDS_REVIEW'),
+    ])
+    def test_actual_upload_final_check_submit_and_officer_detail_dates(client, tmp_path, monkeypatch,
+                                                                      printed, declared, expected):
+        from demo.backend import models
+        from demo.backend.api import common, forms
+        from demo.backend.tests.run_p5_scenarios import create_job_application, S10_SELECTION, S10_UPLOADS
+        from sqlmodel import select
+        monkeypatch.setattr(forms, 'STORAGE', common.STORAGE)
+        from demo.backend.tests.security_support import authenticate_officer
+        authenticate_officer(client, monkeypatch)
+        aid = create_job_application(client, selections=S10_SELECTION, uploads=S10_UPLOADS)
+        lines = ['면접확인서', '성명 김청년', '생년월일 1999-04-10',
+                 '회사명 합성회사(SEED)', '면접일 2026-11-01']
+        if printed:
+            lines.append(f'발급일자 {printed}')
+        path = make_text_pdf(tmp_path / 'FAKE-api-interview.pdf', [*lines, '면접 참석 사실을 확인합니다.'])
+        response = client.post(f'/api/applications/{aid}/documents',
+            data={'slot_key': 'interview_1_confirmation', 'declared_issue_date': declared},
+            files={'file': ('FAKE-api-interview.pdf', path.read_bytes(), 'application/pdf')})
+        assert response.status_code == 200, response.text
+        upload = response.json()
+        with models.get_session() as session:
+            saved = session.exec(select(models.Document).where(models.Document.id == upload['document_id'])).one()
+            assert saved.declared_issue_date.isoformat() == declared
+>           assert saved.stage1_status == expected
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_document_date_parity.py:242: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+______ test_pdf_changes_only_the_designated_fragment_on_normal_rule_path _______
+
+    def test_pdf_changes_only_the_designated_fragment_on_normal_rule_path():
+        read = OcrResult(detected_doc_type=DocType.NHIS_QUALIFICATION, confidence=.5,
+                         image_quality=.9, fields={}, tier="pdftext")
+        pdf = check_document(requirement(), read, file_format="pdf")
+        photo = check_document(requirement(), read, file_format="jpg")
+        assert pdf.status == photo.status == "NEEDS_REVIEW"
+>       assert pdf.findings and len(pdf.findings) == len(photo.findings)
+E       assert ([CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...EDS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')] and 2 == 1)
+E        +  where [CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...EDS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')] = CheckResult(status='NEEDS_REVIEW', findings=[CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로...DS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')]).findings
+E        +  and   2 = len([CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...EDS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')])
+E        +    where [CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...EDS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')] = CheckResult(status='NEEDS_REVIEW', findings=[CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로...DS_REVIEW', detail='D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다.')]).findings
+E        +  and   1 = len([CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...은 읽기 어렵습니다. 서류 전체가 똑바로 보이게 밝은 곳에서 선명하게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.', link='', severity='NEEDS_REVIEW', detail='')])
+E        +    where [CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.", how_to_fix...은 읽기 어렵습니다. 서류 전체가 똑바로 보이게 밝은 곳에서 선명하게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.', link='', severity='NEEDS_REVIEW', detail='')] = CheckResult(status='NEEDS_REVIEW', findings=[CheckFinding(code='LOW_OCR_CONFIDENCE', message="'건강보험자격확인서'의 일부 항목이 자동으로... 읽기 어렵습니다. 서류 전체가 똑바로 보이게 밝은 곳에서 선명하게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.', link='', severity='NEEDS_REVIEW', detail='')]).findings
+
+apps/youth/demo/backend/tests/test_document_guidance.py:50: AssertionError
+_____ test_source_notice_and_selection_note_now_prove_complete_daily_work ______
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_source_notice_and_selecti0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x121ca0360>
+
+    def test_source_notice_and_selection_note_now_prove_complete_daily_work(tmp_path, monkeypatch):
+        pages = daily_notices()
+        direct = extract(pages, today=date(2026,3,3))
+        assert all(v.passed for v in direct.validations)
+        path = text_pdf(tmp_path / "FAKE-opaque.pdf", pages)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        read = read_document(str(path), DocType.NHIS_PAYMENT)
+        assert read.detected_doc_type == DocType.DAILY_WORK_RECORD
+        assert read.page_count == 4 and read.confidence >= .9
+        assert read.fields["양식판독상태"] == "완전"
+        assert "판독검증실패" not in read.fields
+        assert "조회기간" in read.fields and "생년월일" not in read.fields
+        for key in ("발급번호", "발급일", "성명", "생년월일표기", "생년월일후보", "보험구분", "일용근로내역자료"):
+            assert key in read.fields
+        program = PROGRAMS[DOUBLE_SAVINGS]
+        identity = _identity_from_ocr(read, program)
+        assert identity is not None
+        result = check_document(requirement(), read, identity=identity_of(identity))
+>       assert result.status == "PASS" and "REQUIRED_FIELD_UNREADABLE" not in result.codes
+E       AssertionError: assert ('NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW)
+
+apps/youth/demo/backend/tests/test_followup3_daily_reproduction.py:36: AssertionError
+____ test_source_shaped_four_page_pdf_cli_rejects_missing_work_months[True] ____
+
+two_digit = True
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_source_shaped_four_page_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1122712b0>
+capfd = <_pytest.capture.CaptureFixture object at 0x1216ef750>, no_db = None
+
+    @pytest.mark.parametrize("two_digit", [True, False])
+    def test_source_shaped_four_page_pdf_cli_rejects_missing_work_months(two_digit, tmp_path, monkeypatch, capfd, no_db):
+        path = text_pdf(tmp_path / "FAKE-opaque.pdf", daily_short_birth(two_digit=two_digit))
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        before = snapshot(tmp_path)
+        assert tool.main(["--slot", "work_proof", "--work-category", "지역가입자·피부양자",
+                          "--self-identity", str(path)]) == 0
+        output = capfd.readouterr()
+        assert output.err == ""
+        for expected in ("identity: O", "document_status: PASS", "work_status: NOT_MET",
+                         "work_reason: WORK_CONTINUITY_NOT_MET", "blockers: O"):
+>           assert expected + "\n" in output.out
+E           AssertionError: assert ('document_status: PASS' + '\n') in 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n'
+E            +  where 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n' = CaptureResult(out='tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity:...DETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n', err='').out
+
+apps/youth/demo/backend/tests/test_followup_failure_acceptance.py:38: AssertionError
+___ test_source_shaped_four_page_pdf_cli_rejects_missing_work_months[False] ____
+
+two_digit = False
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_source_shaped_four_page_p1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x127f7b230>
+capfd = <_pytest.capture.CaptureFixture object at 0x127de2520>, no_db = None
+
+    @pytest.mark.parametrize("two_digit", [True, False])
+    def test_source_shaped_four_page_pdf_cli_rejects_missing_work_months(two_digit, tmp_path, monkeypatch, capfd, no_db):
+        path = text_pdf(tmp_path / "FAKE-opaque.pdf", daily_short_birth(two_digit=two_digit))
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        before = snapshot(tmp_path)
+        assert tool.main(["--slot", "work_proof", "--work-category", "지역가입자·피부양자",
+                          "--self-identity", str(path)]) == 0
+        output = capfd.readouterr()
+        assert output.err == ""
+        for expected in ("identity: O", "document_status: PASS", "work_status: NOT_MET",
+                         "work_reason: WORK_CONTINUITY_NOT_MET", "blockers: O"):
+>           assert expected + "\n" in output.out
+E           AssertionError: assert ('document_status: PASS' + '\n') in 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n'
+E            +  where 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n' = CaptureResult(out='tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity:...DETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n', err='').out
+
+apps/youth/demo/backend/tests/test_followup_failure_acceptance.py:38: AssertionError
+_ test_extracted_ab_survives_renaming_validation_storage_and_real_review[blank-blank-FAIL] _
+
+isolated_db = None
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_extracted_ab_survives_ren0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11220a5f0>
+a = 'blank', b = 'blank', expected = 'FAIL'
+
+    @pytest.mark.parametrize("a,b,expected", [("blank", "blank", "FAIL"), ("present", "present", "PASS"),
+                                              ("present", "blank", "NEEDS_REVIEW"),
+                                              ("unreadable", "blank", "NEEDS_REVIEW")])
+    def test_extracted_ab_survives_renaming_validation_storage_and_real_review(isolated_db, tmp_path, monkeypatch, a, b, expected):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        app = make_application(premium=0)
+        app.form1_json = {**app.form1_json, "name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        app.identity_json = {"name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        q_cells, q_size = qualification_sample.qualification(noise=False, empty_management=a != "present")
+        if a == "unreadable":
+            q_cells = [cell for cell in q_cells if cell[4] != "사업장관리번호"]
+        p_cells, p_size = payment_sample.payment(workplace="가상사업장" if b == "present" else "")
+        requirements = {row.slot_key: row for row in checklist_for(app)}
+        identity = Identity(qualification_sample.NAME, date.fromisoformat(qualification_sample.BIRTH))
+        with models.get_session() as session:
+            work=session.exec(select(models.Document).where(
+                models.Document.application_id==app.id, models.Document.slot_key=="work_proof")).one()
+            fields={**work.ocr_json["fields"],"성명":qualification_sample.NAME,"생년월일":qualification_sample.BIRTH}
+            rows=json.loads(fields["가입내역"])
+            for row in rows:
+                row["성명"]=qualification_sample.NAME
+            fields["가입내역"]=json.dumps(rows,ensure_ascii=False)
+            work.ocr_json={**work.ocr_json,"fields":fields}
+            session.add(work)
+            for index, (slot, cells, size, wrong_expected) in enumerate((
+                ("nhis_qualification", q_cells, q_size, DocType.NHIS_PAYMENT),
+                ("nhis_payment", p_cells, p_size, DocType.NHIS_QUALIFICATION),
+            )):
+                path = _text_pdf(tmp_path / f"FAKE-alpha-{index}.pdf", cells, size)
+                renamed = tmp_path / f"FAKE-omega-{index}.pdf"
+                renamed.write_bytes(path.read_bytes())
+                original = read_document(str(path))
+                parsed = read_document(str(renamed), wrong_expected)
+                assert parsed.fields == original.fields
+                assert parsed.detected_doc_type == requirements[slot].doc_type
+                assert parsed.fields["양식판독상태"] == "완전"
+                verdict = check_document(requirements[slot], parsed, declared_issue_date=parsed.issue_date,
+                                         file_format="pdf", identity=identity)
+>               assert verdict.status == "PASS"
+E               AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E                 
+E                 - PASS
+E                 + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_income_extracted_review.py:58: AssertionError
+_ test_extracted_ab_survives_renaming_validation_storage_and_real_review[present-present-PASS] _
+
+isolated_db = None
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_extracted_ab_survives_ren1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1280c26d0>
+a = 'present', b = 'present', expected = 'PASS'
+
+    @pytest.mark.parametrize("a,b,expected", [("blank", "blank", "FAIL"), ("present", "present", "PASS"),
+                                              ("present", "blank", "NEEDS_REVIEW"),
+                                              ("unreadable", "blank", "NEEDS_REVIEW")])
+    def test_extracted_ab_survives_renaming_validation_storage_and_real_review(isolated_db, tmp_path, monkeypatch, a, b, expected):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        app = make_application(premium=0)
+        app.form1_json = {**app.form1_json, "name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        app.identity_json = {"name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        q_cells, q_size = qualification_sample.qualification(noise=False, empty_management=a != "present")
+        if a == "unreadable":
+            q_cells = [cell for cell in q_cells if cell[4] != "사업장관리번호"]
+        p_cells, p_size = payment_sample.payment(workplace="가상사업장" if b == "present" else "")
+        requirements = {row.slot_key: row for row in checklist_for(app)}
+        identity = Identity(qualification_sample.NAME, date.fromisoformat(qualification_sample.BIRTH))
+        with models.get_session() as session:
+            work=session.exec(select(models.Document).where(
+                models.Document.application_id==app.id, models.Document.slot_key=="work_proof")).one()
+            fields={**work.ocr_json["fields"],"성명":qualification_sample.NAME,"생년월일":qualification_sample.BIRTH}
+            rows=json.loads(fields["가입내역"])
+            for row in rows:
+                row["성명"]=qualification_sample.NAME
+            fields["가입내역"]=json.dumps(rows,ensure_ascii=False)
+            work.ocr_json={**work.ocr_json,"fields":fields}
+            session.add(work)
+            for index, (slot, cells, size, wrong_expected) in enumerate((
+                ("nhis_qualification", q_cells, q_size, DocType.NHIS_PAYMENT),
+                ("nhis_payment", p_cells, p_size, DocType.NHIS_QUALIFICATION),
+            )):
+                path = _text_pdf(tmp_path / f"FAKE-alpha-{index}.pdf", cells, size)
+                renamed = tmp_path / f"FAKE-omega-{index}.pdf"
+                renamed.write_bytes(path.read_bytes())
+                original = read_document(str(path))
+                parsed = read_document(str(renamed), wrong_expected)
+                assert parsed.fields == original.fields
+                assert parsed.detected_doc_type == requirements[slot].doc_type
+                assert parsed.fields["양식판독상태"] == "완전"
+                verdict = check_document(requirements[slot], parsed, declared_issue_date=parsed.issue_date,
+                                         file_format="pdf", identity=identity)
+>               assert verdict.status == "PASS"
+E               AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E                 
+E                 - PASS
+E                 + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_income_extracted_review.py:58: AssertionError
+_ test_extracted_ab_survives_renaming_validation_storage_and_real_review[present-blank-NEEDS_REVIEW] _
+
+isolated_db = None
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_extracted_ab_survives_ren2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12792b1c0>
+a = 'present', b = 'blank', expected = 'NEEDS_REVIEW'
+
+    @pytest.mark.parametrize("a,b,expected", [("blank", "blank", "FAIL"), ("present", "present", "PASS"),
+                                              ("present", "blank", "NEEDS_REVIEW"),
+                                              ("unreadable", "blank", "NEEDS_REVIEW")])
+    def test_extracted_ab_survives_renaming_validation_storage_and_real_review(isolated_db, tmp_path, monkeypatch, a, b, expected):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        app = make_application(premium=0)
+        app.form1_json = {**app.form1_json, "name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        app.identity_json = {"name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        q_cells, q_size = qualification_sample.qualification(noise=False, empty_management=a != "present")
+        if a == "unreadable":
+            q_cells = [cell for cell in q_cells if cell[4] != "사업장관리번호"]
+        p_cells, p_size = payment_sample.payment(workplace="가상사업장" if b == "present" else "")
+        requirements = {row.slot_key: row for row in checklist_for(app)}
+        identity = Identity(qualification_sample.NAME, date.fromisoformat(qualification_sample.BIRTH))
+        with models.get_session() as session:
+            work=session.exec(select(models.Document).where(
+                models.Document.application_id==app.id, models.Document.slot_key=="work_proof")).one()
+            fields={**work.ocr_json["fields"],"성명":qualification_sample.NAME,"생년월일":qualification_sample.BIRTH}
+            rows=json.loads(fields["가입내역"])
+            for row in rows:
+                row["성명"]=qualification_sample.NAME
+            fields["가입내역"]=json.dumps(rows,ensure_ascii=False)
+            work.ocr_json={**work.ocr_json,"fields":fields}
+            session.add(work)
+            for index, (slot, cells, size, wrong_expected) in enumerate((
+                ("nhis_qualification", q_cells, q_size, DocType.NHIS_PAYMENT),
+                ("nhis_payment", p_cells, p_size, DocType.NHIS_QUALIFICATION),
+            )):
+                path = _text_pdf(tmp_path / f"FAKE-alpha-{index}.pdf", cells, size)
+                renamed = tmp_path / f"FAKE-omega-{index}.pdf"
+                renamed.write_bytes(path.read_bytes())
+                original = read_document(str(path))
+                parsed = read_document(str(renamed), wrong_expected)
+                assert parsed.fields == original.fields
+                assert parsed.detected_doc_type == requirements[slot].doc_type
+                assert parsed.fields["양식판독상태"] == "완전"
+                verdict = check_document(requirements[slot], parsed, declared_issue_date=parsed.issue_date,
+                                         file_format="pdf", identity=identity)
+>               assert verdict.status == "PASS"
+E               AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E                 
+E                 - PASS
+E                 + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_income_extracted_review.py:58: AssertionError
+_ test_extracted_ab_survives_renaming_validation_storage_and_real_review[unreadable-blank-NEEDS_REVIEW] _
+
+isolated_db = None
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_extracted_ab_survives_ren3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x121d5ad60>
+a = 'unreadable', b = 'blank', expected = 'NEEDS_REVIEW'
+
+    @pytest.mark.parametrize("a,b,expected", [("blank", "blank", "FAIL"), ("present", "present", "PASS"),
+                                              ("present", "blank", "NEEDS_REVIEW"),
+                                              ("unreadable", "blank", "NEEDS_REVIEW")])
+    def test_extracted_ab_survives_renaming_validation_storage_and_real_review(isolated_db, tmp_path, monkeypatch, a, b, expected):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        app = make_application(premium=0)
+        app.form1_json = {**app.form1_json, "name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        app.identity_json = {"name": qualification_sample.NAME, "birth": qualification_sample.BIRTH}
+        q_cells, q_size = qualification_sample.qualification(noise=False, empty_management=a != "present")
+        if a == "unreadable":
+            q_cells = [cell for cell in q_cells if cell[4] != "사업장관리번호"]
+        p_cells, p_size = payment_sample.payment(workplace="가상사업장" if b == "present" else "")
+        requirements = {row.slot_key: row for row in checklist_for(app)}
+        identity = Identity(qualification_sample.NAME, date.fromisoformat(qualification_sample.BIRTH))
+        with models.get_session() as session:
+            work=session.exec(select(models.Document).where(
+                models.Document.application_id==app.id, models.Document.slot_key=="work_proof")).one()
+            fields={**work.ocr_json["fields"],"성명":qualification_sample.NAME,"생년월일":qualification_sample.BIRTH}
+            rows=json.loads(fields["가입내역"])
+            for row in rows:
+                row["성명"]=qualification_sample.NAME
+            fields["가입내역"]=json.dumps(rows,ensure_ascii=False)
+            work.ocr_json={**work.ocr_json,"fields":fields}
+            session.add(work)
+            for index, (slot, cells, size, wrong_expected) in enumerate((
+                ("nhis_qualification", q_cells, q_size, DocType.NHIS_PAYMENT),
+                ("nhis_payment", p_cells, p_size, DocType.NHIS_QUALIFICATION),
+            )):
+                path = _text_pdf(tmp_path / f"FAKE-alpha-{index}.pdf", cells, size)
+                renamed = tmp_path / f"FAKE-omega-{index}.pdf"
+                renamed.write_bytes(path.read_bytes())
+                original = read_document(str(path))
+                parsed = read_document(str(renamed), wrong_expected)
+                assert parsed.fields == original.fields
+                assert parsed.detected_doc_type == requirements[slot].doc_type
+                assert parsed.fields["양식판독상태"] == "완전"
+                verdict = check_document(requirements[slot], parsed, declared_issue_date=parsed.issue_date,
+                                         file_format="pdf", identity=identity)
+>               assert verdict.status == "PASS"
+E               AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E                 
+E                 - PASS
+E                 + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_income_extracted_review.py:58: AssertionError
+_ test_portal_actual_text_pdf_reads_birth_and_keeps_output_timestamp_separate __
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_portal_actual_text_pdf_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x112934980>
+
+    def test_portal_actual_text_pdf_reads_birth_and_keeps_output_timestamp_separate(tmp_path, monkeypatch):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        result = read_document(str(text_pdf(tmp_path / "fake-portal.pdf", insurance_portal_cells())))
+        assert result.tier == "localocr"
+        assert result.engine == "pdftext"
+        assert result.fields["성명"] == NAME
+        assert result.fields["생년월일"] == "1990-01-01"
+        assert result.fields["발급일"] == "2026-03-03"
+        assert result.fields["양식판독상태"] == "완전"
+        decision = check_document(req(), result, date(2026, 3, 3), identity=Identity(NAME, date(1990, 1, 1)))
+>       assert decision.status == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_insurance_portal.py:44: AssertionError
+____ test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01-PASS] _____
+
+event = '면접일 2026-11-01', expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_required_interview_date_t2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126bc7380>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+_ test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01\n\uba74\uc811\uc77c\uc790 2026-11-01-PASS] _
+
+event = '면접일 2026-11-01\n면접일자 2026-11-01', expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_required_interview_date_t5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128159860>
+
+    @pytest.mark.parametrize('event,expected', [
+        (None,'NEEDS_REVIEW'), ('면접일 2026-02-30','NEEDS_REVIEW'),
+        ('면접일 2026-11-01','PASS'),
+        ('면접일 2026-11-01 / 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-02','NEEDS_REVIEW'),
+        ('면접일 2026-11-01\n면접일자 2026-11-01','PASS'),
+    ])
+    def test_required_interview_date_text(event,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        lines=BASE+(event.splitlines() if event else [])
+        ocr=read_document(str(pdf(tmp_path/'synthetic.pdf',lines)),DocType.INTERVIEW_CONFIRMATION)
+        result=check_document(requirement(),ocr,None,'pdf')
+>       assert result.status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:35: AssertionError
+____________________ test_bounded_page_evidence[1 / 1-PASS] ____________________
+
+marker = '1 / 1', expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_bounded_page_evidence_1__1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1129d4ec0>
+
+    @pytest.mark.parametrize('marker,expected',[('1 / 2','NEEDS_REVIEW'),('1 / 1','PASS'),(None,'PASS')])
+    def test_bounded_page_evidence(marker,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        path=pdf(tmp_path/'pages.pdf',BASE+['면접일 2026-11-01','참고 비율 1 / 2'])
+        if marker:
+            with pymupdf.open(path) as d:
+                d[0].insert_text((510,40),marker,fontsize=12);d.saveIncr()
+        ocr=read_document(str(path),DocType.INTERVIEW_CONFIRMATION)
+>       assert check_document(requirement(),ocr).status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:83: AssertionError
+____________________ test_bounded_page_evidence[None-PASS] _____________________
+
+marker = None, expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_bounded_page_evidence_Non0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128addbe0>
+
+    @pytest.mark.parametrize('marker,expected',[('1 / 2','NEEDS_REVIEW'),('1 / 1','PASS'),(None,'PASS')])
+    def test_bounded_page_evidence(marker,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        path=pdf(tmp_path/'pages.pdf',BASE+['면접일 2026-11-01','참고 비율 1 / 2'])
+        if marker:
+            with pymupdf.open(path) as d:
+                d[0].insert_text((510,40),marker,fontsize=12);d.saveIncr()
+        ocr=read_document(str(path),DocType.INTERVIEW_CONFIRMATION)
+>       assert check_document(requirement(),ocr).status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:83: AssertionError
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc751\uc2dc\ud655\uc778\uc11c] _
+
+title = '응시확인서', extra = '응시일자 2026-10-01', expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_exam_conflicting_dates_re4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128adcc90>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+        req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted_doc_types=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+        path=pdf(tmp_path/'exam.pdf',[title,'성명 합성가상','시험명 합성시험','응시일자 2026-10-01','발급일자 2026-11-22',extra])
+        ocr=read_document(str(path),req.doc_type)
+>       assert check_document(req,ocr).status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:95: AssertionError
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc131\uc801\ud45c] _
+
+title = '성적표', extra = '응시일자 2026-10-01', expected = 'PASS'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_exam_conflicting_dates_re5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12792bee0>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+        req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted_doc_types=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+        path=pdf(tmp_path/'exam.pdf',[title,'성명 합성가상','시험명 합성시험','응시일자 2026-10-01','발급일자 2026-11-22',extra])
+        ocr=read_document(str(path),req.doc_type)
+>       assert check_document(req,ocr).status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:95: AssertionError
+______________ test_normal_interview_with_instructions_keeps_pass ______________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_normal_interview_with_ins0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126de2dd0>
+
+    def test_normal_interview_with_instructions_keeps_pass(tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        path=pdf(tmp_path/'normal.pdf',BASE+['면접일 2026-11-01','참고: 면접일은 실제 참석한 날을 적습니다.'])
+        ocr=read_document(str(path),DocType.INTERVIEW_CONFIRMATION)
+        assert ocr.fields['면접일']=='2026-11-01'
+>       assert check_document(requirement(),ocr).status=='PASS'
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:112: AssertionError
+_ test_event_date_does_not_establish_an_unobserved_issue_date[receipt_card-\uacb0\uc81c\uc601\uc218\uc99d-suit_1_receipt-\uacb0\uc81c\uc77c] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_event_date_does_not_estab0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x121fe48a0>
+layout = 'receipt_card', doc_type = <DocType.PAYMENT_RECEIPT: '결제영수증'>
+slot_key = 'suit_1_receipt', event_key = '결제일'
+
+    @pytest.mark.parametrize("layout, doc_type, slot_key, event_key", [
+        ("receipt_card", DocType.PAYMENT_RECEIPT, "suit_1_receipt", "결제일"),
+        ("interview_official", DocType.INTERVIEW_CONFIRMATION, "interview_1_confirmation", "면접일"),
+    ])
+    def test_event_date_does_not_establish_an_unobserved_issue_date(
+        tmp_path, monkeypatch, layout, doc_type, slot_key, event_key,
+    ):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        template = interview_template(tmp_path / "authored-template.pdf", make_job_docs)
+        monkeypatch.setattr(make_job_docs, "INTERVIEW_TEMPLATE", template)
+        pdf, gold, _, _ = getattr(make_job_docs, layout)(random.Random(1))
+        path = tmp_path / "authored-document.pdf"
+        pdf.save(path)
+        pdf.close()
+        ocr = LocalOcr().read(str(path), doc_type)
+        assert ocr.detected_doc_type == doc_type
+        assert ocr.engine == "pdftext" and ocr.confidence >= .85
+        assert ocr.fields.get(event_key)
+        assert "발급일" not in ocr.fields
+        # The legacy issue_date alias carries an event/confirmation date. It is
+        # preserved for compatibility and must not satisfy an explicit issue rule.
+        checklist = build_checklist(PROGRAMS[JOB_PACKAGE], ApplicantDocInput(subsidy_selections=[
+            Selection(SubsidyType.INTERVIEW, 1), Selection(SubsidyType.SUIT, 1, receipts=[45000]),
+        ]))
+        slot = find_slot(checklist, slot_key)
+        owner = Identity(gold.get("name", "김가상"), date.fromisoformat(gold.get("birth_date", "1999-01-01")))
+        result = check_document(slot, ocr, None, "pdf", owner)
+        assert result.status == "NEEDS_REVIEW"
+>       assert [finding.code for finding in result.findings] == ["REQUIRED_FIELD_UNREADABLE"]
+E       AssertionError: assert ['REQUIRED_FI...T_UNVERIFIED'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_job_issue_provenance.py:52: AssertionError
+_ test_event_date_does_not_establish_an_unobserved_issue_date[interview_official-\uba74\uc811\ud655\uc778\uc11c-interview_1_confirmation-\uba74\uc811\uc77c] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_event_date_does_not_estab1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1129d48a0>
+layout = 'interview_official'
+doc_type = <DocType.INTERVIEW_CONFIRMATION: '면접확인서'>
+slot_key = 'interview_1_confirmation', event_key = '면접일'
+
+    @pytest.mark.parametrize("layout, doc_type, slot_key, event_key", [
+        ("receipt_card", DocType.PAYMENT_RECEIPT, "suit_1_receipt", "결제일"),
+        ("interview_official", DocType.INTERVIEW_CONFIRMATION, "interview_1_confirmation", "면접일"),
+    ])
+    def test_event_date_does_not_establish_an_unobserved_issue_date(
+        tmp_path, monkeypatch, layout, doc_type, slot_key, event_key,
+    ):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        template = interview_template(tmp_path / "authored-template.pdf", make_job_docs)
+        monkeypatch.setattr(make_job_docs, "INTERVIEW_TEMPLATE", template)
+        pdf, gold, _, _ = getattr(make_job_docs, layout)(random.Random(1))
+        path = tmp_path / "authored-document.pdf"
+        pdf.save(path)
+        pdf.close()
+        ocr = LocalOcr().read(str(path), doc_type)
+        assert ocr.detected_doc_type == doc_type
+        assert ocr.engine == "pdftext" and ocr.confidence >= .85
+        assert ocr.fields.get(event_key)
+        assert "발급일" not in ocr.fields
+        # The legacy issue_date alias carries an event/confirmation date. It is
+        # preserved for compatibility and must not satisfy an explicit issue rule.
+        checklist = build_checklist(PROGRAMS[JOB_PACKAGE], ApplicantDocInput(subsidy_selections=[
+            Selection(SubsidyType.INTERVIEW, 1), Selection(SubsidyType.SUIT, 1, receipts=[45000]),
+        ]))
+        slot = find_slot(checklist, slot_key)
+        owner = Identity(gold.get("name", "김가상"), date.fromisoformat(gold.get("birth_date", "1999-01-01")))
+        result = check_document(slot, ocr, None, "pdf", owner)
+        assert result.status == "NEEDS_REVIEW"
+>       assert [finding.code for finding in result.findings] == ["REQUIRED_FIELD_UNREADABLE"]
+E       AssertionError: assert ['REQUIRED_FI...T_UNVERIFIED'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_job_issue_provenance.py:52: AssertionError
+_ test_undecided_pdfs_are_recovered_with_a_reason_code[hidden-TEXT_RECLASS_NONE] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_undecided_pdfs_are_recove0')
+fake_engine = [(2480, 3509)], kind = 'hidden', code = 'TEXT_RECLASS_NONE'
+
+    @pytest.mark.parametrize('kind, code', [
+        ('hidden', 'TEXT_RECLASS_NONE'),         # hidden text layer, no keyword
+        ('few', 'TEXT_RECLASS_DISCARD'),         # 1-49 characters on the first page
+        ('later', 'IMAGE_TEXT_PAGE'),            # first page image, later text page
+        ('stencil', 'IMAGE_PREPROCESS_ERROR'),   # ImageMask cannot be extracted
+        ('mrc', 'IMAGE_OCR_EMPTY'),              # largest covering image is the blank background
+        ('smask', 'IMAGE_OCR_EMPTY'),            # transparency ignored by extraction
+    ])
+    def test_undecided_pdfs_are_recovered_with_a_reason_code(tmp_path, fake_engine, kind, code):
+        from demo.backend.ocr import read_document
+        result = read_document(str(build(tmp_path / f'{kind}.pdf', kind)), None)
+        assert result.detected_doc_type is not None and result.detected_doc_type.name == 'NHIS_PAYMENT'
+        assert result.tier == 'localocr'
+>       assert result.fallback_reason == f'RENDER_RETRY:{code}'
+E       AssertionError: assert 'RENDER_RETRY...XT_UNVERIFIED' == 'RENDER_RETRY..._RECLASS_NONE'
+E         
+E         - RENDER_RETRY:TEXT_RECLASS_NONE
+E         + RENDER_RETRY:TEXT_RECLASS_NONE / PDF_TEXT_UNVERIFIED
+
+apps/youth/demo/backend/tests/test_localocr_render_retry.py:43: AssertionError
+_ test_undecided_pdfs_are_recovered_with_a_reason_code[few-TEXT_RECLASS_DISCARD] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_undecided_pdfs_are_recove1')
+fake_engine = [(600, 848), (2480, 3509)], kind = 'few'
+code = 'TEXT_RECLASS_DISCARD'
+
+    @pytest.mark.parametrize('kind, code', [
+        ('hidden', 'TEXT_RECLASS_NONE'),         # hidden text layer, no keyword
+        ('few', 'TEXT_RECLASS_DISCARD'),         # 1-49 characters on the first page
+        ('later', 'IMAGE_TEXT_PAGE'),            # first page image, later text page
+        ('stencil', 'IMAGE_PREPROCESS_ERROR'),   # ImageMask cannot be extracted
+        ('mrc', 'IMAGE_OCR_EMPTY'),              # largest covering image is the blank background
+        ('smask', 'IMAGE_OCR_EMPTY'),            # transparency ignored by extraction
+    ])
+    def test_undecided_pdfs_are_recovered_with_a_reason_code(tmp_path, fake_engine, kind, code):
+        from demo.backend.ocr import read_document
+        result = read_document(str(build(tmp_path / f'{kind}.pdf', kind)), None)
+        assert result.detected_doc_type is not None and result.detected_doc_type.name == 'NHIS_PAYMENT'
+        assert result.tier == 'localocr'
+>       assert result.fallback_reason == f'RENDER_RETRY:{code}'
+E       AssertionError: assert 'RENDER_RETRY...XT_UNVERIFIED' == 'RENDER_RETRY...CLASS_DISCARD'
+E         
+E         - RENDER_RETRY:TEXT_RECLASS_DISCARD
+E         + RENDER_RETRY:TEXT_RECLASS_DISCARD / PDF_TEXT_UNVERIFIED
+E         ?                                  ++++++++++++++++++++++
+
+apps/youth/demo/backend/tests/test_localocr_render_retry.py:43: AssertionError
+_ test_undecided_pdfs_are_recovered_with_a_reason_code[later-IMAGE_TEXT_PAGE] __
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_undecided_pdfs_are_recove2')
+fake_engine = [(2480, 3509), (2480, 3509)], kind = 'later'
+code = 'IMAGE_TEXT_PAGE'
+
+    @pytest.mark.parametrize('kind, code', [
+        ('hidden', 'TEXT_RECLASS_NONE'),         # hidden text layer, no keyword
+        ('few', 'TEXT_RECLASS_DISCARD'),         # 1-49 characters on the first page
+        ('later', 'IMAGE_TEXT_PAGE'),            # first page image, later text page
+        ('stencil', 'IMAGE_PREPROCESS_ERROR'),   # ImageMask cannot be extracted
+        ('mrc', 'IMAGE_OCR_EMPTY'),              # largest covering image is the blank background
+        ('smask', 'IMAGE_OCR_EMPTY'),            # transparency ignored by extraction
+    ])
+    def test_undecided_pdfs_are_recovered_with_a_reason_code(tmp_path, fake_engine, kind, code):
+        from demo.backend.ocr import read_document
+        result = read_document(str(build(tmp_path / f'{kind}.pdf', kind)), None)
+        assert result.detected_doc_type is not None and result.detected_doc_type.name == 'NHIS_PAYMENT'
+        assert result.tier == 'localocr'
+>       assert result.fallback_reason == f'RENDER_RETRY:{code}'
+E       AssertionError: assert 'RENDER_RETRY...XT_UNVERIFIED' == 'RENDER_RETRY:IMAGE_TEXT_PAGE'
+E         
+E         - RENDER_RETRY:IMAGE_TEXT_PAGE
+E         + RENDER_RETRY:IMAGE_TEXT_PAGE / PDF_TEXT_UNVERIFIED
+
+apps/youth/demo/backend/tests/test_localocr_render_retry.py:43: AssertionError
+_________ test_main_form_is_complete_with_unreadable_attachment_pages __________
+
+client = <starlette.testclient.TestClient object at 0x126b94160>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_main_form_is_complete_wit0')
+
+    def test_main_form_is_complete_with_unreadable_attachment_pages(client,tmp_path):
+        path=mixed_pdf(tmp_path)
+        read=read_document(str(path),DocType.NHIS_PAYMENT)
+        assert read.detected_doc_type==DocType.INSURANCE_4
+        assert read.confidence>=.9 and read.engine=="pdftext"
+        assert read.page_count==3
+        assert read.fields["양식판독상태"]=="완전"
+        assert json.loads(read.fields["추가첨부쪽"])==[2,3]
+        data,stored=upload(client,new_app(client),path,"work_proof")
+>       assert data["status"]=="PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_mixed_attachments.py:38: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+______ test_same_nhis_pdf_under_renamed_file_and_expected_type_is_stable _______
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_same_nhis_pdf_under_renam0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126a92ba0>
+
+    def test_same_nhis_pdf_under_renamed_file_and_expected_type_is_stable(tmp_path, monkeypatch):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        source = text_pdf(tmp_path / "fake-alpha.pdf")
+        renamed = tmp_path / "fake-beta.pdf"
+        renamed.write_bytes(source.read_bytes())
+        results = [read_document(str(path), expected) for path, expected in [
+            (source, None), (source, DocType.NHIS_QUALIFICATION), (renamed, DocType.RESIDENT_ABSTRACT)]]
+        for result in results:
+            assert result.tier == "localocr"
+            assert result.engine == "pdftext"
+            assert result.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+            assert result.fields == results[0].fields
+            assert result.fields["양식판독상태"] == "완전"
+        result = check_document(requirement(), results[0], identity=Identity(NAME, date(1990, 1, 1)))
+>       assert result.status == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_form.py:55: AssertionError
+______ test_real_text_pdf_long_employer_and_empty_region_keep_date_cells _______
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_real_text_pdf_long_employ0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128aba660>
+
+    def test_real_text_pdf_long_employer_and_empty_region_keep_date_cells(tmp_path, monkeypatch):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        cells = [(x, y, "가짜상사 (FAKE,Corp) 가짜긴사업부 가짜센터 가짜사업부가짜" if x == 33 and y == 37 else t)
+                 for x, y, t in acquisition_cells()]
+        result = read_document(str(text_pdf(tmp_path / "fake-long.pdf", cells)))
+        assert result.fields["양식판독상태"] == "완전"
+        assert result.fields["취득일"] == "2024-01-01"
+>       assert check_document(requirement(), result, identity=Identity(NAME, date(1990, 1, 1))).status == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_form.py:65: AssertionError
+____ test_actual_pdf_identity_below_headers_passes_with_matching_applicant _____
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_pdf_identity_below0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128aba3c0>
+
+    def test_actual_pdf_identity_below_headers_passes_with_matching_applicant(tmp_path, monkeypatch):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        result = chain.read_document(str(text_pdf(tmp_path / "fake-normal.pdf")))
+        assert result.fields["성명"] == NAME
+        assert result.fields["생년월일"] == BIRTH
+        assert result.issue_date == date.fromisoformat(ISSUE)
+>       assert checked(result).status == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_identity.py:43: AssertionError
+_______ test_notification_pdf_and_renamed_expected_values_are_identical ________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_notification_pdf_and_rena0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x112837620>
+
+    def test_notification_pdf_and_renamed_expected_values_are_identical(tmp_path, monkeypatch):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        source = text_pdf(tmp_path / "fake-alpha.pdf", qualification_cells())
+        renamed = tmp_path / "fake-omega.pdf"
+        renamed.write_bytes(source.read_bytes())
+        results = [chain.read_document(str(path), expected) for path, expected in (
+            (source, None), (source, DocType.NHIS_ACQUISITION_LOSS), (renamed, DocType.RESIDENT_ABSTRACT))]
+        for ocr in results:
+            assert ocr.tier == "localocr" and ocr.engine == "pdftext"
+            assert ocr.detected_doc_type == DocType.NHIS_QUALIFICATION
+            assert ocr.fields == results[0].fields
+            assert ocr.issue_date == date(2026, 3, 3)
+>           assert checked(ocr).status == "PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_qualification.py:88: AssertionError
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[complete-PASS-None-True-full_history-text] _
+
+client = <starlette.testclient.TestClient object at 0x10b20b680>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128ab91d0>
+mode = 'text', case = 'complete', status = 'PASS', code = None, covered = True
+basis = 'full_history'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+>       assert result.status == status
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:43: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[old-PASS-None-True-history_rows-text] _
+
+client = <starlette.testclient.TestClient object at 0x126b97570>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128ab9e80>
+mode = 'text', case = 'old', status = 'PASS', code = None, covered = True
+basis = 'history_rows'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+>       assert result.status == status
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:43: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[full-period-PASS-None-True-query_period-text] _
+
+client = <starlette.testclient.TestClient object at 0x126b948d0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126bc4b40>
+mode = 'text', case = 'full-period', status = 'PASS', code = None
+covered = True, basis = 'query_period'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+>       assert result.status == status
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:43: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[missing-marker-NEEDS_REVIEW-REQUIRED_FIELD_UNREADABLE-None-undetermined-text] _
+
+client = <starlette.testclient.TestClient object at 0x127965e10>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t6')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x121f13c40>
+mode = 'text', case = 'missing-marker', status = 'NEEDS_REVIEW'
+code = 'REQUIRED_FIELD_UNREADABLE', covered = None, basis = 'undetermined'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+        assert result.status == status
+>       assert result.codes == ([code] if code else [])
+E       AssertionError: assert ['REQUIRED_FI...T_UNVERIFIED'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:44: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[bad-structure-NEEDS_REVIEW-REQUIRED_FIELD_UNREADABLE-None-undetermined-text] _
+
+client = <starlette.testclient.TestClient object at 0x127965480>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t8')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128159860>
+mode = 'text', case = 'bad-structure', status = 'NEEDS_REVIEW'
+code = 'REQUIRED_FIELD_UNREADABLE', covered = None, basis = 'undetermined'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+        assert result.status == status
+>       assert result.codes == ([code] if code else [])
+E       AssertionError: assert ['REQUIRED_FI...T_UNVERIFIED'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:44: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_actual_upload_preserves_three_states_and_applicant_guidance[unreadable-period-NEEDS_REVIEW-NHIS_HISTORY_PERIOD_UNREADABLE-None-undetermined-text] _
+
+client = <starlette.testclient.TestClient object at 0x127965ae0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_upload_preserves_t12')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1275ef700>
+mode = 'text', case = 'unreadable-period', status = 'NEEDS_REVIEW'
+code = 'NHIS_HISTORY_PERIOD_UNREADABLE', covered = None, basis = 'undetermined'
+
+    @pytest.mark.parametrize("mode", ["text", "own-image"])
+    @pytest.mark.parametrize("case,status,code,covered,basis", [
+        ("complete", "PASS", None, True, "full_history"),
+        ("old", "PASS", None, True, "history_rows"),
+        ("full-period", "PASS", None, True, "query_period"),
+        ("missing-marker", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("bad-structure", "NEEDS_REVIEW", "REQUIRED_FIELD_UNREADABLE", None, "undetermined"),
+        ("short-period", "FAIL", "NHIS_HISTORY_PERIOD_MISSING", False, "query_period"),
+        ("unreadable-period", "NEEDS_REVIEW", "NHIS_HISTORY_PERIOD_UNREADABLE", None, "undetermined"),
+    ])
+    def test_actual_upload_preserves_three_states_and_applicant_guidance(
+            client, tmp_path, monkeypatch, mode, case, status, code, covered, basis):
+        cells = cells_for(case)
+        if mode == "text":
+            path = text_pdf(tmp_path / "FAKE-unrelated.pdf", cells)
+        else:
+            use_own_words(monkeypatch, own_cells(cells), (2000, 2800))
+            path = image_pdf(tmp_path / "FAKE-unrelated.pdf", (2000, 2800))
+        direct = read_document(str(path))
+        assert direct.detected_doc_type == DocType.NHIS_ACQUISITION_LOSS
+        history = json.loads(direct.fields["자격이력자료"])
+        assert history["recent_five_years_covered"] is covered
+        assert history["coverage_basis"] == basis
+        result = check_document(requirement(), direct, identity=Identity(NAME, date.fromisoformat(BIRTH)))
+        assert result.status == status
+>       assert result.codes == ([code] if code else [])
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:44: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-absent] _
+
+boolean = 'absent', old = True, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-True] _
+
+boolean = True, old = True, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-False] _
+
+boolean = False, old = True, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-absent] _
+
+boolean = 'absent', old = False, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-True] _
+
+boolean = True, old = False, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-False] _
+
+boolean = False, old = False, empty_period = None
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-absent] _
+
+boolean = 'absent', old = True, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-True] _
+
+boolean = True, old = True, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-False] _
+
+boolean = False, old = True, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-absent] _
+
+boolean = 'absent', old = False, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-True] _
+
+boolean = True, old = False, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-False] _
+
+boolean = False, old = False, empty_period = []
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-absent] _
+
+boolean = 'absent', old = True, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-True] _
+
+boolean = True, old = True, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-False] _
+
+boolean = False, old = True, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-absent] _
+
+boolean = 'absent', old = False, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-True] _
+
+boolean = True, old = False, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+>       assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:98: AssertionError
+_ test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-False] _
+
+boolean = False, old = False, empty_period = ''
+
+    @pytest.mark.parametrize("boolean", ["absent", True, False])
+    @pytest.mark.parametrize("old", [True, False])
+    @pytest.mark.parametrize("empty_period", [None, [], ""])
+    def test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed(boolean, old, empty_period):
+        data = {"period": empty_period, "rows": [
+            {"acquired": "2000-01-01" if old else "2028-01-01",
+             "lost": "2010-01-01" if old else "2029-01-01"}]}
+        if boolean != "absent":
+            data["recent_five_years_covered"] = boolean
+        previously_passed = boolean is True or (boolean == "absent" and old)
+        result = checked(data)
+        assert result.status == ("PASS" if previously_passed else "NEEDS_REVIEW")
+        if not previously_passed:
+>           assert result.codes == ["NHIS_HISTORY_PERIOD_MISSING"]
+E           AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...RIOD_MISSING']
+E             
+E             Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E             Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:100: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data0] __
+
+data = []
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[None] ___
+
+data = None
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+_ test_missing_or_contradictory_evidence_is_review_without_reissuance[FAKE-unreadable] _
+
+data = 'FAKE-unreadable'
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data3] __
+
+data = {'rows': [None]}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data4] __
+
+data = {'coverage_basis': 'undetermined', 'recent_five_years_covered': None}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data5] __
+
+data = {'coverage_basis': 'history_rows', 'recent_five_years_covered': None, 'rows': [{'acquired': '2000-01-01', 'lost': '2010-01-01'}]}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data6] __
+
+data = {'coverage_basis': 'FAKE-unknown', 'recent_five_years_covered': True}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data7] __
+
+data = {'coverage_basis': 'query_period', 'recent_five_years_covered': False, 'period': None}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data8] __
+
+data = {'coverage_basis': 'full_history', 'recent_five_years_covered': True, 'period_label_present': True}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+__ test_missing_or_contradictory_evidence_is_review_without_reissuance[data9] __
+
+data = {'coverage_basis': 'history_rows', 'recent_five_years_covered': False, 'period_label_present': False, 'rows': []}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+_ test_missing_or_contradictory_evidence_is_review_without_reissuance[data10] __
+
+data = {'period': ['2031-07-08', '2020-01-01']}
+
+    @pytest.mark.parametrize("data", [
+        [], None, "FAKE-unreadable", {"rows": [None]},
+        {"coverage_basis": "undetermined", "recent_five_years_covered": None},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": None,
+         "rows": [{"acquired": "2000-01-01", "lost": "2010-01-01"}]},
+        {"coverage_basis": "FAKE-unknown", "recent_five_years_covered": True},
+        {"coverage_basis": "query_period", "recent_five_years_covered": False, "period": None},
+        {"coverage_basis": "full_history", "recent_five_years_covered": True,
+         "period_label_present": True},
+        {"coverage_basis": "history_rows", "recent_five_years_covered": False,
+         "period_label_present": False, "rows": []},
+        {"period": ["2031-07-08", "2020-01-01"]},
+    ])
+    def test_missing_or_contradictory_evidence_is_review_without_reissuance(data):
+        result = checked(data)
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == ["NHIS_HISTORY_PERIOD_UNREADABLE"]
+E       AssertionError: assert ['NHIS_HISTOR...T_UNVERIFIED'] == ['NHIS_HISTOR...D_UNREADABLE']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:121: AssertionError
+_________ test_row_evidence_is_recomputed_for_requested_years[5-PASS] __________
+
+years = 5, status = 'PASS'
+
+    @pytest.mark.parametrize("years,status", [(5, "PASS"), (20, "NEEDS_REVIEW")])
+    def test_row_evidence_is_recomputed_for_requested_years(years, status):
+        data = {"period": None, "coverage_basis": "history_rows", "period_label_present": False,
+                "coverage_years": 5, "recent_five_years_covered": True,
+                "rows": [{"acquired": "2010-01-01", "lost": "2020-01-01"}]}
+>       assert checked(data, years=years).status == status
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_nhis_recent_history.py:144: AssertionError
+_ test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain[double_savings] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_scan_over_the_page_limit_0')
+ocr_calls = []
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x126f69e10>
+program = 'double_savings'
+
+    @pytest.mark.parametrize("program", PROGRAM_CODES)
+    def test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain(tmp_path, ocr_calls, monkeypatch, program):
+        monkeypatch.setattr(limits, "MAX_OCR_PAGES", 3)
+        path = _pdf(tmp_path / "FAKE-scan.pdf", ("image",) * 4)
+        ocr, check = _verdict(path, program)
+        assert ocr_calls == []
+        assert ocr.tier == "none" and ocr.engine == "none" and ocr.confidence == 0 and ocr.detected_doc_type is None
+>       assert ocr.fallback_reason == "RESOURCE_LIMIT:PAGES" and ocr.page_count == 4
+E       AssertionError: assert ('RESOURCE_LIM...ED:PAGE_LIMIT' == 'RESOURCE_LIMIT:PAGES'
+E         
+E         - RESOURCE_LIMIT:PAGES
+E         + RESOURCE_LIMIT:PAGES / PDF_TEXT_UNVERIFIED:PAGE_LIMIT)
+
+apps/youth/demo/backend/tests/test_ocr_resource_guard.py:226: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  demo.backend.ocr.localocr:localocr.py:1309 OCR 작업량 한도 초과로 자동 판독하지 않음: PAGES
+_ test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain[job_package] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_scan_over_the_page_limit_1')
+ocr_calls = []
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x127f4b930>
+program = 'job_package'
+
+    @pytest.mark.parametrize("program", PROGRAM_CODES)
+    def test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain(tmp_path, ocr_calls, monkeypatch, program):
+        monkeypatch.setattr(limits, "MAX_OCR_PAGES", 3)
+        path = _pdf(tmp_path / "FAKE-scan.pdf", ("image",) * 4)
+        ocr, check = _verdict(path, program)
+        assert ocr_calls == []
+        assert ocr.tier == "none" and ocr.engine == "none" and ocr.confidence == 0 and ocr.detected_doc_type is None
+>       assert ocr.fallback_reason == "RESOURCE_LIMIT:PAGES" and ocr.page_count == 4
+E       AssertionError: assert ('RESOURCE_LIM...ED:PAGE_LIMIT' == 'RESOURCE_LIMIT:PAGES'
+E         
+E         - RESOURCE_LIMIT:PAGES
+E         + RESOURCE_LIMIT:PAGES / PDF_TEXT_UNVERIFIED:PAGE_LIMIT)
+
+apps/youth/demo/backend/tests/test_ocr_resource_guard.py:226: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  demo.backend.ocr.localocr:localocr.py:1309 OCR 작업량 한도 초과로 자동 판독하지 않음: PAGES
+_________ test_text_layer_proof_uses_same_fields_under_arbitrary_names _________
+
+client = <starlette.testclient.TestClient object at 0x13092e030>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_text_layer_proof_uses_sam0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x127604600>
+
+    def test_text_layer_proof_uses_same_fields_under_arbitrary_names(client, tmp_path, monkeypatch):
+        cells, size = sample.business(representative_role="대표자", multiline=True)
+        path = sample.text_pdf(tmp_path / "FAKE-random.pdf", cells, size)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        direct = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type is DocType.BIZ_REG_PROOF
+        assert direct.engine == "pdftext"
+        assert direct.fields["양식판독상태"] == "완전"
+        assert direct.fields["성명"] == sample.NAME
+        response, saved = upload(client, business_app(client), path, "work_proof")
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_p2_business_uploads.py:100: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+______ test_payment_text_layer_upload_keeps_same_financial_field_contract ______
+
+client = <starlette.testclient.TestClient object at 0x12f193240>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_payment_text_layer_upload0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x127408050>
+
+    def test_payment_text_layer_upload_keeps_same_financial_field_contract(client, tmp_path, monkeypatch):
+        cells, size = sample.payment()
+        path = tmp_path / "FAKE-payment-text.pdf"
+        font = pymupdf.Font("cjk")
+        with pymupdf.open() as document:
+            page = document.new_page(width=595, height=842)
+            for x0, y0, x1, y1, text, _ in cells:
+                width = (x1 - x0) / size[0] * 595
+                height = (y1 - y0) / size[1] * 842
+                fontsize = min(width / font.text_length(text, fontsize=1), height / (font.ascender - font.descender))
+                writer = pymupdf.TextWriter(page.rect)
+                writer.append((x0 / size[0] * 595, y0 / size[1] * 842 + font.ascender * fontsize),
+                              text, font=font, fontsize=fontsize)
+                writer.write_text(page)
+            document.save(path)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        result = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        assert result.engine == "pdftext"
+        assert result.fields["양식판독상태"] == "완전"
+        assert "숫자형식교정" not in result.fields
+        assert result.fields["건강보험료"] == "50000"
+        response, stored = upload(client, new_app(client, name=sample.NAME, birth=sample.BIRTH), path, "nhis_payment")
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_p2_payment_uploads.py:89: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_text_pdf_direct_expected_renaming_and_actual_upload_agree[acquisition] __
+
+kind = 'acquisition'
+client = <starlette.testclient.TestClient object at 0x12bdf6ad0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_text_pdf_direct_expected_0')
+
+    @pytest.mark.parametrize("kind", FORMS)
+    def test_text_pdf_direct_expected_renaming_and_actual_upload_agree(kind, client, tmp_path):
+        cells, slot, detected = FORMS[kind]
+        path = text_pdf(tmp_path / "FAKE-source.pdf", cells())
+        aid = new_app(client)
+        direct = read_document(str(path))
+        wrong_expected = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type == wrong_expected.detected_doc_type == detected
+        assert direct.fields == wrong_expected.fields
+        assert direct.fields["성명"] == NAME
+        assert direct.fields["생년월일"] == BIRTH
+        assert direct.issue_date == date.fromisoformat(ISSUE)
+        assert not direct.fields.get("판독검증실패")
+        for filename in ("FAKE-one.pdf", "FAKE-arbitrary-data.pdf"):
+            data, raw = upload(client, aid, path, slot, filename=filename)
+            assert data["detected_doc_type"] == str(detected)
+>           assert data["status"] == "PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_portal_uploads.py:85: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_text_pdf_direct_expected_renaming_and_actual_upload_agree[qualification] _
+
+kind = 'qualification'
+client = <starlette.testclient.TestClient object at 0x12bdf4af0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_text_pdf_direct_expected_1')
+
+    @pytest.mark.parametrize("kind", FORMS)
+    def test_text_pdf_direct_expected_renaming_and_actual_upload_agree(kind, client, tmp_path):
+        cells, slot, detected = FORMS[kind]
+        path = text_pdf(tmp_path / "FAKE-source.pdf", cells())
+        aid = new_app(client)
+        direct = read_document(str(path))
+        wrong_expected = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type == wrong_expected.detected_doc_type == detected
+        assert direct.fields == wrong_expected.fields
+        assert direct.fields["성명"] == NAME
+        assert direct.fields["생년월일"] == BIRTH
+        assert direct.issue_date == date.fromisoformat(ISSUE)
+        assert not direct.fields.get("판독검증실패")
+        for filename in ("FAKE-one.pdf", "FAKE-arbitrary-data.pdf"):
+            data, raw = upload(client, aid, path, slot, filename=filename)
+            assert data["detected_doc_type"] == str(detected)
+>           assert data["status"] == "PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_portal_uploads.py:85: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+__ test_text_pdf_direct_expected_renaming_and_actual_upload_agree[insurance] ___
+
+kind = 'insurance'
+client = <starlette.testclient.TestClient object at 0x12bdf5bf0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_text_pdf_direct_expected_2')
+
+    @pytest.mark.parametrize("kind", FORMS)
+    def test_text_pdf_direct_expected_renaming_and_actual_upload_agree(kind, client, tmp_path):
+        cells, slot, detected = FORMS[kind]
+        path = text_pdf(tmp_path / "FAKE-source.pdf", cells())
+        aid = new_app(client)
+        direct = read_document(str(path))
+        wrong_expected = read_document(str(path), DocType.RESIDENT_ABSTRACT)
+        assert direct.detected_doc_type == wrong_expected.detected_doc_type == detected
+        assert direct.fields == wrong_expected.fields
+        assert direct.fields["성명"] == NAME
+        assert direct.fields["생년월일"] == BIRTH
+        assert direct.issue_date == date.fromisoformat(ISSUE)
+        assert not direct.fields.get("판독검증실패")
+        for filename in ("FAKE-one.pdf", "FAKE-arbitrary-data.pdf"):
+            data, raw = upload(client, aid, path, slot, filename=filename)
+            assert data["detected_doc_type"] == str(detected)
+>           assert data["status"] == "PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_portal_uploads.py:85: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+___ test_qualification_member_upload_preserves_existing_pair_rule[True-True] ___
+
+pair = True, listed = True
+client = <starlette.testclient.TestClient object at 0x127965040>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_qualification_member_uplo1')
+
+    @pytest.mark.parametrize("pair,listed", [(False, True), (True, True), (True, False)])
+    def test_qualification_member_upload_preserves_existing_pair_rule(pair, listed, client, tmp_path):
+        aid = new_app(client, name="가짜가족" if listed else "가짜외부", birth="2001-01-01")
+        if pair:
+            with models.get_session() as session:
+                session.add(models.Document(application_id=aid, slot_key="nhis_payment",
+                    doc_type=str(DocType.NHIS_PAYMENT), expected_doc_type=str(DocType.NHIS_PAYMENT),
+                    file_path="storage/FAKE-payment.pdf", file_format="pdf",
+                    declared_issue_date=date.fromisoformat(ISSUE), stage1_status="PASS",
+                    ocr_json={"detected_doc_type": str(DocType.NHIS_PAYMENT), "tier": "localocr",
+                        "confidence": .95, "image_quality": .9, "issue_date": ISSUE,
+                        "fields": {"성명": NAME, "생년월일": BIRTH, "발급일": ISSUE}, "bboxes": {}}))
+                session.commit()
+        path = text_pdf(tmp_path / "FAKE-members.pdf", qualification_cells())
+        data, _ = upload(client, aid, path, "nhis_qualification")
+        codes = [finding["code"] for finding in data["findings"]]
+        if pair and listed:
+>           assert data["status"] == "PASS"
+E           AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E             
+E             - PASS
+E             + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_portal_uploads.py:150: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+____ test_source_daily_pdf_cli_preserves_selection_and_work_results[False] _____
+
+partial = False
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_source_daily_pdf_cli_pres0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x11250d010>
+capfd = <_pytest.capture.CaptureFixture object at 0x126a9eed0>, no_db = None
+
+    @pytest.mark.parametrize("partial", [False, True])
+    def test_source_daily_pdf_cli_preserves_selection_and_work_results(partial, tmp_path, monkeypatch, capfd, no_db):
+        path = text_pdf(tmp_path / "FAKE-opaque.pdf", daily_notices(total=10 if partial else 9))
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        before = snapshot(tmp_path)
+        assert tool.main(["--slot", "work_proof", "--work-category", "지역가입자·피부양자",
+                          "--self-identity", str(path)]) == 0
+        output = capfd.readouterr()
+        assert output.err == ""
+>       assert "blockers: O\n" in output.out and "identity: O\n" in output.out
+E       AssertionError: assert ('blockers: O\n' in 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n')
+E        +  where 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n' = CaptureResult(out='tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity:...DETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n', err='').out
+
+apps/youth/demo/backend/tests/test_quality_failure_policy.py:110: AssertionError
+_____ test_upload_persisted_results_responses_logs_and_birth[False-False] ______
+
+image = False, split = False
+client = <starlette.testclient.TestClient object at 0x1282aa9c0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_upload_persisted_results_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x128911ef0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x12bd6e120>
+
+    @pytest.mark.parametrize("image", [False, True])
+    @pytest.mark.parametrize("split", [False, True])
+    def test_upload_persisted_results_responses_logs_and_birth(image, split, client, tmp_path, monkeypatch, caplog):
+        cells = privacy_cells(split)
+        source = text_pdf(tmp_path / "FAKE-privacy-source.pdf", cells)
+        path = image_pdf(source, tmp_path / "FAKE-privacy-raster.pdf") if image else source
+        observed = []
+        if image:
+            monkeypatch.setenv("ENGINE_V2_OCR", "own")
+    
+            def recognize(_png, size):
+                scale_x, scale_y = size[0] / 1000, size[1] / 1400
+                words = [ocr.OcrWord(text, .99,
+                                     (x * 10 * scale_x, y * 14 * scale_y,
+                                      (x + len(text) * .8) * 10 * scale_x, (y + .8) * 14 * scale_y))
+                         for x, y, text in cells]
+                observed.append(words)
+                return words
+    
+            monkeypatch.setitem(ocr.ENGINES, "own", recognize)
+    
+        aid = new_app(client)
+        response, saved = upload(client, aid, path, "nhis_acquisition_loss", filename="FAKE-safe-name.pdf")
+        assert saved["fields"]["생년월일"] == "1990-01-01"
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_resident_number_privacy.py:59: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+______ test_upload_persisted_results_responses_logs_and_birth[True-False] ______
+
+image = False, split = True
+client = <starlette.testclient.TestClient object at 0x127967f00>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_upload_persisted_results_2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12e96e820>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x12e5f98d0>
+
+    @pytest.mark.parametrize("image", [False, True])
+    @pytest.mark.parametrize("split", [False, True])
+    def test_upload_persisted_results_responses_logs_and_birth(image, split, client, tmp_path, monkeypatch, caplog):
+        cells = privacy_cells(split)
+        source = text_pdf(tmp_path / "FAKE-privacy-source.pdf", cells)
+        path = image_pdf(source, tmp_path / "FAKE-privacy-raster.pdf") if image else source
+        observed = []
+        if image:
+            monkeypatch.setenv("ENGINE_V2_OCR", "own")
+    
+            def recognize(_png, size):
+                scale_x, scale_y = size[0] / 1000, size[1] / 1400
+                words = [ocr.OcrWord(text, .99,
+                                     (x * 10 * scale_x, y * 14 * scale_y,
+                                      (x + len(text) * .8) * 10 * scale_x, (y + .8) * 14 * scale_y))
+                         for x, y, text in cells]
+                observed.append(words)
+                return words
+    
+            monkeypatch.setitem(ocr.ENGINES, "own", recognize)
+    
+        aid = new_app(client)
+        response, saved = upload(client, aid, path, "nhis_acquisition_loss", filename="FAKE-safe-name.pdf")
+        assert saved["fields"]["생년월일"] == "1990-01-01"
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_resident_number_privacy.py:59: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+___ test_ascii_prefixed_resident_text_is_safe_after_actual_upload[False-RRN] ___
+
+prefix = 'RRN', image = False
+client = <starlette.testclient.TestClient object at 0x1282ab130>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_ascii_prefixed_resident_t0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1304c08a0>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x127f4aba0>
+
+    @pytest.mark.parametrize("prefix", ["RRN", "TAG"])
+    @pytest.mark.parametrize("image", [False, True])
+    def test_ascii_prefixed_resident_text_is_safe_after_actual_upload(
+            prefix, image, client, tmp_path, monkeypatch, caplog):
+        suffix = "654321"
+        cells = [*privacy_cells(False), (10, 85, prefix + "900101-1" + suffix)]
+        source = text_pdf(tmp_path / "FAKE-prefixed-source.pdf", cells)
+        path = raster_pdf(source, tmp_path / "FAKE-prefixed-image.pdf") if image else source
+        observed = []
+        if image:
+            monkeypatch.setenv("ENGINE_V2_OCR", "own")
+    
+            def recognize(_png, size):
+                scale_x, scale_y = size[0] / 1000, size[1] / 1400
+                words = [ocr.OcrWord(text, .99, (x * 10 * scale_x, y * 14 * scale_y,
+                         (x + len(text) * .8) * 10 * scale_x, (y + .8) * 14 * scale_y)) for x, y, text in cells]
+                observed.append(words)
+                return words
+    
+            monkeypatch.setitem(ocr.ENGINES, "own", recognize)
+        response, saved = upload(client, new_app(client), path, "nhis_acquisition_loss")
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_review_regressions.py:53: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+___ test_ascii_prefixed_resident_text_is_safe_after_actual_upload[False-TAG] ___
+
+prefix = 'TAG', image = False
+client = <starlette.testclient.TestClient object at 0x1269cb9b0>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_ascii_prefixed_resident_t1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1278b9e10>
+caplog = <_pytest.logging.LogCaptureFixture object at 0x12bcc7000>
+
+    @pytest.mark.parametrize("prefix", ["RRN", "TAG"])
+    @pytest.mark.parametrize("image", [False, True])
+    def test_ascii_prefixed_resident_text_is_safe_after_actual_upload(
+            prefix, image, client, tmp_path, monkeypatch, caplog):
+        suffix = "654321"
+        cells = [*privacy_cells(False), (10, 85, prefix + "900101-1" + suffix)]
+        source = text_pdf(tmp_path / "FAKE-prefixed-source.pdf", cells)
+        path = raster_pdf(source, tmp_path / "FAKE-prefixed-image.pdf") if image else source
+        observed = []
+        if image:
+            monkeypatch.setenv("ENGINE_V2_OCR", "own")
+    
+            def recognize(_png, size):
+                scale_x, scale_y = size[0] / 1000, size[1] / 1400
+                words = [ocr.OcrWord(text, .99, (x * 10 * scale_x, y * 14 * scale_y,
+                         (x + len(text) * .8) * 10 * scale_x, (y + .8) * 14 * scale_y)) for x, y, text in cells]
+                observed.append(words)
+                return words
+    
+            monkeypatch.setitem(ocr.ENGINES, "own", recognize)
+        response, saved = upload(client, new_app(client), path, "nhis_acquisition_loss")
+>       assert response["status"] == "PASS"
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_review_regressions.py:53: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_ test_legacy_payment_sum_failure_reaches_actual_text_layer_upload[False-month-only] _
+
+kind = 'month-only', incorrect = False
+client = <starlette.testclient.TestClient object at 0x126b94160>
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_legacy_payment_sum_failur1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1124c5fd0>
+
+    @pytest.mark.parametrize("kind", ["legacy", "month-only"])
+    @pytest.mark.parametrize("incorrect", [False, True])
+    def test_legacy_payment_sum_failure_reaches_actual_text_layer_upload(
+            kind, incorrect, client, tmp_path, monkeypatch):
+        pages = legacy_payment_pages(kind, incorrect=incorrect)
+        cells = [(word.bbox_px[0] / 10, word.bbox_px[1] / 14, word.text) for word in pages[0][1].words]
+        path = text_pdf(tmp_path / "FAKE-legacy-payment.pdf", cells)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        aid = new_app(client, name="김전북", birth="1999-01-01")
+        response = client.post(f"/api/applications/{aid}/documents",
+                               files={"file": ("FAKE-quarter.pdf", path.read_bytes(), "application/pdf")},
+                               data={"slot_key": "nhis_payment", "declared_issue_date": "2026-11-10"})
+        assert response.status_code == 200
+>       assert response.json()["status"] == ("NEEDS_REVIEW" if incorrect or kind == "legacy" else "PASS")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_review_regressions.py:176: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+_______ test_separate_process_lock_wait_cancellation_releases_descriptor _______
+
+client = <starlette.testclient.TestClient object at 0x12bdf7f00>
+
+    def test_separate_process_lock_wait_cancellation_releases_descriptor(client):
+        import asyncio
+        import os
+        import subprocess
+        import sys
+        from demo.backend.application_writes import async_application_write
+        # Separate interpreter, separate descriptor, same synthetic DB namespace.
+        code = '''
+    import sys
+    from sqlmodel import create_engine
+    from demo.backend import models
+    from demo.backend.application_writes import application_write
+    models.engine=create_engine(sys.argv[1])
+    with application_write(1):
+        print('locked',flush=True)
+        sys.stdin.readline()
+    '''
+        child=subprocess.Popen([sys.executable,'-B','-c',code,str(models.engine.url)],
+                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True)
+        try:
+>           assert child.stdout.readline().strip()=='locked'
+E           AssertionError: assert '' == 'locked'
+E             
+E             - locked
+
+apps/youth/demo/backend/tests/test_submitted_document_immutability.py:257: AssertionError
+------------------------------ Captured log setup ------------------------------
+WARNING  demo.backend.ocr_gate:ocr_gate.py:796 OCR_READ_ISOLATION=thread: 판독을 서버 프로세스의 스레드에서 실행합니다(실행 중 취소·강제 시한·호스트 상한 없음)
+----------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+    from demo.backend import models
+ModuleNotFoundError: No module named 'demo'
+_ test_failure_case_cli[3b-work_proof-\uc9c1\uc7a5\uac00\uc785\uc790-PASS-WORK_ALL_ACQUISITIONS_AFTER_START-None-2] _
+
+case = '3b', slot = 'work_proof', category = '직장가입자', status = 'PASS'
+code = 'WORK_ALL_ACQUISITIONS_AFTER_START', grade = None, attachments = 2
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_failure_case_cli_3b_work_0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12ea0e6d0>
+capfd = <_pytest.capture.CaptureFixture object at 0x127f12d50>, no_db = None
+
+    @pytest.mark.parametrize("case,slot,category,status,code,grade,attachments", [
+        ("1", "nhis_payment", None, "FAIL", "UNREADABLE_FILE", "FAIL", 0),
+        ("3a", "work_proof", "지역가입자·피부양자", "PASS", "WORK_DAILY_MONTHS_MISSING", None, 0),
+        ("3b", "work_proof", "직장가입자", "PASS", "WORK_ALL_ACQUISITIONS_AFTER_START", None, 2),
+        ("4", "resident_abstract", None, "FAIL", "DOCUMENT_ISSUED_TOO_EARLY", "FAIL", 0),
+        ("5", "resident_abstract", None, "FAIL", "MISSING_ADDRESS_DATES", "FAIL", 0),
+        ("6", "resident_abstract", None, "FAIL", "IMAGE_RESOLUTION_TOO_LOW", "FAIL", 0),
+        ("7", "nhis_payment", None, "FAIL", "MISSING_BILLING_MONTHS", "FAIL", 0),
+    ])
+    def test_failure_case_cli(case, slot, category, status, code, grade, attachments,
+                              tmp_path, monkeypatch, capfd, no_db):
+        path = tmp_path / "FAKE-input.pdf"
+        if case == "1":
+            cases.encrypted_pdf(path)
+            monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        else:
+            if case == "3a":
+                from demo.backend.tests.test_daily_work_uploads import shaped
+                pages = shaped(image=True)
+            elif case == "3b":
+                cells = [(x, y, "2026.01.01" if text == "2020.01.01" else text)
+                         for x, y, text in insurance_portal_cells()]
+                first = text_pdf(tmp_path / "FAKE-form.pdf", cells)
+                with pymupdf.open(first) as source, pymupdf.open() as document:
+                    document.insert_pdf(source)
+                    for _ in range(2):
+                        content = io.BytesIO()
+                        Image.new("RGB", (2480, 3508), "white").save(content, format="PNG")
+                        page = document.new_page()
+                        page.insert_image(page.rect, stream=content.getvalue())
+                    document.save(path)
+                monkeypatch.setenv("ENGINE_V2_OCR", "off")
+                pages = None
+            elif case == "4":
+                pages = p2_resident_samples.resident()
+                for _, recognized in pages:
+                    for word in recognized.words:
+                        if word.text == "2026년 03월 03일":
+                            word.text = "2026년 03월 02일"
+            elif case == "5":
+                pages = cases.missing_address_dates()
+            elif case == "6":
+                pages = cases.tiny_unknown()
+            else:
+                pages = cases.missing_payment_months()
+            if pages is not None:
+                authored_image_pdf(path, pages)
+                authored_recognition(monkeypatch, pages)
+        args = ["--slot", slot, "--self-identity", str(path)]
+        if category:
+            args += ["--work-category", category]
+        before = snapshot(tmp_path)
+        assert tool.main(args) == 0
+        captured = capfd.readouterr()
+        assert captured.err == ""
+        output = captured.out
+>       assert f"document_status: {status}\n" in output
+E       AssertionError: assert 'document_status: PASS\n' in 'tier: localocr\ndetected_type: 4대보험가입내역확인서\nconfidence: 0.98\npages: 3\nopen_failed: X\nidentity: O\ndocument_status:...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n'
+
+apps/youth/demo/backend/tests/test_verify_upload.py:139: AssertionError
+_ test_short_birth_reference_requires_self_identity_and_unique_program_range[True] _
+
+identity_option = True
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_short_birth_reference_req1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1304c2ac0>
+capfd = <_pytest.capture.CaptureFixture object at 0x1304cf150>, no_db = None
+
+    @pytest.mark.parametrize("identity_option", [False, True])
+    def test_short_birth_reference_requires_self_identity_and_unique_program_range(identity_option, tmp_path, monkeypatch, capfd, no_db):
+        pages = cases.daily()
+        for _, recognized in pages:
+            for word in recognized.words:
+                if word.text == "1990년01월01일":
+                    word.text = "90년01월01일"
+        path = daily_pdf(tmp_path / "FAKE-birth.pdf", pages)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        args = ["--slot", "work_proof", "--work-category", "지역가입자·피부양자", str(path)]
+        if identity_option:
+            args.append("--self-identity")
+        assert tool.main(args) == 0
+        output = capfd.readouterr().out
+        if identity_option:
+            assert "identity: O\n" in output
+>           assert "work_status: NOT_MET\n" in output
+E           AssertionError: assert 'work_status: NOT_MET\n' in 'tier: localocr\ndetected_type: 고용산재보험일용근로내역서\nconfidence: 0.97\npages: 4\nopen_failed: X\nidentity: O\ndocument_statu...tatus: UNDETERMINED\nwork_reason: WORK_CONTINUITY_UNDETERMINED\nwork_reason: WORK_STRUCTURE_UNCONFIRMED\nblockers: X\n'
+
+apps/youth/demo/backend/tests/test_verify_upload.py:169: AssertionError
+__________ test_income_uses_three_real_synthetic_files[normal-MET-X] ___________
+
+outcome = 'normal', status = 'MET', blocked = 'X'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_income_uses_three_real_sy0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1274ca190>
+capfd = <_pytest.capture.CaptureFixture object at 0x12e86abd0>, no_db = None
+
+    @pytest.mark.parametrize("outcome,status,blocked", [
+        ("normal", "MET", "X"), ("excess", "OVER_LIMIT", "O"),
+        ("unreadable", "UNDETERMINED", "X"), ("pair-mismatch", "UNDETERMINED", "X"),
+    ])
+    def test_income_uses_three_real_synthetic_files(outcome, status, blocked, tmp_path, monkeypatch, capfd, no_db):
+        from engine_v2.tests import p2_form_samples as qualification, p2_payment_samples as payment
+        from engine_v2.tests.test_income_payment_evidence import _text_pdf
+        q_cells, q_size = qualification.qualification(noise=False, empty_management=False)
+        p_cells, p_size = payment.payment(workplace="가상사업장")
+        if outcome == "excess":
+            p_cells = [(*cell[:4], f"{int(cell[4].replace(',', '')) * 100:,}", cell[5])
+                       if re.fullmatch(r"[\d,]+", cell[4]) and "," in cell[4] else cell for cell in p_cells]
+        elif outcome == "unreadable":
+            p_cells = [cell for cell in p_cells if cell[4] != "고지금액"]
+        elif outcome == "pair-mismatch":
+            q_cells = [(*cell[:4], "가짜다른성명", cell[5]) if cell[4] == qualification.NAME else cell for cell in q_cells]
+        p_path = _text_pdf(tmp_path / "FAKE-payment.pdf", p_cells, p_size)
+        q_path = _text_pdf(tmp_path / "FAKE-qualification.pdf", q_cells, q_size)
+        a_path = text_pdf(tmp_path / "FAKE-history.pdf", acquisition_cells(name=payment.NAME))
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        before = snapshot(tmp_path)
+        assert tool.main(["--self-identity", "--income", str(p_path), str(q_path), str(a_path)]) == 0
+        output = capfd.readouterr()
+        assert output.err == ""
+>       assert f"income_status: {status}\n" in output.out
+E       AssertionError: assert 'income_status: MET\n' in 'membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n'
+E        +  where 'membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n' = CaptureResult(out='membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n', err='').out
+
+apps/youth/demo/backend/tests/test_verify_upload.py:357: AssertionError
+_______ test_income_uses_three_real_synthetic_files[excess-OVER_LIMIT-O] _______
+
+outcome = 'excess', status = 'OVER_LIMIT', blocked = 'O'
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_income_uses_three_real_sy1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x130941be0>
+capfd = <_pytest.capture.CaptureFixture object at 0x128d25cd0>, no_db = None
+
+    @pytest.mark.parametrize("outcome,status,blocked", [
+        ("normal", "MET", "X"), ("excess", "OVER_LIMIT", "O"),
+        ("unreadable", "UNDETERMINED", "X"), ("pair-mismatch", "UNDETERMINED", "X"),
+    ])
+    def test_income_uses_three_real_synthetic_files(outcome, status, blocked, tmp_path, monkeypatch, capfd, no_db):
+        from engine_v2.tests import p2_form_samples as qualification, p2_payment_samples as payment
+        from engine_v2.tests.test_income_payment_evidence import _text_pdf
+        q_cells, q_size = qualification.qualification(noise=False, empty_management=False)
+        p_cells, p_size = payment.payment(workplace="가상사업장")
+        if outcome == "excess":
+            p_cells = [(*cell[:4], f"{int(cell[4].replace(',', '')) * 100:,}", cell[5])
+                       if re.fullmatch(r"[\d,]+", cell[4]) and "," in cell[4] else cell for cell in p_cells]
+        elif outcome == "unreadable":
+            p_cells = [cell for cell in p_cells if cell[4] != "고지금액"]
+        elif outcome == "pair-mismatch":
+            q_cells = [(*cell[:4], "가짜다른성명", cell[5]) if cell[4] == qualification.NAME else cell for cell in q_cells]
+        p_path = _text_pdf(tmp_path / "FAKE-payment.pdf", p_cells, p_size)
+        q_path = _text_pdf(tmp_path / "FAKE-qualification.pdf", q_cells, q_size)
+        a_path = text_pdf(tmp_path / "FAKE-history.pdf", acquisition_cells(name=payment.NAME))
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        before = snapshot(tmp_path)
+        assert tool.main(["--self-identity", "--income", str(p_path), str(q_path), str(a_path)]) == 0
+        output = capfd.readouterr()
+        assert output.err == ""
+>       assert f"income_status: {status}\n" in output.out
+E       AssertionError: assert 'income_status: OVER_LIMIT\n' in 'membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n'
+E        +  where 'membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n' = CaptureResult(out='membership: 모름\nincome_status: UNDETERMINED\nreason: HOUSEHOLD_SIZE_UNCONFIRMED\nreason: PREMIUM_UNTRUSTED\nreason: NHIS_SUBSCRIBER_IDENTITY_REVIEW\nreason: UNKNOWN_CODE\nblockers: X\n', err='').out
+
+apps/youth/demo/backend/tests/test_verify_upload.py:357: AssertionError
+____________ test_actual_own_insurance_synthetic_cli_is_value_free _____________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_own_insurance_synt0')
+
+    def test_actual_own_insurance_synthetic_cli_is_value_free(tmp_path):
+        import subprocess
+        from engine_v2.tools.fetch_own_models import verify_models
+        from engine_v2.tools.make_synth_eval import render
+        try:
+            verify_models()
+        except (ValueError, FileNotFoundError):
+            pytest.skip("own models unavailable")
+        words = synthetic_words()
+        cells = [(word.bbox_px[0] / 10, word.bbox_px[1] / 14, word.text) for word in words]
+        image = tmp_path / f"{SECRET}.png"
+        render(cells).save(image)
+        gt = tmp_path / "truth.json"
+        gt.write_text(json.dumps(truth()))
+        output = tmp_path / "metrics.json"
+        completed = subprocess.run([sys.executable, "-m", "engine_v2.tools.ocr_bench", str(image),
+            "--gt", str(gt), "--doc", "insurance_4", "--engines", "own", "applevision", "jbai",
+            "--out", str(output), "--today", TODAY.isoformat()], capture_output=True, text=True,
+            env={key: value for key, value in os.environ.items() if not key.startswith("JBAI_")})
+>       assert completed.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/...ile finding module specification for 'engine_v2.tools.ocr_bench' (ModuleNotFoundError: No module named 'engine_v2')\n").returncode
+
+apps/youth/engine_v2/tests/test_insurance_private_bench.py:167: AssertionError
+___________________ test_cli_argument_errors_are_value_free ____________________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_cli_argument_errors_are_v0')
+
+    def test_cli_argument_errors_are_value_free(tmp_path):
+        result = subprocess.run([sys.executable, "-m", "engine_v2.tools.ocr_bench", "--doc", SECRET], capture_output=True, text=True)
+>       assert result.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/...ile finding module specification for 'engine_v2.tools.ocr_bench' (ModuleNotFoundError: No module named 'engine_v2')\n").returncode
+
+apps/youth/engine_v2/tests/test_private_bench.py:150: AssertionError
+____ test_actual_own_synthetic_image_cli_has_no_value_or_recognition_output ____
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-youth/test_actual_own_synthetic_imag0')
+
+    def test_actual_own_synthetic_image_cli_has_no_value_or_recognition_output(tmp_path):
+        from engine_v2.tools.fetch_own_models import verify_models
+        try:
+            verify_models()
+        except (ValueError, FileNotFoundError):
+            pytest.skip("own models unavailable")
+        from engine_v2.tools.make_synth_eval import documents, render
+        _, cells, _ = next(documents())
+        image = tmp_path / "synthetic.png"
+        render(cells).save(image)
+        gt = tmp_path / "synthetic.gt.json"
+        gt.write_text(json.dumps({"name": SECRET, "birth_date": "1999-01-01"}), encoding="utf-8")
+        output = tmp_path / "numeric.json"
+        result = subprocess.run([sys.executable, "-m", "engine_v2.tools.ocr_bench", str(image), "--gt", str(gt),
+                                 "--engines", "own", "applevision", "jbai", "--out", str(output)], capture_output=True, text=True,
+                                env={key: value for key, value in os.environ.items() if not key.startswith("JBAI_")})
+>       assert result.returncode == 0
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/...ile finding module specification for 'engine_v2.tools.ocr_bench' (ModuleNotFoundError: No module named 'engine_v2')\n").returncode
+
+apps/youth/engine_v2/tests/test_private_bench.py:171: AssertionError
+______________ test_default_output_privacy_and_no_backend_imports ______________
+
+fixture_root = PosixPath('/private/tmp/phase4a-synthetic-cdiem_yn')
+
+    def test_default_output_privacy_and_no_backend_imports(fixture_root):
+        code = """import json, sys, socket
+    from pathlib import Path
+    def blocked(*args, **kwargs): raise RuntimeError('NETWORK_BLOCKED')
+    socket.socket.connect = blocked
+    socket.create_connection = blocked
+    from tools.legacy_audit.sqlite_reader import audit
+    result, _ = audit(Path(sys.argv[1]))
+    assert not any(n == 'demo.backend.models' or n.startswith(('sqlmodel','sqlalchemy','demo.backend.api','demo.backend.ocr','engine_v2')) for n in sys.modules)
+    print(json.dumps(result, sort_keys=True))
+    """
+        done = subprocess.run([sys.executable,'-B','-c',code,str(fixture_root)], capture_output=True,text=True)
+>       assert done.returncode == 0, done.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 6, in <module>
+E             from tools.legacy_audit.sqlite_reader import audit
+E         ModuleNotFoundError: No module named 'tools'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/...in <module>\n    from tools.legacy_audit.sqlite_reader import audit\nModuleNotFoundError: No module named \'tools\'\n').returncode
+
+apps/youth/tools/legacy_audit/tests/test_audit.py:119: AssertionError
+__________________ test_cli_rejects_raw_db_without_traceback ___________________
+
+fixture_root = PosixPath('/private/tmp/phase4a-synthetic-cdiem_yn')
+
+    def test_cli_rejects_raw_db_without_traceback(fixture_root):
+        done = subprocess.run([sys.executable, '-B', '-m', 'tools.legacy_audit', '--fixture',
+                               str(fixture_root/'synthetic.sqlite3')], capture_output=True, text=True)
+>       assert done.returncode == 2
+E       assert 1 == 2
+E        +  where 1 = CompletedProcess(args=['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/...n: Error while finding module specification for 'tools.legacy_audit' (ModuleNotFoundError: No module named 'tools')\n").returncode
+
+apps/youth/tools/legacy_audit/tests/test_audit.py:286: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+apps/youth/demo/backend/tests/test_account_attachment.py::test_job_package_identity_forms_upload_submit_api_journey
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+apps/youth/demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+apps/youth/demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/demo/backend/api/forms.py:482: DeprecationWarning: 
+          🚨 You probably want to use `session.exec()` instead of `session.query()`.
+  
+          `session.exec()` is SQLModel's own short version with improved type
+          annotations.
+  
+          Otherwise, you might want to use `session.execute()` instead of
+          `session.query()`.
+          
+    rows = session.query(Document).filter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apps/youth/demo/backend/tests/test_daily_work_uploads.py::test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results[False]
+FAILED apps/youth/demo/backend/tests/test_daily_work_uploads.py::test_four_page_text_pdf_renaming_and_wrong_expected_preserve_daily_results[True]
+FAILED apps/youth/demo/backend/tests/test_document_date_parity.py::test_phase2_explicit_issue_is_read_and_not_replaced_by_interview
+FAILED apps/youth/demo/backend/tests/test_document_date_parity.py::test_no_date_policy_does_not_manufacture_missing_date_review
+FAILED apps/youth/demo/backend/tests/test_document_date_parity.py::test_actual_upload_final_check_submit_and_officer_detail_dates[2026-11-22-2026-11-22-PASS]
+FAILED apps/youth/demo/backend/tests/test_document_guidance.py::test_pdf_changes_only_the_designated_fragment_on_normal_rule_path
+FAILED apps/youth/demo/backend/tests/test_followup3_daily_reproduction.py::test_source_notice_and_selection_note_now_prove_complete_daily_work
+FAILED apps/youth/demo/backend/tests/test_followup_failure_acceptance.py::test_source_shaped_four_page_pdf_cli_rejects_missing_work_months[True]
+FAILED apps/youth/demo/backend/tests/test_followup_failure_acceptance.py::test_source_shaped_four_page_pdf_cli_rejects_missing_work_months[False]
+FAILED apps/youth/demo/backend/tests/test_income_extracted_review.py::test_extracted_ab_survives_renaming_validation_storage_and_real_review[blank-blank-FAIL]
+FAILED apps/youth/demo/backend/tests/test_income_extracted_review.py::test_extracted_ab_survives_renaming_validation_storage_and_real_review[present-present-PASS]
+FAILED apps/youth/demo/backend/tests/test_income_extracted_review.py::test_extracted_ab_survives_renaming_validation_storage_and_real_review[present-blank-NEEDS_REVIEW]
+FAILED apps/youth/demo/backend/tests/test_income_extracted_review.py::test_extracted_ab_survives_renaming_validation_storage_and_real_review[unreadable-blank-NEEDS_REVIEW]
+FAILED apps/youth/demo/backend/tests/test_insurance_portal.py::test_portal_actual_text_pdf_reads_birth_and_keeps_output_timestamp_separate
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01-PASS]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[\uba74\uc811\uc77c 2026-11-01\n\uba74\uc811\uc77c\uc790 2026-11-01-PASS]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_bounded_page_evidence[1 / 1-PASS]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_bounded_page_evidence[None-PASS]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc751\uc2dc\ud655\uc778\uc11c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc131\uc801\ud45c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_normal_interview_with_instructions_keeps_pass
+FAILED apps/youth/demo/backend/tests/test_job_issue_provenance.py::test_event_date_does_not_establish_an_unobserved_issue_date[receipt_card-\uacb0\uc81c\uc601\uc218\uc99d-suit_1_receipt-\uacb0\uc81c\uc77c]
+FAILED apps/youth/demo/backend/tests/test_job_issue_provenance.py::test_event_date_does_not_establish_an_unobserved_issue_date[interview_official-\uba74\uc811\ud655\uc778\uc11c-interview_1_confirmation-\uba74\uc811\uc77c]
+FAILED apps/youth/demo/backend/tests/test_localocr_render_retry.py::test_undecided_pdfs_are_recovered_with_a_reason_code[hidden-TEXT_RECLASS_NONE]
+FAILED apps/youth/demo/backend/tests/test_localocr_render_retry.py::test_undecided_pdfs_are_recovered_with_a_reason_code[few-TEXT_RECLASS_DISCARD]
+FAILED apps/youth/demo/backend/tests/test_localocr_render_retry.py::test_undecided_pdfs_are_recovered_with_a_reason_code[later-IMAGE_TEXT_PAGE]
+FAILED apps/youth/demo/backend/tests/test_mixed_attachments.py::test_main_form_is_complete_with_unreadable_attachment_pages
+FAILED apps/youth/demo/backend/tests/test_nhis_form.py::test_same_nhis_pdf_under_renamed_file_and_expected_type_is_stable
+FAILED apps/youth/demo/backend/tests/test_nhis_form.py::test_real_text_pdf_long_employer_and_empty_region_keep_date_cells
+FAILED apps/youth/demo/backend/tests/test_nhis_identity.py::test_actual_pdf_identity_below_headers_passes_with_matching_applicant
+FAILED apps/youth/demo/backend/tests/test_nhis_qualification.py::test_notification_pdf_and_renamed_expected_values_are_identical
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[complete-PASS-None-True-full_history-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[old-PASS-None-True-history_rows-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[full-period-PASS-None-True-query_period-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[missing-marker-NEEDS_REVIEW-REQUIRED_FIELD_UNREADABLE-None-undetermined-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[bad-structure-NEEDS_REVIEW-REQUIRED_FIELD_UNREADABLE-None-undetermined-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_actual_upload_preserves_three_states_and_applicant_guidance[unreadable-period-NEEDS_REVIEW-NHIS_HISTORY_PERIOD_UNREADABLE-None-undetermined-text]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-True-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[None-False-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-True-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[empty_period1-False-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-True-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-absent]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-True]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_legacy_json_positive_results_preserved_and_uncertain_negatives_reviewed[-False-False]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data0]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[None]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[FAKE-unreadable]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data3]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data4]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data5]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data6]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data7]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data8]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data9]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_missing_or_contradictory_evidence_is_review_without_reissuance[data10]
+FAILED apps/youth/demo/backend/tests/test_nhis_recent_history.py::test_row_evidence_is_recomputed_for_requested_years[5-PASS]
+FAILED apps/youth/demo/backend/tests/test_ocr_resource_guard.py::test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain[double_savings]
+FAILED apps/youth/demo/backend/tests/test_ocr_resource_guard.py::test_scan_over_the_page_limit_is_not_read_and_stops_the_tier_chain[job_package]
+FAILED apps/youth/demo/backend/tests/test_p2_business_uploads.py::test_text_layer_proof_uses_same_fields_under_arbitrary_names
+FAILED apps/youth/demo/backend/tests/test_p2_payment_uploads.py::test_payment_text_layer_upload_keeps_same_financial_field_contract
+FAILED apps/youth/demo/backend/tests/test_portal_uploads.py::test_text_pdf_direct_expected_renaming_and_actual_upload_agree[acquisition]
+FAILED apps/youth/demo/backend/tests/test_portal_uploads.py::test_text_pdf_direct_expected_renaming_and_actual_upload_agree[qualification]
+FAILED apps/youth/demo/backend/tests/test_portal_uploads.py::test_text_pdf_direct_expected_renaming_and_actual_upload_agree[insurance]
+FAILED apps/youth/demo/backend/tests/test_portal_uploads.py::test_qualification_member_upload_preserves_existing_pair_rule[True-True]
+FAILED apps/youth/demo/backend/tests/test_quality_failure_policy.py::test_source_daily_pdf_cli_preserves_selection_and_work_results[False]
+FAILED apps/youth/demo/backend/tests/test_resident_number_privacy.py::test_upload_persisted_results_responses_logs_and_birth[False-False]
+FAILED apps/youth/demo/backend/tests/test_resident_number_privacy.py::test_upload_persisted_results_responses_logs_and_birth[True-False]
+FAILED apps/youth/demo/backend/tests/test_review_regressions.py::test_ascii_prefixed_resident_text_is_safe_after_actual_upload[False-RRN]
+FAILED apps/youth/demo/backend/tests/test_review_regressions.py::test_ascii_prefixed_resident_text_is_safe_after_actual_upload[False-TAG]
+FAILED apps/youth/demo/backend/tests/test_review_regressions.py::test_legacy_payment_sum_failure_reaches_actual_text_layer_upload[False-month-only]
+FAILED apps/youth/demo/backend/tests/test_submitted_document_immutability.py::test_separate_process_lock_wait_cancellation_releases_descriptor
+FAILED apps/youth/demo/backend/tests/test_verify_upload.py::test_failure_case_cli[3b-work_proof-\uc9c1\uc7a5\uac00\uc785\uc790-PASS-WORK_ALL_ACQUISITIONS_AFTER_START-None-2]
+FAILED apps/youth/demo/backend/tests/test_verify_upload.py::test_short_birth_reference_requires_self_identity_and_unique_program_range[True]
+FAILED apps/youth/demo/backend/tests/test_verify_upload.py::test_income_uses_three_real_synthetic_files[normal-MET-X]
+FAILED apps/youth/demo/backend/tests/test_verify_upload.py::test_income_uses_three_real_synthetic_files[excess-OVER_LIMIT-O]
+FAILED apps/youth/engine_v2/tests/test_insurance_private_bench.py::test_actual_own_insurance_synthetic_cli_is_value_free
+FAILED apps/youth/engine_v2/tests/test_private_bench.py::test_cli_argument_errors_are_value_free
+FAILED apps/youth/engine_v2/tests/test_private_bench.py::test_actual_own_synthetic_image_cli_has_no_value_or_recognition_output
+FAILED apps/youth/tools/legacy_audit/tests/test_audit.py::test_default_output_privacy_and_no_backend_imports
+FAILED apps/youth/tools/legacy_audit/tests/test_audit.py::test_cli_rejects_raw_db_without_traceback
+91 failed, 4397 passed, 5 skipped, 9 warnings in 356.07s (0:05:56)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

@@ -1,0 +1,314 @@
+[
+  {
+    "slot_key": "application_form",
+    "doc_type": "주민등록초본",
+    "label": "청년 취업지원패키지 신청서 (개인정보 수집·이용·제공 동의서 포함)",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": false,
+    "date_basis": "none",
+    "min_issue_date": null,
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "날짜 기준 없음",
+      "신청서와 동의서는 온라인으로 작성합니다. 출력·서명·스캔이 필요 없습니다."
+    ],
+    "warnings": [],
+    "alternatives": [],
+    "upload": false,
+    "fulfilled_by": "온라인 신청서 작성 + 동의 기록",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "resident_abstract",
+    "doc_type": "주민등록초본",
+    "label": "주민등록초본",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "정부24",
+    "issuer_url": "https://www.gov.kr",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "주민등록번호 뒷자리가 표시되어야 합니다.",
+      "2026-01-01 이후 발급분만 인정됩니다."
+    ],
+    "warnings": [
+      "'주민등록등본'이 아니라 '주민등록초본'입니다. 가장 많이 틀리는 항목입니다.",
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "bank_account",
+    "doc_type": "주민등록초본",
+    "label": "통장 사본 (본인 명의)",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": false,
+    "date_basis": "none",
+    "min_issue_date": null,
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "날짜 기준 없음",
+      "지원금은 본인 명의 계좌로만 지급됩니다.",
+      "신청서의 계좌 칸에서 통장 사본을 첨부합니다."
+    ],
+    "warnings": [],
+    "alternatives": [],
+    "upload": false,
+    "fulfilled_by": "신청서의 계좌 칸에서 통장 사본 첨부",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "interview_1_confirmation",
+    "doc_type": "면접확인서",
+    "label": "면접확인서 — 면접비 1회차",
+    "accepted_doc_types": [],
+    "required_fields": [
+      "성명",
+      "회사명",
+      "면접일"
+    ],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "면접을 본 기업·기관에서 발급받습니다."
+    ],
+    "warnings": [
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "suit_1_receipt",
+    "doc_type": "결제영수증",
+    "label": "결제영수증 — 면접정장비 1회차",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "영수증 금액과 지원 한도 중 작은 금액을 지급합니다."
+    ],
+    "warnings": [
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "photo_1_photo",
+    "doc_type": "면접용사진사본",
+    "label": "면접용 사진사본 — 면접사진비",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일"
+    ],
+    "warnings": [
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "photo_1_receipt",
+    "doc_type": "결제영수증",
+    "label": "결제영수증 — 면접사진비",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "영수증 금액과 지원 한도 중 작은 금액을 지급합니다."
+    ],
+    "warnings": [
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "certificate_1_exam",
+    "doc_type": "응시확인서",
+    "label": "응시확인서 또는 성적표 — 자격증 응시료 1회차",
+    "accepted_doc_types": [
+      "응시확인서",
+      "성적표"
+    ],
+    "required_fields": [
+      "응시일"
+    ],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "응시확인서와 성적표 중 하나만 올리면 됩니다."
+    ],
+    "warnings": [
+      "응시일이 표기된 서류여야 합니다. 응시일이 없으면 인정되지 않습니다.",
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  },
+  {
+    "slot_key": "certificate_1_receipt",
+    "doc_type": "결제영수증",
+    "label": "결제영수증 — 자격증 응시료 1회차",
+    "accepted_doc_types": [],
+    "required_fields": [],
+    "required": true,
+    "requires_signature": false,
+    "check_declared_date": true,
+    "date_basis": "issue_date",
+    "min_issue_date": "2026-01-01",
+    "max_issue_date": null,
+    "premium_months": [],
+    "recent_years": null,
+    "issuer": "",
+    "issuer_url": "",
+    "notes": [
+      "2026-01-01 이후 발급일",
+      "영수증 금액과 지원 한도 중 작은 금액을 지급합니다."
+    ],
+    "warnings": [
+      "파일 암호를 반드시 해제한 뒤 올려 주세요.",
+      "모니터 화면을 캡처한 이미지는 인정되지 않습니다. 스캔본이나 선명한 사진으로 올려 주세요."
+    ],
+    "alternatives": [],
+    "upload": true,
+    "fulfilled_by": "",
+    "accept": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png"
+    ]
+  }
+]

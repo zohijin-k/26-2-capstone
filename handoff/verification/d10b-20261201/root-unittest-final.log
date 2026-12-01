@@ -1,0 +1,18 @@
+test_all_misses_accounted_for_without_changing_original_metrics (test_field_audit.FrozenFieldAudit.test_all_misses_accounted_for_without_changing_original_metrics) ... ok
+test_frozen_results_reproduce_and_preserve_denominators_and_decisions (test_field_quality_compare.FieldQualityEvidence.test_frozen_results_reproduce_and_preserve_denominators_and_decisions) ... ok
+test_visible_source_risk_keeps_review_and_exact_subject_is_not_replaced (test_field_quality_compare.FieldQualityEvidence.test_visible_source_risk_keeps_review_and_exact_subject_is_not_replaced) ... ok
+test_false_pass_false_fail_and_missing_field_are_not_hidden_by_review (test_independent_eval.EvaluationMetrics.test_false_pass_false_fail_and_missing_field_are_not_hidden_by_review) ... ok
+test_incomplete_or_duplicate_results_are_rejected (test_independent_eval.EvaluationMetrics.test_incomplete_or_duplicate_results_are_rejected) ... ok
+test_no_passes_has_undefined_precision (test_independent_eval.EvaluationMetrics.test_no_passes_has_undefined_precision) ... ok
+test_processing_error_remains_in_normal_automation_denominator (test_independent_eval.EvaluationMetrics.test_processing_error_remains_in_normal_automation_denominator) ... ok
+test_complete_run_passes (test_onnx_smoke_contract.OnnxSmokeContract.test_complete_run_passes) ... ok
+test_duplicate_document_cannot_hide_in_dict (test_onnx_smoke_contract.OnnxSmokeContract.test_duplicate_document_cannot_hide_in_dict) ... ok
+test_failed_corpus_process_propagates_exit (test_onnx_smoke_contract.OnnxSmokeContract.test_failed_corpus_process_propagates_exit) ... ok
+test_missing_real_scan_cannot_pass (test_onnx_smoke_contract.OnnxSmokeContract.test_missing_real_scan_cannot_pass) ... ok
+test_result_cannot_change_its_own_expected_status (test_onnx_smoke_contract.OnnxSmokeContract.test_result_cannot_change_its_own_expected_status) ... ok
+test_wrong_person_fail_requires_identity_evidence (test_onnx_smoke_contract.OnnxSmokeContract.test_wrong_person_fail_requires_identity_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.504s
+
+OK

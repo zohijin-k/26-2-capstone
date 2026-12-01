@@ -1,0 +1,84 @@
+{
+  "label": "post-history-v2",
+  "source_root": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201",
+  "status": "NEEDS_REVIEW",
+  "ocr": {
+    "detected_doc_type": "면접확인서",
+    "confidence": 0.95,
+    "image_quality": 0.9,
+    "issue_date": "2026-10-23",
+    "has_signature": null,
+    "fields": {
+      "발급일": "2026-10-23",
+      "성명": "차윤별",
+      "생년월일": "2001-08-14",
+      "회사명": "은솔합성연구원",
+      "면접일": "2026-10-21",
+      "판독검증": "5/5 통과",
+      "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-10-23\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-10-21\", \"confidence\": 1.0}}",
+      "원본이미지크기": "[{\"page\":1,\"width\":1778,\"height\":2514}]"
+    },
+    "bboxes": {
+      "발급일": {
+        "page": 0,
+        "x0": 116.6,
+        "y0": 274.4,
+        "x1": 194.6,
+        "y1": 292.7
+      },
+      "성명": {
+        "page": 0,
+        "x0": 88.6,
+        "y0": 122.4,
+        "x1": 138.1,
+        "y1": 140.7
+      },
+      "생년월일": {
+        "page": 0,
+        "x0": 116.6,
+        "y0": 160.4,
+        "x1": 194.6,
+        "y1": 178.7
+      },
+      "회사명": {
+        "page": 0,
+        "x0": 102.6,
+        "y0": 198.4,
+        "x1": 208.0,
+        "y1": 216.7
+      },
+      "면접일": {
+        "page": 0,
+        "x0": 116.6,
+        "y0": 236.4,
+        "x1": 194.6,
+        "y1": 254.7
+      }
+    },
+    "is_encrypted": false,
+    "is_screen_capture": false,
+    "page_count": 2,
+    "tier": "localocr",
+    "engine": "own",
+    "fallback_reason": "PDF_TEXT_UNVERIFIED",
+    "quality_note": "",
+    "classification_evidence": "본문에서 '면접사실확인서' 제목·서식 단서를 확인했습니다.",
+    "classification_confidence": 0.95,
+    "elapsed_ms": 881
+  },
+  "findings": [
+    {
+      "code": "PDF_TEXT_UNVERIFIED",
+      "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+      "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+      "link": "",
+      "severity": "NEEDS_REVIEW",
+      "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+    }
+  ],
+  "legacy_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+  "legacy_required_review": true,
+  "legacy_findings": [
+    "LOW_OCR_CONFIDENCE"
+  ]
+}

@@ -1,0 +1,15 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+acquisition-normal.pdf NEEDS_REVIEW 0.9 pdftext ['PDF_TEXT_UNVERIFIED']
+qualification-normal.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+insurance-normal.pdf NEEDS_REVIEW 0.98 pdftext ['PDF_TEXT_UNVERIFIED']
+payment-normal.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+business-normal.pdf NEEDS_REVIEW 0.95 pdftext ['PDF_TEXT_UNVERIFIED']
+consent-normal.pdf NEEDS_REVIEW 0.55 pdftext ['UNKNOWN_DOCUMENT_TYPE', 'PDF_TEXT_UNVERIFIED']
+acquisition-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'PDF_TEXT_UNVERIFIED']
+qualification-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+insurance-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'PDF_TEXT_UNVERIFIED']
+payment-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+business-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'PDF_TEXT_UNVERIFIED']
+2026-12-01 17:54:21.914 Python[80304:9796338] 2026-12-01 17:54:21.913981 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+consent-hidden.pdf NEEDS_REVIEW 0.55 pdftext ['UNKNOWN_DOCUMENT_TYPE', 'PDF_TEXT_UNVERIFIED']

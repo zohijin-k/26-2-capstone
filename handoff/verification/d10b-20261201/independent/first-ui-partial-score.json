@@ -1,0 +1,8 @@
+{
+  "kind": "UI metadata-only historical income contract; no new accuracy sample",
+  "income_unverified": true,
+  "score_item_source_flags": false,
+  "history_caution": false,
+  "saved_total_label": false,
+  "definite_income_banner": false
+}

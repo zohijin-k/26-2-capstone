@@ -1,0 +1,121 @@
+D10-b 독립 안전성 리뷰 — 비초본 PDF 글자층
+2026-12-01 Asia/Seoul / 온잇 ON:IT / 공식 저장소 26-2-capstone
+
+검토 결론
+현재 수정의 비초본 PDF 자동 PASS 보류 및 후속 사실 재사용 경계에서 추가 미해결
+P1/P2 결함은 발견하지 못했다. 최초 리뷰에서 발견한 근로 계속성 재사용 결함과
+과거 mixed/own PDF의 출처 소실 우회는 수정 뒤 실제 재실행으로 차단을 확인했다.
+이 문서는 독립 합성 검증과 코드 리뷰 결과이며 전체 pytest/API/E2E/CI나 병합
+완료를 대신하지 않는다. 부모 작업의 전체 검증과 CI가 별도로 필요하다.
+
+기준과 독립성
+- pristine 원격 main: 34c6b75300102adff3ad6023ef09ebee4b0b3245.
+- baseline은 해당 SHA를 git archive로 별도 scratch에 추출한 제품 코드이다.
+  기존 저장소/브랜치/태그/미병합 PR을 수정하지 않았다.
+- 독립 검토자가 이전 평가 템플릿/제품 코드/부모 생성기를 import하지 않고 새
+  이름 차윤별, 생년월일 2001-08-14, 회사 은솔합성연구원 및 새 좌표로 작성했다.
+- 입력/정답/생성기 SHA는 첫 OCR 전에 freeze.json, extra/freeze.json,
+  cmap/freeze.json에 고정했다. 평가 출력은 최초/최종/기준 결과를 별도 보존한다.
+- 알려진 결함 부류에 맞춘 목적 표집이며 맹검이 아니다. paired 변형은 상관되어
+  있다. 실제 행정서류의 대표성, 정밀도, 민감도, 현장 정확도를 추정하지 않는다.
+- 최초 독립 표본은 고유 PDF24개이다. 적응형 후속 도전1개와 부모 발견 표본의
+  재사용 회귀/메타데이터 계약검사는 이24개에 합산하지 않는다.
+
+표본 작성 오류 보존
+첫 generate.py의 render3 작성3개는 앞의 3 Tr를 TextWriter가 뒤의 0 Tr로
+재설정해 실제로 정상 글자가 보였다. 원본은 버리거나 덮어쓰지 않았다. 이3개를
+공격 표본에서 제외하고 정상 글자층 대조군에 넣었다. extra/generate_extra.py는
+각 실제 텍스트 스트림의 0 Tr를3 Tr로 바꿨으며 이 별도3개가 유효 숨김 반례다.
+같은 스크립트의 사용하지 않은 actualtext 분기와 mapping-presence-control은
+ActualText/CMap 반례의 증거로 세지 않았다. 실제 의미 재대응 반례는 extra/의
+ActualText1개, ToUnicode1개 및 cmap/의 ToUnicode1개이다. 보이는 원본과 픽셀이
+완전히 같으면서 추출 날짜만 달라지는 것을 생성 시 단언했다.
+
+최초24개 결과 — baseline → 최종
+자료: baseline-*.json, first-*.json, final-*.json, comparison-final.json.
+- 위험한 표시/추출 부류9개: 벡터 덮개3, 교정된 모드3 숨김3, ToUnicode2,
+  ActualText1. 위험 PASS6/9 → 0/9. 기존 덮개3개는 원래부터 REVIEW였다.
+- 정상 글자층8개: 일반 면접/응시/성적3, 위 작성 오류의 정상 변형3, 회전1,
+  추가 글자 대조1. PASS8/8 → REVIEW8/8. 이는 의도된 임시 보류의 실제 비용이다.
+- 정상 raster-only scan1개: 실제 own ONNX PASS → PASS.
+- text+raster mixed1개: 실제 own engine .95, REVIEW → REVIEW; 최종에 출처
+  marker를 유지하므로 own이라는 이름으로 글자층 경계를 우회하지 못한다.
+- 필수 면접일 부재1개: REVIEW → REVIEW.
+- 독립 옛 발급일/타인 신원2개: FAIL → FAIL.
+- 독자 커버리지가 불완전한 generic qualification2개: REVIEW → REVIEW.
+-24/24에서 raw fields, confidence, detected type, engine, tier, issue_date
+  변화0. 원본/추출값/저장된 stage1 PASS 스냅샷은 응답 투영으로 덮어쓰지 않았다.
+- 최초 read는 youth22개와 savings qualification2개이다. 양 사업 모든 서류의
+  대표적 정확도 표본으로 표현하지 않는다. exhaustive 경로는 부모의 전수 조사와
+  보충 회귀가 담당한다.
+
+독립 리뷰에서 추가로 발견하고 수정 확인한 결함
+1. 과거 근로서류의 판정값 재사용
+   부모의 daily-hidden-missing 발견 표본을 실제 Document 표현으로 사용했다.
+   PDF_TEXT_UNVERIFIED가 투영돼도 work_continuity._trust_issue는 그 사유를
+   보지 않아 NOT_MET 및 근로기록 없는 달을 확정했다. work-reuse-first-red.json.
+   수정 뒤 별도 합성 SQLite에 stage1 PASS와 원래 OCR을 저장해 document_fact →
+   assess_work가 UNDETERMINED로 가고 summary_payload가 facts={} 및
+   facts_status=UNVERIFIED_OCR를 반환함을 확인했다. raw snapshot은 불변이다.
+   consumers-green-v2.json, consumers-final.json. 최초 consumer_review 실행은
+   합성 Application의 필수 application_no 누락으로 runner 자체가 실패했다.
+   이 실패는 제품 결함으로 세지 않았고 green-v2에서 입력을 바로잡았다.
+
+2. 과거 own mixed PDF의 출처 소실
+   adaptive-legacy/의 별도 신규 도전은 첫쪽 필수 글자를 모드3으로 숨기고 쪽표기
+   없이 둘째쪽 안내문 raster를 더한 PDF다. 기준 main에서 실제 own .95 PASS.
+   1차 수정은 새 업로드를 막았지만 그 당시 저장 형태인 own/.95/marker없음/
+   cachedPASS를 재사용하면 required_evidence_review=false, 엔진 findings=[]였다.
+   이 경로는 별도 새 판정의 PASS 우회이므로 단순 과거 스냅샷 표시 한계가 아니다.
+   최종 source_reason는 PDF_RASTER_ONLY가 없는 과거 PDF를
+   PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING으로 응답/사실/엔진 변환에서 보류한다.
+   adaptive-legacy/fixed.json에서 fresh REVIEW와 legacy 재사용 차단을 확인했다.
+   새 raster-only PDF는 bounded 검사 후 명시 marker를 저장해 정상 경로를 유지한다.
+
+추가 계약 검토
+- final-boundaries-{youth,savings-officer}.json: 각10개 메타데이터 경계 및
+  직접 engine_adapter row, 실제 electronic_consent_row 경로를 검사했다.
+- PDF_RASTER_ONLY와 engine/tier=pdftext가 모순되면 사실 재사용도 미확인이다.
+- fixture는 기존 시험 경계에 남고 초본은 기존 D10 보류에 남는다.
+- 새 실파일 판독에서 marker 생성, document_fact/_document_view에서 과거 출처
+  투영, upload_assessment의 paired NHIS 필터, 근로 계속성, score/summary trust
+  veto 및 화면의 미확인 보조값 안내 연결을 코드 검토했다.
+- 전자동의는 인증된 동의 기록 경로를 그대로 사용한다. 운영DB/권한/CAS/파일복구
+  로직은 이 독립 검토자가 수정하지 않았으며 전체 회귀는 부모 검증에 따른다.
+
+기존 시험의 명시적 격리 검토
+- text_pdf_hold_off는 autouse가 아닌 함수 범위 pytest.fixture이며 monkeypatch가
+  해당 시험 뒤 원래 True를 복구한다. 전역 conftest나 운영 환경변수 우회가 없다.
+- 기존 parser/policy 시험 모듈은 test-isolation.json에 기록된 모듈별
+  usefixtures로만 선택했다. imported client fixture 자체는 이 우회를 켜지 않는다.
+- test_nonresident_text_pdf는 이 fixture를 import하거나 요청하지 않는다. 양앱
+  CI 필수 목록에 새 안전장치 시험이 포함됐다.
+- 실제 같은 pytest 프로세스에서 과거 date predicate1개(명시적 off) 뒤에 새
+  nonresident 시험11개(default on)를 연속 실행해 각각12 passed를 확인했다.
+  interleave-youth.log, interleave-savings-officer.log,
+  test-adaptation-review.json. 최초 이 실행 명령은 로그 경로의 ../ 개수 오기로
+  shell redirection 단계에서 실패했고 시험은 돌지 않았다. 올바른 앱 cwd 상대
+  경로로 다시 실행한 위 로그만 시험 결과다.
+- 순수 authored DB make_application의 tier=fixture는 파일을 판독하지 않은 시험
+  대역이라는 출처를 명시한다. 실제 신규 합성PDF/독립 표본/API의 실제 판독을
+  fixture로 바꾸지 않았다. 따라서 해당 적응이 제품 안전장치를 전역 해제한다는
+  증거는 없지만 전체 pytest와 CI의 최종 결과는 별도로 확인해야 한다.
+
+성능 해석
+최초24개 baseline/first 별도 프로세스 실행에서 문서당 중앙 wall은 약0.132초와
+0.156초, CPU는 약0.131초와0.154초였다. 실행 순서, 모델 초기화, 캐시가 달라
+인과적 추가 비용으로 쓰면 안 된다. process_peak_rss_bytes는 프로세스 누적
+최대값이며 문서당 증분 메모리가 아니다. 통제된 비용 측정은 부모 결과를 따른다.
+
+남는 한계
+- 정상 글자층 PDF를 자동 승인할 수 없다는 넓은 검토량 증가가 남는다. 검증된
+  화면/추출 의미 대조기를 확보하기 전 임시 기술 보류를 해제하면 안 된다.
+- 과거 raster-only PDF도 그 출처 marker가 없으면 REVIEW로 보류한다. 실제 원본을
+  재판독하거나 담당자가 검토하기 전 과거 PASS를 새 확정 사실로 쓰지 않는다.
+- 이 조치는 오PASS를 막는 범위다. 일반 문서 진위, 서명 진위, 고신뢰도 OCR 오독,
+  raster-only 문서의 모든 결정 필드 정확도를 입증하지 않는다.
+- 기존 text-derived FAIL 유지가 그 값의 시각적 일치나 행정적 정당성을 입증하지
+  않는다. 모든 FAIL을 검증된 행정 결론으로 표현하면 안 된다.
+- 실제 정책/기관 권리/배포/운영DB/행정 판정 기준을 변경하지 않았다.
+- reviewed-product-sha256.json은 독립 리뷰 시점 제품 파일 해시다. 이후 제품 코드가
+  바뀌면 해당 범위의 리뷰와 검증을 다시 해야 한다.

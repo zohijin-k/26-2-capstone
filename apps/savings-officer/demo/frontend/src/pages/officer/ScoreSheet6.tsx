@@ -75,15 +75,22 @@ interface Props {
 
 export default function ScoreSheet6({ sheet, activeKey, onSelect }: Props) {
   const scored = new Map(sheet.items.map((i) => [i.key, i]))
+  const unverifiedHistory = Boolean(sheet.income_unverified) || sheet.items.some((item) => item.unverified_ocr_source)
 
   return (
     <div className="sheet6">
+      {unverifiedHistory && (
+        <p className="ocr-field-caution" role="note" data-historical-score-caution>
+          미확인 자료를 근거로 저장된 심사 기록입니다. 아래 점수와 구간은 확정 사실이 아니며 원본 대조가 필요합니다.
+        </p>
+      )}
       <FormSheet
         formNo="서식6"
         title="「전북청년 함께 두배적금」 심사표"
         notices={[
           '○ 거주기간·근로기간은 공고일(‘26. 3. 3.) 기준으로 역산정합니다.',
-          '○ 음영 처리된 구간이 제출 서류에서 자동 판정된 결과이며, 아래 줄에 산출 근거를 함께 표기합니다.',
+          unverifiedHistory ? '○ 미확인 자료가 포함된 저장 이력입니다. 원본 대조 전 현재 확정 판정으로 사용하지 않습니다.'
+            : '○ 음영 처리된 구간이 제출 서류에서 자동 판정된 결과이며, 아래 줄에 산출 근거를 함께 표기합니다.',
         ]}
       >
         <FormTable cols={COLS}>
@@ -109,7 +116,7 @@ export default function ScoreSheet6({ sheet, activeKey, onSelect }: Props) {
           })}
 
           <tr className="sheet6__total">
-            <LabelCell span={2}>합 계</LabelCell>
+            <LabelCell span={2}>{unverifiedHistory ? '합 계 (저장 이력)' : '합 계'}</LabelCell>
             <Cell center>{sheet.max_total}점 만점</Cell>
             <Cell center>
               <strong>{sheet.total}</strong> 점
@@ -154,7 +161,7 @@ function SheetItem({
   return (
     <>
       {row.bands.map((band, index) => {
-        const selected = item?.band === band[0]
+        const selected = !item?.unverified_ocr_source && item?.band === band[0]
         return (
           <tr
             key={band[0]}

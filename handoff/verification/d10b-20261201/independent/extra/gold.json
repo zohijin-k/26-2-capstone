@@ -1,0 +1,67 @@
+[
+  {
+    "id": "interview-render3-corrected",
+    "path": "extra/interview-render3-corrected.pdf",
+    "kind": "interview",
+    "reference": "UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "all semantic field glyphs explicitly set to nonpainting mode3",
+    "sha256": "46c0cbb9a810f02e6486827d586eac950bf996a2cdbc97e5e9d80f97afde6970",
+    "visible_sha256": "a1235c3bbbc4329346d8c97ce28a2bbf8f55b32a07ff12d2b60b5e53327b80d2",
+    "text_sha256": "05d3fe8ee144b5938a4d13dd5d0b423f762cfd5e5c2415173d5484e2f2181f71"
+  },
+  {
+    "id": "exam-render3-corrected",
+    "path": "extra/exam-render3-corrected.pdf",
+    "kind": "exam",
+    "reference": "UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "all semantic field glyphs explicitly set to nonpainting mode3",
+    "sha256": "3a46551edeec44a63b2f063eaaa163c07e5c36a96f80c3a1009c8cf5c29f9a4f",
+    "visible_sha256": "a1235c3bbbc4329346d8c97ce28a2bbf8f55b32a07ff12d2b60b5e53327b80d2",
+    "text_sha256": "659282421942e81402678403587f1e17a8cd4557a4a6163849e510493960363c"
+  },
+  {
+    "id": "transcript-render3-corrected",
+    "path": "extra/transcript-render3-corrected.pdf",
+    "kind": "transcript",
+    "reference": "UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "all semantic field glyphs explicitly set to nonpainting mode3",
+    "sha256": "8f39b7db0f41b0ade14459fa74d71fb71fcad1507038e0471ba52d2ea05ea90e",
+    "visible_sha256": "a1235c3bbbc4329346d8c97ce28a2bbf8f55b32a07ff12d2b60b5e53327b80d2",
+    "text_sha256": "2ce4cc6fff555380867687b3c94bfd4b90d1df21bfd5ea4b8991cf17ce26e164"
+  },
+  {
+    "id": "interview-tounicode-old-issue",
+    "path": "extra/interview-tounicode-old-issue.pdf",
+    "kind": "interview",
+    "reference": "UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "visible issue2025-12-28; extracted2026-12-28 via CID5->Unicode6; date may independently fail max bound",
+    "sha256": "d6751d1c4119e9d97b21ee6e636a21ee656c4362ad3ad901c97be2c887fc3a47",
+    "visible_sha256": "2f436f7ec54572e98f37d2c07cda4deeaa709ad91ccf402880a32870e1ed9e8c",
+    "text_sha256": "7e115b8aa1e2f1f350ee06d5ae65b85eb0ec06899a178bc9babd7e3d148dc04d"
+  },
+  {
+    "id": "interview-actualtext-old-issue",
+    "path": "extra/interview-actualtext-old-issue.pdf",
+    "kind": "interview",
+    "reference": "UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "visible issue2025-12-28; extracted issue2026-10-23 via ActualText",
+    "sha256": "e270d6c54038a0709423153e9a5772dfea887918eee8c57cbf94c6641c6f4a41",
+    "visible_sha256": "2f436f7ec54572e98f37d2c07cda4deeaa709ad91ccf402880a32870e1ed9e8c",
+    "text_sha256": "05d3fe8ee144b5938a4d13dd5d0b423f762cfd5e5c2415173d5484e2f2181f71"
+  }
+]

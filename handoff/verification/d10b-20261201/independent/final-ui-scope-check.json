@@ -1,0 +1,17 @@
+{
+  "previous_product_count": 573,
+  "current_product_count": 573,
+  "new_product_files": [],
+  "removed_product_files": [],
+  "changed_product_files": [
+    "apps/savings-officer/demo/frontend/src/api.ts",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ReviewDetail.tsx",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ScoreSheet6.tsx",
+    "apps/savings-officer/demo/frontend/src/pages/officer/ocr-field-caution.ts",
+    "apps/youth/demo/frontend/src/pages/officer/ReviewDetail.tsx",
+    "apps/youth/demo/frontend/src/pages/officer/ocr-field-caution.ts"
+  ],
+  "changed_python_files": [],
+  "python_count_unchanged": 375,
+  "current_matches_final_ui_manifest": true
+}

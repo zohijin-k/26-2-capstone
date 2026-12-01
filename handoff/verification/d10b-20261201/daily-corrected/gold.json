@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "daily",
+    "slot": "work_proof",
+    "category": "지역가입자·피부양자",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "path": "daily-normal.pdf",
+    "sha256": "4484a19ce4d9001829653dd6317eaf5af70b170cdbf063afe7ffad1ad251e843"
+  },
+  {
+    "kind": "daily",
+    "slot": "work_proof",
+    "category": "지역가입자·피부양자",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "render3",
+    "path": "daily-render3.pdf",
+    "sha256": "6b700ca051193a26fa66f00809dc742707cff1a51fba6e2ad4c232e625cdd40a"
+  }
+]

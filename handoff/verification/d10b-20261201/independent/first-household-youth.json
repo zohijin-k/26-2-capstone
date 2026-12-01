@@ -1,0 +1,19 @@
+{
+  "kind": "authored historical household edge response regression; not new accuracy sample",
+  "app": "youth",
+  "label": "first",
+  "source_document": {
+    "ocr_confidence": 0.9,
+    "ocr_engine": "pdftext",
+    "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+  },
+  "target_warnings": [
+    {
+      "code": "HEALTH_INSURANCE_HOUSEHOLD_RECHECK",
+      "message": "연관 신청 SYNTHETIC-HOUSEHOLD-SOURCE에서 가구원 중복이 확인되었습니다. 기존 결정과 메모는 보존되어 있습니다. 관련 신청을 확인하고 담당자가 재검토해 주세요.",
+      "related_application_id": 1
+    }
+  ],
+  "stored_raw_edge_revision_unchanged": true,
+  "script_sha256": "47054f2619aca3c873764d40997bcdc447e7074e3789d84c6df14da5b15ca929"
+}

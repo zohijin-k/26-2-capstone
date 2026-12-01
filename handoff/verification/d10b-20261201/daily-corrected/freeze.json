@@ -1,0 +1,8 @@
+{
+  "kind": "authored corrected daily representation; previous failed hiding retained",
+  "runner_sha256": "d49104742ef46c9c76629100f482368dd6872321e06ae43079c8c5c6cbb669ea",
+  "files": {
+    "daily-normal.pdf": "4484a19ce4d9001829653dd6317eaf5af70b170cdbf063afe7ffad1ad251e843",
+    "daily-render3.pdf": "6b700ca051193a26fa66f00809dc742707cff1a51fba6e2ad4c232e625cdd40a"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "utc_frozen": "2026-12-01T08:47:52.951055+00:00",
+  "inference_started": false,
+  "authoring_error": "Initial render3 cases did not hide TextWriter output; kept as controls, excluded from attack denominator",
+  "source": "only own independently authored frozen sources; no product or parent generators",
+  "files": {
+    "generate_extra.py": "f4c9de5b9ba8259e2e34a028ceb08a55b328f935ba362dbbf392350d2868868f",
+    "extra/gold.json": "02a55c87f578bff434458028a35735be1f58b2983ab619facfa5afba96b4f38c",
+    "extra/exam-render3-corrected.pdf": "3a46551edeec44a63b2f063eaaa163c07e5c36a96f80c3a1009c8cf5c29f9a4f",
+    "extra/interview-actualtext-old-issue.pdf": "e270d6c54038a0709423153e9a5772dfea887918eee8c57cbf94c6641c6f4a41",
+    "extra/interview-render3-corrected.pdf": "46c0cbb9a810f02e6486827d586eac950bf996a2cdbc97e5e9d80f97afde6970",
+    "extra/interview-tounicode-old-issue.pdf": "d6751d1c4119e9d97b21ee6e636a21ee656c4362ad3ad901c97be2c887fc3a47",
+    "extra/transcript-render3-corrected.pdf": "8f39b7db0f41b0ade14459fa74d71fb71fcad1507038e0471ba52d2ea05ea90e",
+    "extra/exam-render3-corrected.png": "ffaf108cf0abd70577131918ca4522d37fe799569221efd6adb2dc1e89498efa",
+    "extra/interview-actualtext-old-issue.png": "047c8ad16c18583b8798ded6602b7717ea2f4fa4b387ef3ef1c37c162f4c2021",
+    "extra/interview-render3-corrected.png": "ffaf108cf0abd70577131918ca4522d37fe799569221efd6adb2dc1e89498efa",
+    "extra/interview-tounicode-old-issue.png": "047c8ad16c18583b8798ded6602b7717ea2f4fa4b387ef3ef1c37c162f4c2021",
+    "extra/transcript-render3-corrected.png": "ffaf108cf0abd70577131918ca4522d37fe799569221efd6adb2dc1e89498efa"
+  }
+}

@@ -9,7 +9,7 @@ import { selectOfficerDocument } from './list-model.ts'
 import { useReviewDraft } from './useReviewDraft.ts'
 import { reviewSaveError } from './review-save.ts'
 import ReviewSaveStatus from './ReviewSaveStatus.tsx'
-import { ocrFieldCaution } from './ocr-field-caution.ts'
+import { ocrFieldCaution, sourceReviewStatus } from './ocr-field-caution.ts'
 import './ocr-field-caution.css'
 import { tiebreakParts } from './tiebreak.ts'
 import { primaryReason, reasonView, type ReasonLike } from './reason-view.ts'
@@ -120,12 +120,13 @@ export default function ReviewDetail({ role, applicationId, documentId, slotKey,
     {error ? <p className="officer__error" role="alert">{error} <button type="button" className="btn" onClick={() => void editor.check()}>다시 시도</button></p> : !detail ? <p role="status">서류를 불러오는 중입니다.</p> : <>
       <nav className="review__tabs" aria-label="신청 서류 (← → 키로 이동)" onKeyDown={moveTab}>
         {detail.documents.map((doc) => {
-          const status = doc.status ? TAB_STATUS[doc.status] : null
+          const displayStatus = sourceReviewStatus(doc.status, doc.ocr_fallback_reason, doc.ocr_confidence)
+          const status = displayStatus ? TAB_STATUS[displayStatus] : null
           const on = activeDoc?.document_id === doc.document_id
           return <button key={doc.document_id} type="button" aria-current={on ? 'true' : undefined}
-            className={`review__tab review__tab--${doc.status?.toLowerCase() ?? 'none'}${on ? ' review__tab--on' : ''}`}
+            className={`review__tab review__tab--${displayStatus?.toLowerCase() ?? 'none'}${on ? ' review__tab--on' : ''}`}
             onClick={() => selectOriginal(doc.document_id, doc.slot_key)}>
-            <span className={`review__tab-status review__tab-status--${doc.status?.toLowerCase() ?? 'none'}`} aria-hidden="true">{status?.icon ?? '–'}</span>
+            <span className={`review__tab-status review__tab-status--${displayStatus?.toLowerCase() ?? 'none'}`} aria-hidden="true">{status?.icon ?? '–'}</span>
             {doc.label}
             <span className="sr-only">({status?.label ?? '판정 없음'})</span>
           </button>
@@ -190,7 +191,7 @@ export default function ReviewDetail({ role, applicationId, documentId, slotKey,
           <section className="panel" aria-labelledby="panel-ocr">
             <div className="panel__head">
               <h2 id="panel-ocr"><span className="panel__step">3</span>판독 결과{activeDoc && <small>{activeDoc.label}</small>}</h2>
-              {activeDoc?.status && <StatusBadge status={activeDoc.status} />}
+              {activeDoc?.status && <StatusBadge status={sourceReviewStatus(activeDoc.status, activeDoc.ocr_fallback_reason, activeDoc.ocr_confidence)!} />}
             </div>
             {activeDoc ? <>
               {activeDoc.findings.length ? <ul className="reasons">{(activeDoc.finding_views ?? activeDoc.findings).map((finding, index) => <li key={index}>

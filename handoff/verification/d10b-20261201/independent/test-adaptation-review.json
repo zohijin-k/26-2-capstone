@@ -1,0 +1,22 @@
+[
+  {
+    "app": "youth",
+    "helper_fixture_autouse": false,
+    "test_scope_monkeypatch_restores": true,
+    "no_global_conftest": true,
+    "safety_module_has_no_hold_override": true,
+    "imported_client_does_not_disable_hold": true,
+    "interleave_test": "old date predicate with explicit off, then all new nonresident tests default on",
+    "interleave_passed": 12
+  },
+  {
+    "app": "savings-officer",
+    "helper_fixture_autouse": false,
+    "test_scope_monkeypatch_restores": true,
+    "no_global_conftest": true,
+    "safety_module_has_no_hold_override": true,
+    "imported_client_does_not_disable_hold": true,
+    "interleave_test": "old date predicate with explicit off, then all new nonresident tests default on",
+    "interleave_passed": 12
+  }
+]

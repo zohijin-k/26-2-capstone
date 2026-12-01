@@ -39,11 +39,11 @@ def decision_date_confidence(fields, basis, fallback_reason=""):
     """
     import json
     import math
-    from .ocr_trust import unverified_ocr
+    from .ocr_trust import _VISIBILITY_REASON
 
     if "판정날짜신뢰도" not in fields or basis == "none":
         return None
-    if unverified_ocr(1.0, fallback_reason):
+    if _VISIBILITY_REASON.search(str(fallback_reason or "")):
         return 0.0
     value = document_date(fields, basis)
     if value is None:

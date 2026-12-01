@@ -1,0 +1,117 @@
+{
+  "kind": "adaptive partial historical score projection; not a new accuracy sample",
+  "input": {
+    "documents": [
+      {
+        "document_id": 1,
+        "slot_key": "work_proof",
+        "ocr_confidence": 0.97,
+        "ocr_engine": "pdftext",
+        "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+        "file_format": "pdf",
+        "ocr_tier": "localocr",
+        "detected_doc_type": "고용산재보험일용근로내역서"
+      },
+      {
+        "document_id": 2,
+        "slot_key": "nhis_qualification",
+        "ocr_confidence": 0.9,
+        "ocr_engine": "pdftext",
+        "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+        "file_format": "pdf",
+        "ocr_tier": "localocr",
+        "detected_doc_type": "건강보험자격확인서"
+      },
+      {
+        "document_id": 3,
+        "slot_key": "nhis_payment",
+        "ocr_confidence": 0.99,
+        "ocr_engine": "own",
+        "ocr_fallback_reason": "PDF_RASTER_ONLY",
+        "file_format": "pdf",
+        "ocr_tier": "localocr",
+        "detected_doc_type": "건강보험료납부확인서"
+      }
+    ],
+    "score_sheet": {
+      "total": 88,
+      "max_total": 100,
+      "income_status": "MET",
+      "income_over_limit": false,
+      "income_percent": 120,
+      "incomplete": false,
+      "notes": [],
+      "tiebreak": [
+        -88,
+        120,
+        -3650,
+        -1825,
+        -700000
+      ],
+      "items": [
+        {
+          "key": "work",
+          "label": "근로기간",
+          "score": 25,
+          "max_score": 25,
+          "band": "장기근로",
+          "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 원본확인된 근로5년",
+          "source_document_id": 1,
+          "source_slot_key": "work_proof",
+          "incomplete": false,
+          "unverified_ocr_source": true,
+          "source_file_url": "/api/files/1",
+          "source_file_format": "pdf"
+        }
+      ]
+    },
+    "eligibility": [
+      {
+        "key": "residence",
+        "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+        "ok": true,
+        "basis": "주소지 전주시"
+      },
+      {
+        "key": "age",
+        "label": "② 연령 — 2025-12-31 기준 만 18~39세",
+        "ok": true,
+        "basis": "신청서 생년월일 1990-01-01 · 허용 출생일 1986-01-01~2007-12-31 (양 끝 포함) → 연령 요건 충족"
+      },
+      {
+        "key": "work",
+        "label": "③ 근로 — 공고일 기준 계속 근로 중",
+        "ok": true,
+        "basis": "서류에서 근로 계속성 요건 충족을 확인했습니다."
+      },
+      {
+        "key": "income",
+        "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+        "ok": true,
+        "unverified_ocr_source": true,
+        "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 가구원3명 소득 120%"
+      }
+    ],
+    "ai": {
+      "final_status": "PASS",
+      "final_status_label": "적합",
+      "stage1_status": "PASS",
+      "stage2_status": "PASS",
+      "recommended_action": "",
+      "reasons": [],
+      "stored_reasons": []
+    }
+  },
+  "projected_income_status": "MET",
+  "projected_income_percent": 120,
+  "summary_income_status": "MET",
+  "summary_income_percent": 120,
+  "summary_income_eligibility": {
+    "key": "income",
+    "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+    "ok": null,
+    "basis": "저장된 소득 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+    "unverified_ocr_source": true,
+    "evidence_code": "HISTORICAL_INCOME_SOURCE_REVIEW"
+  }
+}

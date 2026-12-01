@@ -27,7 +27,7 @@ import DocumentViewer from './DocumentViewer.tsx'
 import { dotClass } from './format.ts'
 import { useReviewDraft } from './useReviewDraft.ts'
 import ReviewSaveStatus from './ReviewSaveStatus.tsx'
-import { ocrFieldCaution } from './ocr-field-caution.ts'
+import { ocrFieldCaution, sourceReviewStatus } from './ocr-field-caution.ts'
 import './ocr-field-caution.css'
 import { reviewSaveError } from './review-save.ts'
 import { fieldDisplay, primaryReason, reasonDisplay, stageLabel, type ReasonLike } from './reason-labels.ts'
@@ -226,7 +226,7 @@ function ReviewDetailContent({
                   setActiveDocId(d.document_id)
                 }}
               >
-                <span className={dotClass(d.status)} />
+                <span className={dotClass(sourceReviewStatus(d.status, d.ocr_fallback_reason, d.ocr_confidence))} />
                 {d.label}
               </button>
             ))}
@@ -351,8 +351,8 @@ function ReviewDetailContent({
           <Panel title="자격요건 체크리스트">
             <ul className="checks">
               {detail.eligibility.map((e) => (
-                <li key={e.key} className={e.ok ? 'checks__ok' : 'checks__no'}>
-                  <span className="checks__mark">{e.ok ? '✓' : '✕'}</span>
+                <li key={e.key} className={e.ok === null ? 'checks__pending' : e.ok ? 'checks__ok' : 'checks__no'}>
+                  <span className="checks__mark">{e.ok === null ? '?' : e.ok ? '✓' : '✕'}</span>
                   <span>
                     <strong>{e.label}</strong>
                     <em>{e.basis}</em>

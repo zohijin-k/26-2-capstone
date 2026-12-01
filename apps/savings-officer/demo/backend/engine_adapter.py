@@ -220,6 +220,12 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
         req = by_slot.get(row.get("slot_key"))
         from .rules.manual_evidence import requires_manual_evidence
         evidence_review = requires_manual_evidence(doc_type, row.get("ocr_tier"))
+        from engine_v2.pipeline.text_layer_trust import needs_text_review, source_reason
+        source = source_reason(doc_type, row.get("ocr_tier"), row.get("ocr_engine"),
+                               row.get("fallback_reason"), row.get("file_format") or "pdf")
+        text_review = ((req is None or getattr(req, "upload", True)) and needs_text_review(doc_type, row.get("ocr_tier"),
+                       row.get("ocr_engine"), source, row.get("file_format") or "pdf"))
+        evidence_review |= text_review
         # A generated electronic consent is dated by its authenticated consent event,
         # not a printed issue label. Uploaded paper consent still uses observed fields.
         electronic_consent = req is not None and not req.upload and req.slot_key == "admin_info_consent"
@@ -235,7 +241,7 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
             confidence = min(confidence, 0.4)
         payment_failed = (doc_type == str(DocType.NHIS_PAYMENT) and
                           has_failed_payment_validation(row.get("fields") or {}))
-        if payment_failed or (row.get("status") == "NEEDS_REVIEW" and confidence >= engine_config.OCR_CONFIDENCE_THRESHOLD):
+        if payment_failed or (row.get("status") == "NEEDS_REVIEW" and not text_review and confidence >= engine_config.OCR_CONFIDENCE_THRESHOLD):
             confidence = min(confidence, 0.4)
         quality_finding = next((finding for finding in (row.get("findings") or [])
                                 if isinstance(finding, dict) and finding.get("code") == "LOW_IMAGE_QUALITY"), None)

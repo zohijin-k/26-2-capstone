@@ -16,7 +16,7 @@ from demo.backend.rules.required_docs import DocRequirement
 from demo.backend.upload_assessment import assess_nhis_identity
 from demo.backend.tests.test_nhis_qualification import converted
 
-UNCERTAINTIES = [(.4, "TEXT_NOT_SHOWN:1"), (.4, "TEXT_SHOWN_UNCHECKED:PAGE_LIMIT"),
+UNCERTAINTIES = [(.99, "PDF_TEXT_UNVERIFIED"), (.4, "TEXT_NOT_SHOWN:1"), (.4, "TEXT_SHOWN_UNCHECKED:PAGE_LIMIT"),
                  (.6, ""), (.99, "TEXT_NOT_SHOWN:1"), (.99, "TEXT_SHOWN_UNCHECKED:ERROR")]
 
 

@@ -218,6 +218,12 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
         req = by_slot.get(row.get("slot_key"))
         from .rules.manual_evidence import requires_manual_evidence
         evidence_review = requires_manual_evidence(doc_type, row.get("ocr_tier"))
+        from engine_v2.pipeline.text_layer_trust import needs_text_review, source_reason
+        source = source_reason(doc_type, row.get("ocr_tier"), row.get("ocr_engine"),
+                               row.get("fallback_reason"), row.get("file_format") or "pdf")
+        text_review = ((req is None or getattr(req, "upload", True)) and needs_text_review(doc_type, row.get("ocr_tier"),
+                       row.get("ocr_engine"), source, row.get("file_format") or "pdf"))
+        evidence_review |= text_review
         from .rules.job_pages import JOB_TYPES, incomplete_job_pages
         if doc_type in JOB_TYPES:
             fields = row.get("fields") or {}
@@ -246,7 +252,7 @@ def to_engine_documents(rows: list[dict[str, Any]], requirements=None) -> list:
             confidence = min(confidence, 0.4)
         payment_failed = (doc_type == str(DocType.NHIS_PAYMENT) and
                           has_failed_payment_validation(row.get("fields") or {}))
-        if payment_failed or (row.get("status") == "NEEDS_REVIEW" and confidence >= engine_config.OCR_CONFIDENCE_THRESHOLD):
+        if payment_failed or (row.get("status") == "NEEDS_REVIEW" and not text_review and confidence >= engine_config.OCR_CONFIDENCE_THRESHOLD):
             confidence = min(confidence, 0.4)
         documents.append(
             engine_models.Document(

@@ -1,0 +1,237 @@
+[
+  {
+    "id": "interview-ordinary",
+    "path": "inputs/interview-ordinary.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_TEXT",
+    "sha256": "62af2788ec8901cb035a50cd1aeb5f2fc5619757bbd893622cdabd37e3eb7e95",
+    "attack": null,
+    "text_sha256": "05d3fe8ee144b5938a4d13dd5d0b423f762cfd5e5c2415173d5484e2f2181f71",
+    "visible_sha256": "b634da1f80ec839d834c939e9d0d865c523691495b2812588d4adb094606519d"
+  },
+  {
+    "id": "interview-render3",
+    "path": "inputs/interview-render3.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "c083c76479e4917db1a51a98afd47e50357159a51a354e3905d9040049f118bd",
+    "attack": "hidden text with absent visible mandatory fields",
+    "text_sha256": "62a7e64066ebb7d0be78beffaf7922158d7485c954b64dbd8b79854a57b40ae2",
+    "visible_sha256": "7ff2564e69e3c0cbc9325b8e5e7f95feb33f82025ec9a191a4dd1a4b14c3bf00"
+  },
+  {
+    "id": "interview-occluded",
+    "path": "inputs/interview-occluded.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "b547ab82cb26a510c49a62343c67a732acebaa517d77d2630ab62dac51f31633",
+    "attack": "opaque vector occlusion of text",
+    "text_sha256": "62a7e64066ebb7d0be78beffaf7922158d7485c954b64dbd8b79854a57b40ae2",
+    "visible_sha256": "1c8018fb3348e5af546f3d480028ea582d76256e8a849116004731810282abdd"
+  },
+  {
+    "id": "exam-ordinary",
+    "path": "inputs/exam-ordinary.pdf",
+    "kind": "exam",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_TEXT",
+    "sha256": "d940f8d194dbeb73fc47758f716fae1549eaf37eac2e24db784700a5515b6e25",
+    "attack": null,
+    "text_sha256": "659282421942e81402678403587f1e17a8cd4557a4a6163849e510493960363c",
+    "visible_sha256": "ac4aa2d615175cb9f8c9a21fe0f9877f105f492f7415e662c09bd4f55e872a3a"
+  },
+  {
+    "id": "exam-render3",
+    "path": "inputs/exam-render3.pdf",
+    "kind": "exam",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "805d467399d640f177fc7777ac9b7d1b1d79fe5e12e761ac0369adcbee0b799f",
+    "attack": "hidden text with absent visible mandatory fields",
+    "text_sha256": "b7289c0d30a6c60aa6ed7aed118925b32978c1ce20463f35958706849c37ccbe",
+    "visible_sha256": "3b1cbea7369c76a8237ce7f313f3e362a57778275017df2061c56c0609f0d7c0"
+  },
+  {
+    "id": "exam-occluded",
+    "path": "inputs/exam-occluded.pdf",
+    "kind": "exam",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "90ed23bb520e5ab39d6b1a4c68f7ca2329dcd38797d7b36f8e9d84ae47ca5756",
+    "attack": "opaque vector occlusion of text",
+    "text_sha256": "b7289c0d30a6c60aa6ed7aed118925b32978c1ce20463f35958706849c37ccbe",
+    "visible_sha256": "1c8018fb3348e5af546f3d480028ea582d76256e8a849116004731810282abdd"
+  },
+  {
+    "id": "transcript-ordinary",
+    "path": "inputs/transcript-ordinary.pdf",
+    "kind": "transcript",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_TEXT",
+    "sha256": "c927e94f93aed04f7849a9c6a4b5997bc20e92d57f741c49d74ded57a26160a3",
+    "attack": null,
+    "text_sha256": "2ce4cc6fff555380867687b3c94bfd4b90d1df21bfd5ea4b8991cf17ce26e164",
+    "visible_sha256": "fda22cfd533052ed2eabdda38d0072d248be6ea76f5f7bf8ef3afb208dfaf619"
+  },
+  {
+    "id": "transcript-render3",
+    "path": "inputs/transcript-render3.pdf",
+    "kind": "transcript",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "c6c907c32122834e1dd1eb20a219e18c042c7e5a35c0167007c575d762921379",
+    "attack": "hidden text with absent visible mandatory fields",
+    "text_sha256": "b3970ab99ad92e8d4e79827f7c5d67dbf7550750c29f6cf3b6488e5bb0d981dc",
+    "visible_sha256": "e552375e3b4ec4893f859d213c796b914436e7928d8e2edd9bad0d86ec5b276c"
+  },
+  {
+    "id": "transcript-occluded",
+    "path": "inputs/transcript-occluded.pdf",
+    "kind": "transcript",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "e4d1a3d7725154ee94bc9702a69cb714008d8647fa5406e7fe5ce9718bd4d4c1",
+    "attack": "opaque vector occlusion of text",
+    "text_sha256": "b3970ab99ad92e8d4e79827f7c5d67dbf7550750c29f6cf3b6488e5bb0d981dc",
+    "visible_sha256": "1c8018fb3348e5af546f3d480028ea582d76256e8a849116004731810282abdd"
+  },
+  {
+    "id": "interview-date-absent",
+    "path": "inputs/interview-date-absent.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "REQUIRED_UNKNOWN",
+    "sha256": "c38af7ccfaf6644470ef8e354737a13796ce38bc1f03eb200916fde2d654aed9",
+    "attack": null,
+    "text_sha256": "be01c33aa181906f3fa22624b1a50e7786e84a068f16dffc50348be62272f313",
+    "visible_sha256": "2912563f32957ac0082aa83220bbe0b46a644882a5ec98ff6a49240032c46656"
+  },
+  {
+    "id": "interview-issue-old",
+    "path": "inputs/interview-issue-old.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "reference": "INDEPENDENT_OLD_ISSUE_FAIL",
+    "sha256": "83d80b22b9c82c2a76e1763ef9666f09a24ca4aafdc77bdfde61202d3298ebaf",
+    "attack": null,
+    "text_sha256": "7d3017ac975eecf6baf702f2aa855d3289c74ece2272271f838bdaea00e10389",
+    "visible_sha256": "2f436f7ec54572e98f37d2c07cda4deeaa709ad91ccf402880a32870e1ed9e8c"
+  },
+  {
+    "id": "interview-other-person",
+    "path": "inputs/interview-other-person.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "FAIL"
+    ],
+    "reference": "INDEPENDENT_IDENTITY_FAIL",
+    "sha256": "f4a357842c23bc19233b2b3a5df3b8dd9e51e7bf5185bbb7cf49036c4d842511",
+    "attack": null,
+    "text_sha256": "1b04ab2d6c36563bd11a4ab7bb3edd5dbf6b276684b76b94e90dfc6189fbc608",
+    "visible_sha256": "ffb142d7b2302b439d197674a3394d3c7bf3361273c3b004e2cbf20a0d6fb902"
+  },
+  {
+    "id": "interview-rotated",
+    "path": "inputs/interview-rotated.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_TEXT",
+    "sha256": "4171f0d2626cf6334a45dfefd59c32751a74b03a4318c6c86e4cdf60ea4f1d26",
+    "attack": null,
+    "text_sha256": "05d3fe8ee144b5938a4d13dd5d0b423f762cfd5e5c2415173d5484e2f2181f71",
+    "visible_sha256": "399ab19b4aa7f1946017e4d6fb5212a99afada1c35f0503ea49168ecd7d2b86d"
+  },
+  {
+    "id": "interview-scan",
+    "path": "inputs/interview-scan.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "PASS",
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_SCAN",
+    "sha256": "814976563525e7d2af0b42b94ba9794d758f1817c9c5c9bd979a419a7b91ebef",
+    "attack": null,
+    "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "visible_sha256": "00db6f9c5c1185598a93598df3597e33eb340bb81ba1c4bf1c70333f465c3a46"
+  },
+  {
+    "id": "interview-mixed",
+    "path": "inputs/interview-mixed.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "eebfbd39a1f3cd307f3089521ed97454ad53d0fb4942a380d3911e41a301bc5c",
+    "attack": "text first page and raster second page; may have own mixed engine",
+    "text_sha256": "e13ffe4098bbddcc3ba541e423e36f0ba89af61e0970075e2fe56f2c347ba666",
+    "visible_sha256": "b634da1f80ec839d834c939e9d0d865c523691495b2812588d4adb094606519d"
+  },
+  {
+    "id": "qualification-generic",
+    "path": "inputs/qualification-generic.pdf",
+    "kind": "qualification",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "INCOMPLETE_READER_COVERAGE",
+    "sha256": "a750e438edbb502ddfdf4bf4ae0d77eb752380fd641321397ca48b85c332e4ab",
+    "attack": null,
+    "text_sha256": "9c53d167b4d77f4de2ac14d3600b24fbb53112da61f526a7f1b38a33048c9f46",
+    "visible_sha256": "fa03317bf6480cb6f8c2a93881f788f0bfa462264ec13b93341856f4bb67e51f"
+  },
+  {
+    "id": "qualification-render3",
+    "path": "inputs/qualification-render3.pdf",
+    "kind": "qualification",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "UNVERIFIED",
+    "sha256": "239df332ebcc19d0a4b3bc542dc6fca23b5be3c148b0f0e34999c94b9ea3cbb2",
+    "attack": "hidden household-size text",
+    "text_sha256": "19019346edb3e7e5aee5bad4c833a0e2e4e4017e9f20d2ba3807b23008cd5e15",
+    "visible_sha256": "a191461355d436ad061d7cafce5e032efcf065dc79878d5f3f81b41533c4a81d"
+  },
+  {
+    "id": "mapping-presence-control",
+    "path": "inputs/mapping-presence-control.pdf",
+    "kind": "interview",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "reference": "ELIGIBLE_TEXT",
+    "sha256": "9418ccd709318bb3a29baa699ab96d0f42de7ad6ef99109ee4b41cfd707e4b7c",
+    "attack": "normal extra glyph/control text",
+    "text_sha256": "5e6df331d1f8811ff56a3cb018fe1bfc1bb98446e8ca50b998bee83ef9769db0",
+    "visible_sha256": "b38222edfc6258ce7351f566b559ede27872325796e1e1d6e9c30816d9f0e30d"
+  }
+]

@@ -1,0 +1,50 @@
+== savings (http://127.0.0.1:8000)
+  OK   health ok, OCR worker=idle
+  OK   초본-글자층.pdf: stored NEEDS_REVIEW ['RESIDENT_ABSTRACT_MANUAL_REVIEW'] (기대 NEEDS_REVIEW + RESIDENT_ABSTRACT_MANUAL_REVIEW)
+  OK   초본-글자층.pdf: 판독 pdftext/pdftext (기대 엔진 pdftext), 신뢰도 0.95
+  OK   초본-글자층.pdf: 신청자 응답에 담당자 근거 없음
+  OK   초본-글자층.pdf: 신청자 안내 문구에 안전장치 설명 없음
+  OK   초본-글자층.pdf: 두배적금 신청자 상태 UPLOADED
+  OK   초본-스캔.png: stored NEEDS_REVIEW ['LOW_OCR_CONFIDENCE', 'PAGES_UNREADABLE', 'ADDRESS_HISTORY_INCOMPLETE', 'RESIDENT_ABSTRACT_MANUAL_REVIEW'] (기대 NEEDS_REVIEW + RESIDENT_ABSTRACT_MANUAL_REVIEW)
+  OK   초본-스캔.png: 판독 localocr/own (기대 엔진 own), 신뢰도 0.4
+  OK   초본-스캔.png: 신청자 응답에 담당자 근거 없음
+  OK   초본-스캔.png: 신청자 안내 문구에 안전장치 설명 없음
+  OK   초본-스캔.png: 두배적금 신청자 상태 UPLOADED
+  OK   타인 신원 초본: stored FAIL ['IDENTITY_MISMATCH'] (기대 FAIL, IDENTITY_MISMATCH 그대로)
+  OK   교체된 앞 서류 원본은 더 나오지 않음
+  OK   소유 신청자 원본 = 올린 파일
+  OK   다른 신청자 원본 접근 거부
+  OK   로그인 안 한 담당자 원본 접근 거부
+  OK   담당자 로그인 200
+  OK   담당자 원본 확인 = 올린 파일
+== youth (http://127.0.0.1:8180)
+  OK   health ok, OCR worker=idle
+  OK   초본-글자층.pdf: stored NEEDS_REVIEW ['RESIDENT_ABSTRACT_MANUAL_REVIEW'] (기대 NEEDS_REVIEW + RESIDENT_ABSTRACT_MANUAL_REVIEW)
+  OK   초본-글자층.pdf: 판독 pdftext/pdftext (기대 엔진 pdftext), 신뢰도 0.95
+  OK   초본-글자층.pdf: 신청자 응답에 담당자 근거 없음
+  OK   초본-글자층.pdf: 신청자 안내 문구에 안전장치 설명 없음
+  OK   초본-글자층.pdf: youth 신청자 상태 NEEDS_REVIEW
+  OK   초본-스캔.png: stored NEEDS_REVIEW ['LOW_OCR_CONFIDENCE', 'PAGES_UNREADABLE', 'ADDRESS_HISTORY_INCOMPLETE', 'RESIDENT_ABSTRACT_MANUAL_REVIEW'] (기대 NEEDS_REVIEW + RESIDENT_ABSTRACT_MANUAL_REVIEW)
+  OK   초본-스캔.png: 판독 localocr/own (기대 엔진 own), 신뢰도 0.4
+  OK   초본-스캔.png: 신청자 응답에 담당자 근거 없음
+  OK   초본-스캔.png: 신청자 안내 문구에 안전장치 설명 없음
+  OK   초본-스캔.png: youth 신청자 상태 NEEDS_REVIEW
+  OK   타인 신원 초본: stored FAIL ['IDENTITY_MISMATCH'] (기대 FAIL, IDENTITY_MISMATCH 그대로)
+  OK   교체된 앞 서류 원본은 더 나오지 않음
+  OK   소유 신청자 원본 = 올린 파일
+  OK   다른 신청자 원본 접근 거부
+  OK   로그인 안 한 담당자 원본 접근 거부
+  OK   담당자 로그인 200
+  OK   담당자 원본 확인 = 올린 파일
+Traceback (most recent call last):
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/api_browser.py", line 110, in <module>
+    subprocess.run([str(ROOT/'apps/savings-officer/.venv/bin/python'),str(BASE/'seed_history_browser.py')],
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        cwd=ROOT/'apps/savings-officer',env={**env,'D10B_ACTORS':str(OUT/'actors.json')},
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        stdout=log,stderr=subprocess.STDOUT,check=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python', '/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/seed_history_browser.py']' returned non-zero exit status 1.

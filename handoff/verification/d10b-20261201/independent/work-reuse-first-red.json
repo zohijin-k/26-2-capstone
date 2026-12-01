@@ -1,0 +1,53 @@
+{
+  "input": "parent discovery regression; NOT independent accuracy sample",
+  "fact_fallback_reason": "PDF_TEXT_UNVERIFIED",
+  "raw_confidence": 0.97,
+  "work": {
+    "status": "NOT_MET",
+    "reason_code": "WORK_CONTINUITY_NOT_MET",
+    "detail_codes": [
+      "WORK_DAILY_MONTHS_MISSING"
+    ],
+    "basis": "잠정 근로 계속성 기준 구간 2025-10-03~2026-03-03 · 조회기간 2025-09~2026-03 · 근로 기록 없는 달 2025-11, 2026-01 · 서류에서 근로 계속성 요건 불충족을 확인했습니다.",
+    "period_start": "2025-10-03",
+    "period_end": "2026-03-03",
+    "evidence": [
+      {
+        "status": "NOT_MET",
+        "detail_code": "WORK_DAILY_MONTHS_MISSING",
+        "document_id": 7001,
+        "doc_type": "고용산재보험일용근로내역서",
+        "query_period": [
+          "2025-09",
+          "2026-03"
+        ],
+        "monthly_work": [
+          {
+            "month": "2025-10",
+            "days": 5,
+            "workplace": "가짜사업장"
+          },
+          {
+            "month": "2025-12",
+            "days": 5,
+            "workplace": "가짜사업장"
+          },
+          {
+            "month": "2026-02",
+            "days": 5,
+            "workplace": "가짜사업장"
+          }
+        ],
+        "missing_months": [
+          "2025-11",
+          "2026-01"
+        ]
+      }
+    ],
+    "missing_months": [
+      "2025-11",
+      "2026-01"
+    ],
+    "provisional": true
+  }
+}

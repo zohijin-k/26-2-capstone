@@ -1,0 +1,213 @@
+{
+  "label": "post-history-v2",
+  "utc_completed": "2026-12-01T10:01:57.916245+00:00",
+  "product_files": 573,
+  "unchanged_during_review": true,
+  "results": [
+    {
+      "name": "pdf24-youth",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/evaluate.py",
+        "--app",
+        "youth",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-pdf24-youth.log"
+    },
+    {
+      "name": "pdf24-savings-officer",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/evaluate.py",
+        "--app",
+        "savings-officer",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-pdf24-savings-officer.log"
+    },
+    {
+      "name": "adaptive-mixed",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/legacy_mixed.py",
+        "evaluate",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-adaptive-mixed.log"
+    },
+    {
+      "name": "sqlite-consumers",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/consumer_review.py",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-sqlite-consumers.log"
+    },
+    {
+      "name": "boundaries-youth",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/boundaries.py",
+        "--app",
+        "youth",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-boundaries-youth.log"
+    },
+    {
+      "name": "historical-api-youth",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/history_projection.py",
+        "--app",
+        "youth",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-historical-api-youth.log"
+    },
+    {
+      "name": "household-incoming-youth",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/household_projection.py",
+        "--app",
+        "youth",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-household-incoming-youth.log"
+    },
+    {
+      "name": "household-outgoing-youth",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/household_outgoing.py",
+        "--app",
+        "youth",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-household-outgoing-youth.log"
+    },
+    {
+      "name": "boundaries-savings-officer",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/boundaries.py",
+        "--app",
+        "savings-officer",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-boundaries-savings-officer.log"
+    },
+    {
+      "name": "historical-api-savings-officer",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/history_projection.py",
+        "--app",
+        "savings-officer",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-historical-api-savings-officer.log"
+    },
+    {
+      "name": "household-incoming-savings-officer",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/household_projection.py",
+        "--app",
+        "savings-officer",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-household-incoming-savings-officer.log"
+    },
+    {
+      "name": "household-outgoing-savings-officer",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/household_outgoing.py",
+        "--app",
+        "savings-officer",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-household-outgoing-savings-officer.log"
+    },
+    {
+      "name": "partial-income",
+      "exit": 0,
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/independent/partial_income.py",
+        "--label",
+        "post-history-v2"
+      ],
+      "log": "post-history-v2-partial-income.log"
+    },
+    {
+      "name": "interleave-youth",
+      "exit": 0,
+      "log": "post-history-v2-interleave-youth.log",
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "demo/backend/tests/test_document_date_parity.py::test_phase2_explicit_issue_is_read_and_not_replaced_by_interview",
+        "demo/backend/tests/test_nonresident_text_pdf.py",
+        "demo/backend/tests/test_nonresident_history_projection.py",
+        "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/.run/independent-final-interleave-youth"
+      ]
+    },
+    {
+      "name": "interleave-savings-officer",
+      "exit": 0,
+      "log": "post-history-v2-interleave-savings-officer.log",
+      "command": [
+        "/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "demo/backend/tests/test_document_date_parity.py::test_phase2_explicit_issue_is_read_and_not_replaced_by_interview",
+        "demo/backend/tests/test_nonresident_text_pdf.py",
+        "demo/backend/tests/test_nonresident_history_projection.py",
+        "--basetemp=/Users/zohijin/Desktop/\uc804\ubd81\uccad\ub144\uc815\ucc45-\ucea1\uc2a4\ud1a4/demo-runtime/d10b-nonresident-20261201/.run/independent-final-interleave-savings-officer"
+      ]
+    }
+  ],
+  "independent_pdf24_unchanged_expectations": true,
+  "adaptive_mixed_reuse_blocked": true,
+  "historical_api_current_facts_unknown": true,
+  "historical_db_snapshot_revision_unchanged": true,
+  "household_both_directions_qualified": true,
+  "partial_income_metadata_qualified": true,
+  "full_pytest_ci_browser": "Parent verification remains required"
+}

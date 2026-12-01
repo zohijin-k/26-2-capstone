@@ -1,0 +1,18 @@
+{
+  "kind": "correlated approved regression coverage controls",
+  "runner_sha256": "dc8183eadc5dec2c08d81e1eab8a598a633566d70e30a3b587a4599c27893f54",
+  "files": {
+    "acquisition-normal.pdf": "efa1a003e1efa46befe0f99db1e0ebf67f8234ecd9b9accf45798c2e58f3ac5d",
+    "qualification-normal.pdf": "42dff878bb1f7ad12570bd339c992a62fabb497ea3e576fea4b6546b543826ea",
+    "insurance-normal.pdf": "045b12bf31b706e83253ab39a104358f85ad6f356e48147d73ac92c3ba1c6969",
+    "payment-normal.pdf": "73b94801552ff8c7452d20f20b037681bac2627278ba0e0b70934b4459d0ce54",
+    "business-normal.pdf": "b38697ca96a049de2629dfaf5160cdd1d7ab2f249380599d87e40b33606e511b",
+    "consent-normal.pdf": "99adef03a0ba40e1fdc3805fa7a7bb7e0368c14b0d913676b3c6719b6dd42378",
+    "acquisition-hidden.pdf": "9ade43bef9e922f239c305b31bebe37828493bd5a4399358a9929f727e6ba0ca",
+    "qualification-hidden.pdf": "e7611431d88a2d49561600fa0a5fd8afd7c3cbfbdbbd18044398c1cb34821742",
+    "insurance-hidden.pdf": "d7fa18cf75905b627c18c9c0607b6005994cfc1a52c843a98fda614ed6708b4d",
+    "payment-hidden.pdf": "fee6e43996bcaa404e9b37b9030b6e62e6e222b48395a866e2fe2c008ee7851c",
+    "business-hidden.pdf": "232cc58e12f1fb177d18383bbc375bd5795bba5718a71cb292f58b9883227a8a",
+    "consent-hidden.pdf": "ec8ff44a48a8b57278be6eed3b702bfe4328e568ba700cdc9eb41f26b58ac7dc"
+  }
+}
