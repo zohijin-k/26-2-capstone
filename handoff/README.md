@@ -9,9 +9,9 @@
 이 시스템은 학교 캡스톤디자인 과제의 결과물입니다. 운영 배포·운영 DB·실서류 정확도 보정은 이 인수인계 범위가 아닙니다
 ([남은 제한](08-limitations-and-decisions.md)).
 
-최신 기술 확인은 [23 최종 안정화](23-final-review-sync.md), 기관 회신은 [21 결정 요청서](21-institution-decision-request.md)를 확인하세요.
+최신 서비스 흐름 감사는 [24 서비스 전체 흐름 감사](24-service-completeness-audit.md), 이전 동기화 당시 기술 확인은 [23 최종 안정화](23-final-review-sync.md), 기관 회신은 [21 결정 요청서](21-institution-decision-request.md)를 확인하세요.
 
-## 0. 지금 상태 (2026-12-01)
+## 0. 지금 상태 (2026-12-02)
 
 | 표시 | 상태 |
 |---|---|
@@ -39,6 +39,7 @@
 | 12 | [11 코드·폴더 지도](11-code-and-folder-map.md) | 무엇이 현재 코드·시험·보존본·생성물·기록인지 |
 | 13 | [12 기관 결정 체크리스트](12-institution-decisions.md) | 기관이 정해야 할 판정·운영·권리·전달 항목 |
 | 참고 | [verification/](verification/README.md) | 합성 검증 말뭉치 생성기·실제 OCR 실행기(재현용) |
+| 최신 감사 | [24 서비스 전체 흐름 감사](24-service-completeness-audit.md) | 실제 신청·담당자 검토, 삭제 버전 조건, 오류 복구와 검증 범위 |
 
 ## 2. 저장소 구조 (2026-11-30 통합)
 
@@ -76,7 +77,8 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-12-01) | `savings-officer` **5836 passed / 2 skipped**, `youth` **4516 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 최종 코드·범위·증거는 [23](23-final-review-sync.md), 이전 회귀·개선 기록은 [17](17-final-regression-audit.md)·[16](16-field-quality-improvements.md) |
+| 최신 서비스 감사 전체 pytest (2026-12-02) | officer **5848 passed / 2 skipped**, youth **4526 passed / 2 skipped**. 프런트363개·타입·build·lint, 실제 ONNX/API, 독립 UI·두 탭 삭제 충돌 재검수 통과. [24](24-service-completeness-audit.md)·[공개 결과](verification/service-audit-20261201/results.json) |
+| 이전 전체 pytest (own 모델·합성 글꼴 있음, 2026-12-01 동기화 당시) | `savings-officer` **5836 passed / 2 skipped**, `youth` **4516 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 최종 코드·범위·증거는 [23](23-final-review-sync.md), 이전 회귀·개선 기록은 [17](17-final-regression-audit.md)·[16](16-field-quality-improvements.md) |
 
 모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
 내려받은 파일(`scripts/verify-models.sh`).
@@ -127,4 +129,4 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 
 최신 기술 기준선·사업 정책 충돌·기관 결정 질문·독립 평가와 전달 범위는 [19 최종 정책 감사](19-final-policy-audit.md)를 먼저 확인하세요. [18 필수 증빙 안전성](18-required-evidence-safety.md)은 이전 수정의 원본 근거입니다. 기존 표의 11-30 수치는 당시 결과이며 최신 실행은 19의 증거 폴더 `RESULTS.json`을 확인합니다.
 
-2026-12-01 최종 담당자 UX·전체 회귀·저장소 동기화 기준: [23 최종 안정화](23-final-review-sync.md).
+2026-12-01 동기화 당시 담당자 UX·전체 회귀 기준: [23 최종 안정화](23-final-review-sync.md). 이후 감사 범위와 최종 검증 확정 상태: [24 서비스 전체 흐름 감사](24-service-completeness-audit.md).

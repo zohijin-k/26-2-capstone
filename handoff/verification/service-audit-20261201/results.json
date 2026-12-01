@@ -1,0 +1,159 @@
+{
+  "work_period_kst": [
+    "2026-12-01",
+    "2026-12-02"
+  ],
+  "document_version": "24/v1/2026-12-02",
+  "team": "온잇(ON:IT)",
+  "project": "전북 청년정책 OCR·Document AI 기반 신청·심사 지원 시스템",
+  "start_main": "7f283c67a8d4877de88c4fc55dda7267c19116ab",
+  "implementation_commit": "4d797e2543d2687e464de072ad7ff528e25597a3",
+  "apps": {
+    "savings-officer": {
+      "file_count": 1204,
+      "full_tree_sha256": "c72176a5f93351c60a2e4bc879c28a2254e0bb6a066c7c872038d19d047015a6",
+      "normalized_tree_sha256": "3442c4bac0432fa4d8aa170bd4f123f4aa518a9dd8dee04d59cc693fe89f53db",
+      "git_tree": "4e4d4a08168997c81b234bb5125ca5d54f6c3d26"
+    },
+    "savings-applicant": {
+      "file_count": 843,
+      "full_tree_sha256": "adbab705c21dd740aa76ac7c2488d38cf754b1b45ed9cf96105c6a745d51d91a",
+      "normalized_tree_sha256": "a255a11fc4e40b8a543e87bd77bc5ee40e137232327564aaee272809177aa421",
+      "git_tree": "689278941070e7786876a57687f3b155194a4cc2"
+    },
+    "youth": {
+      "file_count": 1511,
+      "full_tree_sha256": "5c1be9727536ec3dccf75498632ecd44bf0b59e4919c8dea1feb49d5e3b2c21f",
+      "normalized_tree_sha256": "a389f082f2d20e97f23babd9ee7b0f9a94e181641c0f42a6102e98899fd7c152",
+      "git_tree": "259230825b41d66a0570d6c4915ea99f98fc8aff"
+    }
+  },
+  "common_ocr_manifest_sha256": "e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
+  "models": {
+    "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+  },
+  "versions": {
+    "python": "3.14.6",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "platform": "darwin",
+    "client_date": "2026-12-02",
+    "timezone": "Asia/Seoul",
+    "source": "4d797e2543d2687e464de072ad7ff528e25597a3"
+  },
+  "full_pytest": {
+    "savings-officer": {
+      "passed": 5848,
+      "skipped": 2,
+      "exit": 0,
+      "disk_stopped": false,
+      "minimum_free_bytes": 7191986176
+    },
+    "youth": {
+      "passed": 4526,
+      "skipped": 2,
+      "exit": 0,
+      "disk_stopped": false,
+      "minimum_free_bytes": 7224709120
+    }
+  },
+  "skip_scope": "Two nonapplicable feature branches per backend; pinned-font actual ONNX tests executed",
+  "frontend": {
+    "savings-applicant": {
+      "tests": 115,
+      "types": true,
+      "lint": true,
+      "build": true
+    },
+    "savings-officer": {
+      "tests": 81,
+      "types": true,
+      "lint": true,
+      "build": true
+    },
+    "youth": {
+      "tests": 167,
+      "types": true,
+      "lint": true,
+      "build": true
+    }
+  },
+  "root_unittest": 13,
+  "source_contracts": "SOURCES_OK",
+  "official_real_onnx": "ONNX_SMOKE_OK",
+  "official_actual_HTTP_SQLite": "E2E_SMOKE_OK",
+  "http_api_ports": {
+    "savings": 8000,
+    "youth": 8380
+  },
+  "independent_native_UI": {
+    "savings_full_application": "PASS",
+    "youth_full_application": "PASS",
+    "same_application_officer_review": "PASS",
+    "generic_authoring_and_officer_review": "PASS",
+    "generic_native_applicant": "PASS",
+    "conditional_delete_real_ID_reuse_both_apps": "PASS",
+    "fresh_explicit_confirmation_deletion_both_apps": "PASS",
+    "online5_paper4_online5_preview200": "PASS",
+    "viewport_widths": [
+      360,
+      768,
+      1440
+    ],
+    "keyboard_preview_focus_return": "PASS"
+  },
+  "native_upload_deadline": {
+    "configured_ms": 120000,
+    "savings_native_event_ms": 120003,
+    "youth_native_event_ms": 120004.1,
+    "method": "Labelled response-delay injection AFTER actual native multipart server commit; real native timeout elapsed, not shortened or natural server latency",
+    "exactly_one_post_and_one_document": true,
+    "real_GET_reconciliation_and_source_hash_match": true
+  },
+  "confirmed_fixes": {
+    "P0": 0,
+    "P1": [
+      "IU-01 stale tab deleting an unseen replacement after SQLite ID reuse"
+    ],
+    "P2": [
+      "Retry-After lost in applicant guidance",
+      "Missing OCR confidence and historical overall badges",
+      "Unverified eligibility/reason-only summary assertions",
+      "Generic historical source criteria assertions",
+      "Empty publication items shown complete",
+      "Allowed paper mode confused with selected form mode",
+      "Own/related application identifiers in provider projection"
+    ],
+    "P3": [
+      "Orphan narrow-screen date unit"
+    ]
+  },
+  "preserved": {
+    "business_policies": true,
+    "resident_and_nonresident_auto_PASS_holds": true,
+    "independent_confirmed_FAIL": true,
+    "FixtureOcr_default_disabled": true,
+    "database_schema_and_existing_verdict_history": true,
+    "original_repositories_Trellis_tags_evidence": true
+  },
+  "scope_limits": {
+    "synthetic_only": true,
+    "official_form_text_comprehension": "PARTIAL",
+    "real_document_accuracy_measured": false,
+    "actual_officer_workload_measured": false,
+    "external_OCR_or_LLM_calls": false,
+    "operating_deployment_or_database": false,
+    "standalone_mains_synchronized": false,
+    "branches_deleted": 0,
+    "tags_changed": false,
+    "institutional_receipt_confirmed": false
+  },
+  "CI_provenance": {
+    "pull_request": "https://github.com/zohijin-k/26-2-capstone/pull/58",
+    "exact_head_checks": "https://github.com/zohijin-k/26-2-capstone/pull/58/checks",
+    "main_workflow": "https://github.com/zohijin-k/26-2-capstone/actions/workflows/monorepo-ci.yml",
+    "note": "This file records implementation tests and independent synthetic verification; exact PR/main check state and final merge SHA are supplied by GitHub and the final delivery manifest."
+  }
+}
