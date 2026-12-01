@@ -1,0 +1,19 @@
+2026-12-01 Asia/Seoul — Independent final local gate review
+Reviewer: independent_policy_review, separate agent from implementation.
+Decision: LOCAL_FINAL_SIGNOFF_NO_BLOCKING_FINDINGS.
+
+Reviewed final RESULTS.json, REPORT.txt (A–J), handoff19, fresh-environment completion, added savings UI-only evidence, and regression-v3 provenance/manifests. Exact reviewed file hashes and mechanical checks are in independent-final-gate.json. This is independent evidence/report verification, not another full suite execution, new document sample, independent human annotation, or agency approval.
+
+Final figures agree between report, JSON and recorded evidence:
+- Complete pytest5786+4467=10253 passed;4 existing inapplicable-feature skips, no missing-model/font skips; both exit0/disk_stoppedFalse.
+- First and fresh-dependency test-all --onnx each9/9 PASS; CI-required1139/1039 passed each2 skipped; Node77/153/106; root unittest13.
+- Existing v3 regression23uniquePDF/24program cases, status/raw unchanged24/24, unsafePASS0/20, normalPASS4/4, normalFAIL0/4, UNDETERMINED->FAIL1/11 preserved. No new independent-sample claim.
+- New12uniquePDF/14program cases: PASS2/FAIL5/REVIEW7, unsafePASS0/11, normalFAIL0/3, normalPASS2/3, UNDETERMINED->FAIL2/6. Inherited new_install=false describes first inference; separate single_clone evidence records later fresh dependencies, without contradicting the first-run provenance.
+- Actual HTTP/SQLite/original23/23 and youth actual-upload browser3width evidence are separate from savings UI-only FixtureOcr-seeded5document DB/API matches and3width workflow. The latter is correctly excluded from OCR/independent denominators. mock=false means browser HTTP was not mocked; it does not convert seeded OCR into real inference.
+- Fresh single clone62e6b70, physical venv2/node_modules3, product994file equality, new14input/status/raw equality, API-only E2E, copied pinned-model validation. Same host/local Git/model cache; default5173 refusal preserved; no full-default-server or fresh browser claim.
+
+Manifest/provenance checks:
+regression-v3/artifact-manifest.json now explicitly inventories this regression directory: every entry hash matches, no absent/extra unlisted current file (self and __pycache__ excluded). original-artifact-manifest.json is byte-identical to preserved historical source manifest and PROVENANCE.txt states its historical scope. All original gold/input PDF bytes match the historical source. No first evaluator/freeze/gold was adjusted to obtain a passing result. New font exact-match/NOTICE evidence remains a later addendum, with broader rights unresolved.
+
+POLICY_CONFLICT/INSUFFICIENT_EVIDENCE remain, unsupported document assertions corrected. Existing FAIL and D10 preserved. No additional confirmed execution defect; business policy not inferred. D15/D16 and official-vs-demo submission differences are explicit. No real-document accuracy/time-saving/rights clearance/recipient acceptance/deployment/production-DB claim. DELIVERY_PENDING and RIGHTS_REVIEW_PENDING retained.
+All438living-document links checked without failure. Final report and JSON are consistent and ready for the final documentation/evidence-only commit and CI gate. Final PR-head CI and observed post-merge main SHA/tree/CI still must be recorded by root after the event; this pre-merge signoff does not assert them.

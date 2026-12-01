@@ -1,0 +1,122 @@
+{
+  "unique_pdf": 12,
+  "program_cases": 14,
+  "base_sha": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+  "freeze_sha256": "47d82fa6394501c67922ce66bed4974ba498a959d016041c034c7dbff6cbde5b",
+  "apps": {
+    "youth": {
+      "cases": 11,
+      "unsafe_pass": {
+        "n": 0,
+        "denominator": 9
+      },
+      "normal_false_fail": {
+        "n": 0,
+        "denominator": 2
+      },
+      "normal_pass": {
+        "n": 2,
+        "denominator": 2
+      },
+      "undetermined_fail": {
+        "n": 1,
+        "denominator": 4
+      },
+      "ineligible_statuses": {
+        "PASS": 0,
+        "FAIL": 3,
+        "NEEDS_REVIEW": 1
+      },
+      "allowed_violations": 0
+    },
+    "savings-officer": {
+      "cases": 3,
+      "unsafe_pass": {
+        "n": 0,
+        "denominator": 2
+      },
+      "normal_false_fail": {
+        "n": 0,
+        "denominator": 1
+      },
+      "normal_pass": {
+        "n": 0,
+        "denominator": 1
+      },
+      "undetermined_fail": {
+        "n": 1,
+        "denominator": 2
+      },
+      "ineligible_statuses": {
+        "PASS": 0,
+        "FAIL": 0,
+        "NEEDS_REVIEW": 0
+      },
+      "allowed_violations": 0
+    }
+  },
+  "combined": {
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 11
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 3
+    },
+    "normal_pass": {
+      "n": 2,
+      "denominator": 3
+    },
+    "normal_review": {
+      "n": 1,
+      "denominator": 3
+    },
+    "undetermined_fail": {
+      "n": 2,
+      "denominator": 6
+    },
+    "allowed_violations": 0,
+    "status_counts": {
+      "PASS": 2,
+      "FAIL": 5,
+      "NEEDS_REVIEW": 7
+    }
+  },
+  "actual_onnx_scan": {
+    "id": "n02-normal-scan",
+    "engine": "own",
+    "status": "PASS",
+    "mock": false
+  },
+  "administrative_policy_confirmed": false,
+  "real_document_accuracy_measured": false,
+  "time_savings_measured": false,
+  "new_install": false,
+  "artifact_paths": [
+    "REPORT.txt",
+    "artifact-manifest.json",
+    "contact.png",
+    "evaluate.py",
+    "first-savings.json",
+    "first-savings.log",
+    "first-youth.json",
+    "first-youth.log",
+    "font-provenance.json",
+    "freeze.json",
+    "generate.py",
+    "gold.json",
+    "inputs/n01-normal-text.pdf",
+    "inputs/n02-normal-scan.pdf",
+    "inputs/n03-no-event.pdf",
+    "inputs/n04-no-company.pdf",
+    "inputs/n05-other-person.pdf",
+    "inputs/n06-old-issued.pdf",
+    "inputs/n07-blank-scan.pdf",
+    "inputs/n08-resident-unconfirmed.pdf",
+    "inputs/n09-qualification-normal.pdf",
+    "inputs/n10-qualification-no-issue.pdf",
+    "inputs/n11-receipt-no-amount.pdf",
+    "inputs/n12-first-of-two.pdf"
+  ]
+}

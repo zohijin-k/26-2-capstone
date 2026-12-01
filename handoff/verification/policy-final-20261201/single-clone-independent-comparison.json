@@ -1,0 +1,105 @@
+{
+  "classification": "same frozen14 program cases, fresh-dependency reproducibility, no new independent documents",
+  "cases": 14,
+  "all_match": true,
+  "records": [
+    {
+      "app": "youth",
+      "id": "n01-normal-text",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n02-normal-scan",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n03-no-event",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n04-no-company",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n05-other-person",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n06-old-issued",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n07-blank-scan",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n08-resident-unconfirmed",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n11-receipt-no-amount",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n12-first-of-two",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "youth",
+      "id": "n09-qualification-in-interview-slot",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "n08-resident-unconfirmed-savings",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "n09-qualification-normal",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    },
+    {
+      "app": "savings-officer",
+      "id": "n10-qualification-no-issue",
+      "status_match": true,
+      "raw_fields_match": true,
+      "input_equal": true
+    }
+  ]
+}

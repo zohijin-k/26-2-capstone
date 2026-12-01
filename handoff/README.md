@@ -73,7 +73,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
 | 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
-| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-11-30) | `savings-officer` **5,763 passed / 2 skipped**, `youth` **4,417 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 최종 코드·범위·증거는 [17](17-final-regression-audit.md), 이전 개선 기록은 [16](16-field-quality-improvements.md) |
+| 최신 전체 pytest (own 모델·합성 글꼴 있음, 2026-12-01) | `savings-officer` **5,786 passed / 2 skipped**, `youth` **4,467 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 최종 코드·범위·증거는 [19](19-final-policy-audit.md), 이전 회귀·개선 기록은 [17](17-final-regression-audit.md)·[16](16-field-quality-improvements.md) |
 
 모델 해시는 네 곳이 같아야 합니다: 각 앱 `engine_v2/tools/fetch_own_models.py`의 `ASSETS`, 각 앱 manifest의 `models`, `apps/SOURCES.json`,
 내려받은 파일(`scripts/verify-models.sh`).
@@ -108,7 +108,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
   이름은 AI 도우미용 폴더지만 사람이 읽는 설계 문서입니다. 공통 OCR 관련 spec은 `apps/savings-officer`·`apps/youth`에 같은 내용으로 있습니다.
 - **코드 주석·docstring**: 각 안전장치의 동작·도입 결함·불변식·관련 시험. 주석의 'capstone handoff/0N'은 이 폴더를 가리킵니다.
 - **각 앱 README·`docs/`**: 원본 저장소 시절의 그 앱 안내(맨 위에 통합 안내를 붙였다). 설치·실행은 루트 README·`scripts/`가 기준입니다.
-- 검증 증거(실서버 시나리오·real-ONNX 말뭉치·브라우저 E2E 기록)는 공개 저장소 밖에 있습니다([09](09-delivery-and-receipt.md)).
+- 이전 비공개 검증 증거의 범위는 [09](09-delivery-and-receipt.md)에 있습니다. 이후 검토를 마친 합성 입력·고정 정답·최초 결과·실서버·브라우저 기록은 `verification/interview-safety-20261130/`·`verification/policy-final-20261201/`에도 보존합니다([19](19-final-policy-audit.md)).
 
 ## 7. 최신 품질 평가와 공개 자료 감사
 
@@ -121,3 +121,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 후속 개선과 별도 독립 표본·담당자 화면 검증: [16 필드 품질 개선](16-field-quality-improvements.md).
 
 최종 회귀 체계·과거 실패 16개 분류·미확인 보조값 후속 사용 감사: [17 최종 회귀 감사](17-final-regression-audit.md).
+
+최신 기술 기준선·사업 정책 충돌·기관 결정 질문·독립 평가와 전달 범위는 [19 최종 정책 감사](19-final-policy-audit.md)를 먼저 확인하세요. [18 필수 증빙 안전성](18-required-evidence-safety.md)은 이전 수정의 원본 근거입니다. 기존 표의 11-30 수치는 당시 결과이며 최신 실행은 19의 증거 폴더 `RESULTS.json`을 확인합니다.

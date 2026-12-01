@@ -1,0 +1,17 @@
+{
+  "checked_date_kst": "2026-12-01",
+  "originals": [
+    {"notice": "2026-32", "publisher": "전북청년허브센터", "date": "2026-02", "pages": 4,
+     "landing": "https://www.jeonbuk.go.kr/board/view.jeonbuk?boardId=BBS_0000044&dataSid=656578&menuCd=DOM_000000104006003000&paging=ok&startPage=1",
+     "download": "https://www.jeonbuk.go.kr/board/download.jeonbuk?boardId=BBS_0000044&command=update&dataSid=656578&fileSid=395061&menuCd=DOM_000000104006003000&paging=ok&startPage=1",
+     "sha256": "f5062c3641f440a1bf3fc4730dc6306fbfc6b36eef7d3aac7f037bef1154cd78"},
+    {"notice": "2026-134", "publisher": "전북청년허브센터", "date": "2026-09", "pages": 4,
+     "landing": "https://youth.wanju.go.kr/board/view.wanju?boardId=BBS_0000001&dataSid=77474&menuCd=DOM_000000114001000000",
+     "center_landing": "https://www.jb2030.or.kr/app/a1_pol_view.html?id=45&offset=0&search=&findvalue=",
+     "download": "https://youth.wanju.go.kr/board/download.wanju?boardId=BBS_0000001&dataSid=77474&fileSid=4427&menuCd=DOM_000000114001000000",
+     "sha256": "bea11ea973abd918d88af36139b1c2a3af97416d4e9af0e8aa81fdf35ff5802a"}
+  ],
+  "inspection": "Both complete PDFs extracted locally; submission page2 rendered and visually inspected. Originals remain local under .run/policy-sources, not newly redistributed.",
+  "finding": "Both page2 require resident abstract and post-2026-01-01 documents. No explicit history inclusion or five-year requirement found. This does not establish optionality or authorize automated rejection.",
+  "agency_confirmation": false
+}

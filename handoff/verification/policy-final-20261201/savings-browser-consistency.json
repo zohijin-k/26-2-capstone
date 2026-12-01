@@ -1,0 +1,40 @@
+{
+  "scope": "Fixture-seeded UI row API/DB consistency only, not actual OCR inference",
+  "documents": [
+    {
+      "document_id": 17,
+      "slot": "resident_abstract",
+      "db_status": "NEEDS_REVIEW",
+      "officer_status": "NEEDS_REVIEW",
+      "equal": true
+    },
+    {
+      "document_id": 18,
+      "slot": "nhis_payment",
+      "db_status": "PASS",
+      "officer_status": "PASS",
+      "equal": true
+    },
+    {
+      "document_id": 19,
+      "slot": "nhis_qualification",
+      "db_status": "PASS",
+      "officer_status": "PASS",
+      "equal": true
+    },
+    {
+      "document_id": 20,
+      "slot": "nhis_acquisition_loss",
+      "db_status": "PASS",
+      "officer_status": "PASS",
+      "equal": true
+    },
+    {
+      "document_id": 21,
+      "slot": "work_proof",
+      "db_status": "PASS",
+      "officer_status": "PASS",
+      "equal": true
+    }
+  ]
+}

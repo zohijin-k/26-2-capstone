@@ -1,0 +1,1 @@
+2026-12-01: scripts/run-savings.sh refused because localhost5173 was occupied by an unrelated project dev server. No unrelated process was stopped. API ports8000/8010 were free. Fresh clone API-only E2E ran on these documented API ports with isolated clone DB, fresh dependencies and copied verified offline models; frontend validation is in single-clone-test-all.log.

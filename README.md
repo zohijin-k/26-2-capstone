@@ -20,7 +20,7 @@
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–18, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서 01–19, 검증 말뭉치 생성기·실행기(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -83,3 +83,7 @@ OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
 권리 자료의 파일별 공개 범위: [R6·R9 감사](handoff/14-public-materials-audit.md).
 
 최종 수동 시험 분류·보조값 후속 사용 감사·현재 회귀 근거: [17 최종 회귀 감사](handoff/17-final-regression-audit.md).
+
+최종 정책·필수 증빙 감사와 전달 기준: [19 최종 정책 감사](handoff/19-final-policy-audit.md).
+youth 초본 주소이력 `미포함`·`없음`의 기존 FAIL은 유지되며, 공개 공고의 명시 요건과 업무 적용은 기관 확인이 필요합니다.
+기관 수령 확인 전까지 `DELIVERY_PENDING`입니다.

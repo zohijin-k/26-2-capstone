@@ -15,6 +15,8 @@
 | D10 | 주민등록초본 자동 적합을 언제·어떻게 다시 허용할지: (1) 지금처럼 모든 초본을 담당자 확인 / (2) 자동 적합 + 담당자 원본·문서확인번호 진위확인 절차 / (3) 실제 발급 초본 표본으로 판독 일관성 확인을 설계·독립 검증한 뒤 재허용 | **(1)을 임시 적용**(11-30): 실제 판독 초본은 자동 PASS 없이 확인필요 + `RESIDENT_ABSTRACT_MANUAL_REVIEW`. 확정 FAIL·판독값은 그대로. 영구 정책이 아님 | [08 §2-2](08-limitations-and-decisions.md), spec [resident-auto-pass-hold](../apps/savings-officer/.trellis/spec/backend/resident-auto-pass-hold.md) | ☐ |
 | D10-b | 같은 부류의 짜 맞춘 **글자층 서류**(두배적금 건강보험료 납부확인서·자격확인서·4대보험 등)도 보류할지 | 보류하지 않음(이번 범위는 초본). 글자층 서류는 여전히 자동 PASS 가능 | [08 §2](08-limitations-and-decisions.md) | ☐ |
 | D1 | 스캔·이미지 초본 자동 PASS 재허용(스캔 안전장치 Phase 2). D10 보류가 남아 있는 동안은 이것만 풀어도 PASS가 되지 않음 | 금지 | spec [resident-scan-completeness](../apps/savings-officer/.trellis/spec/backend/resident-scan-completeness.md) | ☐ |
+| D15 | 취업패키지 초본 주소이력: 현재 주소만 / 최근 N년 / 전체 이력 중 범위, 명시 누락과 OCR 미확인의 처리, 적용 공고·시점·기존 접수 건 재검토 | `미포함`·`없음`이면 기존 FAIL 유지. 공개 공고에는 최근 5년 요건 명시를 찾지 못함. 기관 결정 전 완화하지 않음 | [19 A–B](19-final-policy-audit.md) | ☐ |
+| D16 | 공식 신분증 사본·한 PDF 제출과 데모 온라인 대체·개별 슬롯 흐름의 업무 승인 여부 | 데모 흐름 유지, 공식 제출방식과 동등하다고 확정하지 않음 | [19 B](19-final-policy-audit.md) | ☐ |
 | D2 | youth 정책표 P1–P19 중 사업 판정 정책 행 | 미결, 현재 youth 판정 유지 | [03 §5](03-program-policies.md) | ☐ |
 | D3 | 글자층 초본의 이력 순번·끝 표시 검사 | 적용 안 함 | [08 §3](08-limitations-and-decisions.md) | ☐ |
 | D5 | 옅은 색·작은 글자의 '보이지 않음' 기준 | 화소 변화 0만 | [08 §2](08-limitations-and-decisions.md) | ☐ |

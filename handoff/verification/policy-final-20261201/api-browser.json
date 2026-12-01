@@ -1,0 +1,700 @@
+{
+  "head": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+  "application_id": 3,
+  "documents": [
+    {
+      "slot": "resident_abstract",
+      "document_id": 4,
+      "api_status": "NEEDS_REVIEW",
+      "stored_status": "NEEDS_REVIEW",
+      "ocr": {
+        "detected_doc_type": "주민등록초본",
+        "confidence": 0.95,
+        "image_quality": 1.0,
+        "issue_date": "2026-03-24",
+        "fields": {
+          "발급일": "2026-03-24",
+          "주소변동내역": "포함",
+          "초본신청인성명": "최가상",
+          "초본신청인생년월일": "1995-09-26",
+          "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 120.8599853515625,
+            "y0": 612.2000122070312,
+            "x1": 143.05999755859375,
+            "y1": 622.2000122070312
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "pdftext",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '주민등록표초본' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 20
+      },
+      "findings": [
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+        }
+      ],
+      "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/policy-final-20261201/handoff/verification/interview-safety-20261130/regression/resident-text.pdf",
+      "original_equal": true
+    },
+    {
+      "slot": "interview_1_confirmation",
+      "document_id": 5,
+      "api_status": "NEEDS_REVIEW",
+      "stored_status": "NEEDS_REVIEW",
+      "ocr": {
+        "detected_doc_type": "면접확인서",
+        "confidence": 0.9,
+        "image_quality": 1.0,
+        "issue_date": "2026-03-24",
+        "fields": {
+          "발급일": "2026-03-24",
+          "성명": "최가상",
+          "생년월일": "1995-09-26",
+          "회사명": "가상산업",
+          "면접장소": "합성 회의실",
+          "확인일": "2026-03-24",
+          "판독검증": "3/4 통과",
+          "판독검증실패": "interview_date_found",
+          "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+          "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 684.2,
+            "x1": 178.6,
+            "y1": 694.2
+          },
+          "성명": {
+            "page": 0,
+            "x0": 103.8,
+            "y0": 207.2,
+            "x1": 136.4,
+            "y1": 217.2
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 279.2,
+            "x1": 178.6,
+            "y1": 289.2
+          },
+          "회사명": {
+            "page": 0,
+            "x0": 113.0,
+            "y0": 351.2,
+            "x1": 154.8,
+            "y1": 361.2
+          },
+          "면접장소": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 495.2,
+            "x1": 175.5,
+            "y1": 505.2
+          },
+          "확인일": {
+            "page": 0,
+            "x0": 118.0,
+            "y0": 630.2,
+            "x1": 169.4,
+            "y1": 640.2
+          }
+        },
+        "is_encrypted": false,
+        "is_screen_capture": false,
+        "page_count": 1,
+        "tier": "localocr",
+        "engine": "pdftext",
+        "fallback_reason": "",
+        "quality_note": "",
+        "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+        "classification_confidence": 0.95,
+        "elapsed_ms": 18
+      },
+      "findings": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+        }
+      ],
+      "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/policy-final-20261201/handoff/verification/interview-safety-20261130/regression/interview-missing.pdf",
+      "original_equal": true
+    }
+  ],
+  "final_check": {
+    "application_no": "JP-2026-000003",
+    "program_code": "job_package",
+    "program_name": "전북청년 취업지원패키지",
+    "allows_supplement": true,
+    "supplement_days": 7,
+    "selection": "first_come",
+    "first_come": {
+      "enabled": true,
+      "position": 1,
+      "quota": 900,
+      "remaining": 899,
+      "submitted": false,
+      "notice": "이 사업은 선착순입니다. 접수 순번 1번 / 총 지원규모 900건 (예산 소진 시 조기 마감)"
+    },
+    "subsidy": {
+      "lines": [
+        {
+          "item_type": "interview",
+          "label": "면접비 1회차",
+          "index": 1,
+          "unit_cap": 50000,
+          "actual_cost": false,
+          "receipt_amount": null,
+          "granted_amount": 50000,
+          "calculation": "정액 50,000원(회당) → 50,000원 지급",
+          "linked_interview_index": null,
+          "pending": false
+        }
+      ],
+      "total_granted": 50000,
+      "warnings": [],
+      "pending": false
+    },
+    "status": "draft",
+    "can_submit": true,
+    "already_submitted": false,
+    "blockers": [],
+    "warnings": [
+      "서류 미비 시 7일 내 보완 안내가 발송됩니다.",
+      "담당자 확인 예정 서류가 2건 있습니다. 제출은 가능하지만 담당자가 원본을 직접 확인합니다. 더 선명한 파일이 있다면 교체하는 편이 안전합니다."
+    ],
+    "form_summary": [
+      {
+        "label": "신청자 이름",
+        "value": "최가상"
+      },
+      {
+        "label": "생년월일",
+        "value": "1995-09-26"
+      },
+      {
+        "label": "성별",
+        "value": "여"
+      },
+      {
+        "label": "주소",
+        "value": "전북특별자치도 전주시 가상로 1"
+      },
+      {
+        "label": "연락처",
+        "value": "01000000000"
+      },
+      {
+        "label": "입금 받을 계좌",
+        "value": "합성은행 SYNTHETIC-ONLY 최가상"
+      },
+      {
+        "label": "통장 사본(본인 명의)",
+        "value": "합성통장.pdf"
+      }
+    ],
+    "documents": [
+      {
+        "document_id": 4,
+        "slot_key": "resident_abstract",
+        "file_name": "resident-text.pdf",
+        "file_format": "pdf",
+        "file_url": "/api/files/4",
+        "expected_doc_type": "주민등록초본",
+        "detected_doc_type": "주민등록초본",
+        "declared_issue_date": null,
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+            "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+            "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW"
+          }
+        ],
+        "extracted": {
+          "발급일": "2026-03-24"
+        },
+        "page_index": null,
+        "uploaded_at": "2026-12-01T14:13:31"
+      },
+      {
+        "document_id": 5,
+        "slot_key": "interview_1_confirmation",
+        "file_name": "interview-missing.pdf",
+        "file_format": "pdf",
+        "file_url": "/api/files/5",
+        "expected_doc_type": "면접확인서",
+        "detected_doc_type": "면접확인서",
+        "declared_issue_date": null,
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "REQUIRED_FIELD_UNREADABLE",
+            "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+            "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW"
+          }
+        ],
+        "extracted": {
+          "발급일": "2026-03-24",
+          "성명": "최가상"
+        },
+        "page_index": null,
+        "uploaded_at": "2026-12-01T14:13:31"
+      }
+    ]
+  },
+  "officer_detail": {
+    "application_id": 3,
+    "application_no": "JP-2026-000003",
+    "criteria_version": 1,
+    "name": "최가상",
+    "identity": {
+      "verified": false,
+      "method": null,
+      "verified_at": null,
+      "pledge_signed": false,
+      "pledge_kind": null
+    },
+    "program_code": "job_package",
+    "program_name": "전북청년 취업지원패키지",
+    "region": "전주시",
+    "town": "",
+    "status": "submitted",
+    "submitted_at": "2026-12-01T14:13:31",
+    "ai": {
+      "final_status": "NEEDS_REVIEW",
+      "final_status_label": "확인필요",
+      "stage1_status": "NEEDS_REVIEW",
+      "stage2_status": "PASS",
+      "recommended_action": "담당자 재검토 필요",
+      "reasons": [
+        {
+          "code": "REQUIRED_FIELD_UNREADABLE",
+          "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+          "severity": "NEEDS_REVIEW",
+          "category": "ocr",
+          "category_label": "OCR 판독 신뢰도 부족",
+          "title": "필수 항목 판독 안 됨",
+          "stage": "stage1_document",
+          "doc_type": "면접확인서",
+          "slot_key": "interview_1_confirmation",
+          "document_id": 5,
+          "origin": {
+            "code": "LOW_OCR_CONFIDENCE",
+            "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+          },
+          "priority": 1
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "message": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+          "severity": "NEEDS_REVIEW",
+          "category": "manual",
+          "category_label": "담당자 수동 검토 대상",
+          "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+          "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+          "details": [
+            "신청인 성명·생년월일이 신청자 본인과 같은지",
+            "발급일이 판독값과 같은지",
+            "쪽표기와 모든 쪽이 제출됐는지",
+            "마지막 주소이력과 전입일이 판독값과 같은지"
+          ],
+          "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+          "stage": "stage1_document",
+          "doc_type": "주민등록초본",
+          "slot_key": "resident_abstract",
+          "document_id": 4,
+          "origin": {
+            "code": "LOW_OCR_CONFIDENCE",
+            "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다."
+          },
+          "priority": 2
+        }
+      ],
+      "stored_reasons": [
+        {
+          "stage": "stage1_document",
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "doc_type": "주민등록초본"
+        },
+        {
+          "stage": "stage1_document",
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "doc_type": "면접확인서"
+        }
+      ]
+    },
+    "score_sheet": {},
+    "selection": "first_come",
+    "subsidy": {
+      "lines": [
+        {
+          "item_type": "interview",
+          "label": "면접비 1회차",
+          "index": 1,
+          "unit_cap": 50000,
+          "actual_cost": false,
+          "receipt_amount": null,
+          "granted_amount": 50000,
+          "calculation": "정액 50,000원(회당) → 50,000원 지급",
+          "linked_interview_index": null,
+          "pending": false
+        }
+      ],
+      "total_granted": 50000,
+      "warnings": [],
+      "pending": false
+    },
+    "supplement": {
+      "days": 7,
+      "deadline": "2026-12-08T14:13:31",
+      "days_left": 7,
+      "hours_left": 167,
+      "expired": false,
+      "notice": "7일 내 보완 안내 대상입니다. 미보완 시 후순위자로 교체됩니다."
+    },
+    "documents": [
+      {
+        "document_id": 4,
+        "slot_key": "resident_abstract",
+        "label": "주민등록초본",
+        "expected_doc_type": "주민등록초본",
+        "detected_doc_type": "주민등록초본",
+        "classification_evidence": "본문에서 '주민등록표초본' 제목·서식 단서를 확인했습니다.",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+            "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+            "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW",
+            "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+          }
+        ],
+        "finding_views": [
+          {
+            "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+            "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+            "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW",
+            "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음).",
+            "category": "manual",
+            "category_label": "담당자 수동 검토 대상",
+            "title": "주민등록초본 원본 대조 필요(자동 적합 보류)",
+            "explanation": "초본은 자동 적합으로 확정하지 않습니다. PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없어(임시 안전장치), 판독값을 원본 화면과 대조해야 합니다.",
+            "details": [
+              "신청인 성명·생년월일이 신청자 본인과 같은지",
+              "발급일이 판독값과 같은지",
+              "쪽표기와 모든 쪽이 제출됐는지",
+              "마지막 주소이력과 전입일이 판독값과 같은지"
+            ],
+            "stored_message": "주민등록초본은 담당자가 원본을 직접 확인합니다."
+          }
+        ],
+        "file_url": "/api/files/4",
+        "file_name": "resident-text.pdf",
+        "file_format": "pdf",
+        "page_index": null,
+        "extracted": {
+          "발급일": "2026-03-24",
+          "주소변동내역": "포함",
+          "초본신청인성명": "최가상",
+          "초본신청인생년월일": "1995-09-26",
+          "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 120.8599853515625,
+            "y0": 612.2000122070312,
+            "x1": 143.05999755859375,
+            "y1": 622.2000122070312
+          }
+        },
+        "ocr_confidence": 0.95,
+        "ocr_tier": "pdftext",
+        "ocr_engine": "pdftext",
+        "ocr_fallback_reason": null,
+        "ocr_quality_note": null,
+        "declared_issue_date": null,
+        "uploaded_at": "2026-12-01T14:13:31"
+      },
+      {
+        "document_id": 5,
+        "slot_key": "interview_1_confirmation",
+        "label": "면접확인서 — 면접비 1회차",
+        "expected_doc_type": "면접확인서",
+        "detected_doc_type": "면접확인서",
+        "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+        "status": "NEEDS_REVIEW",
+        "findings": [
+          {
+            "code": "REQUIRED_FIELD_UNREADABLE",
+            "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+            "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW",
+            "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+          }
+        ],
+        "finding_views": [
+          {
+            "code": "REQUIRED_FIELD_UNREADABLE",
+            "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+            "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+            "link": "",
+            "severity": "NEEDS_REVIEW",
+            "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다.",
+            "category": "ocr",
+            "category_label": "OCR 판독 신뢰도 부족",
+            "title": "필수 항목 판독 안 됨"
+          }
+        ],
+        "file_url": "/api/files/5",
+        "file_name": "interview-missing.pdf",
+        "file_format": "pdf",
+        "page_index": null,
+        "extracted": {
+          "발급일": "2026-03-24",
+          "성명": "최가상",
+          "생년월일": "1995-09-26",
+          "회사명": "가상산업",
+          "면접장소": "합성 회의실",
+          "확인일": "2026-03-24",
+          "판독검증": "3/4 통과",
+          "판독검증실패": "interview_date_found",
+          "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+          "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-03-24\", \"confidence\": 1.0}}"
+        },
+        "bboxes": {
+          "발급일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 684.2,
+            "x1": 178.6,
+            "y1": 694.2
+          },
+          "성명": {
+            "page": 0,
+            "x0": 103.8,
+            "y0": 207.2,
+            "x1": 136.4,
+            "y1": 217.2
+          },
+          "생년월일": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 279.2,
+            "x1": 178.6,
+            "y1": 289.2
+          },
+          "회사명": {
+            "page": 0,
+            "x0": 113.0,
+            "y0": 351.2,
+            "x1": 154.8,
+            "y1": 361.2
+          },
+          "면접장소": {
+            "page": 0,
+            "x0": 122.2,
+            "y0": 495.2,
+            "x1": 175.5,
+            "y1": 505.2
+          },
+          "확인일": {
+            "page": 0,
+            "x0": 118.0,
+            "y0": 630.2,
+            "x1": 169.4,
+            "y1": 640.2
+          }
+        },
+        "ocr_confidence": 0.9,
+        "ocr_tier": "localocr",
+        "ocr_engine": "pdftext",
+        "ocr_fallback_reason": null,
+        "ocr_quality_note": null,
+        "declared_issue_date": null,
+        "uploaded_at": "2026-12-01T14:13:31"
+      }
+    ],
+    "forms": [
+      {
+        "form_no": "job_application",
+        "public_form": null,
+        "title": "2026 전북 청년 취업지원패키지 신청서",
+        "label": "2026 전북 청년 취업지원패키지 신청서",
+        "file_url": "/api/applications/3/forms/job_application.pdf",
+        "file_name": "JP-2026-000003_job_application.pdf",
+        "hwp_available": false
+      },
+      {
+        "form_no": "job_consent",
+        "public_form": null,
+        "title": "개인정보 수집·이용·제공 동의서",
+        "label": "개인정보 수집·이용·제공 동의서",
+        "file_url": "/api/applications/3/forms/job_consent.pdf",
+        "file_name": "JP-2026-000003_job_consent.pdf",
+        "hwp_available": false
+      }
+    ],
+    "eligibility": [
+      {
+        "key": "residence",
+        "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+        "ok": true,
+        "basis": "주소지 전주시"
+      },
+      {
+        "key": "age",
+        "label": "② 연령 — 2026-01-01 기준 만 18~39세",
+        "ok": true,
+        "basis": "신청서 생년월일 1995-09-26 · 허용 출생일 1987-01-01~2008-12-31 (양 끝 포함) → 연령 요건 충족"
+      }
+    ],
+    "exclusions": [
+      {
+        "label": "동일 사업 중복 신청",
+        "answer": "해당 없음",
+        "ok": true,
+        "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+      },
+      {
+        "label": "지원 가능 횟수 초과",
+        "answer": "해당 없음",
+        "ok": true,
+        "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+      },
+      {
+        "label": "유사 자산형성사업 동시 수혜",
+        "answer": "해당 없음",
+        "ok": true,
+        "source": "엔진 2단계 (행복e음·일모아 조회 자리 — 데모는 미연동)"
+      }
+    ],
+    "revision": 1,
+    "decision": {
+      "decision": null,
+      "label": "미처리",
+      "memo": null,
+      "officer_role": null,
+      "decided_at": null
+    },
+    "role": {
+      "key": "province",
+      "name": "도·청년허브센터",
+      "stage": "선발절차 6단계",
+      "scope": "14개 시군 전체",
+      "requires_region": false,
+      "requires_town": false,
+      "quota_ratio": 1.0,
+      "can_bulk": true,
+      "notes": [
+        "2차 검증(중복 조회) 후 고득점순으로 100%를 최종 선정·공고합니다."
+      ],
+      "actions": [
+        {
+          "key": "approve",
+          "label": "최종 선정 (100%)",
+          "result_label": "최종 선정",
+          "tone": "primary"
+        },
+        {
+          "key": "hold",
+          "label": "보류",
+          "result_label": "보류",
+          "tone": "neutral"
+        },
+        {
+          "key": "reject",
+          "label": "반려",
+          "result_label": "반려",
+          "tone": "danger"
+        }
+      ]
+    }
+  },
+  "review": {
+    "stage1_status": "NEEDS_REVIEW",
+    "final_status": "NEEDS_REVIEW",
+    "payload": {
+      "applicant_id": "JP-2026-000003",
+      "name": "최가상",
+      "program": "취업지원패키지",
+      "submitted_at": "2026-12-01T14:13:31",
+      "final_status": "NEEDS_REVIEW",
+      "documents": [
+        {
+          "doc_type": "주민등록초본",
+          "file_format": "pdf",
+          "ocr_confidence": 0.4,
+          "file_ref": "/api/files/4",
+          "document_id": 4,
+          "slot_key": "resident_abstract",
+          "file_name": "resident-text.pdf"
+        },
+        {
+          "doc_type": "면접확인서",
+          "file_format": "pdf",
+          "ocr_confidence": 0.4,
+          "file_ref": "/api/files/5",
+          "document_id": 5,
+          "slot_key": "interview_1_confirmation",
+          "file_name": "interview-missing.pdf"
+        }
+      ],
+      "reasons": [
+        {
+          "stage": "stage1_document",
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "doc_type": "주민등록초본"
+        },
+        {
+          "stage": "stage1_document",
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "doc_type": "면접확인서"
+        }
+      ],
+      "recommended_action": "담당자 재검토 필요",
+      "age_eligibility": {
+        "status": "PASS",
+        "reason_code": null,
+        "basis": "신청서 생년월일 1995-09-26 · 허용 출생일 1987-01-01~2008-12-31 (양 끝 포함) → 연령 요건 충족",
+        "birth_date": "1995-09-26"
+      }
+    }
+  }
+}

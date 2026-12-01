@@ -1,0 +1,19 @@
+{
+  "base": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+  "all_executable_ast_identical": true,
+  "changed_python": [
+    {
+      "path": "apps/youth/demo/backend/rules/doc_check.py",
+      "executable_ast_identical": true,
+      "base_sha256": "e2e944cb7a1a6b91f9a471b86b5cfd8c0017d717d3754e929931aa496dc8fc59",
+      "current_sha256": "9f18413abfd405f412bdac02d935e2e200287f39e4480ee94b46a53dc50c925e"
+    },
+    {
+      "path": "apps/youth/demo/backend/rules/required_docs.py",
+      "executable_ast_identical": true,
+      "base_sha256": "973804112c6c3d9552340446aab6ef6dc56c1f94423f4e1a95722117b545645b",
+      "current_sha256": "0dcc4edf3a0713d53e15d93f1b66f64176fdce8c21209b12d2582950763195cf"
+    }
+  ],
+  "frontend_source_changed": false
+}

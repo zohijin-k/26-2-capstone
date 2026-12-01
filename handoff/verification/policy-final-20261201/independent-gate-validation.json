@@ -1,0 +1,31 @@
+{
+  "review_scope": "Independent validation of recorded gates; not another full pytest run",
+  "full_runtime_files": 886,
+  "full_runtime_mismatch": [],
+  "single_clone_commit": "62e6b7006d31d06fd685df5ac352065cab4aefff",
+  "single_clone_product_files": 994,
+  "single_clone_product_mismatch": [],
+  "physical_dependency_directories": {
+    "youth/.venv": true,
+    "savings-officer/.venv": true,
+    "youth/demo/frontend/node_modules": true,
+    "savings-officer/demo/frontend/node_modules": true,
+    "savings-applicant/demo/frontend/node_modules": true
+  },
+  "inventory_reexecution": {
+    "youth": {
+      "same_as_recorded": true,
+      "contexts": 96,
+      "distinct_requirements": 35
+    },
+    "savings-officer": {
+      "same_as_recorded": true,
+      "contexts": 96,
+      "distinct_requirements": 35
+    }
+  },
+  "single_clone_new14_recompute": {
+    "cases": 14,
+    "all_match": true
+  }
+}

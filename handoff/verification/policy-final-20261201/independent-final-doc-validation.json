@@ -1,0 +1,30 @@
+{
+  "gold_sha": true,
+  "generator_sha": true,
+  "evaluator_sha": true,
+  "frozen_source_mismatches": [],
+  "frozen_model_mismatches": [],
+  "gold_input_mismatches": [],
+  "first_artifact_manifest_mismatches": [],
+  "unique_pdf_bytes": 12,
+  "gold_program_cases": 14,
+  "result_program_cases": 14,
+  "unsafe_pass": {
+    "n": 0,
+    "denominator": 11
+  },
+  "normal_false_fail": {
+    "n": 0,
+    "denominator": 3
+  },
+  "normal_pass": {
+    "n": 2,
+    "denominator": 3
+  },
+  "undetermined_fail": {
+    "n": 2,
+    "denominator": 6
+  },
+  "notice_sha_matches_license_record": true,
+  "changed_document_missing_local_links": []
+}

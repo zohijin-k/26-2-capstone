@@ -1,0 +1,38 @@
+{
+  "reviewer": "independent_policy_review",
+  "reviewed_date_kst": "2026-12-01",
+  "decision": "LOCAL_FINAL_SIGNOFF_NO_BLOCKING_FINDINGS",
+  "scope": "Independent review/validation of final pre-merge reporting and evidence; not a second full pytest/inference run or agency approval",
+  "reviewed_report_sha256": "b2952cd22798176957d77912151234acd5cd41619a36df6faf2629af6b9e92f5",
+  "reviewed_results_sha256": "e7c3f00a8af6e4e1bfa8ad01b1ff1a920f3717ddc94df8433d527f76e9ae0006",
+  "reviewed_handoff19_sha256": "d218e8f9a363a7c2df624bb45df1ce99da5dca471199132887b397e095bb6cfa",
+  "checks": {
+    "new_summary_exact": true,
+    "full_pytest_totals": true,
+    "full_summaries_match_logs": true,
+    "full_exit_records_success": true,
+    "two_test_all_9_steps": true,
+    "node_counts_match_logs": true,
+    "initial_ci_head_and6success": true,
+    "regression24_status_raw_unchanged": true,
+    "v3_new_manifest_mismatches": [],
+    "v3_new_manifest_missing_entries": [],
+    "v3_new_manifest_extraneous_entries": [],
+    "v3_original_manifest_byte_identical_to_history": true,
+    "v3_original_gold_byte_identical": true,
+    "v3_original_inputs_byte_identical": true,
+    "savings_ui3widths": true,
+    "savings_ui_only5matches": true,
+    "no_future_merge_sha_claim": true,
+    "policy_rights_delivery_pending": true,
+    "links": "HANDOFF_LINKS_OK checked=438 failures=0",
+    "all_boolean_checks_pass": true,
+    "all_manifest_difference_lists_empty": true
+  },
+  "remaining_external_gates": [
+    "Final documentation-only commit and PR head CI",
+    "Observed post-merge main SHA, tree equality and main CI receipt",
+    "Agency D15/D16 and other pending policy/rights decisions",
+    "Institution delivery/receipt remains DELIVERY_PENDING"
+  ]
+}

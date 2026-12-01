@@ -1,0 +1,11 @@
+{
+  "verified_date_kst": "2026-12-01",
+  "local_font_sha256": "ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2",
+  "upstream_font": "https://raw.githubusercontent.com/ArtifexSoftware/mupdf/1.28.6/resources/fonts/droid/DroidSansFallback.ttf",
+  "upstream_font_sha256": "ee38813ea00c3e32add4268fff7fff9e39417b4913cb13be2415164a47807cc2",
+  "exact_binary_match": true,
+  "notice_source": "https://raw.githubusercontent.com/ArtifexSoftware/mupdf/1.28.6/resources/fonts/droid/NOTICE",
+  "notice_sha256": "38751245389e1e23f73e6f5384b5cbe7fa972cc4410c5adc9c04b082a0b9561a",
+  "upstream_notice_license": "Apache-2.0",
+  "scope": "Droid font exact bytes embedded in synthetic PDFs only; does not settle project, PyMuPDF, OCR model or R6/R9 licensing; first-inference inputs unchanged."
+}

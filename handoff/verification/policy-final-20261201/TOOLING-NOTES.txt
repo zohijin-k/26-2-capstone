@@ -1,0 +1,7 @@
+Non-product invocation issues preserved or described, 2026-12-01:
+- Initial default shell could not resolve GitHub; read-only network checks succeeded in permitted network environment.
+- Independent targeted test first used a wrong relative venv path; original log retained, corrected tests364 PASS.
+- Initial patch context for handoff index did not match; corrected patch applied and links checked. No product behavior change.
+- Raw stdout/official NOTICE and PDF whitespace is preserved with scoped .gitattributes, not trimmed.
+- Single-clone default full server start refused unrelated busy5173. That external process was preserved; documented API ports were free and API-only E2E passed.
+- Fresh independent comparison helper first expected nested ocr.fields while new evaluator schema has top-level fields (KeyError before comparison output). Corrected helper compared identical input/status/raw fields14/14. No input/gold/evaluator/product changes.

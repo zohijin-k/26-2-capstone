@@ -1,0 +1,181 @@
+{
+  "kind": "controlled rule reproduction, not OCR performance",
+  "app": "youth",
+  "policy_notes": [
+    "주민등록번호 뒷자리가 표시되어야 합니다.",
+    "2026-01-01 이후 발급분만 인정됩니다."
+  ],
+  "cases": [
+    {
+      "confidence": 1.0,
+      "history": "미포함",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "severity": "FAIL"
+        }
+      ]
+    },
+    {
+      "confidence": 1.0,
+      "history": "없음",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "severity": "FAIL"
+        }
+      ]
+    },
+    {
+      "confidence": 1.0,
+      "history": "포함",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    },
+    {
+      "confidence": 1.0,
+      "history": "불확실",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    },
+    {
+      "confidence": 1.0,
+      "history": null,
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    },
+    {
+      "confidence": 0.4,
+      "history": "미포함",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "severity": "FAIL"
+        }
+      ]
+    },
+    {
+      "confidence": 0.4,
+      "history": "없음",
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "MISSING_ADDRESS_HISTORY",
+          "severity": "FAIL"
+        }
+      ]
+    },
+    {
+      "confidence": 0.4,
+      "history": "포함",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    },
+    {
+      "confidence": 0.4,
+      "history": "불확실",
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    },
+    {
+      "confidence": 0.4,
+      "history": null,
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_APPLICANT_UNREADABLE",
+          "severity": "NEEDS_REVIEW"
+        },
+        {
+          "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+          "severity": "NEEDS_REVIEW"
+        }
+      ]
+    }
+  ],
+  "has_address_history_without_evidence": false
+}

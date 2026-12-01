@@ -1,0 +1,20 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+{"id": "v3i01-normal-prose", "status": "PASS", "acceptable_status": true}
+2026-12-01 14:22:35.921 Python[95855:9027050] 2026-12-01 14:22:35.921481 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+{"id": "v3i02-normal-own-scan", "status": "PASS", "acceptable_status": true}
+{"id": "v3i03-no-event-old-issue", "status": "FAIL", "acceptable_status": true}
+{"id": "v3i04-future-event-old-issue", "status": "FAIL", "acceptable_status": true}
+{"id": "v3i05-event-absent", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3i06-damaged-alternative", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3i07-conflicting-event", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3i08-conflicting-issue", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3i09-other-person-no-event", "status": "FAIL", "acceptable_status": true}
+{"id": "v3i10-one-of-two-pages", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3e01-normal-exam", "status": "PASS", "acceptable_status": true}
+{"id": "v3e02-exam-date-absent", "status": "FAIL", "acceptable_status": true}
+{"id": "v3e03-future-exam-old-issue", "status": "FAIL", "acceptable_status": true}
+{"id": "v3m01-receipt", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3m02-configured-other", "status": "NEEDS_REVIEW", "acceptable_status": true}
+{"id": "v3r01-resident-no-issue", "status": "FAIL", "acceptable_status": true}
+{"app": "youth", "n_documents": 16, "distribution": {"PASS": 3, "FAIL": 6, "NEEDS_REVIEW": 7}, "unsafe_pass": {"INELIGIBLE": {"n": 0, "denominator": 6}, "UNDETERMINED": {"n": 0, "denominator": 5}, "MANUAL": {"n": 0, "denominator": 2}}, "false_fail": {"n": 0, "denominator": 3}, "normal_pass": {"n": 3, "denominator": 3}, "normal_scan_pass": {"n": 1, "denominator": 1}, "review": {"n": 7, "denominator": 16}, "fields": {"성명": {"exact": 13, "denominator": 13}, "생년월일": {"exact": 13, "denominator": 13}, "회사명": {"exact": 10, "denominator": 10}, "면접일": {"exact": 5, "denominator": 5}, "발급일": {"exact": 12, "denominator": 12}, "확인일": {"exact": 10, "denominator": 10}, "시험명": {"exact": 3, "denominator": 3}, "응시일": {"exact": 2, "denominator": 2}}, "absent": {"n": 0, "denominator": 4}, "must_not_confirm_raw": {"n": 0, "denominator": 3}, "low_global_confidence_nonempty_positive_fields": 11, "unexpected": [], "errors": [], "manual_reader_calls": {"receipt": 0, "manual_other": 0}, "api_storage": {"n": null, "denominator": 0, "scope": "Actual HTTP/DB/officer evidence is separate."}}

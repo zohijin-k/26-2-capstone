@@ -1,0 +1,3 @@
+Base 26423701; audit requirement: do not state unverified absence of policy as settled.
+{'required_docs': True, 'USER_GUIDE': True}
+FAILED: both statements omit existing MISSING_ADDRESS_HISTORY FAIL.

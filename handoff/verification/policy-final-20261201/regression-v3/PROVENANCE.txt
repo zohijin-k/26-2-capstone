@@ -1,0 +1,7 @@
+REGRESSION, not a newly independent dataset.
+Original source: handoff/verification/interview-safety-20261130/independent-final-v3 at base main26423701.
+The prior independent23 unique PDFs/24 program cases and gold are reused byte-for-byte.
+analysis-plan.json, independence.json, raw-reuse-inventory.json and original-artifact-manifest.json describe the PRIOR independent evaluation, not a new first inference or the files in this new regression directory. The original complete directory is preserved untouched at the source above.
+This new regression execution-freeze records current audited source hashes and base26423701; evaluator-freeze pins this regression runner's bytes. first-youth/first-savings files are the first regression run in THIS audit. See regression24-comparison.json one level above for original/current status and field equality.
+artifact-manifest.json is the NEW byte inventory for this copied regression directory. original-artifact-manifest.json keeps the original inventory as provenance, including entries that are intentionally not recopied here (old reports/previews/completion).
+rerun_equivalent.py is a separate repeat runner for later equivalent source heads; it does not modify the first evaluate.py/freeze/inputs/gold/results. All results remain regression evidence and are not added to independent14 denominators.
