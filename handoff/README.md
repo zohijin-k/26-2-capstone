@@ -130,3 +130,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 최신 기술 기준선·사업 정책 충돌·기관 결정 질문·독립 평가와 전달 범위는 [19 최종 정책 감사](19-final-policy-audit.md)를 먼저 확인하세요. [18 필수 증빙 안전성](18-required-evidence-safety.md)은 이전 수정의 원본 근거입니다. 기존 표의 11-30 수치는 당시 결과이며 최신 실행은 19의 증거 폴더 `RESULTS.json`을 확인합니다.
 
 2026-12-01 동기화 당시 담당자 UX·전체 회귀 기준: [23 최종 안정화](23-final-review-sync.md). 이후 감사 범위와 최종 검증 확정 상태: [24 서비스 전체 흐름 감사](24-service-completeness-audit.md).
+
+최신 네 저장소 동기화·파일 동일성·PR/CI·보존 브랜치와 전달 기준선: [25 최종 재동기화 인수인계](25-final-resync-handoff.md). 이전23·24의 검증 범위는 당시 기록으로 유지합니다.
