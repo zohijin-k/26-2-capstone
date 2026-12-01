@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-30T13:25:40.986351+00:00",
+  "evaluated_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "frozen_inputs_gold_criteria_evaluator_still_unchanged": true,
+  "source_changed_during_first_runs": [],
+  "result_sha256": {
+    "final-youth.json": "03488ae5f0c99cfa3c011f5da8be55c20c5276ff3828d9d0116b629ebbba97d1",
+    "final-youth.log": "939f9dd37baab15f2cf0d16af9e923845cce10612ca2f7ce4524acb376c5eace",
+    "final-savings.json": "4c24035a88fd752c808f3fbac34a8343fe2d3c03fb3d2a41a6bac535bdb1704d",
+    "final-savings.log": "2dc43c92b4a9c790e6ccd4147114c151d3e9913ccece3b11dc397917df754f6b",
+    "summary.json": "3715781aff6c21f433a5acb7e89ac9a48c5d2ee3071c685d41c0bb8b6223a8c7",
+    "raw-reuse-inventory.json": "553e6023c167d87fd8d5a4cdcae032d60509bbfb4292d7fa1553daeae77a06c2"
+  }
+}

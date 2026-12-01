@@ -1,0 +1,11 @@
+officer API 준비 대기(첫 기동은 OCR 작업 프로세스가 모델을 불러오는 데 약 40초). — ok
+신청자 화면  http://localhost:5173
+담당자 화면  http://localhost:5174   (비밀번호: apps/savings-officer/.env 의 OFFICER_PASSWORD)
+API 문서     http://localhost:8000/docs
+youth API 준비 대기. — ok
+youth 화면  http://localhost:5183   (담당자 비밀번호: apps/youth/.env 의 OFFICER_PASSWORD)
+stopped savings-api (48779)
+stopped savings-applicant-ui (48783)
+stopped savings-officer-ui (48781)
+stopped youth-api (48836)
+stopped youth-ui (48839)

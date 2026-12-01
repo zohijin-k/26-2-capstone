@@ -1,0 +1,144 @@
+...................FFFFFF.................................F............. [ 84%]
+.............                                                            [100%]
+=================================== FAILURES ===================================
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-15-NEEDS_REVIEW-\uc751\uc2dc\ud655\uc778\uc11c] _
+
+title = '응시확인서', extra = '응시일자 2026-10-15', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fa93150>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-15-NEEDS_REVIEW-\uc131\uc801\ud45c] _
+
+title = '성적표', extra = '응시일자 2026-10-15', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fd0bcb0>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_ test_exam_conflicting_dates_review[\ubc1c\uae09\uc77c\uc790 2026-11-21-NEEDS_REVIEW-\uc751\uc2dc\ud655\uc778\uc11c] _
+
+title = '응시확인서', extra = '발급일자 2026-11-21', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re2')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fd6b930>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_ test_exam_conflicting_dates_review[\ubc1c\uae09\uc77c\uc790 2026-11-21-NEEDS_REVIEW-\uc131\uc801\ud45c] _
+
+title = '성적표', extra = '발급일자 2026-11-21', expected = 'NEEDS_REVIEW'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re3')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fc27dd0>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc751\uc2dc\ud655\uc778\uc11c] _
+
+title = '응시확인서', extra = '응시일자 2026-10-01', expected = 'PASS'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re4')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fc27f50>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_ test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc131\uc801\ud45c] _
+
+title = '성적표', extra = '응시일자 2026-10-01', expected = 'PASS'
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-202/test_exam_conflicting_dates_re5')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10fdb2620>
+
+    @pytest.mark.parametrize('title',['응시확인서','성적표'])
+    @pytest.mark.parametrize('extra,expected',[('응시일자 2026-10-15','NEEDS_REVIEW'),('발급일자 2026-11-21','NEEDS_REVIEW'),('응시일자 2026-10-01','PASS')])
+    def test_exam_conflicting_dates_review(title,extra,expected,tmp_path,monkeypatch):
+        monkeypatch.setenv('ENGINE_V2_OCR','off')
+        from demo.backend.rules.required_docs import DocRequirement
+>       req=DocRequirement('certificate_1_exam',DocType.EXAM_CONFIRMATION,'응시확인서',accepted=[DocType.EXAM_CONFIRMATION,DocType.EXAM_TRANSCRIPT],required_fields=['응시일'])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DocRequirement.__init__() got an unexpected keyword argument 'accepted'. Did you mean 'accept'?
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py:92: TypeError
+_________ test_no_date_policy_does_not_manufacture_missing_date_review _________
+
+    def test_no_date_policy_does_not_manufacture_missing_date_review():
+        req = replace(requirement(), date_basis='none', check_declared_date=False,
+                      min_issue_date=None, max_issue_date=None)
+        ocr = OcrResult(detected_doc_type=req.doc_type, confidence=.95, image_quality=1,
+                        fields={}, tier='localocr', engine='pdftext')
+>       assert check_document(req, ocr, None, 'pdf').status == 'PASS'
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+apps/youth/demo/backend/tests/test_document_date_parity.py:165: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+../../handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[None-NEEDS_REVIEW]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-15-NEEDS_REVIEW-\uc751\uc2dc\ud655\uc778\uc11c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-15-NEEDS_REVIEW-\uc131\uc801\ud45c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\ubc1c\uae09\uc77c\uc790 2026-11-21-NEEDS_REVIEW-\uc751\uc2dc\ud655\uc778\uc11c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\ubc1c\uae09\uc77c\uc790 2026-11-21-NEEDS_REVIEW-\uc131\uc801\ud45c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc751\uc2dc\ud655\uc778\uc11c]
+FAILED apps/youth/demo/backend/tests/test_interview_required_evidence.py::test_exam_conflicting_dates_review[\uc751\uc2dc\uc77c\uc790 2026-10-01-PASS-\uc131\uc801\ud45c]
+FAILED apps/youth/demo/backend/tests/test_document_date_parity.py::test_no_date_policy_does_not_manufacture_missing_date_review
+7 failed, 78 passed, 7 warnings in 2.48s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

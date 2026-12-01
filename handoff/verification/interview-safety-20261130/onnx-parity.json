@@ -1,0 +1,27 @@
+{
+  "same_synthetic_documents": 3,
+  "comparisons": [
+    {
+      "fields": true,
+      "confidence": true,
+      "engine": true,
+      "tier": true,
+      "detected": true
+    },
+    {
+      "fields": true,
+      "confidence": true,
+      "engine": true,
+      "tier": true,
+      "detected": true
+    },
+    {
+      "fields": true,
+      "confidence": true,
+      "engine": true,
+      "tier": true,
+      "detected": true
+    }
+  ],
+  "comparison_scope": "actual emitted common fields/confidence/type/engine/tier; no absent-key comparisons"
+}

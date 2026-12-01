@@ -1,0 +1,27 @@
+{
+  "head": "c5f79306e8820c6ebe0e761e890d92a3fdadc8d1",
+  "browser": "158.0.8127.37",
+  "rows": [
+    {
+      "width": 360,
+      "status": "NEEDS_REVIEW",
+      "date_reason_visible": true,
+      "pdf_canvas": true,
+      "errors": []
+    },
+    {
+      "width": 768,
+      "status": "NEEDS_REVIEW",
+      "date_reason_visible": true,
+      "pdf_canvas": true,
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "status": "NEEDS_REVIEW",
+      "date_reason_visible": true,
+      "pdf_canvas": true,
+      "errors": []
+    }
+  ]
+}

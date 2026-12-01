@@ -1,0 +1,16 @@
+{
+  "head": "762be7f",
+  "case": "first_page1of3_plus_unmarked_attachment",
+  "page_count": 2,
+  "confidence": 0.95,
+  "fields": {
+    "발급일": "2026-11-22",
+    "성명": "합성가상",
+    "생년월일": "2000-05-15",
+    "회사명": "온잇합성",
+    "면접일": "2026-11-01",
+    "판독검증": "5/5 통과"
+  },
+  "status": "PASS",
+  "codes": []
+}

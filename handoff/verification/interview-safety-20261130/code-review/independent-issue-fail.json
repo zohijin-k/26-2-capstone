@@ -1,0 +1,78 @@
+{
+  "head": "6cc5b366dae2a3e6099e6f590ea64ec779e52055",
+  "product_head": "5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb",
+  "rows": [
+    {
+      "case": "normal",
+      "source_issue_confidence": 0.99,
+      "issue_field_confidence": 1.0,
+      "field_confidences": {
+        "발급일": 1.0,
+        "성명": 1.0,
+        "생년월일": 1.0,
+        "회사명": 1.0,
+        "면접일": 1.0
+      },
+      "document_confidence": 0.95,
+      "status": "FAIL",
+      "findings": [
+        {
+          "code": "DOCUMENT_ISSUED_TOO_EARLY",
+          "message": "서류에서 읽은 발급일은 2025년 1월 1일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-01-01)",
+          "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+          "link": "",
+          "severity": "FAIL",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "case": "birth_low",
+      "source_issue_confidence": 0.99,
+      "issue_field_confidence": 1.0,
+      "field_confidences": {
+        "발급일": 1.0,
+        "성명": 1.0,
+        "생년월일": 0.4,
+        "회사명": 1.0,
+        "면접일": 1.0
+      },
+      "document_confidence": 0.1,
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "case": "event_low",
+      "source_issue_confidence": 0.99,
+      "issue_field_confidence": 1.0,
+      "field_confidences": {
+        "발급일": 1.0,
+        "성명": 1.0,
+        "생년월일": 1.0,
+        "회사명": 1.0,
+        "면접일": 0.7
+      },
+      "document_confidence": 0.1,
+      "status": "NEEDS_REVIEW",
+      "findings": [
+        {
+          "code": "LOW_OCR_CONFIDENCE",
+          "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+          "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+          "link": "",
+          "severity": "NEEDS_REVIEW",
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

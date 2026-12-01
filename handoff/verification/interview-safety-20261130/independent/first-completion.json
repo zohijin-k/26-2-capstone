@@ -1,0 +1,14 @@
+{
+  "utc": "2026-11-30T13:19:43.745738+00:00",
+  "head": "762be7fc4ff992b2de82d117d8d2246f74b90618",
+  "evaluated_head": "762be7fc4ff992b2de82d117d8d2246f74b90618",
+  "source_changed_during_execution": [],
+  "first_result_sha256": {
+    "first-execution-freeze.json": "f71a4dc4562b845c441f48a4b0e8dc40fef01b825ebad348021f853973faa102",
+    "first-raw-reuse-inventory.json": "d075552d626cdcb4aacb54a58502adbaa213e7690a989ae6f666017bc49558ee",
+    "first-savings.json": "c86e062402db53c0ccc16d0a532fa2995cc9be18c7cfcccea68d483edd6fa569",
+    "first-savings.log": "09054a007dc5dcfbb187d64f7058a38e0282a7d1a0c64e82287b98d1d5dd2c67",
+    "first-youth.json": "23ca1748efabf867a4121bae9b5f41431d0483aed213ec18d63ebeb183d2deee",
+    "first-youth.log": "5122e38b9292e68b76aa66136b9a5465afd9bd473db74ff6836880eb6933e301"
+  }
+}

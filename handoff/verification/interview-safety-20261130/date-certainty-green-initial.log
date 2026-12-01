@@ -1,0 +1,114 @@
+......................................FF................................ [ 80%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+_ test_event_date_does_not_establish_an_unobserved_issue_date[receipt_card-\uacb0\uc81c\uc601\uc218\uc99d-suit_1_receipt-\uacb0\uc81c\uc77c] _
+
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-210/test_event_date_does_not_estab0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1108f9090>
+layout = 'receipt_card', doc_type = <DocType.PAYMENT_RECEIPT: '결제영수증'>
+slot_key = 'suit_1_receipt', event_key = '결제일'
+
+    @pytest.mark.parametrize("layout, doc_type, slot_key, event_key", [
+        ("receipt_card", DocType.PAYMENT_RECEIPT, "suit_1_receipt", "결제일"),
+        ("interview_official", DocType.INTERVIEW_CONFIRMATION, "interview_1_confirmation", "면접일"),
+    ])
+    def test_event_date_does_not_establish_an_unobserved_issue_date(
+        tmp_path, monkeypatch, layout, doc_type, slot_key, event_key,
+    ):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        template = interview_template(tmp_path / "authored-template.pdf", make_job_docs)
+        monkeypatch.setattr(make_job_docs, "INTERVIEW_TEMPLATE", template)
+        pdf, gold, _, _ = getattr(make_job_docs, layout)(random.Random(1))
+        path = tmp_path / "authored-document.pdf"
+        pdf.save(path)
+        pdf.close()
+        ocr = LocalOcr().read(str(path), doc_type)
+        assert ocr.detected_doc_type == doc_type
+        assert ocr.engine == "pdftext" and ocr.confidence >= .85
+        assert ocr.fields.get(event_key)
+        assert "발급일" not in ocr.fields
+        # The legacy issue_date alias carries an event/confirmation date. It is
+        # preserved for compatibility and must not satisfy an explicit issue rule.
+        checklist = build_checklist(PROGRAMS[JOB_PACKAGE], ApplicantDocInput(subsidy_selections=[
+            Selection(SubsidyType.INTERVIEW, 1), Selection(SubsidyType.SUIT, 1, receipts=[45000]),
+        ]))
+        slot = find_slot(checklist, slot_key)
+        owner = Identity(gold.get("name", "김가상"), date.fromisoformat(gold.get("birth_date", "1999-01-01")))
+        result = check_document(slot, ocr, None, "pdf", owner)
+        assert result.status == "NEEDS_REVIEW"
+>       assert [finding.code for finding in result.findings] == ["REQUIRED_FIELD_UNREADABLE"]
+E       AssertionError: assert ['REQUIRED_FI...R_CONFIDENCE'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'LOW_OCR_CONFIDENCE'
+E         Use -v to get more diff
+
+demo/backend/tests/test_job_issue_provenance.py:52: AssertionError
+_ test_event_date_does_not_establish_an_unobserved_issue_date[interview_official-\uba74\uc811\ud655\uc778\uc11c-interview_1_confirmation-\uba74\uc811\uc77c] _
+
+tmp_path = PosixPath('/private/var/folders/f3/fhcl3y252wg_10d9fdfsdcg80000gn/T/pytest-of-zohijin/pytest-210/test_event_date_does_not_estab1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110989f40>
+layout = 'interview_official'
+doc_type = <DocType.INTERVIEW_CONFIRMATION: '면접확인서'>
+slot_key = 'interview_1_confirmation', event_key = '면접일'
+
+    @pytest.mark.parametrize("layout, doc_type, slot_key, event_key", [
+        ("receipt_card", DocType.PAYMENT_RECEIPT, "suit_1_receipt", "결제일"),
+        ("interview_official", DocType.INTERVIEW_CONFIRMATION, "interview_1_confirmation", "면접일"),
+    ])
+    def test_event_date_does_not_establish_an_unobserved_issue_date(
+        tmp_path, monkeypatch, layout, doc_type, slot_key, event_key,
+    ):
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        template = interview_template(tmp_path / "authored-template.pdf", make_job_docs)
+        monkeypatch.setattr(make_job_docs, "INTERVIEW_TEMPLATE", template)
+        pdf, gold, _, _ = getattr(make_job_docs, layout)(random.Random(1))
+        path = tmp_path / "authored-document.pdf"
+        pdf.save(path)
+        pdf.close()
+        ocr = LocalOcr().read(str(path), doc_type)
+        assert ocr.detected_doc_type == doc_type
+        assert ocr.engine == "pdftext" and ocr.confidence >= .85
+        assert ocr.fields.get(event_key)
+        assert "발급일" not in ocr.fields
+        # The legacy issue_date alias carries an event/confirmation date. It is
+        # preserved for compatibility and must not satisfy an explicit issue rule.
+        checklist = build_checklist(PROGRAMS[JOB_PACKAGE], ApplicantDocInput(subsidy_selections=[
+            Selection(SubsidyType.INTERVIEW, 1), Selection(SubsidyType.SUIT, 1, receipts=[45000]),
+        ]))
+        slot = find_slot(checklist, slot_key)
+        owner = Identity(gold.get("name", "김가상"), date.fromisoformat(gold.get("birth_date", "1999-01-01")))
+        result = check_document(slot, ocr, None, "pdf", owner)
+        assert result.status == "NEEDS_REVIEW"
+>       assert [finding.code for finding in result.findings] == ["REQUIRED_FIELD_UNREADABLE"]
+E       AssertionError: assert ['REQUIRED_FI...R_CONFIDENCE'] == ['REQUIRED_FIELD_UNREADABLE']
+E         
+E         Left contains one more item: 'LOW_OCR_CONFIDENCE'
+E         Use -v to get more diff
+
+demo/backend/tests/test_job_issue_provenance.py:52: AssertionError
+=============================== warnings summary ===============================
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+../../../../handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+demo/backend/tests/test_interview_required_evidence.py::test_required_interview_date_text[None-NEEDS_REVIEW]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_job_issue_provenance.py::test_event_date_does_not_establish_an_unobserved_issue_date[receipt_card-\uacb0\uc81c\uc601\uc218\uc99d-suit_1_receipt-\uacb0\uc81c\uc77c]
+FAILED demo/backend/tests/test_job_issue_provenance.py::test_event_date_does_not_establish_an_unobserved_issue_date[interview_official-\uba74\uc811\ud655\uc778\uc11c-interview_1_confirmation-\uba74\uc811\uc77c]
+2 failed, 87 passed, 7 warnings in 3.14s
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

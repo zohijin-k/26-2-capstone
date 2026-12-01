@@ -1,0 +1,18 @@
+{
+  "head": "762be7f",
+  "case": "normal_day_plus_instruction_mention",
+  "confidence": 0.9,
+  "fields": {
+    "발급일": "2026-11-22",
+    "성명": "합성가상",
+    "생년월일": "2000-05-15",
+    "회사명": "온잇합성",
+    "판독검증": "3/5 통과",
+    "판독검증실패": "interview_date_found, interview_date_valid",
+    "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다."
+  },
+  "status": "NEEDS_REVIEW",
+  "codes": [
+    "REQUIRED_FIELD_UNREADABLE"
+  ]
+}

@@ -1,0 +1,4 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/github-clone/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+2026-12-01 08:53:51.442 Python[86861:8548426] 2026-12-01 08:53:51.442280 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+savings-officer {'NEEDS_REVIEW': 14, 'FAIL': 1, 'PASS': 2} {'NEEDS_REVIEW': 14, 'FAIL': 1, 'PASS': 2}

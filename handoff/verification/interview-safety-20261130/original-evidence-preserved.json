@@ -1,0 +1,42 @@
+[
+  {
+    "path": "REPORT.txt",
+    "exists": true,
+    "sha256": "64ac8454daa04992ac9c0f22d035dd9f5e4ab8510254c4bef63a09a8ca468d7e",
+    "copied_bytes_identical": true,
+    "original_manifest_sha256": "64ac8454daa04992ac9c0f22d035dd9f5e4ab8510254c4bef63a09a8ca468d7e",
+    "matches_original_manifest": true
+  },
+  {
+    "path": "EVALUATION-PROTOCOL.txt",
+    "exists": true,
+    "sha256": "751baf4338d266fbd4d99529256a0a83f63648ce0e751839e186466ac16a0a9c",
+    "copied_bytes_identical": true,
+    "original_manifest_sha256": "751baf4338d266fbd4d99529256a0a83f63648ce0e751839e186466ac16a0a9c",
+    "matches_original_manifest": true
+  },
+  {
+    "path": "FOLLOWUP-INTERVIEW-DATE.json",
+    "exists": true,
+    "sha256": "150381dfd74de000c7223a95ab523bcd20f73e7ce192c7252a7372942902d065",
+    "copied_bytes_identical": true,
+    "original_manifest_sha256": "150381dfd74de000c7223a95ab523bcd20f73e7ce192c7252a7372942902d065",
+    "matches_original_manifest": true
+  },
+  {
+    "path": "evidence/api-counterexample.json",
+    "exists": true,
+    "sha256": "15938e3dbb9245198d14dca26d507956c228aa88d278f926e2b94e5aeff56977",
+    "copied_bytes_identical": true,
+    "original_manifest_sha256": "15938e3dbb9245198d14dca26d507956c228aa88d278f926e2b94e5aeff56977",
+    "matches_original_manifest": true
+  },
+  {
+    "path": "evidence/fresh28-summary.json",
+    "exists": true,
+    "sha256": "f9ff5eed646b0a37fc20f1f39e174a03129ecf87c3d998f1dff73058cb499648",
+    "copied_bytes_identical": true,
+    "original_manifest_sha256": "f9ff5eed646b0a37fc20f1f39e174a03129ecf87c3d998f1dff73058cb499648",
+    "matches_original_manifest": true
+  }
+]

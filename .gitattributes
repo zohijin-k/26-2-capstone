@@ -1,0 +1,6 @@
+# Preserve frozen evaluation PDFs and raw stdout evidence byte-for-byte.
+# Trimming captured logs would invalidate their evidence hashes.
+handoff/verification/interview-safety-20261130/** -text
+handoff/verification/interview-safety-20261130/**/*.pdf binary
+handoff/verification/interview-safety-20261130/**/*.log -whitespace
+handoff/verification/interview-safety-20261130/prior-final-acceptance/** -whitespace

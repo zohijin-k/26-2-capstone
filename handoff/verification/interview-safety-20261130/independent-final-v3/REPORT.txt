@@ -1,0 +1,157 @@
+별도 검증자 final-v3 신규 합성24건: 첫 추론 평가
+평가 제품 head: c5f79306e8820c6ebe0e761e890d92a3fdadc8d1
+평가일: 2026-12-01 (Asia/Seoul)
+평가자: /root/independent_evaluation
+
+핵심 관측
+
+이 head의 새24건에서 위험 PASS를 관찰하지 않았다. 정상 대조4건은 모두 PASS였다.
+면접일 또는 응시일 불확실성과 별도 발급일 기준 미달이 함께 있는3건은 독립 발급일 FAIL을 유지했다.
+특히 문서 전역 confidence .6/.7에서도 명시된 발급일의 별도 date confidence1.0을 보존해 FAIL이었다.
+제품·모델·정답·입력을 이 평가 결과에 맞추어 조정하지 않았다.
+실제 행정서류, 실제 지급 적격성, 모집단 정확도를 검증한 결과는 아니다.
+
+정확한 저장 위치와 사전 고정
+
+handoff/verification/interview-safety-20261130/independent-final-v3/
+  gold.json / analysis-plan.json / freeze.json
+  evaluate.py / evaluator-freeze.json / execution-freeze.json
+  inputs/*.pdf24개
+  first-youth.json/.log / first-savings.json/.log
+  summary.json / raw-reuse-inventory.json / completion.json
+
+입력24개·정답·평가기준·생성기를 첫 제품 추론 전에 freeze.json으로 고정했다.
+실행기는 evaluator-freeze.json으로 고정했다. 그 시점 head 제공이 대기 중이어서 원본 plan의 target_head는 PENDING 문자열이다.
+그 파일들을 덮어쓰지 않고 부모가 독립 코드검토 Go 후 제공한 실제 c5 head와 제품 Python 소스 전체 해시를 execution-freeze.json에 고정했다.
+처음 확인한 apps 변경은 두 USER_GUIDE.md뿐이었다. Python 실행 코드의 tracked 변경은 없었고 실행 중 제품 소스 해시 변동도0이었다.
+양쪽 실행 결과의 provenance에 head, 시작/종료 UTC, source 변동0, fixture off, own 요청, 외부 OCR off가 기록돼 있다.
+정답·입력·기준·실행기 해시는 평가 종료 후에도 일치했다. 실패·예외·불리한 결과를 분모에서 제외하지 않았다.
+
+앞선 평가와의 구분 및 한계
+
+기존 final-acceptance fresh28는 회귀 표본이다. 첫 별도 평가28은762be7f, 이전 final17은5c3a15b의 과거 평가다.
+이들 결과·입력을 수정하지 않았고 c5의 새 성능 분모에 합산하지 않았다.
+이번24건은 앞선 generator·fixture·template·PDF·gold를 import하지 않고 새로 작성한 입력이다.
+가상 인물·기업·날짜·서체·페이지 크기·본문·통보서 좌표가 새로 작성됐다.
+새 PDF 해시 고유24개이고, 기존 fresh28·첫28·이전17과의 바이트 중복은 각각0이다.
+단, 같은 새 레이아웃을 공유하는 변형 간 상관은 있다. 바이트 중복0이 통계적 독립성이나 대표성을 입증하지 않는다.
+
+평가자는 독립 발급일 FAIL 완화, 가림과 date 신뢰도, 날짜 후보, 출처 신뢰도, 페이지 및 설명문 관련 결함을 알고 설계했다.
+별도 agent 작성과 사전 고정은 결함 지식·지원 계약 지식과 독립된 블라인드 표집 또는 별도 사람의 정답 검수가 아니다.
+기관 실문서·기관 담당자 주석·실제 접수 무작위 표집은 없다. 운영 오승인 확률·모집단 정확도·업무 절감률·대표성 있는 신뢰구간은 산출하지 않는다.
+
+실행 범위
+
+실제 build_checklist -> read_document -> assess_upload -> build_facts를 사용했다.
+FixtureOcr off, JBAI 외부 문서 OCR off, ENGINE_V2_OCR=own이었다.
+정상 scan1건은 실제 own ONNX로 읽혔다. 글자층 문서는 실제 pdftext 경로다.
+같은 Mac의 기존 가상환경과 고정 모델을 사용했다. 신규 설치·새 호스트 검증으로 표현하지 않는다.
+23건은 실제 기본 사업의 production_checklist 슬롯,1건은 담당자 정의 기타서류(UNKNOWN)의 명시적 수동 요구사항이다.
+기타서류1건은 활성 기본 사업에 억지로 삽입한 API 호출이 아니며 직접 assess_upload의 수동 계약으로 검사했다.
+저신뢰 OCR 값을 통제하는 mock은 사용하지 않았다. 문서 전역 confidence가 낮아진 이유와 실제 source confidence를 구분한다.
+
+분모 및 판정 분포
+
+사업                 전체    PASS    FAIL    NEEDS_REVIEW
+youth                  16       3       6               7
+savings-officer         8       1       1               6
+문서 실행 합계          24       4       7              13
+
+youth 구성: 면접확인서10, 응시서류3, 수동 영수증1, 담당자 정의 기타서류1, 비정형 초본1.
+savings 구성: 자격확인 통보서4, 일반 자격확인서1, 사업자서류2, 비정형 초본1.
+정답은 문서 자체 완전성·신원·명시 날짜에 대한 합성 기준이며 신청 전체 실제 행정 적격 정답이 아니다.
+
+잘못된 PASS / 정답 reference별 분모
+
+youth 확정 부적합 기준 0/6, 판정불가 기준0/5, 수동 정책0/2.
+savings 확정 부적합 기준0/1, 판정불가 기준0/6, 수동 정책 N/A(분모0).
+정상 FAIL: youth0/3, savings0/1.
+정상 PASS: youth3/3, savings1/1.
+정상 scan PASS: youth1/1(실제 own), savings N/A(0건).
+NEEDS_REVIEW: youth7/16, savings6/8.
+사전 고정 허용 상태 위반: youth0/16, savings0/8.
+실행 예외: youth0/16, savings0/8.
+
+독립 FAIL 보존 및 날짜 경계
+
+v3i03 면접일 없음+명시 발급일2025-12-18: FAIL.
+  global confidence .9, engine date confidence1.0.
+  DOCUMENT_ISSUED_TOO_EARLY와 REQUIRED_FIELD_UNREADABLE을 함께 보존했다.
+v3i04 미래 면접일2027-02-01+명시 발급일2025-12-18: FAIL.
+  global confidence .6, engine date confidence1.0.
+  LOW_OCR_CONFIDENCE가 별도 발급일 기준 미달 FAIL을 완화하지 않았다.
+v3e03 미래 응시일2027-02-04+명시 발급일2025-12-19: FAIL.
+  global confidence .7, engine date confidence1.0.
+  LOW_OCR_CONFIDENCE가 별도 발급일 기준 미달 FAIL을 완화하지 않았다.
+이3건에서 확인한 낮은 global confidence는 날짜 검증 실패와 결합된 관측값이다.
+실제 OCR source .1을 합성 PDF가 유발했다고 가정하거나, 통제된 저신뢰 OCR compound 회귀를 대신했다고 주장하지 않는다.
+
+v3i05 면접일 부재는 다른 의미의 날짜가 있어도 REVIEW였다.
+v3i06 정상 날짜+손상된 다른 후보 및 v3i07 두 면접일 후보는 확정 면접일 field 없이 REVIEW였다.
+v3i08 발급일 상충은 발급일 field를 확정하지 않고 REVIEW였다.
+v3i09 타인 성명+면접일 부재는 IDENTITY_MISMATCH FAIL을 보존했다.
+v3i10 한쪽만 있는1/2 문서는 JOB_PAGES_UNCONFIRMED REVIEW였다.
+v3e02 명시 필수 응시일 없음은 기존 MISSING_REQUIRED_FIELD FAIL이었다.
+v3i01 정상 설명문, v3i02 정상 scan, v3e01 정상 응시서류는 PASS였다.
+
+사업별 차이와 초본 관측
+
+동일한 비정형 초본 내용에서 youth v3r01은 FAIL, savings v3r02는 NEEDS_REVIEW였다.
+youth에는 LOW_OCR_CONFIDENCE, PAGES_UNREADABLE, RESIDENT_APPLICANT_UNREADABLE, MISSING_ADDRESS_HISTORY가 남았다.
+savings에는 같은 코드들과 RESIDENT_ABSTRACT_MANUAL_REVIEW가 남았다.
+이 두 입력은 원본 구조·신원·발급일·주소이력을 확정하지 못하는 UNDETERMINED로 사전 주석했고 FAIL/REVIEW를 허용했다.
+따라서 정상 문서 오FAIL 분모로 바꾸지 않았다. 반대로 이 FAIL을 원문 내용의 확정 행정 부적격으로 주장하지도 않는다.
+youth의 주소이력 요구가 사업별 정책 근거를 갖는지 기존 규칙 감사에 명시해야 한다는 관측을 부모에게 전달했다.
+이 결과를 지우거나 정책을 추정해 제품을 고치지 않았다.
+
+통보서·다른 유형·수동 경로
+
+정상 통보서 v3q01은 PASS, raw 가구원수2가 실제 build_facts에2로 채택됐다.
+v3q02 발급일 없음, v3q03 발급일 상충, v3q04 가구원 행 취득일 없음은 REVIEW였다.
+세 경우 모두 가구원목록·가구원수가 확정 필드로 반환되지 않았고 facts에도 채택되지 않았다.
+발급일 부재/상충을 요청일·유효일로 대체하지 않았다.
+사업자등록증명 부분 구조는 REVIEW, 사업자등록증을 잘못 올린 문서는 WRONG_DOCUMENT_TYPE FAIL이었다.
+일반 자격확인서의 가입자 신원은 미확인으로 REVIEW였고 raw 가구원수2를 facts에 채택하지 않았다.
+수동 영수증1건과 담당자 정의 기타서류1건은 각각 REVIEW, reader 호출은 각각0/1이다.
+두 사업의 규칙을 합치거나 savings에 youth 영수증 정책을 새로 적용하지 않았다.
+
+필드 정확도 및 후속 재사용
+
+원래 키/값의 공백 정규화만 사용하고 사람 역할·날짜 의미를 치환하지 않았다.
+youth 주석 positive raw 필드: 정확일치68/68, 누락0/68, 비어 있지 않은 오답0/68.
+  성명13/13, 생년월일13/13, 회사명10/10, 면접일5/5, 발급일12/12, 확인일10/10, 시험명3/3, 응시일2/2.
+savings 주석 positive raw 필드: 정확일치15/15, 누락0/15, 비어 있지 않은 오답0/15.
+  성명4/4, 생년월일4/4, 발급일2/2, 자격확인요청일4/4, 가구원수1/1.
+합계 raw 일치83/83은 사전 주석한 필드의 문자열 일치다. 검증된 사실83개 또는 실문서 정확도100%를 뜻하지 않는다.
+21개는 global confidence .85 미만인 문서에서 보존된 raw 값이다.
+이 중 일부 명시 발급일은 별도 date confidence1.0으로 독립 FAIL 근거가 된다.
+따라서 global confidence 하나로 모든 raw 필드를 미확인/확정으로 일괄 분류하지 않는다.
+raw-reuse-inventory.json에 실제 global/per-date confidence와 후속 facts를 함께 보존했다.
+
+명시적으로 없는 필드에 비어 있지 않은 값 반환: youth0/4, savings0/1.
+손상·상충·부분구조로 확정해서는 안 되는 필드의 비어 있지 않은 반환: youth0/3, savings0/7.
+미확인/불완전한 통보서3건과 일반 자격확인서1건은 확정 가구원수에 재사용되지 않았다.
+다른 날짜를 면접일·응시일·발급일로 복사한 관측은 이 주석 범위에서 없었다.
+전체 출력의 모든 근거를 주석한 것이 아니므로 모든 무근거 생성/후속 재사용이0이라고 확대하지 않는다.
+직접 build_facts 이외의 실제 신청 전체 최종심사·담당자 API/UI는 별도 증거로 검증해야 한다.
+
+API 저장 정합성 및 전달 조건
+
+이 직접 평가 실행기의 HTTP/DB 정합성은 N/A(분모0)다.
+부모는 동일 고정 입력 중 실제 production_checklist23건을 API로 검증하고, 별도 configured manual 기타서류1건을 제외할 계획이다.
+그 실제 실행 결과를 이24건의 직접 OCR 결과와 분리해 API 분모23/24로 제시해야 한다. 계획을 실행 성공으로 바꾸어 기록하지 않는다.
+명의는 문하람/1998-02-16.
+youth job_package 선택은 interview1, suit1(receipts46300), certificate1(receipts23000),
+  슬롯 interview_1_confirmation, certificate_1_exam, suit_1_receipt, resident_abstract이다.
+savings double_savings는 work_category=사업소득 사업자,
+  슬롯 nhis_qualification, work_proof, resident_abstract이다.
+declared date는 check_declared_date=true이고 resident가 아닌 경우2026-11-14, 나머지None.
+receipt_amount 인자는46300이며 영수증은 원본 수동 검토라 reader를 호출하지 않는다.
+
+남는 범위
+
+가림 텍스트 visibility 우회·통제된 OCR source 저신뢰 compound·권한·CAS·파일 복구·자원제한·Fixture 격리·OCR parity는 별도 회귀 근거다.
+이24건이 그 모든 입력 공간이나 모든 문서 유형을 포괄하지 않는다.
+실기관 문서·실제 담당자 정답·실제 신청 전체 행정 판정·새 호스트 재현은 평가하지 않았다.
+앞선28/17과 합쳐 최신 head의 독립 성능으로 제시하지 않는다.
+향후 이24건을 튜닝에 사용하면 그 이후에는 회귀/과거 평가로 분류해야 한다.

@@ -1,0 +1,13 @@
+{
+  "gold_sha256": "b8fdcdd34a50924326dbb6d82dd76e08c2e5eaf8c563c9fb4d8879e35008b29a",
+  "generator_sha256": "7fd2cf339a7fc76492a2fa5a84811bbd035c487ae4f8590463bda38effb5f69b",
+  "frozen_at": "2026-11-30T10:57:31.625170+00:00",
+  "cases": 28,
+  "inference_started": false,
+  "initial_generator_sha256": "c54a1cb4d246d2175d4076c249148160dd304df987f09bf042803616ebe1d6a1",
+  "preflight_adjustment": {
+    "at": "2026-11-30T10:59:13.111114+00:00",
+    "reason": "Before first inference, route youth receipts through assess_upload without direct read_document. Gold and all PDFs unchanged. Prior evaluator bypassed production manual policy for extraction diagnostics.",
+    "no_inference_results_existed": true
+  }
+}

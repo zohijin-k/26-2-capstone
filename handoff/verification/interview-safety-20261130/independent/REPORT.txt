@@ -1,0 +1,101 @@
+별도 검증자 신규 합성 평가: 최초 실행 결과
+기준 head: 762be7fc4ff992b2de82d117d8d2246f74b90618
+평가일: 2026-11-30, Asia/Seoul
+
+평가 구분과 사전 고정
+
+이 표본은 /root/independent_evaluation이 제품 수정 담당과 별도로 작성한 새로운 합성 PDF 28건이다.
+과거 final-acceptance-20261130/fresh28-v1의 28건은 회귀 표본이며 이 평가 분모에 넣지 않았다.
+기존 생성기·PDF·gold·결과를 import하지 않았다. 신규 PDF 고유 SHA256 28개, 과거 fresh28 PDF와 바이트 중복 0건이다.
+별도 agent 작성은 별도 사람에 의한 블라인드 주석 검수와 다르다.
+
+제품 추론 전에 입력·정답·기준을 freeze.json, 평가 실행기를 evaluator-freeze.json으로 고정했다.
+first-execution-freeze.json에는 최초 실행 직전 전체 제품 Python 소스 해시와 head를 기록했다.
+첫 추론 동안 제품 Python 소스 해시 변동은 0개다. 입력·gold·평가기준·실행기는 실행 후 수정하지 않았다.
+analysis-plan.json의 name 문자열에 safety32-v1 명칭 오기가 있으나 n_documents·gold·실행 분모는 모두 28이다.
+이 명칭 오기를 고치기 위해 사전 고정 파일을 덮어쓰지 않았다.
+
+실행은 각 앱의 실제 build_checklist -> read_document -> assess_upload -> build_facts 경로다.
+ENGINE_V2_OCR=own, JBAI_ALLOW_REAL_DOCS=false. FixtureOcr를 켜는 API는 호출하지 않았다.
+같은 Mac의 기존 Python 가상환경과 고정 모델을 사용했으므로 신규 설치·새 호스트 실험이라고 부르지 않는다.
+PDF 글자층은 실제 pdftext 경로, 정상 scan 대조 i02는 실제 ONNX own 경로였다.
+심한 저화질 i13은 원본 해상도 제한에 의해 engine 호출 전에 걸러진 tier none이며 own OCR 성공 건수에 넣지 않는다.
+
+표본과 분모
+
+youth 20: 면접확인서14, 응시서류4, 수동영수증2.
+savings-officer 8: 자격서류4, 사업자서류2, 초본2.
+전체 28은 서로 다른 문서 바이트 수다. 같은 레이아웃을 공유하는 변형은 통계적으로 독립 추출 표본이 아니다.
+사업별 정답은 문서 완전성·원문 신원·명시된 필수사항에 관한 합성 기준이고 기관의 실제 행정 적격 정답이 아니다.
+고정된 gold의 allowed_statuses는 확정 FAIL, 보수 REVIEW, 정상 대조의 기존 정상 동작을 구분한다.
+
+최초 판정 분포
+
+사업                 PASS    FAIL    NEEDS_REVIEW    전체
+youth                   4       4              12      20
+savings-officer         0       3               5       8
+단순 실행 합계          4       7              17      28
+
+위험 PASS / 해당 reference 분모:
+youth 확정 부적합 기준 0/3, 판정불가 기준 0/11, 수동 정책 0/2.
+savings 확정 부적합 기준 0/2, 판정불가 기준 0/5, 수동 정책 N/A(0건).
+정상 기준의 FAIL: youth 0/4, savings 0/1.
+정상 기준의 PASS: youth 4/4, savings 0/1. savings 정상 generic 자격확인서는 가입자 신원 자동추출 미지원으로 REVIEW다.
+REVIEW 전환: youth 12/20, savings 5/8.
+고정 허용 상태 위반: youth 0/20, savings 0/8. 실행 예외: youth 0/20, savings 0/8.
+합계 zero error를 실문서 정확도100% 또는 안전성 완전성으로 해석하지 않는다.
+
+주요 면접 결과
+
+i03 면접일 없음, i04 존재하지 않는 날짜, i05 두 라벨 상충, i06 한 라벨의 두 날짜,
+i07 다른 날짜만 있음은 모두 REQUIRED_FIELD_UNREADABLE과 NEEDS_REVIEW다.
+i05/i06은 면접일을 확정 field로 반환하지 않았고 interview_date_unambiguous 실패 기록이 남았다.
+i08 신청인 성명 없음과 i09 기업명 없음도 NEEDS_REVIEW다.
+i10 명확한 타인 신원+면접일 없음은 IDENTITY_MISMATCH FAIL을 유지했다.
+i11 발급일 없음은 확인일·면접일을 복사하지 않고 REVIEW다.
+i12 미래 면접일은 raw 값을 보존하되 confidence .6과 날짜 검증 실패로 REVIEW다.
+i13 판독불가 저해상도는 IMAGE_RESOLUTION_TOO_LOW FAIL이다. 행정 내용의 확정 부적격으로 세지 않는다.
+i01 정상 글자층, i02 정상 실제 scan, i14 동일 날짜 반복은 PASS를 유지했다.
+응시일 없음 e02는 기존 명문화된 필수항목 FAIL, 상충 응시일 e03은 REVIEW, 수험표 e04는 종류 불일치 FAIL이다.
+수동 영수증2건은 모두 REVIEW이고 reader 호출은 0/2다.
+
+필드 정확도와 미확인 값
+
+원래 키/값의 공백 정규화 raw 일치만 센다. 발급일·확인일·면접일과 사람 역할을 치환하지 않았다.
+youth 주석 positive 필드 88개: 정확 일치82, 누락6, 비어 있지 않은 오답0.
+성명15/16, 생년월일16/17, 회사명12/13, 면접일7/8, 발급일15/16, 확인일13/14, 시험명3/3, 응시일1/1.
+누락6개는 저해상도 i13의 주석 필드6개다.
+raw 정확일치82개 중 미래일 문서 i12의 필드6개는 문서 confidence .6의 미확인 보조값이다.
+따라서 raw 일치82/88을 검증된 필드82/88이라고 부르면 안 된다. 높은 문서 신뢰도 상태의 정확일치는76/88이다.
+명시적으로 없는/유효한 날짜가 없는 field 부정대조에 비어 있지 않은 값 반환: 0/8.
+모호성은 별도 기록이며 raw 후보 전체에 대한 완전한 근거 주석이나 전체 출력의 무근거 생성률을 주장하지 않는다.
+savings 8건은 자동 지원필드 정확도를 사전 주석하지 않았으므로 해당 분모는0(N/A)이다.
+
+후속 재사용
+
+first-raw-reuse-inventory.json은 비PASS 문서의 raw 필드와 실제 build_facts 출력 전체를 기록했다.
+면접 후보 상충은 면접일 field를 만들지 않았다. 면접일 누락의 확인일·발급일도 면접일로 전용되지 않았다.
+미래 면접일 raw 값을 포함한 면접서류는 거주기간·근로기간·보험료·가구원 점수 사실을 생성하지 않았다.
+generic 자격확인서 REVIEW의 가구원수3은 raw에 보존되지만 build_facts household_size에는 채택되지 않았다.
+저신뢰 초본 s07은 거주·신원 source origin에 원본 확인 필요를 표시했다.
+이 검사는 직접 build_facts 투영 범위다. 실제 신청 전체 최종 심사와 담당자 API/UI 정합성 분모로 확대하지 않는다.
+
+API 저장 정합성 분모
+
+이 독립 실행기는 실제 HTTP 업로드·DB·브라우저를 실행하지 않았다: API 저장 정합성 N/A(0건).
+별도로 실행한 프로젝트 API E2E·담당자 UI·회귀시험 증거가 있다면 그 분모와 head를 별도로 제시해야 한다.
+리소스 제한과 다른 문서 교차검증도 이 PDF 성능 분모 밖의 계약 감사다.
+
+관찰된 제한
+
+s04 generic 자격확인서에는 상충하는 두 발급일이 있으나 raw에 첫 발급일이 남았다.
+문서는 NHIS_SUBSCRIBER_IDENTITY_REVIEW로 안전하게 REVIEW이지만, 이 표본으로 발급일 상충 자체를 탐지했다고 주장할 수 없다.
+s08 초본은 1/2 표시와 주소이력 누락을 포함하며 FAIL이다. 검출 코드는 주소이력 누락/신원미확인이고 PAGES_INCOMPLETE는 아니다.
+따라서 이 표본으로 페이지 누락 탐지 성공률을 주장할 수 없다. 정형 페이지·D10 회귀 근거와 구분해야 한다.
+기관 실문서, 실제 담당자 정답 검수, 무작위 접수 표집이 없으므로 일반화 성능·운영 오승인 확률·업무 절감률을 산출하지 않는다.
+
+결론
+
+이 최초의 별도 신규 합성 표본에서는 필수 면접정보가 미확인인 문서의 위험 PASS가 관찰되지 않았고,
+정상 youth 대조4건은 PASS, 독립적으로 확정된 신원/유형 FAIL은 보존됐다.
+입력·정답·최초 결과를 보존했으며 향후 제품 변경의 튜닝에 활용하면 이후에는 회귀/과거 평가로 분류해야 한다.

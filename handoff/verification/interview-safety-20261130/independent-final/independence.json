@@ -1,0 +1,11 @@
+{
+  "new_documents": 17,
+  "new_unique_sha256": 17,
+  "duplicates": {
+    "/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/fresh28-v1": [],
+    "handoff/verification/interview-safety-20261130/independent/inputs": []
+  },
+  "prior_fresh28_and_first_evaluation28_remain_separate": true,
+  "template_or_generator_imports": [],
+  "knowledge_limit": "Evaluator knows historical date/source/partial-page/prose audit defects and source contracts; new unused PDFs do not establish real-world generalization."
+}

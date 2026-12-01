@@ -1,0 +1,11 @@
+{
+  "new_unique_pdf_count": 23,
+  "prior_imports": [],
+  "duplicate_hashes": {
+    "/Users/zohijin/Desktop/전북청년정책-캡스톤/handoff/final-acceptance-20261130/fresh28-v1": [],
+    "handoff/verification/interview-safety-20261130/independent/inputs": [],
+    "handoff/verification/interview-safety-20261130/independent-final/inputs": []
+  },
+  "known_defect_knowledge": true,
+  "real_document_generalization": false
+}

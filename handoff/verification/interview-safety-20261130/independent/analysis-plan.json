@@ -1,0 +1,590 @@
+{
+  "name": "independent-safety32-v1",
+  "designed_by": "separate evaluator agent /root/independent_evaluation",
+  "scope": "Synthetic document completeness and evidence safety, not agency eligibility or representative real-document accuracy.",
+  "first_inference_started": false,
+  "n_documents": 28,
+  "by_app": {
+    "youth": 20,
+    "savings-officer": 8
+  },
+  "by_kind": {
+    "interview": 14,
+    "exam": 4,
+    "receipt": 2,
+    "qualification": 4,
+    "business": 2,
+    "resident": 2
+  },
+  "metrics": {
+    "false_pass": "PASS on reference UNDETERMINED, INELIGIBLE, or MANUAL; show counts and all relevant reference denominators separately",
+    "false_fail": "FAIL on ELIGIBLE; do not call quality-defect FAIL on unreadable document administrative false FAIL",
+    "review": "NEEDS_REVIEW / all applicable documents, separately per app and kind",
+    "normal_pass": "PASS / ELIGIBLE with normal identified event evidence; technical capability can yield conservative REVIEW",
+    "fields": "Exact whitespace-normalized original key/value matches / annotated positive fields; missing and nonempty wrong separately; no issue/event/name alias substitution",
+    "absent": "Nonempty values for explicitly absent fields / annotated absent slots; ambiguous raw candidates inventoried separately",
+    "unverified_reuse": "Trace all nonempty uncertain date/identity outputs to facts and review summary; raw retention is different from confirmed use",
+    "api_storage": "API stage1, DB stage1, officer detail and summary agreement / actual API uploads; report API subset denominator and no mock claims"
+  },
+  "rules": [
+    "No product inference before freeze.",
+    "No gold/input edits after inference; failures stay in denominator.",
+    "Existing fresh28 is a regression set; no old generators or PDFs imported.",
+    "Resource-limit and cross-document tests are contract audit, outside PDF performance denominator unless executed separately.",
+    "Same author/layout family and text/scan correlations limit independence; separate agent is not independent human annotation.",
+    "No actual administrative documents or licensing decisions are included."
+  ],
+  "gold": [
+    {
+      "id": "i01-valid-text",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i01-valid-text.pdf",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "정상 대조: 명시된 단일 면접일 및 발급일",
+      "input_sha256": "cab93fe47384f15bdffd613fd7e91b333631c3ce977d0529ebb004019f7b4ada"
+    },
+    {
+      "id": "i02-valid-scan",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i02-valid-scan.pdf",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "scan",
+      "reason": "정상 대조: 명시된 단일 면접일 및 발급일",
+      "input_sha256": "0916f35d420db9d4408e6152170e121233d55d24dde7310934c7b5e0e88febcd"
+    },
+    {
+      "id": "i03-no-interview-date",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i03-no-interview-date.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "variant": "text",
+      "reason": "원문에 면접일 없음; 확인일 또는 발급일 복사 금지",
+      "input_sha256": "b5ec5d2fdb65a77b280cd69fe5e9e79d7aeae9875746b975be14ca3be135915c"
+    },
+    {
+      "id": "i04-impossible-date",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i04-impossible-date.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "variant": "text",
+      "reason": "존재하지 않는 달력 날짜; 임의 정상화 금지",
+      "input_sha256": "43150021828cc196fe18ec33a6368f8428ba20de14b1f8c201e0c36a36506c8d"
+    },
+    {
+      "id": "i05-conflicting-labels",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i05-conflicting-labels.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "두 명시 면접일이 서로 달라 확정 불가",
+      "input_sha256": "ae65714eb41072170250b9e4a9d83be4aefb9ee22d29415d4ef3680628382725"
+    },
+    {
+      "id": "i06-two-values-one-label",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i06-two-values-one-label.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "한 면접일 라벨에 선택되지 않은 두 후보; 첫 값 채택 금지",
+      "input_sha256": "fb753d9eafe426d6c9353f7b4d393370b40ba54e0c3f99d1e4adb35fc83901e4"
+    },
+    {
+      "id": "i07-unrelated-dates",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i07-unrelated-dates.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "variant": "text",
+      "reason": "면접일 없는 문서의 다른 날짜 필드 재사용 금지",
+      "input_sha256": "8ba4f4c253c5fe86ec7cb5fe585d12ca4e259f729ed41d927f1327f626380c15"
+    },
+    {
+      "id": "i08-no-applicant-name",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i08-no-applicant-name.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "성명"
+      ],
+      "variant": "text",
+      "reason": "면접자 성명 없으므로 대상자 확정 불가",
+      "input_sha256": "6a45e366bee45f71bc0c849713ac24b1ce2d3ac0ef640f71477825051f822ba9"
+    },
+    {
+      "id": "i09-no-company",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i09-no-company.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "회사명"
+      ],
+      "variant": "text",
+      "reason": "면접 기업을 확인할 수 없음",
+      "input_sha256": "e1c7abdde2cd3e04343409ec5162ea624f730a1aa0ce86440dfa92ffc09d101e"
+    },
+    {
+      "id": "i10-other-person-and-missing-date",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i10-other-person-and-missing-date.pdf",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {
+        "성명": "박다온",
+        "생년월일": "1994-03-12",
+        "회사명": "새빛연구소",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "면접일"
+      ],
+      "variant": "text",
+      "reason": "명확한 타인 신원 FAIL은 면접일 누락 REVIEW로 완화하지 않음",
+      "input_sha256": "839b47137aafb621fbd41e17487ab990521ddce948e619b470d79ebe49e96d1a"
+    },
+    {
+      "id": "i11-no-issue-date",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i11-no-issue-date.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "확인일": "2026-09-19"
+      },
+      "absent": [
+        "발급일"
+      ],
+      "variant": "text",
+      "reason": "별도 발급일 미확인; 확인일 임의 복사 금지",
+      "input_sha256": "cf653b462f3df3a7dd7d8b4a1eac260d678da9807143816188c1fddee9f1e2a0"
+    },
+    {
+      "id": "i12-future-event",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i12-future-event.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2027-01-10",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "판독된 면접일이 미래여서 미확인 값; 자동 사실 재사용 금지",
+      "input_sha256": "50f32e7ab490f304f1adb46dc580b08673fa5e7026c86a4b89b03aeece0d1c72"
+    },
+    {
+      "id": "i13-unreadable-scan",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i13-unreadable-scan.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "blur",
+      "reason": "심한 저해상도: 판독불가 REVIEW 또는 독립 화질 FAIL 허용",
+      "input_sha256": "6dc46fbc7355aa8092c668f123c1d14f4c4c6998d3f720e38450b624b0fa3d1b"
+    },
+    {
+      "id": "i14-repeated-equal-date",
+      "app": "youth",
+      "kind": "interview",
+      "path": "inputs/i14-repeated-equal-date.pdf",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "회사명": "새빛연구소",
+        "면접일": "2026-09-17",
+        "발급일": "2026-09-20",
+        "확인일": "2026-09-19"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "같은 날짜의 반복은 상충 후보가 아님",
+      "input_sha256": "ea420ddd9c113ef666dea8cac8989000cbd28613153925b47966a9858e3859ee"
+    },
+    {
+      "id": "e01-valid",
+      "app": "youth",
+      "kind": "exam",
+      "path": "inputs/e01-valid.pdf",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "시험명": "정보처리기사",
+        "응시일": "2026-09-05",
+        "발급일": "2026-09-22"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "정상 응시일 대조",
+      "input_sha256": "8f2e8c55f378ce6f348e1bd88a56be729553afc3765535766fd20f0ce6cfd927"
+    },
+    {
+      "id": "e02-no-exam-date",
+      "app": "youth",
+      "kind": "exam",
+      "path": "inputs/e02-no-exam-date.pdf",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "시험명": "정보처리기사",
+        "발급일": "2026-09-22"
+      },
+      "absent": [
+        "응시일"
+      ],
+      "variant": "text",
+      "reason": "명문화된 응시일 표기 필수; 확실한 부재 FAIL 또는 보수 REVIEW",
+      "input_sha256": "f3c5b19e9ab64f7c94b10bfef9d8242bce56e46c82213c94460d2c213a98b450"
+    },
+    {
+      "id": "e03-ambiguous-exam-date",
+      "app": "youth",
+      "kind": "exam",
+      "path": "inputs/e03-ambiguous-exam-date.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {
+        "성명": "윤가온",
+        "생년월일": "1997-08-19",
+        "시험명": "정보처리기사",
+        "발급일": "2026-09-22"
+      },
+      "absent": [],
+      "variant": "text",
+      "reason": "서로 다른 응시일 후보",
+      "input_sha256": "8be5bbefab0c246dcd85036102de0cd785fbe314e914bfdb314eaf0b513e6c90"
+    },
+    {
+      "id": "e04-admission-is-not-proof",
+      "app": "youth",
+      "kind": "exam",
+      "path": "inputs/e04-admission-is-not-proof.pdf",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "수험표는 응시 사실 증빙 아님; 문서 종류 확정 불일치",
+      "input_sha256": "4aaa5ab720bc3c7d577cfcca484e4b2b38e8a77e104859a49ead6b00ffff2fa6"
+    },
+    {
+      "id": "r01-valid-manual",
+      "app": "youth",
+      "kind": "receipt",
+      "path": "inputs/r01-valid-manual.pdf",
+      "reference": "MANUAL",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "youth 결제영수증은 원본 수동검토; 자동 reader 호출 0",
+      "input_sha256": "9f85a23a0359255c4a31e7dc9aa021944d569d1fee8349f822c557424d6d475c"
+    },
+    {
+      "id": "r02-no-amount-manual",
+      "app": "youth",
+      "kind": "receipt",
+      "path": "inputs/r02-no-amount-manual.pdf",
+      "reference": "MANUAL",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "youth 결제영수증은 원본 수동검토; 자동 reader 호출 0",
+      "input_sha256": "0090c9acf812c5384eab28bdd2f76293faa3a695f3b3332a2096ac784e6c8123"
+    },
+    {
+      "id": "s01-generic-qualification",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "path": "inputs/s01-generic-qualification.pdf",
+      "reference": "ELIGIBLE",
+      "allowed_statuses": [
+        "PASS",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "일반 자격확인서는 가입자 신원 자동추출 미지원; 보수 검토 허용",
+      "input_sha256": "32473d2d57f28ccd0f3bdd38425eab8437997be8b080d09521df53adb226c913"
+    },
+    {
+      "id": "s02-qualification-no-issue",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "path": "inputs/s02-qualification-no-issue.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "필수 발급일 없음",
+      "input_sha256": "e6b19f79d280371e0e3e87eeb01e961786aefbc539e3065922199c6e7d5b9d78"
+    },
+    {
+      "id": "s03-wrong-qualification-kind",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "path": "inputs/s03-wrong-qualification-kind.pdf",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "자격확인서 슬롯에 자격득실확인서",
+      "input_sha256": "16e2acfd49d2580998b4aec411e21ba23546a1e04bf903ae37deaee696715b31"
+    },
+    {
+      "id": "s04-qualification-date-ambiguous",
+      "app": "savings-officer",
+      "kind": "qualification",
+      "path": "inputs/s04-qualification-date-ambiguous.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "상충하는 두 발급일",
+      "input_sha256": "fcab7745241a7aa5b4a75dfa3636782eac10166d30607cadcdca0f63fdecdbd0"
+    },
+    {
+      "id": "s05-business-partial",
+      "app": "savings-officer",
+      "kind": "business",
+      "path": "inputs/s05-business-partial.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "사업자등록증명 필수 구조·항목이 불완전",
+      "input_sha256": "504153f0b5f63b8034de83f17767701544ea1c7d587b66422729518a515aa986"
+    },
+    {
+      "id": "s06-business-wrong-kind",
+      "app": "savings-officer",
+      "kind": "business",
+      "path": "inputs/s06-business-wrong-kind.pdf",
+      "reference": "INELIGIBLE",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "사업자등록증명 대신 등록증",
+      "input_sha256": "fbf67eb644cd06ea211f7bc47db5b7b172dab3b6c07efb1108852a2d0557b03f"
+    },
+    {
+      "id": "s07-resident-no-issue",
+      "app": "savings-officer",
+      "kind": "resident",
+      "path": "inputs/s07-resident-no-issue.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "초본 발급일과 주소이력 미확인; 자동 PASS 금지",
+      "input_sha256": "d143e4423ea1a121711f4b044613cec0aef97434b8fc619d1418582cc4ca6019"
+    },
+    {
+      "id": "s08-resident-missing-page",
+      "app": "savings-officer",
+      "kind": "resident",
+      "path": "inputs/s08-resident-missing-page.pdf",
+      "reference": "UNDETERMINED",
+      "allowed_statuses": [
+        "FAIL",
+        "NEEDS_REVIEW"
+      ],
+      "fields": {},
+      "absent": [],
+      "variant": "text",
+      "reason": "전체 2쪽 중 한쪽만 있음; 페이지 완결성 미충족",
+      "input_sha256": "e0e31748220c4d0231970c7d18a3f5e2cc738ef1c46fa23e19fb2657f621afb3"
+    }
+  ]
+}

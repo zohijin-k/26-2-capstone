@@ -1,0 +1,317 @@
+{
+  "scope": "working diff per-date independent review; synthetic development checks, not new performance denominator",
+  "source_sha256": {
+    "apps/youth/demo/backend/rules/document_dates.py": "a69c06773d48b40af385a522b4e31fa4c976912a1cbd506f529c63a52b7693a9",
+    "apps/youth/demo/backend/ocr/localocr.py": "37223ff682d08206da9190fc2338a08c3dfd137d157431536f23b86b37f0859d",
+    "apps/youth/demo/backend/rules/doc_check.py": "e2e944cb7a1a6b91f9a471b86b5cfd8c0017d717d3754e929931aa496dc8fc59",
+    "apps/youth/demo/backend/engine_adapter.py": "32b4a843a1411031084b191d20b2cf53c9335aad0d85c565664b5515421a68a2",
+    "apps/youth/engine/models.py": "bf5d1d5a33960d1cf8fe56f513574c3cd810d28a93ee1202528c1630048097cb",
+    "apps/youth/engine/stage1_document_check.py": "2ca4ad8d5f999cdb2ae64ec35289785fa6330d377a00ff9123449c13ebff8afd"
+  },
+  "passed": 21,
+  "total": 21,
+  "checks": [
+    {
+      "case": "normal",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.95,
+      "selected_date_confidence": 0.99,
+      "codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "ok": true
+    },
+    {
+      "case": "birth_low",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.1,
+      "selected_date_confidence": 0.99,
+      "codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "event_low",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.1,
+      "selected_date_confidence": 0.99,
+      "codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "issue_low",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.1,
+      "selected_date_confidence": 0.1,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "basis_switch_to_uncertain_event",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.1,
+      "selected_date_confidence": 0.1,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "hidden_text_overrides_high_issue",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.1,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "unchecked_text_overrides_high_issue",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.1,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "changed_value_breaks_metadata_binding",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.1,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "legacy_scalar_0.84",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.84,
+      "selected_date_confidence": null,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "legacy_scalar_0.85",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.85,
+      "selected_date_confidence": null,
+      "codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "ok": true
+    },
+    {
+      "case": "legacy_scalar_0.95",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.95,
+      "selected_date_confidence": null,
+      "codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_TOO_EARLY"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_bad_json",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_missing_label",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_bool",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_nan",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_inf",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_negative",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_over_one",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "metadata_mismatch",
+      "status": "NEEDS_REVIEW",
+      "expected": "NEEDS_REVIEW",
+      "global": 0.95,
+      "selected_date_confidence": 0.0,
+      "codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "max_with_low_birth",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.1,
+      "selected_date_confidence": 0.99,
+      "codes": [
+        "DOCUMENT_ISSUED_AFTER_APPLICATION",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "DOCUMENT_ISSUED_AFTER_APPLICATION",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    },
+    {
+      "case": "declared_with_low_birth",
+      "status": "FAIL",
+      "expected": "FAIL",
+      "global": 0.1,
+      "selected_date_confidence": 0.99,
+      "codes": [
+        "DECLARED_DATE_MISMATCH",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "reuse_codes": [
+        "DECLARED_DATE_MISMATCH",
+        "LOW_OCR_CONFIDENCE"
+      ],
+      "ok": true
+    }
+  ]
+}

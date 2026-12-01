@@ -20,7 +20,7 @@
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–17, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서 01–18, 검증 말뭉치 생성기·실행기(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -57,7 +57,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 | `apps/savings-applicant` | [26-2-savings-applicant](https://github.com/zohijin-k/26-2-savings-applicant) | `a4fb1c59a9bcd321744e285111f1014e3b01088c` | main after PR #28 (unchanged in this integration) |
 | `apps/youth` | [26-2-youth](https://github.com/zohijin-k/26-2-youth) | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` | main after PR #62 (D10 초본 auto-PASS hold) |
 
-공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `e99bee9c6896892c6d4de64922d062a696d5698e8a14288241d7fa3e1011c033`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
+공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `2d4eb7635a8d8c256168d11e4b9a790733391d8a09a5cc96e81a04cbb2fd5349`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)와 그 이력·PR은 그대로 남아 있습니다.
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).

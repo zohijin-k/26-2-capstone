@@ -1,0 +1,94 @@
+온잇(ON:IT) — youth 면접확인서 오승인 수정 및 최종 안전성 감사
+기록일: 2026-11-30 (Asia/Seoul)
+이 보고서의 경로는 이 폴더 기준. 최종 검증 수치/병합은 FINAL-STATUS.json 및 GitHub PR #50의 기록으로 확정한다.
+
+A. 시작·최종 main 및 작업 보존
+시작 git ls-remote origin refs/heads/main: febf8dec999140ab55da1702898a5e9e873444a7.
+최초 clone은 이 SHA의 기존 handoff/github-clone을 --no-hardlinks로 별도 복제했다. 새 브랜치 fix/youth-interview-required-date.
+공식 저장소 https://github.com/zohijin-k/26-2-capstone. 기존 repositories/26-2-capstone의 옛 main 1b198c3, 기존 stash/worktree/tag를 변경하지 않았다.
+제품 수정 762be7f, 독립 코드 검토 지적 수정 후 제품 확정 5c3a15b9f0f1105d6cf58e76758aa086ec8c4afb.
+6cc5b36은 테스트 대조·기대값만 수정했다. 이후 인수인계 자료 변경은 제품 코드와 구분한다.
+최종 main SHA는 병합 후 FINAL-STATUS.json의 final_main_sha 및 PR merge_commit_sha에서 확인한다. 이 문서에 미래 SHA를 추정하지 않는다.
+
+B. 오승인 원인과 전체 코드 경로
+1. ocr.read_document -> LocalOcr가 슬롯/파일명 대신 본문 단서로 면접확인서를 분류한다.
+2. engine_v2/extractors/interview_confirmation.extract가 글자층/OCR에서 면접일을 찾지 못하면 interview_date_found=false 및 담당자 확인 경고를 만든다.
+3. ocr/localocr._from_job_doc는 _JOB_REQUIRED 성명/회사명/면접일 중 누락이 있어도 글자층이면 confidence .9, 스캔이면 .5를 주었다. 판독검증실패와 판독경고는 fields에 남는다.
+4. rules/subsidy._INTERVIEW_CONFIRMATION의 required_fields가 비어 있어 rules/required_docs.build_checklist가 면접일 검증을 요구하지 않았다.
+5. rules/doc_check._check_document는 자유문 판독경고를 판정 오류로 해석하지 않는다. 발급일은 있고 .9 신뢰도면 기존 엔진 검사도 통과한다. required_fields 루프에 검사할 항목이 없어 findings=[] -> PASS가 됐다.
+6. upload_assessment.assess_upload -> api/documents._save_row가 PASS, 빈 findings, 누락 면접일 OCR을 SQLite Document에 그대로 저장했다.
+7. api/officer._document_view의 status/finding_views와 담당자 UI는 그 저장값을 올바르게 노출했기 때문에 UI만 고쳐서는 해결되지 않는다.
+8. api/common.document_fact -> engine_adapter.to_engine_documents -> api/review._run_review는 과거 cached PASS의 필수면접일을 다시 확인하지 않았다. 업로드만 고쳐도 과거 저장자료 재사용 공백이 남았다.
+정확한 함수/조건, baseline 추가 반례와 독립 검토: AUDIT.txt.
+원본 증거: prior-final-acceptance/{REPORT.txt,FOLLOWUP-INTERVIEW-DATE.json,evidence/api-counterexample.json}.
+이번 실제 수정 전 API: api-before.json (정상 PASS / 면접일 없음 PASS / 발급일 없음 REVIEW).
+
+C. 최소 안전성 규칙
+- 기존 추출기의 필수 성명·회사명·면접일을 youth 활성 요구사항과 판정에 연결했다. 부재/판독불가/유효하지 않은 날짜/상충 날짜는 REVIEW, 행정적 확정 FAIL을 신설하지 않았다.
+- 면접일·발급일의 모든 라벨 후보를 확인한다. 서로 다른 후보/손상된 추가 후보는 첫 값으로 확정하지 않는다. 동일 날짜 반복과 정상 설명문은 유지한다.
+- 글자층에서 못 찾음과 OCR 미판독, 형식 오류와 복수 후보를 구분해 담당자 detail을 남긴다. 글자층 부재를 원본 전체에 실제로 없다는 증명으로 과장하지 않는다.
+- 발급일/확인일/생일/기타 날짜를 면접일로 복사하거나 추정하지 않는다. 정보성 경고를 전부 REVIEW로 바꾸지 않는다.
+- engine.Document.required_evidence_review는 OCR confidence와 별도로 검토 요청을 전달한다. 확정 발급일·파일 오류가 함께 있으면 FAIL이 우선한다.
+- 저장된 과거 PASS도 필수 증빙·페이지·미지원 판독 경계를 재사용 시 검사한다. DB/Review snapshot의 소급 수정은 하지 않는다.
+
+D. 다른 서류 감사와 실제 수정 범위
+전체 활성 체크리스트·정책 출처·연결 상태는 AUDIT.txt 1/3/4절.
+추가 재현·수정: 면접 회사명 누락 PASS; 미확인 생일의 확정 신원FAIL 재사용; 응시일/발급일 상충 후보 첫값 PASS; required 날짜의 낮은 source OCR가 검증 평균 .85로 상승하는 경로; 상단 1/3 뒤 무쪽 메모 첨부 시 알려진 쪽표기 소실; 미지원 필수 증빙의 제목·발급일만 PASS.
+공통 job adapter는 출력 신원/필수 날짜의 field 및 source bbox 신뢰도를 함께 전달하고, 일부 쪽표기도 보존한다. 이 기술 수정과 manifest를 savings-officer/youth에 동일 적용했다. 초본 공통 OCR·모델·기존 사업별 제외 블록은 유지했다.
+youth 사진사본, savings 농업/어업 증명서·근로계약서는 각 사업의 별도 reader coverage set으로 원본 REVIEW. 새로운 경영주/계약/얼굴 인식 업무 정책을 추정하지 않았다.
+기존 연결 유지: 초본 D10; NHIS 구조/필수 날짜/신원/금액/산술/고지월; 확정 유형 불일치; 초본 쪽 누락/공유그림; 자원제한 문서전체 REVIEW; 판독불가/품질 독립 FAIL; 미확인 교차자료의 facts/신원/가구원/점수/summary 제외. 단순 정정·참고 경고는 일괄 검토 사유가 아니다.
+savings-applicant와 legacy 보존 코드는 수정하지 않았다.
+
+E. 수정 전후 회귀 분포
+과거 fresh28는 발견 이후 회귀 표본이다. 새 독립 평가라고 부르지 않는다.
+youth 적용18: PASS 3 -> 2; FAIL 4 -> 4; NEEDS_REVIEW 11 -> 12.
+savings 적용17: PASS 2 -> 2; FAIL 1 -> 1; NEEDS_REVIEW 14 -> 14.
+원래 서로 다른 문서28건을 두 사업에 적용한 결과이며 독립56건으로 합산하지 않는다.
+실제 API 반례3건: 정상 PASS 유지 / 면접일 누락 PASS -> REVIEW / 명시 발급일 누락 REVIEW 유지. 원본 바이트 동일.
+회귀 red.log 12 failed/4 passed; red-trust.log 2 failed; red-final-review.log 2 failed. 모두 이전 실패를 보존했다.
+
+F. 새로운 독립 평가
+첫 신규28: 별도 검증자가 입력·gold·기준·실행기 freeze 후 762be7f에서 최초 추론. youth20 PASS4/FAIL4/REVIEW12, savings8 PASS0/FAIL3/REVIEW5, 위험PASS0/23, 정상FAIL0/5. 이 head 뒤 별도 코드 감사로 제품이 더 수정되었으므로 최종 성능으로 승계하지 않는다. independent/ 원본 보존.
+최종 신규17: 또 다른 미사용 입력을 같은 별도 검증자가 새로 작성·사전 고정하고 5c3a15b에서 첫 추론. 기존 두28과 바이트 중복0, 생성기 import/표본 재사용0. 세 세트를 합산하지 않는다.
+youth13: PASS5 / FAIL1 / REVIEW7. 위험PASS 0/2 부적합, 0/5 판정불가, 0/1 수동. 정상PASS5/5, 정상FAIL0/5.
+savings4: PASS1 / FAIL0 / REVIEW3. 위험PASS0/3 판정불가, 정상PASS1/1, 정상FAIL0/1.
+합계17: PASS6/FAIL1/REVIEW10, 위험PASS0/11, 정상PASS6/6, 정상FAIL0/6. 실제 own ONNX 정상스캔 PASS2/2. 예외·고정허용상태 위반0/17.
+raw필드 일치 youth65/65 + savings15/15. 불완전 통보서의 미확인 보조값10개가 포함되어 확정 필드 정확도80/80으로 표현하지 않는다. 명시부재 field 반환0/2, 상충/손상/부분구조 확정금지 field 반환0/11.
+q02/q03/q04 raw 신원/날짜는 보존되지만 가구원수·목록/facts를 확정하지 않았다. q01의 정상 가구원2는 채택했다. f04 회색 생일 스캔은 실제로 잘 읽혀 .95였으므로 저신뢰 유발 성능 표본이라고 주장하지 않는다(저신뢰 통제는 별도 회귀).
+분모·필드별 결과·후속 재사용은 independent-final/{REPORT.txt,summary.json,raw-reuse-inventory.json}. 실제 기관 행정 판정/대표성/실서류 일반화 성능은 주장하지 않는다.
+
+G. API·DB·담당자 화면·신청 전체 정합성
+최종 신규17의 동일 PDF를 실제 두 localhost 서버와 격리 OCR worker로 업로드했다. 직접판독 vs Document.stage1_status, raw fields, 원본 바이트, 사업별 applicant projection 모두 17/17 일치. HTTP17건을 독립표본17건 추가로 합산하지 않는다. independent-api.json.
+첫 API 시험기는 응시서류에 직접평가와 다른 발급일 입력을 보내 정상적으로 DECLARED_DATE_MISMATCH FAIL 2건을 유발했다. 원본 시험 결과를 보존하고 요청 조건을 맞춰 재검증했다. 제품/gold/PDF는 변경하지 않았다.
+추가 실제 제출1건: 면접일 누락 Document/담당자 API REVIEW, 전체 Review.stage1 REVIEW/final 비PASS. api-browser.json. API E2E 초본 두 사업×3 입력, owner/다른owner/미인증/담당자/교체원본 계약 통과.
+실제 Chrome 158, mock=0 담당자 화면 360/768/1440: 누락 면접일 사유·확인필요·올바른 PDF.js 원본·가로 넘침 없음·pageerror0. 기존 문서 왕복/메모유지/404구분 workflow3화면도 통과.
+최초 screenshot이 PDF 로딩 중이어서 보존 후 로딩 종료·원본 응답·실제 캔버스 잉크 확인을 추가해 다시 캡처했다. Playwright 내장 browser 부재는 설치된 Google Chrome으로 해결했고 초기 실패 로그도 보존했다. 제품 UI 코드를 수정하지 않았다.
+
+H. OCR·정책 불변식
+공통 OCR manifest = 74c6a696de7a8035dc6f72fda957c564a934b4e376ad1c147bb2918f09196b74 (두 앱 동일, SOURCES.json 일치). det/rec/dictionary 고정값은 시작과 같다.
+FixtureOcr의 서버 기본OFF·본문일치·FIXTURE_DISABLED 폐기 계약은 변경하지 않았다. tests/__init__에서만 역사 합성 면접기업의 명시 회사명을 현재 canonical회사명으로 제공하여 unrelated receipt/CAS fixture를 완전하게 했다.
+농업 증빙을 품질용 PASS 대조로 쓰던 기존 테스트4건은 manual REVIEW 기대를 명시 추가했다. 품질 경계·정확문구·severity·확정필드FAIL·최종FAIL 검증을 유지했다. generic PASS/불변성 대조는 미지원 사진 placeholder 대신 완전한 지원 응시증빙으로 바꿨다. 독립 검토로 타당성을 확인하고 최초 실패 로그를 보존했다.
+권한·CAS·파일복구·초본PASS제한·미확인 facts/교차값 차단은 필수 CI와 전체 회귀에서 확인한다.
+
+I. pytest·E2E·CI
+최종 전체 실행 결과는 full-results.json 및 full-{savings-officer,youth}.log, test-all.log, root-unittest.log를 참조. 성공하지 않은 시험을 성공으로 가정하지 않는다.
+초기 전체 officer는 새 manual경계와 충돌한 기존 기대4개로 실패했고, youth 이전 실행도 낡은 fixture/placeholder 기대에서 실패했다. before-test-control-adaptation-* 로그를 보존했다. 고정 합성 글꼴 부재로 건너뛴3개는 OFL 글꼴 SHA검증 후 최종 전체시험에서 실제 실행한다.
+전체 pytest는 성공한 tmp_path를 매 건 정리하도록 pytest내장 retention_policy=failed 사용,6GB실시간중단. 기존20GB full_pytest.sh 가드는 변경하지 않았다. 잠금 의존성/모델을 재사용했으며 새 설치/새 호스트 독립 재현으로 세지 않는다.
+로컬 프런트 최초1실패는 sandbox localhost EPERM이었다. 같은 전체 묶음을 포트허용환경에서 재실행한다. GitHub CI는 PR의 검증 대상 head6개 체크 모두 SUCCESS를 요구한다.
+
+J. PR·병합
+PR https://github.com/zohijin-k/26-2-capstone/pull/50.
+초안은 검증 진행 상태를 명시해 생성했다. 독립 코드 검토는 5c3a15b, 오류/정상 동적대조15/15; merge-blocking code finding 없음(AUDIT7절).
+보완 테스트·문서 head는 제품 경로가 위 검토·독립평가 head와 동일함을 비교한다. 전체 안전회귀/실제ONNX/API/브라우저/최종GitHubCI가 모두 검증된 정확한 PR head로만 병합한다. post-merge SHA/CI는 FINAL-STATUS.json 및 최종 전달 기록 참조.
+
+K. 남은 한계
+같은 호스트의 별도 agent·합성 설계·결함 지식·변형 상관을 가진 검증이다. 실기관 서류·기관 정답·실담당자 실험·전체 행정 적격성 정답은 없다.
+일반 자격확인서 등 일부 legacy reader의 모든 날짜 모호성/양식 필드가 지원되는 것은 아니다. 미확인 raw값은 원본 확인용으로 보존하고 후속확정을 차단한다. 신원 생일이 아예 없는 면접양식에 새 필수생일 정책을 추정해 추가하지 않았다.
+페이지 guard는 상단오른쪽의 읽힌 folio 근거를 사용한다. markerless 문서의 보이지 않는 누락까지 증명하지 못하며, 본문분수1/2는 누락근거가 아니다.
+PDF 글자층 진위/폰트매핑/정교한 겹침·위조를 보증하지 않는다. 실제 없는지와 글자층/OCR에서 못 읽었는지를 항상 자동구별할 수 없다.
+허용시험·업종, 정장대여기간, 결제일≤면접일 같은 미확정 업무 규칙·임계값, 운영OS/DB이관·라이선스는 별도 기관 결정이다. 이번에 임의변경/완료처리하지 않았다.
+
+L. 인수인계 준비
+기존 원본 final-acceptance 폴더는 읽기전용으로 보존했다. prior-final-acceptance는 요청 핵심자료·gold·입력·최초실패의 바이트 동일 사본이다. 기존28은 회귀로 명시했다.
+이번 code-review/independent/independent-final/regression/API/UI/시험/CI 기록과 해시목록을 제공한다. 저장소·stash·worktree·태그·#44 공개 이력·권리/기관결정 상태를 보존했다. 배포·운영DB·기관전달/수령 확인은 하지 않았다.
+완료 여부는 최종 검증과 정확한 head 병합 결과를 함께 본다. 기술 재현자료 준비와 운영·권리·실서류 검증 완료를 혼동하지 않는다.
