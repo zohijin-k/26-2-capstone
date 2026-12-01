@@ -64,7 +64,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 | `apps/savings-applicant` | [26-2-savings-applicant](https://github.com/zohijin-k/26-2-savings-applicant) | `a4fb1c59a9bcd321744e285111f1014e3b01088c` | main after PR #28 (unchanged in this integration) |
 | `apps/youth` | [26-2-youth](https://github.com/zohijin-k/26-2-youth) | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` | main after PR #62 (D10 초본 auto-PASS hold) |
 
-세 원본 저장소 main도 검증된 최신 앱 스냅샷으로 동기화했습니다. 동기화 SHA·preserve·PR/CI·파일 동일성은 [최종 안정화 기록](handoff/23-final-review-sync.md)에 있습니다. 공식 개발 기준은 계속 capstone/main입니다.
+2026-12-01에는 세 원본 저장소 main을 당시 검증된 앱 스냅샷으로 동기화했습니다. 그때의 SHA·preserve·PR/CI·파일 동일성은 [최종 안정화 기록](handoff/23-final-review-sync.md)에 있습니다. 공식 개발 기준은 계속 capstone/main이며, 이후 서비스 흐름 감사는 [24번 문서](handoff/24-service-completeness-audit.md)에서 구분합니다.
 
 공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
@@ -108,4 +108,5 @@ youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정
 기술 인수인계 자료와 합성 데이터 재현 절차를 준비했습니다. 모델·라이선스·기관 자료 권리 검토와 기관 정책 확인은 미완료입니다.
 청년허브센터에 실제 전달·수령 확인 전까지 `DELIVERY_PENDING`입니다([전달·수령 체크리스트](handoff/09-delivery-and-receipt.md)).
 
-2026-12-01 최종 담당자 UX·전체 회귀·저장소 동기화 기준: [23 최종 안정화](handoff/23-final-review-sync.md).
+2026-12-01 동기화 당시 기준: [23 최종 안정화](handoff/23-final-review-sync.md).
+2026-12-02 실제 신청·담당자 흐름과 삭제 충돌 방지 감사: [24 서비스 전체 흐름 감사](handoff/24-service-completeness-audit.md). 고정 구현의 전체 회귀·독립 UI 검수는 문서와 결과 파일에, 정확한 head CI·최종 반영은 PR #58과 main 검사에 연결합니다.
