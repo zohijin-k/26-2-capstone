@@ -65,7 +65,7 @@
 
 공식 `test-all.sh --onnx`의9개 단계는 모두 PASS다. 마지막 UI 표시 보완 뒤 양앱 타입·빌드·lint·전체 Node 시험을 추가 통과했고, 독립 [최종 UI 리뷰](verification/d10b-20261201/independent/POST-UI-FINAL-REVIEW.txt)는 Python375개 불변, 프런트6파일만 변경, 표시 경계104건·실제 컴포넌트 SSR 및 전체573파일 해시 불변을 확인했다. [최종 브라우저](verification/d10b-20261201/http-browser-final2/browser-post-display2/results.json)는 두 사업과 별도 과거 이력 actor의360·768·1440px9개 상태를 확인했다. 교정 일용근로 원본이 실제 PDF.js에서도 빈 화면임을 검증했고, 과거 PASS의 화면 표시는 확인필요이며 DB 원값은 그대로다.
 
-새 PR의 최종 head CI 통과와 병합 기록은 PR 검증 이력에서 확정한다. 병합 main SHA는 병합 응답/최종 인수 기록에 남긴다.
+새 변경은 [PR #54](https://github.com/zohijin-k/26-2-capstone/pull/54)로만 제출했다. 제품·시험·동결 합성 PDF와 최초 실패 증거 커밋은 `3825fe910efc60a4f46e2b3ab6f5a79fe4a36b95`다. 최종 head CI 통과와 병합 기록은 이 PR의 검증 이력을 따른다. 병합 main SHA는 병합 응답과 최종 인수 기록에 남긴다.
 
 ## 인수인계 제한
 
