@@ -11,6 +11,9 @@ import os
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[2]
+OUT = Path(os.environ.get('ONIT_AUDIT_OUTPUT', str(BASE))).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
+assert not (OUT / 'savings-mixed-seed.json').exists(), 'Never overwrite earlier evidence'
 os.environ['ENGINE_V2_OCR'] = 'own'
 os.environ['JBAI_ALLOW_REAL_DOCS'] = 'false'
 from demo.backend import models
@@ -46,5 +49,5 @@ with models.get_session() as session:
     result = {'application_id': aid, 'document_id': resident.id,
               'scope': 'One real resident reading, four fixture support rows; not five OCR samples',
               'resident_raw': resident.ocr_json, 'resident_findings': resident.findings_json}
-(BASE / 'savings-mixed-seed.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+(OUT / 'savings-mixed-seed.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
 print('MIXED_SAVINGS_UI_ACTOR_CREATED', aid)

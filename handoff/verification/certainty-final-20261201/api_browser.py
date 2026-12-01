@@ -17,6 +17,8 @@ import httpx
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parents[2]
+OUT = Path(os.environ.get('ONIT_AUDIT_OUTPUT', str(BASE))).resolve()
+OUT.mkdir(parents=True, exist_ok=True)
 spec = importlib.util.spec_from_file_location('smoke', ROOT / 'scripts/e2e_smoke.py')
 smoke = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(smoke)
@@ -26,15 +28,15 @@ for port in [p for values in ports.values() for p in values]:
         probe.bind(('127.0.0.1', port))
 resume = os.environ.get('AUDIT_RESUME') == '1'
 if resume:
-    assert (BASE / 'savings-mixed-seed.json').exists(), 'Only this recorded synthetic seed can resume'
+    assert (OUT / 'savings-mixed-seed.json').exists(), 'Only this recorded synthetic seed can resume'
 else:
     for app in ports:
         assert not (ROOT / 'apps' / app / 'demo/demo.db').exists(), 'Need a fresh synthetic DB'
-assert not (BASE / 'api-browser.json').exists()
-log = (BASE / 'api-browser.log').open('x')
+assert not (OUT / 'api-browser.json').exists()
+log = (OUT / 'api-browser.log').open('x')
 processes = []
 env = {**os.environ, 'ENGINE_V2_OCR': 'own', 'JBAI_API_KEY': '',
-       'JBAI_ALLOW_REAL_DOCS': 'false', 'PROGRAM_LLM_ENABLED': 'false'}
+       'JBAI_ALLOW_REAL_DOCS': 'false', 'PROGRAM_LLM_ENABLED': 'false', 'ONIT_AUDIT_OUTPUT': str(OUT)}
 
 
 def stored(app, did):
@@ -132,7 +134,7 @@ try:
     ready = c.get(f'/api/applications/{aid}/final-check'); ready.raise_for_status()
     assert ready.json()['can_submit'], ready.text
     c.post(f'/api/applications/{aid}/submit').raise_for_status()
-    seed = json.loads((BASE / 'savings-mixed-seed.json').read_text())
+    seed = json.loads((OUT / 'savings-mixed-seed.json').read_text())
     actors = [{'app': 'youth', 'port': ports['youth'][1], 'application_id': aid,
                'original_document_id': resident['document_id'], 'interview_document_id': interview['document_id']},
               {'app': 'savings-officer', 'port': ports['savings-officer'][1],
@@ -148,13 +150,13 @@ try:
         assert doc.get('stage1_status', doc.get('status')) == 'NEEDS_REVIEW'
         assert 'HISTORY_NOT_OBSERVED' in json.dumps(doc, ensure_ascii=False)
         details.append({'app': app, 'detail': payload})
-    (BASE / 'api-browser.json').write_text(json.dumps({'cases': cases, 'officer_details': details,
+    (OUT / 'api-browser.json').write_text(json.dumps({'cases': cases, 'officer_details': details,
         'youth_can_submit_with_unobserved_resident': True, 'smoke_failures': smoke.failures,
         'savings_support_scope': seed['scope']}, ensure_ascii=False, indent=2) + '\n')
-    actors_path = BASE / 'browser-actors.json'
+    actors_path = OUT / 'browser-actors.json'
     actors_path.write_text(json.dumps(actors, ensure_ascii=False, indent=2) + '\n')
     browser_env = {**env, 'PLAYWRIGHT_MODULE': str(ROOT / '.run/browser-tools/node_modules/playwright-core/index.mjs'),
-                   'UI_E2E_ACTORS': str(actors_path), 'E2E_OUTPUT_DIR': str(BASE / 'browser-workflow')}
+                   'UI_E2E_ACTORS': str(actors_path), 'E2E_OUTPUT_DIR': str(OUT / 'browser-workflow')}
     subprocess.run(['node', str(ROOT / 'handoff/verification/review_workflow.e2e.mjs')], cwd=ROOT,
                    env=browser_env, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=240)
     print('API_DB_AUTH_AND_BROWSER_OK', flush=True)
