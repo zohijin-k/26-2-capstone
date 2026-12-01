@@ -1,68 +1,85 @@
-# 23 최종 담당자 검토 UX·회귀·저장소 동기화
+# 23 최종 안정화·네 저장소 동기화·기술 인수인계
 
-[← 인수인계 시작](README.md)
+[← START HERE](README.md)
 
-문서 버전: 2026-12-01 / v1. 개발팀은 **온잇(ON:IT)**이며 서비스명이 아닙니다.
-공식 최신 개발 기준은 계속 `26-2-capstone/main`입니다. 이 단계에서는 운영 배포·운영 DB·기관 수령 처리를 하지 않았습니다.
+문서 버전 **2026-12-01 / v2**. 개발팀은 **온잇(ON:IT)**이며 서비스명이 아닙니다.
+공식 최신 개발 기준은 `26-2-capstone/main`입니다. 앱 구현의 고정 출처는 `3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088`이며,
+이 최종 문서 commit은 루트 문서·검증 도구만 바꿉니다. 앱 트리·공통 OCR·모델은 같은 구현 기준입니다.
 
-## 재현한 결함과 최소 수정
+## 확인한 결함과 수정
 
-D10-b 이후 범용 사업 담당자 화면은 실제 API에 성명·생년월일·응시일·발급일 등 보조값이 있어도 화면에 표시하지 않았습니다.
-실제 Chromium 360·768·1440px에서 이를 재현했습니다. 서류 카드의 ‘자세히’에 항목별 보조값과 같은 원본을 선택하는 버튼을 추가했습니다.
-기존 `fieldDisplay`·`ocrFieldCaution`·`sourceReviewStatus`를 재사용하므로 미확인 값과 PDF 글자층의 한계를 표시하며,
-과거 미확인 PASS는 확인 필요로 보이고 독립적인 FAIL은 유지합니다. 체크 지문·Review CAS·선정 조건·판독 정책은 바꾸지 않았습니다.
+범용 youth 담당자 화면에서 API의 성명·생년월일·응시일·발급일 등 추출값이 보이지 않던 결함을 실제 브라우저에서 재현했습니다.
+서류의 ‘자세히’에 항목별 보조값·미확인 경고·해당 원본 선택을 추가했습니다.
+`fieldDisplay`·`ocrFieldCaution`·`sourceReviewStatus`를 재사용하며 검토 지문·CAS·선정 조건·판독 정책을 바꾸지 않았습니다.
+과거 미확인 PASS를 현재 확정으로 보이지 않게 하고 독립적인 FAIL은 유지합니다.
+두배적금 화면 포트는 환경변수로 바꿀 수 있어 기존 5173 서버를 보존하며 공식 실행 절차를 확인했습니다(API는 8000).
 
-기존 다른 작업이 5173을 사용 중이었습니다. 다른 서버를 보존하고 공식 스크립트로 재현하기 위해 두배적금 화면 포트만 환경변수로 지정할 수 있게 했습니다.
-`APPLICANT_UI_PORT=8273 OFFICER_UI_PORT=8274 scripts/run-savings.sh`; API와 기존 프록시는 8000을 유지합니다.
+독립 저장소 시험에서 Monorepo 상위 n08 fixture를 찾지 못한 문제는 두 앱 안에 같은 SHA의 합성 PDF를 포함해 수정했습니다.
+폴더 이름에 따른 시험 사업 선택도 각 앱의 사업으로 명시했습니다. 수정 전 1 failed/74 passed로 재현했고, 수정 후 각 18개 시험과 전체 회귀가 통과했습니다.
+이 수정은 시험·합성 입력·설계 문서에 한정되며 실행 정책은 같습니다.
 
-## 실제 검증과 범위
+## 네 저장소와 코드 동일성
+
+| 저장소 | 동기화 전 원격 main | 동기화 후 원격 main | PR·검증 |
+|---|---|---|---|
+| `26-2-capstone` | `4531bc5d45c58366c31ae8e4078f995e87af4b35` | 구현 기준 `3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088` (최종 문서 main은 이 문서를 담은 commit) | [UX #55](https://github.com/zohijin-k/26-2-capstone/pull/55), [fixture #56](https://github.com/zohijin-k/26-2-capstone/pull/56), PR/main CI 모두 통과 |
+| `26-2-savings-officer` | `d539e1523ec08b4fd19dfb7e03396a1ef78d2c96` | `58c4574d442b74fd75beafcf593e84f4f11a60fb` | [PR #67](https://github.com/zohijin-k/26-2-savings-officer/pull/67) · main CI 통과 |
+| `26-2-savings-applicant` | `0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25` | `bf212773e6868ff8e844ce63256e803f345a305e` | [PR #30](https://github.com/zohijin-k/26-2-savings-applicant/pull/30) · main CI 통과 |
+| `26-2-youth` | `b9a0b90c46347dff90e8f64121a506fccda91e36` | `f93d2e4d9516742c08a30760dfc5f653e42cb4c1` | [PR #64](https://github.com/zohijin-k/26-2-youth/pull/64) · main CI 통과 |
+
+세 원본의 동기화 전 main은 각각 원격 `preserve/pre-final-sync-20261201`에 보존하고 SHA를 확인한 뒤 변경했습니다.
+각 main은 원래 이력 위의 일반 commit/merge입니다. force push·이력 재작성·태그 변경은 없습니다.
+README 경로 안내를 제외한 **3,541개 추적 파일의 모드·바이트**가 capstone 앱과 같습니다.
+추가 호환 파일은 각 `MONOREPO_SNAPSHOT.json`과 applicant의 새 CI workflow뿐입니다.
+개별 저장소는 최신 코드 스냅샷·분리 개발 이력 참조용이며 전체 설치·공통 검증·공식 개발은 capstone입니다.
+
+[파일 동일성](verification/final-sync-20261201/snapshot-equality-committed.json), [세 PR·main CI](verification/final-sync-20261201/snapshot-results.json),
+[보존 SHA](verification/final-sync-20261201/preservation.json), [파일별 출처·SHA-256](verification/final-sync-20261201/source-files.json).
+`apps/SOURCES.json`의 예전 원본 SHA는 통합 출처를 고정한 값이며 동기화 후 main SHA로 덮어쓰지 않습니다.
+
+## 실제 검증
 
 | 확인 | 결과 |
 |---|---|
-| officer 전체 pytest | 5,836 passed / 2 skipped |
-| youth 전체 pytest | 4,516 passed / 2 skipped |
-| 공식 `scripts/test-all.sh --onnx` | 9/9 PASS: 출처·공통 OCR·모델·합성 자산·두 API 핵심 회귀·세 프런트·공통 스타일·실제 ONNX |
-| 전체 Node 시험 | officer 79, youth 155, applicant 106; 형식·빌드·lint 통과 |
-| 루트 unittest | 13 passed |
-| 브라우저 | 기본/역사 원본 9, 문서 전환·메모·404 6, 범용 수정 전후 각 3; 폭 360·768·1440 |
-| 공식 단일 clone 실행 | setup·모델 다운로드/해시·두 API와 세 화면 시작·실제 ONNX 합성 업로드·원본·권한·서버 종료 통과 |
+| Monorepo와 개별 officer 전체 pytest | 각각 **5,836 passed / 2 skipped** |
+| Monorepo와 개별 youth 전체 pytest | 각각 **4,516 passed / 2 skipped** |
+| 새 단일 clone 전체 pytest | officer **5,836 / 2 skipped**, youth **4,516 / 2 skipped**, 실패 0 |
+| 공식 `test-all.sh --onnx` | 새 clone에서도 9/9 PASS |
+| Node·프런트 | officer 79, youth 155, applicant 106; 형식·빌드·lint 통과 |
+| 실제 브라우저 | 360·768·1440px: 두 사업 담당자·범용 담당자·신청자, PDF.js 원본 바이트 대조, 미확인 보조값, 원본 선택, 가로 넘침 없음 |
+| 검토 동작 | 실제 과거 판정 경고·문서 전환 시 메모 유지·GET 404 안내와 재조회 경계 확인 |
+| 실제 API·SQLite·ONNX | 합성 업로드, 초본/비초본 자동 PASS 제한, 확정 신원 불일치 FAIL, 교체 후 이전 원본 무효화, 신청자 내부 사유 차단, 익명/타 신청자 원본 접근 거부 |
+| 새 개발자 경로 | GitHub capstone 하나만 clone, 실제 잠금 설치·모델·글꼴 핀·두 API·세 화면·전체 회귀·원본·서버 종료 확인 |
 
-전체 pytest의 skip은 각 백엔드에 없는 조회·workspace/서식 기능 두 분기이며, 합성 글꼴을 고정 SHA/OFL 고지와 함께 받아 실제 ONNX 글꼴 시험은 실행했습니다.
-디스크 여유가 제한되어 `tmp_path_retention_policy=failed`로 통과 시험 임시 파일을 즉시 정리하고, 앱을 순서대로 실행하며,
-6GiB 아래에서는 중단하도록 1초마다 감시했습니다. 이 실행의 독립 잠금·basetemp와 로그를 보존했습니다.
-공식 `scripts/full_pytest.sh`의 시작 20GB/중단 6GB 보호는 그대로입니다.
+전체 pytest의 skip은 각 백엔드에 없는 기능 두 분기입니다. 실제 ONNX 합성 글꼴 시험은 고정 SHA/OFL 파일을 준비해 실행했습니다.
+격리·자원 한도·Fixture 기본 비활성·종류/쪽/잘림/글자층·면접일·주소이력·사업별 정책·Review CAS·소유권·도착 순서·제출 불변·복구 저널의 회귀를 포함합니다.
+새 제품 P0/P1은 확인되지 않았습니다. 시험 fixture 누락, 처음 잘못 맞춘 합성 이름, 종료 직후 TIME_WAIT, 디스크 보호 중단은 제품 판정 결함과 구분해 기록했습니다.
 
-실제 HTTP·새 합성 SQLite에서 신청자 응답의 내부 판정 사유 차단, 신청자별 원본 권한, 교체 후 이전 파일 무효화,
-미확인 PDF 자동 PASS 차단과 확정 신원 불일치 FAIL 유지도 확인했습니다.
-전체 회귀는 프로세스 격리·자원 한도·Fixture 기본 비활성·종류/쪽/글자층·면접일·주소이력·사업 정책 분리·CAS·도착 순서·제출 불변·복구 저널을 포함합니다.
-새 P0/P1 결함은 확인되지 않았습니다. 첫 검증의 잘못 맞춘 합성 이름으로 난 FAIL과 종료 직후 포트 TIME_WAIT는 검증 준비 문제로 분리해 보존했습니다.
-
-[공개 검증 요약](verification/final-sync-20261201/results.json), [앱 파일·모드·SHA-256](verification/final-sync-20261201/source-files.json).
-원본 실행 로그·합성 API/DB 스냅샷·전후 화면은 로컬 비공개 증거 묶음에 보존했으며 개별 저장소로 복사하지 않습니다.
-합성 검증만으로 실서류 정확도·위변조 판별·실제 검토 시간 또는 업무량을 확정하지 않습니다.
-
-## 소스·모델 기준과 동기화 순서
+기본 전체 시험의 시작 20GiB/중단 6GiB는 그대로입니다. 제한된 디스크에서는 [보호 실행기](../scripts/bounded_full_pytest.py)가 통과 tmp_path를 즉시 정리하고,
+시작 6.5GiB/중단 6GiB를 1초마다 감시합니다. 실제 하한 중단과 최종 전체 통과를 모두 검증했으며 ENOSPC는 발생하지 않았습니다.
+같은 잠금으로 중복 실행을 막고 자체 임시 폴더만 지우며 로그는 남깁니다. 이전 검증 자료는 지우지 않습니다.
 
 Python 3.14.6 / Node 26.13.1 / npm 11.20.0 / Chromium 159.0.8154.6에서 검증했습니다.
-공통 OCR manifest SHA-256은 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328`이며 모델 고정값은 [apps/SOURCES.json](../apps/SOURCES.json)의 `models`와 같습니다.
-초본과 안전성이 확인되지 않은 비초본 글자층 PDF의 자동 PASS 제한을 유지합니다([22](22-nonresident-pdf-safety.md)).
+공통 OCR manifest SHA-256 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328`와 모델 세 파일의 핀은 [검증 요약](verification/final-sync-20261201/results.json)에 있습니다.
+합성 검증은 실제 행정 서류 정확도·위변조 판별·담당자 업무 시간/업무량의 실측 결과가 아닙니다.
 
-검증된 capstone PR·main CI 뒤 세 저장소의 현재 원격 main을 `preserve/pre-final-sync-20261201`에 먼저 보존·원격 검증하고,
-`apps/savings-officer`·`apps/savings-applicant`·`apps/youth`의 추적 파일만 각 저장소로 내보냅니다.
-독립 경로 README·출처 metadata·신청자 CI 이외의 앱 파일·모드·바이트는 동일해야 합니다.
-개별 저장소는 최신 코드 스냅샷과 분리 개발 이력 참조용이며 전체 설치·개발 기준은 capstone입니다.
-동기화 PR·최종 main·브랜치 정리 결과는 완료 시 이 문서에 이어 기록합니다.
+## 브랜치와 증거 보존
 
-## 권리와 전달
+원격 브랜치는 **104 → 106**개입니다(capstone 28, officer 36, applicant 12, youth 30).
+필요한 보존 브랜치 3개를 추가했고, 기존 안전 임시 브랜치 1개와 이번 작업의 병합된 임시 브랜치를 SHA 재확인 뒤 정리했습니다.
+권리 미확정 원본을 포함하는 88개와 검증/작업 참조·고유 이력이 있는 브랜치는 보존했습니다. 브랜치 수 최소화가 목적이 아닙니다.
+원본 로컬 네 저장소의 작업 트리·stash·태그·분리 개발 이력은 유지했습니다. 최신 검증 작업은 새 격리 clone에서 수행했습니다.
 
-R6/R9 원본은 현재 실행 트리에 새로 추가하지 않습니다. 과거 공개 이력·보존 브랜치·PR #44·포크의 권리 문제는 [14](14-public-materials-audit.md)에 남습니다.
-권리 관련 브랜치 삭제로 이 문제가 해결됐다고 표시하지 않습니다. 기존 태그와 개발자 작업·과거 검증 증거를 보존합니다.
-R8 전달 불가, 실서류 성능 미검증, 자동 PASS 제한, 담당자 업무량 미측정은 [08](08-limitations-and-decisions.md)·[09](09-delivery-and-receipt.md)·[21](21-institution-decision-request.md)을 유지합니다.
-`RIGHTS_REVIEW_PENDING`과 `DELIVERY_PENDING`입니다. 수령 기록 없이 수령 완료 상태를 표시하지 않습니다.
+원본 로그·전후 화면·합성 API/DB 스냅샷·브랜치 전수 목록·소스 manifest는 비공개 작업 증거 묶음에 있습니다.
+중복 실행 환경을 정리하면서 과거 새 검증 clone의 런타임과 생성 입력은 파일별 SHA를 대조한 압축본으로 보존했습니다.
+코드·모델 재현 명령은 루트 README와 [06](06-run-and-verify.md)에, 비공개 전달 목록은 [09](09-delivery-and-receipt.md)에 있습니다.
 
-## 독립 저장소 시험 이식성 후속 확인
+## 기술 준비와 실제 전달
 
-독립 사본의 첫 전체 시험에서 n08 시험이 Monorepo 상위의 합성 PDF를 찾지 못했고, 최소 재현은 1 failed / 74 passed였습니다.
-같은 합성 PDF를 두 앱의 `demo/backend/tests/fixtures/`에 넣어 SHA를 먼저 확인하도록 했습니다.
-폴더 이름으로 사업을 고르는 시험도 각 앱의 사업을 명시하도록 바꿨으며 두 주소이력 시험 모듈은 각각 18 passed입니다.
-판정·OCR·API 실행 코드는 그대로입니다. 재현 로그와 별도의 6GiB 보호 중단 기록을 보존했고, 최종 독립 전체 회귀는 동기화 기준선 확정 뒤 기록합니다.
+현재 상태는 **TECHNICAL_HANDOFF_READY / RIGHTS_REVIEW_PENDING / DELIVERY_PENDING**입니다.
+실제 기관 수령 확인 기록은 없습니다. 운영 배포·운영 DB 작업·자동 최종 심사를 완료했다고 표시하지 않습니다.
+R6/R9 원본은 현재 앱 스냅샷에 새로 넣지 않았으며 과거 공개 이력·보존 브랜치·[capstone #44](https://github.com/zohijin-k/26-2-capstone/pull/44)·포크는 별도 권리 결정 대상입니다.
+[14](14-public-materials-audit.md)의 11-30 목록은 당시 공개 범위이며 브랜치 삭제로 해결된 것으로 바꾸지 않습니다.
+R8 전달 불가, 프로젝트/PyMuPDF/모델 라이선스, 실서류 성능 미검증, 자동 PASS 제한, 담당자 업무량 미측정,
+youth 주소이력 요건 등 기관 정책 확인은 [08](08-limitations-and-decisions.md)·[10](10-rights-and-licences.md)·[12](12-institution-decisions.md)·[21](21-institution-decision-request.md)에 남깁니다.
+기능 개발을 더 반복하지 않고 권리 결정·자료 전달·수령 확인 단계로 넘깁니다.

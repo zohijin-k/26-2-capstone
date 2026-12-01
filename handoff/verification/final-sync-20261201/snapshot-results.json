@@ -1,0 +1,83 @@
+[
+  {
+    "baseRefOid": "d539e1523ec08b4fd19dfb7e03396a1ef78d2c96",
+    "headRefOid": "28ba6d1af064f554bfc208d644294bcba9abde1d",
+    "isDraft": false,
+    "number": 67,
+    "state": "MERGED",
+    "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/67",
+    "repository": "26-2-savings-officer",
+    "tested_source_tree": "bd1f3bafc84eb4202bfff013ddf7484e32d85803",
+    "capstone_source": "3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088",
+    "normalized_tree_sha256": "c8b7feea153e7c6bbd2193e077e61bf0a6a57a9045b318a6a278a9f9bc89e000",
+    "main_sha": "58c4574d442b74fd75beafcf593e84f4f11a60fb",
+    "main_tree_equals_tested_head": true,
+    "main_ci": [
+      {
+        "id": 46646478213,
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/actions/runs/46646478213",
+        "conclusion": "success"
+      }
+    ],
+    "description": "두배적금 공용 백엔드·담당자 최신 코드 스냅샷 및 개발 이력 · 공식 개발 기준: 26-2-capstone",
+    "merged": true,
+    "mergeCommit": {
+      "oid": "58c4574d442b74fd75beafcf593e84f4f11a60fb"
+    },
+    "mergedAt": "2026-12-01T12:28:25Z"
+  },
+  {
+    "baseRefOid": "0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25",
+    "headRefOid": "6e4f7ebca8260f57f32d4c9aaf1e6c9934270548",
+    "isDraft": false,
+    "number": 30,
+    "state": "MERGED",
+    "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/30",
+    "repository": "26-2-savings-applicant",
+    "tested_source_tree": "8c2e24959dcd153f5c7284b68ed19c6b5291c316",
+    "capstone_source": "3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088",
+    "normalized_tree_sha256": "9991c41b9a2a555d87026b3ae5e4db9fd59af8a3fb90d9034d27349fa7abe8d1",
+    "main_sha": "bf212773e6868ff8e844ce63256e803f345a305e",
+    "main_tree_equals_tested_head": true,
+    "main_ci": [
+      {
+        "id": 46646476845,
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/actions/runs/46646476845",
+        "conclusion": "success"
+      }
+    ],
+    "description": "두배적금 신청자 화면 최신 코드 스냅샷 및 개발 이력 · 공식 개발 기준: 26-2-capstone",
+    "merged": true,
+    "mergeCommit": {
+      "oid": "bf212773e6868ff8e844ce63256e803f345a305e"
+    },
+    "mergedAt": "2026-12-01T12:28:25Z"
+  },
+  {
+    "baseRefOid": "b9a0b90c46347dff90e8f64121a506fccda91e36",
+    "headRefOid": "0f8d0255ab8bb59211c0b0c5371800122cb17582",
+    "isDraft": false,
+    "number": 64,
+    "state": "MERGED",
+    "url": "https://github.com/zohijin-k/26-2-youth/pull/64",
+    "repository": "26-2-youth",
+    "tested_source_tree": "0e163b93d50cbe7d1f11c3db7aad8e4c9e40ed1d",
+    "capstone_source": "3e1e5f8144bc2f8443dd57d0824a42c9e7b4b088",
+    "normalized_tree_sha256": "c59626933f856a6c59e66ee4f7562887cf43dca2a7137d89b83accfbc32a4a52",
+    "main_sha": "f93d2e4d9516742c08a30760dfc5f653e42cb4c1",
+    "main_tree_equals_tested_head": true,
+    "main_ci": [
+      {
+        "id": 46646478789,
+        "url": "https://github.com/zohijin-k/26-2-youth/actions/runs/46646478789",
+        "conclusion": "success"
+      }
+    ],
+    "description": "취업지원패키지·범용 청년사업 최신 코드 스냅샷 및 개발 이력 · 공식 개발 기준: 26-2-capstone",
+    "merged": true,
+    "mergeCommit": {
+      "oid": "f93d2e4d9516742c08a30760dfc5f653e42cb4c1"
+    },
+    "mergedAt": "2026-12-01T12:28:26Z"
+  }
+]

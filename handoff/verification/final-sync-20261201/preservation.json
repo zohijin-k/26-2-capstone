@@ -1,0 +1,23 @@
+{
+  "26-2-savings-officer": {
+    "branch": "preserve/pre-final-sync-20261201",
+    "main_sha": "d539e1523ec08b4fd19dfb7e03396a1ef78d2c96",
+    "remote_preserve_sha": "d539e1523ec08b4fd19dfb7e03396a1ef78d2c96",
+    "created": true,
+    "verified_before_source_changes": true
+  },
+  "26-2-savings-applicant": {
+    "branch": "preserve/pre-final-sync-20261201",
+    "main_sha": "0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25",
+    "remote_preserve_sha": "0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25",
+    "created": true,
+    "verified_before_source_changes": true
+  },
+  "26-2-youth": {
+    "branch": "preserve/pre-final-sync-20261201",
+    "main_sha": "b9a0b90c46347dff90e8f64121a506fccda91e36",
+    "remote_preserve_sha": "b9a0b90c46347dff90e8f64121a506fccda91e36",
+    "created": true,
+    "verified_before_source_changes": true
+  }
+}

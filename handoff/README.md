@@ -18,7 +18,6 @@
 | `TECHNICAL_HANDOFF_READY` | 이 저장소 하나만 받은 새 개발자 환경에서 설치·모델·실행·업로드·실제 ONNX 판독·회귀를 독립 재현했다([06](06-run-and-verify.md), 근거 [09](09-delivery-and-receipt.md)) |
 | `RIGHTS_REVIEW_PENDING` | 프로젝트 라이선스, PyMuPDF(AGPL) 방침, 모델 가중치 라이선스가 미확정. 현재 main 작업 트리에서는 기관 서식·로고(R6)·youth 캡처(R9) 원본을 제외하고 합성 대체본을 쓴다. 과거 공개 참조에는 원본이 남아 있으며 기관 권리 확인 후 제공 여부를 정한다([10](10-rights-and-licences.md), [12](12-institution-decisions.md)) |
 | `DELIVERY_PENDING` | 기관에 자료를 실제로 건네지 않았다(R1–R12 모두 미수령) |
-| `RECEIVED_AND_CONFIRMED` | 해당 없음 — 기관 담당자의 수령 확인이 있을 때만 쓴다 |
 
 운영 배포·운영 DB는 이 결과물에 없습니다. 주민등록초본 자동 적합은 임시 기술 조치로 보류 중입니다(D10, [04 S8](04-safety-and-invariants.md)).
 
@@ -71,7 +70,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | `apps/savings-officer` ← 26-2-savings-officer | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` (main after PR #65 (D10 초본 auto-PASS hold)) |
 | `apps/savings-applicant` ← 26-2-savings-applicant | `a4fb1c59a9bcd321744e285111f1014e3b01088c` (main after PR #28 (unchanged in this integration)) |
 | `apps/youth` ← 26-2-youth | `7ddf281a4f5b03443dc1f96ddf5011133a1f956c` (main after PR #62 (D10 초본 auto-PASS hold)) |
-| 공통 OCR manifest (두 앱 같은 파일) | sha256 `f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c` |
+| 공통 OCR manifest (두 앱 같은 파일) | sha256 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328` |
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
