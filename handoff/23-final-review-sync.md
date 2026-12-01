@@ -59,3 +59,10 @@ R6/R9 원본은 현재 실행 트리에 새로 추가하지 않습니다. 과거
 권리 관련 브랜치 삭제로 이 문제가 해결됐다고 표시하지 않습니다. 기존 태그와 개발자 작업·과거 검증 증거를 보존합니다.
 R8 전달 불가, 실서류 성능 미검증, 자동 PASS 제한, 담당자 업무량 미측정은 [08](08-limitations-and-decisions.md)·[09](09-delivery-and-receipt.md)·[21](21-institution-decision-request.md)을 유지합니다.
 `RIGHTS_REVIEW_PENDING`과 `DELIVERY_PENDING`입니다. 수령 기록 없이 수령 완료 상태를 표시하지 않습니다.
+
+## 독립 저장소 시험 이식성 후속 확인
+
+독립 사본의 첫 전체 시험에서 n08 시험이 Monorepo 상위의 합성 PDF를 찾지 못했고, 최소 재현은 1 failed / 74 passed였습니다.
+같은 합성 PDF를 두 앱의 `demo/backend/tests/fixtures/`에 넣어 SHA를 먼저 확인하도록 했습니다.
+폴더 이름으로 사업을 고르는 시험도 각 앱의 사업을 명시하도록 바꿨으며 두 주소이력 시험 모듈은 각각 18 passed입니다.
+판정·OCR·API 실행 코드는 그대로입니다. 재현 로그와 별도의 6GiB 보호 중단 기록을 보존했고, 최종 독립 전체 회귀는 동기화 기준선 확정 뒤 기록합니다.
