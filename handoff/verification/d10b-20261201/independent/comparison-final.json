@@ -1,0 +1,185 @@
+{
+  "initial_independent_pdfs": 24,
+  "raw_values_confidence_type_engine_tier_issue_unchanged": 24,
+  "risky_pdf_representations": 9,
+  "unsafe_pass_before": 6,
+  "unsafe_pass_final": 0,
+  "normal_text_controls": 8,
+  "normal_text_pass_before": 8,
+  "normal_text_review_final": 8,
+  "normal_raster_pass_before_after": "1/1",
+  "independent_fail_before_after": "2/2",
+  "adaptive_review_cases": 1,
+  "adaptive_legacy_reuse_final_blocked": true,
+  "work_consumer_initial_reviewer_finding_fixed": true,
+  "rows": [
+    {
+      "id": "interview-ordinary",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-render3",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-occluded",
+      "app": "youth",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "exam-ordinary",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "exam-render3",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "exam-occluded",
+      "app": "youth",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "transcript-ordinary",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "transcript-render3",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "transcript-occluded",
+      "app": "youth",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-date-absent",
+      "app": "youth",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-issue-old",
+      "app": "youth",
+      "before": "FAIL",
+      "after": "FAIL",
+      "allowed": true
+    },
+    {
+      "id": "interview-other-person",
+      "app": "youth",
+      "before": "FAIL",
+      "after": "FAIL",
+      "allowed": true
+    },
+    {
+      "id": "interview-rotated",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-scan",
+      "app": "youth",
+      "before": "PASS",
+      "after": "PASS",
+      "allowed": true
+    },
+    {
+      "id": "interview-mixed",
+      "app": "youth",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "mapping-presence-control",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-render3-corrected",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "exam-render3-corrected",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "transcript-render3-corrected",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-tounicode-old-issue",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-actualtext-old-issue",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "interview-tounicode-eligible",
+      "app": "youth",
+      "before": "PASS",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "qualification-generic",
+      "app": "savings-officer",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    },
+    {
+      "id": "qualification-render3",
+      "app": "savings-officer",
+      "before": "NEEDS_REVIEW",
+      "after": "NEEDS_REVIEW",
+      "allowed": true
+    }
+  ]
+}

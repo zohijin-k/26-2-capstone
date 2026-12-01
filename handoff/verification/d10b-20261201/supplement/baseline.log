@@ -1,0 +1,15 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+acquisition-normal.pdf PASS 0.9 pdftext []
+qualification-normal.pdf PASS 0.95 pdftext []
+insurance-normal.pdf PASS 0.98 pdftext []
+payment-normal.pdf PASS 0.95 pdftext []
+business-normal.pdf PASS 0.95 pdftext []
+consent-normal.pdf NEEDS_REVIEW 0.55 pdftext ['UNKNOWN_DOCUMENT_TYPE']
+acquisition-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE']
+qualification-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'NHIS_SUBSCRIBER_IDENTITY_REVIEW']
+insurance-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE']
+payment-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE', 'NHIS_SUBSCRIBER_IDENTITY_REVIEW']
+business-hidden.pdf NEEDS_REVIEW 0.4 pdftext ['LOW_OCR_CONFIDENCE']
+2026-12-01 17:54:17.866 Python[80343:9796088] 2026-12-01 17:54:17.866665 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+consent-hidden.pdf NEEDS_REVIEW 0.55 pdftext ['UNKNOWN_DOCUMENT_TYPE']

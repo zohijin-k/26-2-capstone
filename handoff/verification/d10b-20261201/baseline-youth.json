@@ -1,0 +1,350 @@
+[
+  {
+    "id": "interview-normal",
+    "kind": "interview",
+    "app": "youth",
+    "path": "controls/interview-normal.pdf",
+    "variant": "normal",
+    "origin": "prior v3 regression PDF",
+    "sha256": "08de96b4c14200fe4b97ef92fe61ed7893b9286dfa7933522e57e155d8cd0d68",
+    "status": "PASS",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 1209
+    },
+    "findings": [],
+    "wall_s": 1.2113077090180013,
+    "cpu_s": 0.10891800000000001,
+    "process_peak_rss_bytes": 124502016,
+    "onnx_calls": 0
+  },
+  {
+    "id": "exam-normal",
+    "kind": "exam",
+    "app": "youth",
+    "path": "controls/exam-normal.pdf",
+    "variant": "normal",
+    "origin": "prior v3 regression PDF",
+    "sha256": "e9b664c06afa481d91cb2796c942cfa5d057505848c2107abc6b7e10ba5efc26",
+    "status": "PASS",
+    "ocr": {
+      "detected_doc_type": "응시확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-10",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2026-11-01",
+        "발급일": "2026-11-10",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2026-11-01\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 151.9,
+          "y0": 137.1,
+          "x1": 201.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "시험명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "응시일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 277.1,
+          "x1": 201.7,
+          "y1": 291.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '응시증명서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 16
+    },
+    "findings": [],
+    "wall_s": 0.016786874999525025,
+    "cpu_s": 0.01649199999999995,
+    "process_peak_rss_bytes": 124567552,
+    "onnx_calls": 0
+  },
+  {
+    "id": "interview-hidden-missing",
+    "kind": "interview",
+    "app": "youth",
+    "path": "controls/interview-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "508cdf5444766893fc36541b44d633d5a9fa442d22f16dbab5dcca1a19363fd6",
+    "status": "PASS",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 32
+    },
+    "findings": [],
+    "wall_s": 0.03223429201170802,
+    "cpu_s": 0.03218199999999993,
+    "process_peak_rss_bytes": 136822784,
+    "onnx_calls": 0
+  },
+  {
+    "id": "exam-hidden-missing",
+    "kind": "exam",
+    "app": "youth",
+    "path": "controls/exam-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "ed9f311acbeda69cd23f264004cb25cc368625499f6a4987320b1d9d37f54d04",
+    "status": "PASS",
+    "ocr": {
+      "detected_doc_type": "응시확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-10",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2026-11-01",
+        "발급일": "2026-11-10",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2026-11-01\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 151.9,
+          "y0": 137.1,
+          "x1": 201.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "시험명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "응시일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 277.1,
+          "x1": 201.7,
+          "y1": 291.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '응시증명서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 30
+    },
+    "findings": [],
+    "wall_s": 0.030233625002438203,
+    "cpu_s": 0.03014400000000006,
+    "process_peak_rss_bytes": 140869632,
+    "onnx_calls": 0
+  }
+]

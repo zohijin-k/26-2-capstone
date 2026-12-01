@@ -1,0 +1,25 @@
+{
+  "initial_remote_main": "34c6b75300102adff3ad6023ef09ebee4b0b3245",
+  "initial_ci": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46602224658",
+  "initial_ci_conclusion": "success",
+  "branch": "audit/d10b-nonresident-pdf-20261201",
+  "original_working_copy": "repositories/26-2-capstone (original branch/worktree preserved; only git fetch performed)",
+  "refs": [
+    "refs/heads/audit/d10b-nonresident-pdf-20261201 34c6b75300102adff3ad6023ef09ebee4b0b3245",
+    "refs/heads/main 1b198c34d01601b96790f11bb8fecfc7e10192f0",
+    "refs/tags/archive/feat/applicant-check a9a828f07e14ec8a66a4db0feb8846e9b2b36c3a",
+    "refs/tags/archive/feat/engine-v2 fffd46d0b31dc90395281903b91ae3807374a30e",
+    "refs/tags/archive/feat/job-docs-align 2f61f10ca320276022834e30f1a309c7345da26b",
+    "refs/tags/archive/feat/job-docs-reader 323f63be4ad2193e93ae5c96e930d66237a98416",
+    "refs/tags/archive/feat/merge-demo-dashboard d173014a4fb4a535ccf1b5f2006589eb865e98b2",
+    "refs/tags/archive/feat/own-default 9020028835725aadd86e0d24cb7597633269b9cd",
+    "refs/tags/archive/feat/own-fix b08936f7b8c5c05ff104d562b52355eb2f588e7e",
+    "refs/tags/archive/feat/own-ocr 5c0fd9ec307a8e3000b930e1ec7058528598992c",
+    "refs/tags/archive/main-before-split e449c550bdc9cc43b6793ca6636658c1f9f75cdd"
+  ],
+  "environment": [
+    "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "3.14.6"
+  ],
+  "scope": "Synthetic documents only. No institution rights/policy/deployment or operational DB changes. No previous unmerged PR resumed or merged."
+}

@@ -1,0 +1,591 @@
+[
+  {
+    "id": "v3q01-complete",
+    "source_sha256": "5d307c90313665e8f2be79da7fb35db4f838515571b28bbad0d359f204a4eefe",
+    "reference": "ELIGIBLE",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "건강보험자격확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "값 있음",
+        "사업장관리번호": "58371629401",
+        "가구원목록": "[{\"성명\":\"문하람\",\"생년월일\":\"1998-02-16\",\"자격취득일\":\"2022-04-12\",\"자격상실일\":\"\"},{\"성명\":\"문새별\",\"생년월일\":\"2007-10-09\",\"자격취득일\":\"2024-09-02\",\"자격상실일\":\"\"}]",
+        "가구원수": "2",
+        "판독검증": "11/11 통과",
+        "양식판독상태": "완전"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 170.0,
+          "y0": 199.9,
+          "x1": 209.0,
+          "y1": 212.9
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 370.0,
+          "y0": 199.9,
+          "x1": 455.3,
+          "y1": 212.9
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 295.0,
+          "y0": 564.9,
+          "x1": 360.1,
+          "y1": 577.9
+        },
+        "자격확인요청일": {
+          "page": 0,
+          "x0": 535.0,
+          "y0": 289.9,
+          "x1": 600.1,
+          "y1": 302.9
+        },
+        "사업장관리번호_상태": {
+          "page": 0,
+          "x0": 390.0,
+          "y0": 319.9,
+          "x1": 619.5,
+          "y1": 332.9
+        },
+        "사업장관리번호": {
+          "page": 0,
+          "x0": 390.0,
+          "y0": 319.9,
+          "x1": 619.5,
+          "y1": 332.9
+        },
+        "가구원목록": {
+          "page": 0,
+          "x0": 70.0,
+          "y0": 401.9,
+          "x1": 509.3,
+          "y1": 444.9
+        },
+        "가구원수": {
+          "page": 0,
+          "x0": 70.0,
+          "y0": 401.9,
+          "x1": 509.3,
+          "y1": 444.9
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 132
+    },
+    "findings": [
+      {
+        "code": "NHIS_SUBSCRIBER_IDENTITY_REVIEW",
+        "message": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+        "how_to_fix": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "건강보험 서류의 가입자 성명을 읽지 못했습니다."
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3q02-issue-absent",
+    "source_sha256": "eb2d0fb2ef5665eb1df23ffd2275e060735583e5b8c8a54427d7bd9daec68f8c",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "건강보험자격확인서",
+      "confidence": 0.4,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 170.0,
+          "y0": 199.9,
+          "x1": 209.0,
+          "y1": 212.9
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 370.0,
+          "y0": 199.9,
+          "x1": 455.3,
+          "y1": 212.9
+        },
+        "자격확인요청일": {
+          "page": 0,
+          "x0": 535.0,
+          "y0": 289.9,
+          "x1": 600.1,
+          "y1": 302.9
+        },
+        "사업장관리번호_상태": {
+          "page": 0,
+          "x0": 390.0,
+          "y0": 319.9,
+          "x1": 619.5,
+          "y1": 332.9
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 15
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.nhis.or.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3q03-issue-conflict",
+    "source_sha256": "9c9774dd162e1242d911cc4cdf01e87370bbd7fed102dc15a8c621d7b4069506",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "건강보험자격확인서",
+      "confidence": 0.4,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "9/12 통과",
+        "판독검증실패": "nhis_issue_location_unique, 발급일_consistent, 발급일_required",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 170.0,
+          "y0": 199.9,
+          "x1": 209.0,
+          "y1": 212.9
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 370.0,
+          "y0": 199.9,
+          "x1": 455.3,
+          "y1": 212.9
+        },
+        "자격확인요청일": {
+          "page": 0,
+          "x0": 535.0,
+          "y0": 289.9,
+          "x1": 600.1,
+          "y1": 302.9
+        },
+        "사업장관리번호_상태": {
+          "page": 0,
+          "x0": 390.0,
+          "y0": 319.9,
+          "x1": 619.5,
+          "y1": 332.9
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 16
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.nhis.or.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3q04-incomplete-member",
+    "source_sha256": "e19bee908cf7441d05137a7e23fd56d66a2b599c41a5f1db08e37bded218cac4",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "건강보험자격확인서",
+      "confidence": 0.4,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "발급일": "2026-11-14",
+        "자격확인요청일": "2026-11-10",
+        "사업장관리번호_상태": "못 읽음",
+        "판독검증": "10/11 통과",
+        "판독검증실패": "household_rows_read",
+        "판독경고": "자격확인 통보서의 필수 정보 또는 표 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 170.0,
+          "y0": 199.9,
+          "x1": 209.0,
+          "y1": 212.9
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 370.0,
+          "y0": 199.9,
+          "x1": 455.3,
+          "y1": 212.9
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 295.0,
+          "y0": 564.9,
+          "x1": 360.1,
+          "y1": 577.9
+        },
+        "자격확인요청일": {
+          "page": 0,
+          "x0": 535.0,
+          "y0": 289.9,
+          "x1": 600.1,
+          "y1": 302.9
+        },
+        "사업장관리번호_상태": {
+          "page": 0,
+          "x0": 390.0,
+          "y0": 319.9,
+          "x1": 619.5,
+          "y1": 332.9
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '건강보험자격확인' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 17
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "건강보험 자격확인서의 양식 또는 표 구조를 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 양식·표 구조이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 양식·표 구조이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.nhis.or.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3b01-partial-business",
+    "source_sha256": "9b1ee2ada278a47734ca08a0e7c3bbc7bb806287815a6d6537f49e0da63e4ad5",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "사업자등록증명",
+      "confidence": 0.4,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "판독검증": "3/36 통과",
+        "판독검증실패": "business_label_grid, business_number_format, business_number_checksum, business_joint_section_read, business_issue_location_unique, business_발급번호_read, business_과세유형_read, business_상호_read, business_사업자등록번호_read, business_성명_read, business_생년월일_read, business_사업장소재지_read, business_개업일_read, business_사업자등록일_read, business_업태_read, business_종목_read, business_공동사업자유무_read, business_발급일_read, business_registered_not_after_issue, business_issue_not_future, 발급번호_required, 과세유형_required, 상호_required, 사업자등록번호_required, 성명_required, 생년월일_required, 사업장소재지_required, 개업일_required, 사업자등록일_required, 업태_required, 종목_required, 공동사업자유무_required, 발급일_required",
+        "판독경고": "사업자등록증명의 필수 정보 또는 양식 구조를 완전히 확인하지 못했습니다.",
+        "양식판독상태": "불완전",
+        "근로근거신뢰도": "1.0"
+      },
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '사업자등록증명' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 13
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "사업자등록증명의 필수 정보 또는 양식을 완전히 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 사업자등록증명 필수 정보이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 사업자등록증명 필수 정보이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3b02-wrong-business-kind",
+    "source_sha256": "989076e374ba293063fe9dc3858bb442bdcf3bb38332fb44e5d43776925c9ff0",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "사업자등록증",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 131.67599487304688,
+          "y0": 207.1337890625,
+          "x1": 162.81198120117188,
+          "y1": 221.1337890625
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '사업자등록증' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 16
+    },
+    "findings": [
+      {
+        "code": "WRONG_DOCUMENT_TYPE",
+        "message": "'사업자등록증명' 자리에 '사업자등록증'을 올리신 것 같습니다.",
+        "how_to_fix": "이 자리에는 사업자등록증명이 필요합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "FAIL",
+        "detail": "본문에서 '사업자등록증' 제목·서식 단서를 확인했습니다."
+      }
+    ]
+  },
+  {
+    "id": "v3g01-generic-qualification",
+    "source_sha256": "5e59ad97c5e383301d6425a35ae61a95e8dea44b347f6c43fe905c756552cb98",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "건강보험자격확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-14",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-14",
+        "가구원수": "2"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 131.67599487304688,
+          "y0": 172.1337890625,
+          "x1": 162.81198120117188,
+          "y1": 186.1337890625
+        },
+        "가구원수": {
+          "page": 0,
+          "x0": 131.67599487304688,
+          "y0": 172.1337890625,
+          "x1": 139.45999145507812,
+          "y1": 186.1337890625
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '자격확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 18
+    },
+    "findings": [
+      {
+        "code": "NHIS_SUBSCRIBER_IDENTITY_REVIEW",
+        "message": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+        "how_to_fix": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "건강보험 서류의 가입자 성명을 읽지 못했습니다."
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3r02-savings-resident-no-issue",
+    "source_sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.8,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "주소변동내역": "불확실",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록초본' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 33
+    },
+    "findings": [
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PAGES_UNREADABLE",
+        "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+        "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "RESIDENT_APPLICANT_UNREADABLE",
+        "message": "초본의 신청인 정보를 읽지 못해 담당자가 확인합니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "첫 쪽 신청인 성명과 생년월일을 모두 판독해야 본인인증 정보와 대조할 수 있습니다."
+      },
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력 일부를 읽지 못했을 수 있습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      },
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+      }
+    ]
+  }
+]

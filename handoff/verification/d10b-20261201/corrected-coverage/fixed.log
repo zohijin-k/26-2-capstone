@@ -1,0 +1,14 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+acquisition-normal.pdf NEEDS_REVIEW 0.9 pdftext ['PDF_TEXT_UNVERIFIED']
+acquisition-render3.pdf NEEDS_REVIEW 0.9 pdftext ['PDF_TEXT_UNVERIFIED']
+qualification-normal.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+qualification-render3.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+insurance-normal.pdf NEEDS_REVIEW 0.98 pdftext ['PDF_TEXT_UNVERIFIED']
+insurance-render3.pdf NEEDS_REVIEW 0.98 pdftext ['PDF_TEXT_UNVERIFIED']
+payment-normal.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+payment-render3.pdf NEEDS_REVIEW 0.95 pdftext ['NHIS_SUBSCRIBER_IDENTITY_REVIEW', 'PDF_TEXT_UNVERIFIED']
+business-normal.pdf NEEDS_REVIEW 0.95 pdftext ['PDF_TEXT_UNVERIFIED']
+business-render3.pdf NEEDS_REVIEW 0.95 pdftext ['PDF_TEXT_UNVERIFIED']
+consent-normal.pdf NEEDS_REVIEW 0.8 pdftext ['LOW_OCR_CONFIDENCE', 'PDF_TEXT_UNVERIFIED']
+consent-render3.pdf NEEDS_REVIEW 0.8 pdftext ['LOW_OCR_CONFIDENCE', 'PDF_TEXT_UNVERIFIED']

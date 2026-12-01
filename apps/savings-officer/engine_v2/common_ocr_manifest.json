@@ -1,6 +1,6 @@
 {
  "files": {
-  "demo/backend/ocr/__init__.py": "cd041c1e5154c0dab0776120e52921796194231615b3736b56fbbdf12b61acd3",
+  "demo/backend/ocr/__init__.py": "106a6942b07a46d41f05e52d5faef2e52f7af32016b0e21e281b77430dbbf815",
   "demo/backend/ocr/base.py": "25c391e91717e97d3e87b1ccbc09f5d507637a777611a80dc6b60a8429711233",
   "demo/backend/ocr/file_evidence.py": "c3e4d163b3945c2da7d02b4d4a0c4363595d15e43d2b8a2b0e1224f71ee42eac",
   "demo/backend/ocr/fixture.py": "45ad43cf9f7ac09acf1c7a4cd3d0d3c6e4de41b625db81c740be24013953ada6",
@@ -23,6 +23,7 @@
   "engine_v2/pipeline/preprocess.py": "b86e7796773bd8f3c2bd015101da9a54d5eacf254df62aef9e2f3be3bbf27773",
   "engine_v2/pipeline/privacy.py": "cd0c3644de42759639d83922422f2c7c879d74696a34648c6370abd7dbfa8da8",
   "engine_v2/pipeline/resident_title.py": "48e606ee5a11f740bece7af908e4168a66d9b7fc0990e9a6c9730fedd51adcbe",
+  "engine_v2/pipeline/text_layer_trust.py": "97054721d436eb043a67885111d65ca37d7c92f6ac34fb9e40d0efe3ee8bc12c",
   "engine_v2/tools/common_ocr_parity.py": "465216e5994be3f238d1c9dcef7209dfeea95950b1031e4a8829320b8d8f8660",
   "engine_v2/tools/fetch_own_models.py": "9400665a8521325a97da4f63ea130b2167828455349b7854ec2747eb74c9e748"
  },

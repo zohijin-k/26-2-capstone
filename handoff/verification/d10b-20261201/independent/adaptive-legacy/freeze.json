@@ -1,0 +1,9 @@
+{
+  "inference_started": false,
+  "utc": "2026-12-01T08:55:57.751149+00:00",
+  "label": "adaptive targeted review, not initial independent sample",
+  "files": {
+    "adaptive-legacy/mixed-hidden-no-folio.pdf": "83a8c766606a8527a40daeb4dd2c866639c19cd13ffd459f3de4dc2b7689d5ea",
+    "legacy_mixed.py": "0711a4cb548602b5f25c207be4852c69f6073c0ac4ad13eaeba3bb2f228481c7"
+  }
+}

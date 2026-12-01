@@ -1,0 +1,4 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+consent-normal.pdf NEEDS_REVIEW 0.95 pdftext ['PDF_TEXT_UNVERIFIED']
+consent-render3.pdf NEEDS_REVIEW 0.95 pdftext ['PDF_TEXT_UNVERIFIED']

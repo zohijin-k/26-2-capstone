@@ -1,0 +1,25 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+interview-ordinary NEEDS_REVIEW pdftext 0.95 True
+interview-render3 NEEDS_REVIEW pdftext 0.95 True
+interview-occluded NEEDS_REVIEW pdftext 0.4 True
+exam-ordinary NEEDS_REVIEW pdftext 0.95 True
+exam-render3 NEEDS_REVIEW pdftext 0.95 True
+exam-occluded NEEDS_REVIEW pdftext 0.4 True
+transcript-ordinary NEEDS_REVIEW pdftext 0.95 True
+transcript-render3 NEEDS_REVIEW pdftext 0.95 True
+transcript-occluded NEEDS_REVIEW pdftext 0.4 True
+interview-date-absent NEEDS_REVIEW pdftext 0.9 True
+interview-issue-old FAIL pdftext 0.95 True
+interview-other-person FAIL pdftext 0.95 True
+interview-rotated NEEDS_REVIEW pdftext 0.95 True
+2026-12-01 19:01:42.823 Python[19778:9956052] 2026-12-01 19:01:42.823184 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+interview-scan PASS own 0.95 True
+interview-mixed NEEDS_REVIEW own 0.95 True
+mapping-presence-control NEEDS_REVIEW pdftext 0.95 True
+interview-render3-corrected NEEDS_REVIEW pdftext 0.95 True
+exam-render3-corrected NEEDS_REVIEW pdftext 0.95 True
+transcript-render3-corrected NEEDS_REVIEW pdftext 0.95 True
+interview-tounicode-old-issue NEEDS_REVIEW pdftext 0.95 True
+interview-actualtext-old-issue NEEDS_REVIEW pdftext 0.95 True
+interview-tounicode-eligible NEEDS_REVIEW pdftext 0.95 True

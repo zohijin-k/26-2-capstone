@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+# Preserve immutable tool logs including their original trailing spaces.
+*.log -whitespace

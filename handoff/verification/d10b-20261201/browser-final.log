@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/browser_final.py", line 24, in <module>
+    subprocess.run(['node',str(B/'pdf_review.e2e.mjs')],cwd=R,env={**env,
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     'PLAYWRIGHT_MODULE':str(R/'.run/browser-tools/node_modules/playwright-core/index.mjs'),
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     'UI_E2E_ACTORS':str(D/'actors.json'),'E2E_OUTPUT_DIR':str(D/label)},stdout=log,stderr=subprocess.STDOUT,check=True,timeout=240)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['node', '/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/pdf_review.e2e.mjs']' returned non-zero exit status 1.

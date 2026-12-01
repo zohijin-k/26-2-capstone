@@ -1,0 +1,1261 @@
+
+=== 출처·공통 OCR·모델 고정값 (check_sources.py)
+OK   savings-officer: fetch_own_models.ASSETS == SOURCES.json models
+OK   savings-officer: common_ocr_manifest models == SOURCES.json models
+OK   youth: fetch_own_models.ASSETS == SOURCES.json models
+OK   youth: common_ocr_manifest models == SOURCES.json models
+OK   savings-officer: squash commit records source 39bdb38ed08f
+OK   savings-officer: imported tree recorded (ea1d60f91859)
+OK   savings-officer: imported tree + 12 excluded entries == source tree ef8486725a14 (offline proof)
+OK   savings-officer: integration-time edits (15 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/savings-officer/demo/backend/llm_client.py: AST identical to the imported source (comments/docstrings only)
+OK   apps/savings-officer/engine_v2/tests/test_classify_recovery_diag.py: recorded test adaptation — skip only with the synthetic 서식5 (needs the official form's printed box ink, R6)
+OK   apps/savings-officer/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO savings-officer: 70 files changed after integration (normal development, not part of provenance)
+OK   savings-applicant: squash commit records source a4fb1c59a9bc
+OK   savings-applicant: imported tree recorded (400f5646a143)
+OK   savings-applicant: imported tree + 12 excluded entries == source tree 8b13bd2cd08f (offline proof)
+OK   savings-applicant: integration-time edits (12 files) are exactly the listed path/doc edits and synthetic stand-ins
+INFO savings-applicant: 0 files changed after integration (normal development, not part of provenance)
+OK   youth: squash commit records source 7ddf281a4f5b
+OK   youth: imported tree recorded (eca89403ffda)
+OK   youth: imported tree + 221 excluded entries == source tree 7169ef6255be (offline proof)
+OK   youth: integration-time edits (14 files) are exactly the listed path/doc edits and synthetic stand-ins
+OK   apps/youth/demo/backend/tests/test_security_access.py: recorded test adaptation — public-asset access test serves manifest-named synthetic HWP placeholders from tmp (original HWP excluded, R6)
+OK   apps/youth/engine_v2/tests/test_make_job_docs.py: recorded test adaptation — skip only with the synthetic interview template (needs the official form's printed labels, R6)
+INFO youth: 79 files changed after integration (normal development, not part of provenance)
+OK   none of the 162 excluded rights-unconfirmed blobs is in the current tree
+OK   savings-officer: COMMON_OCR_MATCHES_MANIFEST sha256=e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328
+OK   youth: COMMON_OCR_MATCHES_MANIFEST sha256=e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328
+OK   savings-officer vs youth: COMMON_OCR_IDENTICAL
+OK   common OCR manifest sha256 == SOURCES.json (e8f1aa3d89b1)
+OK   official scripts/docs need no sibling clone (../26-2-*)
+OK   savings-officer: security.py {"files_checked": 1194, "findings": []}
+OK   savings-applicant: security.py {"files_checked": 839, "findings": []}
+OK   youth: security.py {"files_checked": 1497, "findings": []}
+OK   no tracked symlink/.env/database/key file in the whole repository
+OK   .github/workflows/monorepo-ci.yml: SHA-pinned actions, no secrets, read-only permissions
+SOURCES_OK
+
+=== 합성 대체 서식·로고 (make_synthetic_assets.py --check)
+OK   apps/savings-officer/demo/fixtures/templates/서식1.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식2.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식3.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식4.pdf
+OK   apps/savings-officer/demo/fixtures/templates/서식5.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_application.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_consent.pdf
+OK   apps/savings-officer/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/savings-officer/demo/frontend/src/assets/brand/jb-logo.png
+OK   apps/savings-applicant/demo/fixtures/templates/서식1.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식2.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식3.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식4.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/서식5.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_application.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_consent.pdf
+OK   apps/savings-applicant/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/savings-applicant/demo/frontend/src/assets/brand/jb-logo.png
+OK   apps/youth/demo/fixtures/templates/서식1.pdf
+OK   apps/youth/demo/fixtures/templates/서식2.pdf
+OK   apps/youth/demo/fixtures/templates/서식3.pdf
+OK   apps/youth/demo/fixtures/templates/서식4.pdf
+OK   apps/youth/demo/fixtures/templates/서식5.pdf
+OK   apps/youth/demo/fixtures/templates/job_application.pdf
+OK   apps/youth/demo/fixtures/templates/job_consent.pdf
+OK   apps/youth/demo/fixtures/templates/job_interview_confirmation.pdf
+OK   apps/youth/demo/frontend/src/assets/brand/jbyouthhub-logo.png
+SYNTHETIC_ASSETS_OK
+
+=== savings-officer CI 필수 백엔드 시험
+VERIFIED_SOURCE_TREE=d22a429676dee95693338d4d6fafece5cf7c2db5
+........................................................................ [  6%]
+........................................................................ [ 12%]
+........................................................................ [ 18%]
+........................................................................ [ 24%]
+.........ss............................................................. [ 30%]
+........................................................................ [ 36%]
+........................................................................ [ 42%]
+........................................................................ [ 48%]
+........................................................................ [ 55%]
+........................................................................ [ 61%]
+........................................................................ [ 67%]
+........................................................................ [ 73%]
+........................................................................ [ 79%]
+........................................................................ [ 85%]
+........................................................................ [ 91%]
+........................................................................ [ 97%]
+.........................                                                [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fitz/__init__.py:17
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+engine_v2/tests/test_classify_recovery_diag.py: 37 warnings
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/demo/backend/ocr/admin_consent_scan.py:43: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    dark = sum(1 for value in diff.getdata() if value > 45)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1175 passed, 2 skipped, 44 warnings in 165.27s (0:02:45)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+=== youth CI 필수 백엔드 시험
+VERIFIED_SOURCE_TREE=d22a429676dee95693338d4d6fafece5cf7c2db5
+........................................................................ [  6%]
+........................................................................ [ 13%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+...................s.................................................... [ 33%]
+........................................................................ [ 40%]
+..................s..................................................... [ 46%]
+........................................................................ [ 53%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+....................................................................     [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+demo/backend/tests/test_submitted_document_immutability.py::test_real_job_submission_rejects_mutation_and_preserves_review[upload]
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1074 passed, 2 skipped, 7 warnings in 186.92s (0:03:06)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+=== savings-officer 프런트
+
+> demo-frontend@0.0.0 build
+> tsc -b && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 53 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pdfjs/cmaps/CNS2-V.bcmap                                0.09 kB
+dist/pdfjs/cmaps/Roman.bcmap                                 0.09 kB
+dist/pdfjs/cmaps/Katakana.bcmap                              0.10 kB
+dist/pdfjs/cmaps/ETenms-B5-H.bcmap                           0.10 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap                      0.11 kB
+dist/pdfjs/cmaps/Hiragana.bcmap                              0.12 kB
+dist/pdfjs/cmaps/Hankaku.bcmap                               0.13 kB
+dist/pdfjs/cmaps/B5-V.bcmap                                  0.14 kB
+dist/pdfjs/cmaps/CNS1-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/B5pc-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/HKdla-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKdlb-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKgccs-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm314-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm471-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-V.bcmap                        0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/ETHK-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/ETen-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/HKscs-B5-V.bcmap                            0.15 kB
+dist/pdfjs/cmaps/KSC-V.bcmap                                 0.16 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/KSC-EUC-V.bcmap                             0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF16-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/KSC-Johab-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCpc-EUC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/V.bcmap                                     0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF32-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/78-V.bcmap                                  0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF8-V.bcmap                          0.16 kB
+dist/pdfjs/cmaps/EUC-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/RKSJ-V.bcmap                                0.17 kB
+dist/pdfjs/cmaps/ETenms-B5-V.bcmap                           0.17 kB
+dist/pdfjs/cmaps/78-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/78-RKSJ-V.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GB-V.bcmap                                  0.17 kB
+dist/pdfjs/cmaps/GBT-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/UniGB-UTF16-V.bcmap                         0.17 kB
+dist/pdfjs/cmaps/UniKS-UCS2-V.bcmap                          0.17 kB
+dist/pdfjs/cmaps/GB-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/WP-Symbol.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GBK-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBT-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBKp-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/GBpc-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF8-V.bcmap                          0.18 kB
+dist/pdfjs/cmaps/GBTpc-EUC-V.bcmap                           0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF32-V.bcmap                         0.18 kB
+dist/pdfjs/cmaps/UniGB-UCS2-V.bcmap                          0.19 kB
+dist/pdfjs/cmaps/Ext-V.bcmap                                 0.21 kB
+dist/pdfjs/cmaps/Adobe-GB1-0.bcmap                           0.21 kB
+dist/pdfjs/cmaps/Ext-RKSJ-V.bcmap                            0.21 kB
+dist/pdfjs/cmaps/GBK2K-V.bcmap                               0.21 kB
+dist/pdfjs/cmaps/Adobe-Japan1-0.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-1.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-2.bcmap                        0.23 kB
+dist/pdfjs/cmaps/Adobe-Korea1-0.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-Japan1-3.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-GB1-1.bcmap                           0.25 kB
+dist/pdfjs/cmaps/NWP-V.bcmap                                 0.25 kB
+dist/pdfjs/cmaps/90pv-RKSJ-V.bcmap                           0.26 kB
+dist/pdfjs/cmaps/Add-V.bcmap                                 0.28 kB
+dist/pdfjs/cmaps/Add-RKSJ-V.bcmap                            0.28 kB
+dist/pdfjs/cmaps/78ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90msp-RKSJ-V.bcmap                          0.29 kB
+dist/pdfjs/cmaps/Adobe-CNS1-0.bcmap                          0.31 kB
+dist/pdfjs/cmaps/Adobe-Japan1-4.bcmap                        0.33 kB
+dist/pdfjs/cmaps/Adobe-CNS1-1.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-CNS1-2.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-Korea1-1.bcmap                        0.38 kB
+dist/pdfjs/cmaps/Adobe-Korea1-2.bcmap                        0.39 kB
+dist/pdfjs/cmaps/Adobe-CNS1-3.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-4.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-5.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-6.bcmap                          0.40 kB
+dist/index.html                                              0.42 kB │ gzip:   0.32 kB
+dist/pdfjs/cmaps/Adobe-Japan1-5.bcmap                        0.43 kB
+dist/pdfjs/cmaps/Adobe-GB1-2.bcmap                           0.46 kB
+dist/pdfjs/cmaps/Adobe-GB1-3.bcmap                           0.47 kB
+dist/pdfjs/cmaps/Adobe-Japan1-6.bcmap                        0.48 kB
+dist/pdfjs/cmaps/CNS2-H.bcmap                                0.50 kB
+dist/pdfjs/cmaps/GB-H.bcmap                                  0.52 kB
+dist/pdfjs/cmaps/RKSJ-H.bcmap                                0.53 kB
+dist/pdfjs/cmaps/GB-EUC-H.bcmap                              0.54 kB
+dist/pdfjs/cmaps/H.bcmap                                     0.55 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_JBIG2                          0.55 kB
+dist/pdfjs/cmaps/GBpc-EUC-H.bcmap                            0.55 kB
+dist/pdfjs/cmaps/EUC-H.bcmap                                 0.57 kB
+dist/pdfjs/cmaps/Adobe-GB1-4.bcmap                           0.60 kB
+dist/pdfjs/cmaps/Adobe-GB1-5.bcmap                           0.62 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-V.bcmap                        0.64 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap                    0.64 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-V.bcmap                         0.66 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-V.bcmap                        0.67 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-V.bcmap                         0.67 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap                    0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap                     0.68 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap                   0.68 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap               0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap                   0.70 kB
+dist/pdfjs/cmaps/CNS1-H.bcmap                                0.70 kB
+dist/pdfjs/cmaps/90msp-RKSJ-H.bcmap                          0.71 kB
+dist/pdfjs/cmaps/90ms-RKSJ-H.bcmap                           0.72 kB
+dist/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap                      0.72 kB
+dist/pdfjs/cmaps/83pv-RKSJ-H.bcmap                           0.90 kB
+dist/pdfjs/cmaps/90pv-RKSJ-H.bcmap                           0.98 kB
+dist/pdfjs/cmaps/B5-H.bcmap                                  1.08 kB
+dist/pdfjs/cmaps/B5pc-H.bcmap                                1.09 kB
+dist/pdfjs/wasm/LICENSE_QCMS                                 1.12 kB
+dist/pdfjs/cmaps/ETen-B5-H.bcmap                             1.12 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG                       1.28 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_QCMS                           1.28 kB
+dist/pdfjs/standard_fonts/LICENSE_FOXIT                      1.55 kB
+dist/pdfjs/cmaps/HKm314-B5-H.bcmap                           1.77 kB
+dist/pdfjs/cmaps/CNS-EUC-H.bcmap                             1.78 kB
+dist/pdfjs/cmaps/KSC-H.bcmap                                 1.83 kB
+dist/pdfjs/cmaps/KSC-EUC-H.bcmap                             1.84 kB
+dist/pdfjs/cmaps/CNS-EUC-V.bcmap                             1.92 kB
+dist/pdfjs/cmaps/KSCpc-EUC-H.bcmap                           2.02 kB
+dist/pdfjs/cmaps/LICENSE                                     2.08 kB
+dist/pdfjs/wasm/LICENSE_OPENJPEG                             2.11 kB
+dist/pdfjs/cmaps/HKm471-B5-H.bcmap                           2.17 kB
+dist/pdfjs/cmaps/HKgccs-B5-H.bcmap                           2.29 kB
+dist/pdfjs/cmaps/78-H.bcmap                                  2.37 kB
+dist/pdfjs/cmaps/78-RKSJ-H.bcmap                             2.39 kB
+dist/pdfjs/cmaps/78-EUC-H.bcmap                              2.40 kB
+dist/pdfjs/cmaps/Add-RKSJ-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/HKdlb-B5-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/Add-H.bcmap                                 2.41 kB
+dist/pdfjs/cmaps/Ext-H.bcmap                                 2.53 kB
+dist/pdfjs/cmaps/Ext-RKSJ-H.bcmap                            2.54 kB
+dist/pdfjs/cmaps/78ms-RKSJ-H.bcmap                           2.65 kB
+dist/pdfjs/cmaps/HKdla-B5-H.bcmap                            2.65 kB
+dist/pdfjs/cmaps/NWP-H.bcmap                                 2.76 kB
+dist/pdfjs/cmaps/KSCms-UHC-H.bcmap                           2.78 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap                        2.78 kB
+dist/pdfjs/standard_fonts/LICENSE_LIBERATION                 4.41 kB
+dist/pdfjs/cmaps/ETHK-B5-H.bcmap                             4.42 kB
+dist/pdfjs/cmaps/HKscs-B5-H.bcmap                            4.43 kB
+dist/pdfjs/wasm/quickjs-eval.js                              6.21 kB
+dist/pdfjs/cmaps/GBT-H.bcmap                                 7.26 kB
+dist/pdfjs/cmaps/GBT-EUC-H.bcmap                             7.29 kB
+dist/pdfjs/cmaps/GBTpc-EUC-H.bcmap                           7.29 kB
+dist/pdfjs/LICENSE                                          10.17 kB
+dist/pdfjs/wasm/LICENSE_JBIG2                               12.86 kB
+dist/pdfjs/cmaps/GBKp-EUC-H.bcmap                           14.68 kB
+dist/pdfjs/cmaps/GBK-EUC-H.bcmap                            14.69 kB
+dist/pdfjs/standard_fonts/FoxitSymbol.pfb                   16.72 kB
+dist/pdfjs/cmaps/KSC-Johab-H.bcmap                          16.79 kB
+dist/pdfjs/standard_fonts/FoxitFixed.pfb                    17.59 kB
+dist/pdfjs/standard_fonts/FoxitFixedBold.pfb                18.05 kB
+dist/pdfjs/standard_fonts/FoxitFixedItalic.pfb              18.74 kB
+dist/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb          19.15 kB
+dist/pdfjs/standard_fonts/FoxitSerifBold.pfb                19.39 kB
+dist/pdfjs/standard_fonts/FoxitSerif.pfb                    19.46 kB
+dist/pdfjs/cmaps/GBK2K-H.bcmap                              19.66 kB
+dist/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb          20.73 kB
+dist/pdfjs/standard_fonts/FoxitSerifItalic.pfb              21.22 kB
+dist/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap                    23.29 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-H.bcmap                        25.43 kB
+dist/pdfjs/cmaps/UniKS-UCS2-H.bcmap                         25.78 kB
+dist/pdfjs/cmaps/UniKS-UTF16-H.bcmap                        26.32 kB
+dist/pdfjs/cmaps/UniKS-UTF32-H.bcmap                        26.45 kB
+dist/pdfjs/cmaps/UniKS-UTF8-H.bcmap                         27.79 kB
+dist/pdfjs/standard_fonts/FoxitDingbats.pfb                 29.51 kB
+dist/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap                       33.97 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-H.bcmap                       39.44 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap                   39.53 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap                  40.51 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-H.bcmap                       40.53 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap              40.60 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap                   40.63 kB
+dist/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap                    40.95 kB
+dist/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap                      41.19 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-H.bcmap                        41.69 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap                    41.77 kB
+dist/pdfjs/cmaps/UniGB-UCS2-H.bcmap                         43.36 kB
+dist/pdfjs/cmaps/UniGB-UTF16-H.bcmap                        44.08 kB
+dist/pdfjs/cmaps/UniGB-UTF32-H.bcmap                        45.73 kB
+dist/pdfjs/cmaps/UniGB-UTF8-H.bcmap                         46.83 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-H.bcmap                        48.28 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-H.bcmap                       50.41 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-H.bcmap                       52.67 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-H.bcmap                        53.62 kB
+dist/pdfjs/wasm/qcms_bg.wasm                                88.83 kB │ gzip:  33.45 kB
+dist/pdfjs/wasm/jbig2.wasm                                 104.85 kB │ gzip:  40.89 kB
+dist/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf    135.12 kB
+dist/pdfjs/standard_fonts/LiberationSans-Bold.ttf          137.05 kB
+dist/pdfjs/standard_fonts/LiberationSans-Regular.ttf       139.51 kB
+dist/pdfjs/wasm/jbig2_nowasm_fallback.js                   145.70 kB
+dist/pdfjs/standard_fonts/LiberationSans-Italic.ttf        162.03 kB
+dist/pdfjs/wasm/openjpeg.wasm                              252.03 kB │ gzip:  83.79 kB
+dist/assets/PretendardGOV-Regular.subset-RgV5jWl6.woff2    263.04 kB
+dist/assets/PretendardGOV-Medium.subset-BnGIyvMz.woff2     265.41 kB
+dist/assets/PretendardGOV-Bold.subset-Crg1ui7b.woff2       267.24 kB
+dist/pdfjs/wasm/quickjs-eval.wasm                          432.49 kB │ gzip: 207.41 kB
+dist/pdfjs/wasm/openjpeg_nowasm_fallback.js                451.59 kB
+dist/assets/pdf.worker.min-iDqQPrd3.mjs                  1,232.30 kB
+dist/assets/index-FeF7dlxr.css                              50.24 kB │ gzip:   9.63 kB
+dist/assets/index-9FzcsL7V.js                              731.14 kB │ gzip: 223.98 kB
+
+✓ built in 545ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+> demo-frontend@0.0.0 lint
+> oxlint
+
+✔ reason codes never reach the officer: Korean title only, codes stripped from sentences (0.757083ms)
+✔ reading warnings split into one sentence per line without duplicates (0.479208ms)
+✔ insurance maps become readable label/value rows, not JSON text (0.206917ms)
+✔ monthly amounts become a month/won table sorted by month (104.938875ms)
+✔ enrolment rows drop bbox and confidence (0.261417ms)
+✔ verification payloads read as sentences with Korean labels (0.229583ms)
+✔ household, payment table, totals and attachments read as tables or sentences (0.487208ms)
+✔ failed check names become Korean sentences, including patterned names (1.052458ms)
+✔ every validation name in the engine source has a Korean phrase (25.18325ms)
+✔ no field ever renders JSON syntax, even unknown nested payloads (0.695792ms)
+✔ lists, periods, empties, plain text and technical fields (0.129917ms)
+✔ visibility reasons stay explicit even for historical high-confidence rows (1.380791ms)
+✔ ordinary read results and unrelated diagnostic substrings are not visibility warnings (0.148458ms)
+✔ D10-b text trust is distinct from OCR confidence (0.064458ms)
+✔ success is based on readback; newer typing survives a delayed save and synchronous duplicate clicks (0.955625ms)
+✔ HTTP 400 retains draft and requires a read before explicit retry (0.226709ms)
+✔ HTTP 401 retains draft and requires a read before explicit retry (0.102667ms)
+✔ HTTP 403 retains draft and requires a read before explicit retry (0.093083ms)
+✔ HTTP 409 retains draft and requires a read before explicit retry (0.105125ms)
+✔ HTTP 500 retains draft and requires a read before explicit retry (0.087875ms)
+✔ HTTP 503 retains draft and requires a read before explicit retry (0.989167ms)
+✔ TypeError: committed response loss recovers by GET without another POST (0.125917ms)
+✔ TimeoutError: committed response loss recovers by GET without another POST (0.081667ms)
+✔ POST success followed by GET failure is unconfirmed, never a false success (0.158625ms)
+✔ preflight detects a changed server snapshot, preserves input and requires explicit acceptance (0.116375ms)
+✔ a GET mismatch after POST remains stale and never overwrites a draft (0.067833ms)
+✔ unmounted response cannot affect another editor or fire saved callbacks (0.068958ms)
+✔ generic checklist failure/recheck retains the unsaved decision memo (0.119ms)
+✔ initial read alone does not guard navigation or create a sensitive draft (0.052917ms)
+✔ CAS rejects a change between preflight and POST; no automatic rebase or retry (0.415291ms)
+✔ CAS conflict with latest GET unavailable cannot accept an old version (0.090958ms)
+✔ revision change alone invalidates baseline even with identical memo and decision (0.043667ms)
+✔ unrelated business 409 is not classified as revision conflict (0.612708ms)
+✔ missing read revision fails closed before POST (0.582292ms)
+✔ HTTP error parsing exposes only the supported structured code (22.37ms)
+✔ transport accepts observed version maps without changing stale tokens (0.15775ms)
+✔ unversioned/invalid transport token undefined fails closed (0.782459ms)
+✔ unversioned/invalid transport token null fails closed (0.181666ms)
+✔ unversioned/invalid transport token 0 fails closed (0.084458ms)
+✔ unversioned/invalid transport token -1 fails closed (0.084042ms)
+✔ unversioned/invalid transport token 1.5 fails closed (0.075417ms)
+✔ unversioned/invalid transport token 9007199254740991 fails closed (0.032542ms)
+✔ bulk transport rejects duplicate, extra and missing application tokens (0.069ms)
+✔ initial 404 and connection failures report a read failure without a write or memo claim (0.202291ms)
+✔ only officer API 401 responses send the login screen back (0.761708ms)
+✔ the session check tells signed-in, signed-out and unconfigured apart (59.266833ms)
+✔ login posts only the password and reports the server reason (2.952417ms)
+✔ queues split by officer decision first, then by AI verdict, without changing rows (0.999375ms)
+✔ search and submitted-date filters match number, name and inclusive day range (0.147167ms)
+✔ importance counts non-PASS originals and missing required documents only (0.091125ms)
+✔ importance puts two review documents above one, then oldest first; latest/oldest follow submitted time (0.199042ms)
+✔ opening a row starts at the first non-PASS original and never at a missing one (0.096333ms)
+✔ multiple unassigned pages select by document ID and missing originals stay empty (0.081458ms)
+✔ all application pages are collected and keep the first page role and scope (0.118125ms)
+✔ empty API stays empty and page failures propagate (0.32025ms)
+✔ an unknown explicit mock detail rejects through the normal error path (0.172417ms)
+✔ root and removed entry URLs resolve to the officer list (0.27175ms)
+✔ detail selection survives URL round trip without restoring role or business filters (0.143458ms)
+✔ actual list component shows one queue tab of application rows with counts (121.730458ms)
+✔ tiebreak key renders in priority order without exposing birth dates (18.181333ms)
+✔ PDF authorization, absence, network and decoding failures have distinct safe copy (0.49875ms)
+✖ PDF.js auxiliary resources retain the exact distribution notices in builds and development (275.497708ms)
+✔ scan abstract reads as completeness, never as low OCR confidence; engine text only in audit (1.140916ms)
+✔ a legacy reason without projection fields still renders its stored title and sentence (0.20125ms)
+✔ the backend priority decides what the officer checks first (0.088292ms)
+✔ list row does not repeat a reason its shown document already stores, but keeps engine-only reasons (0.097083ms)
+✔ the source tag never hides who wrote the summary (0.782875ms)
+✔ check points jump only to documents on screen (0.119917ms)
+✔ evidence kinds are told apart and documents get short names (0.209917ms)
+✔ a check point highlights the original only where the field has coordinates (0.083417ms)
+✔ document notes follow the tab order and drop unknown slots (0.1165ms)
+✔ generated time is shortened and unknown formats pass through (0.09725ms)
+✔ mock preview summary uses only the synthetic verdict it describes (0.323083ms)
+✔ evidence of the same kind is shown as one group (0.157958ms)
+✔ a single disqualifying reason is marked as a fail and listed first (0.25225ms)
+✔ fits the widest page of mixed sizes at narrow widths (2.918666ms)
+✔ fits rotated geometry, large image originals, and preserves small originals (0.29675ms)
+✔ loading and zero-sized containers have a finite fallback (0.0955ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 77
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1028.9815
+
+✖ failing tests:
+
+test at tests/pdfjs-notices.test.ts:8:1
+✖ PDF.js auxiliary resources retain the exact distribution notices in builds and development (275.497708ms)
+  Error: listen EPERM: operation not permitted 127.0.0.1
+      at Server.setupListenHandle [as _listen2] (node:net:2368:21)
+      at listenInCluster (node:net:2499:12)
+      at node:net:2728:7
+      at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+    code: 'EPERM',
+    errno: -1,
+    syscall: 'listen',
+    address: '127.0.0.1'
+  }
+
+=== youth 프런트
+
+> demo-frontend@0.0.0 build
+> tsc -b && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 167 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pdfjs/cmaps/CNS2-V.bcmap                                0.09 kB
+dist/pdfjs/cmaps/Roman.bcmap                                 0.09 kB
+dist/pdfjs/cmaps/Katakana.bcmap                              0.10 kB
+dist/pdfjs/cmaps/ETenms-B5-H.bcmap                           0.10 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap                      0.11 kB
+dist/pdfjs/cmaps/Hiragana.bcmap                              0.12 kB
+dist/pdfjs/cmaps/Hankaku.bcmap                               0.13 kB
+dist/pdfjs/cmaps/B5-V.bcmap                                  0.14 kB
+dist/pdfjs/cmaps/CNS1-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/B5pc-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/HKdla-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKdlb-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKgccs-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm314-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm471-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-V.bcmap                        0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/ETHK-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/ETen-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/HKscs-B5-V.bcmap                            0.15 kB
+dist/pdfjs/cmaps/KSC-V.bcmap                                 0.16 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/KSC-EUC-V.bcmap                             0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF16-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/KSC-Johab-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCpc-EUC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/V.bcmap                                     0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF32-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/78-V.bcmap                                  0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF8-V.bcmap                          0.16 kB
+dist/pdfjs/cmaps/EUC-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/RKSJ-V.bcmap                                0.17 kB
+dist/pdfjs/cmaps/ETenms-B5-V.bcmap                           0.17 kB
+dist/pdfjs/cmaps/78-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/78-RKSJ-V.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GB-V.bcmap                                  0.17 kB
+dist/pdfjs/cmaps/GBT-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/UniGB-UTF16-V.bcmap                         0.17 kB
+dist/pdfjs/cmaps/UniKS-UCS2-V.bcmap                          0.17 kB
+dist/pdfjs/cmaps/GB-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/WP-Symbol.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GBK-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBT-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBKp-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/GBpc-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF8-V.bcmap                          0.18 kB
+dist/pdfjs/cmaps/GBTpc-EUC-V.bcmap                           0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF32-V.bcmap                         0.18 kB
+dist/pdfjs/cmaps/UniGB-UCS2-V.bcmap                          0.19 kB
+dist/pdfjs/cmaps/Ext-V.bcmap                                 0.21 kB
+dist/pdfjs/cmaps/Adobe-GB1-0.bcmap                           0.21 kB
+dist/pdfjs/cmaps/Ext-RKSJ-V.bcmap                            0.21 kB
+dist/pdfjs/cmaps/GBK2K-V.bcmap                               0.21 kB
+dist/pdfjs/cmaps/Adobe-Japan1-0.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-1.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-2.bcmap                        0.23 kB
+dist/pdfjs/cmaps/Adobe-Korea1-0.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-Japan1-3.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-GB1-1.bcmap                           0.25 kB
+dist/pdfjs/cmaps/NWP-V.bcmap                                 0.25 kB
+dist/pdfjs/cmaps/90pv-RKSJ-V.bcmap                           0.26 kB
+dist/pdfjs/cmaps/Add-V.bcmap                                 0.28 kB
+dist/pdfjs/cmaps/Add-RKSJ-V.bcmap                            0.28 kB
+dist/pdfjs/cmaps/78ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90msp-RKSJ-V.bcmap                          0.29 kB
+dist/pdfjs/cmaps/Adobe-CNS1-0.bcmap                          0.31 kB
+dist/pdfjs/cmaps/Adobe-Japan1-4.bcmap                        0.33 kB
+dist/pdfjs/cmaps/Adobe-CNS1-1.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-CNS1-2.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-Korea1-1.bcmap                        0.38 kB
+dist/pdfjs/cmaps/Adobe-Korea1-2.bcmap                        0.39 kB
+dist/pdfjs/cmaps/Adobe-CNS1-3.bcmap                          0.40 kB
+dist/index.html                                              0.40 kB │ gzip:   0.29 kB
+dist/pdfjs/cmaps/Adobe-CNS1-4.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-5.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-6.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-Japan1-5.bcmap                        0.43 kB
+dist/pdfjs/cmaps/Adobe-GB1-2.bcmap                           0.46 kB
+dist/pdfjs/cmaps/Adobe-GB1-3.bcmap                           0.47 kB
+dist/pdfjs/cmaps/Adobe-Japan1-6.bcmap                        0.48 kB
+dist/pdfjs/cmaps/CNS2-H.bcmap                                0.50 kB
+dist/pdfjs/cmaps/GB-H.bcmap                                  0.52 kB
+dist/pdfjs/cmaps/RKSJ-H.bcmap                                0.53 kB
+dist/pdfjs/cmaps/GB-EUC-H.bcmap                              0.54 kB
+dist/pdfjs/cmaps/H.bcmap                                     0.55 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_JBIG2                          0.55 kB
+dist/pdfjs/cmaps/GBpc-EUC-H.bcmap                            0.55 kB
+dist/pdfjs/cmaps/EUC-H.bcmap                                 0.57 kB
+dist/pdfjs/cmaps/Adobe-GB1-4.bcmap                           0.60 kB
+dist/pdfjs/cmaps/Adobe-GB1-5.bcmap                           0.62 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-V.bcmap                        0.64 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap                    0.64 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-V.bcmap                         0.66 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-V.bcmap                        0.67 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-V.bcmap                         0.67 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap                    0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap                     0.68 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap                   0.68 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap               0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap                   0.70 kB
+dist/pdfjs/cmaps/CNS1-H.bcmap                                0.70 kB
+dist/pdfjs/cmaps/90msp-RKSJ-H.bcmap                          0.71 kB
+dist/pdfjs/cmaps/90ms-RKSJ-H.bcmap                           0.72 kB
+dist/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap                      0.72 kB
+dist/pdfjs/cmaps/83pv-RKSJ-H.bcmap                           0.90 kB
+dist/pdfjs/cmaps/90pv-RKSJ-H.bcmap                           0.98 kB
+dist/pdfjs/cmaps/B5-H.bcmap                                  1.08 kB
+dist/pdfjs/cmaps/B5pc-H.bcmap                                1.09 kB
+dist/pdfjs/wasm/LICENSE_QCMS                                 1.12 kB
+dist/pdfjs/cmaps/ETen-B5-H.bcmap                             1.12 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG                       1.28 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_QCMS                           1.28 kB
+dist/pdfjs/standard_fonts/LICENSE_FOXIT                      1.55 kB
+dist/pdfjs/cmaps/HKm314-B5-H.bcmap                           1.77 kB
+dist/pdfjs/cmaps/CNS-EUC-H.bcmap                             1.78 kB
+dist/pdfjs/cmaps/KSC-H.bcmap                                 1.83 kB
+dist/pdfjs/cmaps/KSC-EUC-H.bcmap                             1.84 kB
+dist/pdfjs/cmaps/CNS-EUC-V.bcmap                             1.92 kB
+dist/pdfjs/cmaps/KSCpc-EUC-H.bcmap                           2.02 kB
+dist/pdfjs/cmaps/LICENSE                                     2.08 kB
+dist/pdfjs/wasm/LICENSE_OPENJPEG                             2.11 kB
+dist/pdfjs/cmaps/HKm471-B5-H.bcmap                           2.17 kB
+dist/pdfjs/cmaps/HKgccs-B5-H.bcmap                           2.29 kB
+dist/pdfjs/cmaps/78-H.bcmap                                  2.37 kB
+dist/pdfjs/cmaps/78-RKSJ-H.bcmap                             2.39 kB
+dist/pdfjs/cmaps/78-EUC-H.bcmap                              2.40 kB
+dist/pdfjs/cmaps/Add-RKSJ-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/HKdlb-B5-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/Add-H.bcmap                                 2.41 kB
+dist/pdfjs/cmaps/Ext-H.bcmap                                 2.53 kB
+dist/pdfjs/cmaps/Ext-RKSJ-H.bcmap                            2.54 kB
+dist/pdfjs/cmaps/78ms-RKSJ-H.bcmap                           2.65 kB
+dist/pdfjs/cmaps/HKdla-B5-H.bcmap                            2.65 kB
+dist/pdfjs/cmaps/NWP-H.bcmap                                 2.76 kB
+dist/pdfjs/cmaps/KSCms-UHC-H.bcmap                           2.78 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap                        2.78 kB
+dist/pdfjs/standard_fonts/LICENSE_LIBERATION                 4.41 kB
+dist/pdfjs/cmaps/ETHK-B5-H.bcmap                             4.42 kB
+dist/pdfjs/cmaps/HKscs-B5-H.bcmap                            4.43 kB
+dist/pdfjs/wasm/quickjs-eval.js                              6.21 kB
+dist/pdfjs/cmaps/GBT-H.bcmap                                 7.26 kB
+dist/pdfjs/cmaps/GBT-EUC-H.bcmap                             7.29 kB
+dist/pdfjs/cmaps/GBTpc-EUC-H.bcmap                           7.29 kB
+dist/pdfjs/LICENSE                                          10.17 kB
+dist/pdfjs/wasm/LICENSE_JBIG2                               12.86 kB
+dist/pdfjs/cmaps/GBKp-EUC-H.bcmap                           14.68 kB
+dist/pdfjs/cmaps/GBK-EUC-H.bcmap                            14.69 kB
+dist/pdfjs/standard_fonts/FoxitSymbol.pfb                   16.72 kB
+dist/pdfjs/cmaps/KSC-Johab-H.bcmap                          16.79 kB
+dist/pdfjs/standard_fonts/FoxitFixed.pfb                    17.59 kB
+dist/pdfjs/standard_fonts/FoxitFixedBold.pfb                18.05 kB
+dist/pdfjs/standard_fonts/FoxitFixedItalic.pfb              18.74 kB
+dist/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb          19.15 kB
+dist/pdfjs/standard_fonts/FoxitSerifBold.pfb                19.39 kB
+dist/pdfjs/standard_fonts/FoxitSerif.pfb                    19.46 kB
+dist/pdfjs/cmaps/GBK2K-H.bcmap                              19.66 kB
+dist/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb          20.73 kB
+dist/pdfjs/standard_fonts/FoxitSerifItalic.pfb              21.22 kB
+dist/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap                    23.29 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-H.bcmap                        25.43 kB
+dist/pdfjs/cmaps/UniKS-UCS2-H.bcmap                         25.78 kB
+dist/pdfjs/cmaps/UniKS-UTF16-H.bcmap                        26.32 kB
+dist/pdfjs/cmaps/UniKS-UTF32-H.bcmap                        26.45 kB
+dist/pdfjs/cmaps/UniKS-UTF8-H.bcmap                         27.79 kB
+dist/pdfjs/standard_fonts/FoxitDingbats.pfb                 29.51 kB
+dist/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap                       33.97 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-H.bcmap                       39.44 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap                   39.53 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap                  40.51 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-H.bcmap                       40.53 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap              40.60 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap                   40.63 kB
+dist/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap                    40.95 kB
+dist/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap                      41.19 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-H.bcmap                        41.69 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap                    41.77 kB
+dist/pdfjs/cmaps/UniGB-UCS2-H.bcmap                         43.36 kB
+dist/pdfjs/cmaps/UniGB-UTF16-H.bcmap                        44.08 kB
+dist/pdfjs/cmaps/UniGB-UTF32-H.bcmap                        45.73 kB
+dist/pdfjs/cmaps/UniGB-UTF8-H.bcmap                         46.83 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-H.bcmap                        48.28 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-H.bcmap                       50.41 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-H.bcmap                       52.67 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-H.bcmap                        53.62 kB
+dist/pdfjs/wasm/qcms_bg.wasm                                88.83 kB │ gzip:  33.45 kB
+dist/pdfjs/wasm/jbig2.wasm                                 104.85 kB │ gzip:  40.89 kB
+dist/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf    135.12 kB
+dist/pdfjs/standard_fonts/LiberationSans-Bold.ttf          137.05 kB
+dist/pdfjs/standard_fonts/LiberationSans-Regular.ttf       139.51 kB
+dist/pdfjs/wasm/jbig2_nowasm_fallback.js                   145.70 kB
+dist/pdfjs/standard_fonts/LiberationSans-Italic.ttf        162.03 kB
+dist/assets/NotoSansKR-subset-BRqSTBlF.woff2               166.04 kB
+dist/pdfjs/wasm/openjpeg.wasm                              252.03 kB │ gzip:  83.79 kB
+dist/assets/PretendardGOV-Regular.subset-RgV5jWl6.woff2    263.04 kB
+dist/assets/PretendardGOV-Medium.subset-BnGIyvMz.woff2     265.41 kB
+dist/assets/PretendardGOV-Bold.subset-Crg1ui7b.woff2       267.24 kB
+dist/assets/NotoSerifKR-subset-DTWs18k2.woff2              341.50 kB
+dist/pdfjs/wasm/quickjs-eval.wasm                          432.49 kB │ gzip: 207.41 kB
+dist/pdfjs/wasm/openjpeg_nowasm_fallback.js                451.59 kB
+dist/assets/pdf.worker.min-iDqQPrd3.mjs                  1,232.30 kB
+dist/assets/index-VlogLBge.css                               3.04 kB │ gzip:   1.16 kB
+dist/assets/ProgramGuidance-toEUYn2c.css                     4.85 kB │ gzip:   1.47 kB
+dist/assets/ApplicantApp-DD7_YZsg.css                       69.84 kB │ gzip:  13.18 kB
+dist/assets/OfficerApp-DkIZT0TK.css                         82.44 kB │ gzip:  15.52 kB
+dist/assets/bulk-actions-cW0nZ_jO.js                         0.40 kB │ gzip:   0.33 kB
+dist/assets/mock-data-YhK_uMQ4.js                           32.27 kB │ gzip:  12.47 kB
+dist/assets/OfficerApp-bml5kyr_.js                         148.21 kB │ gzip:  42.48 kB
+dist/assets/ApplicantApp-CPHSUTcT.js                       152.31 kB │ gzip:  43.06 kB
+dist/assets/index-DXiKBql9.js                              227.02 kB │ gzip:  72.73 kB
+dist/assets/ProgramGuidance-CyvkwGip.js                    424.87 kB │ gzip: 127.62 kB
+
+✓ built in 848ms
+
+> demo-frontend@0.0.0 lint
+> oxlint
+
+✔ src/forms/phone.test.ts (219.426875ms)
+✔ src/lib/error-copy.test.ts (215.629625ms)
+✔ src/lib/format.test.ts (195.406041ms)
+✔ src/lib/identity-validation.test.ts (186.750708ms)
+bulk-actions: ok
+✔ src/pages/officer/bulk-actions.test.ts (250.152541ms)
+✔ applicant mutation 400 uses bounded public copy and retains status (2.980667ms)
+✔ applicant mutation 401 uses bounded public copy and retains status (0.506ms)
+✔ applicant mutation 403 uses bounded public copy and retains status (0.277625ms)
+✔ applicant mutation 409 uses bounded public copy and retains status (0.072667ms)
+✔ applicant mutation 422 uses bounded public copy and retains status (0.0595ms)
+✔ applicant mutation 503 uses bounded public copy and retains status (0.046541ms)
+✔ 503 is transient and distinct from expired authentication (0.095709ms)
+✔ network, abort and response timeout never assert that a write failed (9.131166ms)
+✔ slot changes are evidence to inspect, never file identity or eligibility (2.167959ms)
+✔ receipt requires acknowledged submitted status and submitted_at (0.363375ms)
+✔ unexpected failures expose only caller-approved copy (0.493917ms)
+✔ upload response timeout is bounded and does not produce a success (77.602167ms)
+✔ upload keeps HTTP 400 for applicant recovery (0.249ms)
+✔ upload keeps HTTP 401 for applicant recovery (0.102416ms)
+✔ upload keeps HTTP 403 for applicant recovery (0.093416ms)
+✔ upload keeps HTTP 409 for applicant recovery (0.103792ms)
+✔ upload keeps HTTP 503 for applicant recovery (0.084625ms)
+✔ old owner scope uses the existing asset path once and retries the protected read (173.194583ms)
+✔ public metadata alone cannot turn an unauthorized application into a successful read (0.477292ms)
+✔ neighbourControl walks the dialog controls in order and wraps at both ends (0.429333ms)
+✔ a native Tab that drops focus out of the dialog (WebKit default) moves to the next dialog control (24.912208ms)
+✔ the guard leaves native Tab alone when focus stays inside, and ignores Tabs the trap already handled (23.504083ms)
+✔ cleanup removes both listeners (0.529667ms)
+✔ typing an address one character at a time never sends an email the backend rejects (0.923541ms)
+✔ editing a saved address keeps the last savable value until the address is valid again (0.214042ms)
+✔ valid emails pass through unchanged and other fields are kept (0.824208ms)
+✔ savableEmail follows the shared normalization (0.378792ms)
+✔ multiple paired markers become strong text without losing punctuation (0.817875ms)
+✔ unpaired markers and empty bold remain literal text (0.123792ms)
+✔ HTML-looking input is retained as text for safe React rendering (0.069833ms)
+✔ fileExtension follows the server rule: last suffix, lower-cased (0.529583ms)
+✔ HEIC photos are stopped with conversion guidance and no probe (0.643833ms)
+✔ formats the server rejects by suffix are stopped (0.159625ms)
+✔ an empty file is stopped before any probe (0.829375ms)
+✔ a password-protected PDF is stopped (0.433417ms)
+✔ a PDF with a text layer is pdf-text, one without is pdf-scan, with the page count (0.127333ms)
+✔ any probe failure other than a password error passes: the server decides (0.17075ms)
+✔ photos pass without a probe (0.102583ms)
+✔ size never blocks; a large file only adds a hint (0.103375ms)
+✔ without a prepared preview address one is created for the file (1.202833ms)
+✔ messages are polite sentences without technical words (0.165375ms)
+✔ a reversed drawn box stays inside the PDF and keeps positive area (0.73175ms)
+✔ moving a field against any edge preserves its dimensions (0.132167ms)
+✔ choosing one word of a pair clears the other word of the same group only (2.400875ms)
+✔ plain checks and unchecking never touch other fields (0.238792ms)
+✔ a required choice group is satisfied by either word, a plain check only by itself (0.256542ms)
+✔ the circle surrounds the word box with the renderer padding (0.192333ms)
+✔ a null snap response adds the default-size text box at the click (0.783792ms)
+✔ a default box near the page edge stays inside the page (0.281ms)
+✔ a snap suggestion keeps its box and maps the rendering type (0.251083ms)
+✔ opening identity three times allocates zero applications (0.540959ms)
+✔ identity submission followed by refresh retains application number (0.176916ms)
+✔ concurrent submit and failed verification retry share one allocation (0.092208ms)
+✔ deleted and wrong-program saved IDs do not create replacements on visit (0.139333ms)
+✔ load outages never trigger replacement applications (1.047167ms)
+✔ storage-disabled sessions retain the same application for retries (1.704708ms)
+✔ allocation errors may retry without retaining a rejected promise (0.14975ms)
+✔ 반려 tab is the done queue filtered to rejections and sits right after 처리 완료 (0.93675ms)
+✔ tab counts and keyboard movement cover all four tabs (0.116083ms)
+✔ table shape follows the filters the server applied, not the tab just clicked (0.080334ms)
+✔ visibility reasons stay explicit even for historical high-confidence rows (0.711292ms)
+✔ ordinary read results and unrelated diagnostic substrings are not visibility warnings (0.127166ms)
+✔ D10-b text trust is distinct from OCR confidence (0.059958ms)
+✔ new application badges count only arrivals since the last seen count (0.760208ms)
+✔ badge labels cap at 99+ (0.090042ms)
+✔ officer scoped tokens keep every applicant token name and value (2.61075ms)
+✔ publication stays blocked while any individual confirmation remains (0.101083ms)
+✔ unsaved analysis edits may start the save-before-publish transaction (0.059458ms)
+✔ unconfirmed or unsaved templates cannot start publication (0.058375ms)
+✔ pending evidence shows one-line preview while confirmed evidence starts collapsed (0.094416ms)
+✔ weak evidence is labelled without exposing confidence numbers (0.04925ms)
+✔ officer-entered items show no chip and no source toggle (0.054084ms)
+✔ provider-written guidance is marked as an AI draft until confirmed (0.04975ms)
+✔ menu keyboard closes on Escape and cycles arrows and trapped Tab (0.101334ms)
+✔ internal review status and reader values receive Korean labels (0.143ms)
+✔ closing a panel returns focus to its connected opener (0.076917ms)
+✔ a reference card is told apart from a suggestion and shows the kind with the read values (0.41825ms)
+✔ modern logout ownership lasts until the final drawer unmounts and cleanup is idempotent (0.675542ms)
+✔ publication persists the reviewed edits and refreshes blockers before publishing (1.736916ms)
+✔ fresh server publication blockers stop publication and remain available for display (0.142833ms)
+✔ a failed save never attempts a refresh or publication (0.3555ms)
+✔ leaving the editor after saving prevents subsequent publication requests (0.123292ms)
+✔ missing or malformed fresh blockers fail closed (0.117875ms)
+✔ SCAN_UNVERIFIED reads as Korean completeness guidance; the code survives only as diagnostics (1.955209ms)
+✔ several sub-reasons are listed once each; unknown codes are not echoed on the normal screen (0.21125ms)
+✔ ordinary Korean field values are unchanged and carry no diagnostics (1.081709ms)
+✔ application reason shows category, title and explanation; engine origin and code are diagnostics only (0.210708ms)
+✔ a raw stored finding without projection still hides its code from the normal line (0.225292ms)
+✔ primary reason follows backend priority (0.080084ms)
+✔ stage statuses read in Korean, never as engine codes (0.062666ms)
+✔ non-string field values never crash the panel (0.08575ms)
+✔ success is based on readback; newer typing survives a delayed save and synchronous duplicate clicks (1.03225ms)
+✔ HTTP 400 retains draft and requires a read before explicit retry (0.265625ms)
+✔ HTTP 401 retains draft and requires a read before explicit retry (0.140417ms)
+✔ HTTP 403 retains draft and requires a read before explicit retry (0.126916ms)
+✔ HTTP 409 retains draft and requires a read before explicit retry (0.133ms)
+✔ HTTP 500 retains draft and requires a read before explicit retry (0.122833ms)
+✔ HTTP 503 retains draft and requires a read before explicit retry (0.111917ms)
+✔ TypeError: committed response loss recovers by GET without another POST (0.118459ms)
+✔ TimeoutError: committed response loss recovers by GET without another POST (0.102625ms)
+✔ POST success followed by GET failure is unconfirmed, never a false success (0.178667ms)
+✔ preflight detects a changed server snapshot, preserves input and requires explicit acceptance (0.140667ms)
+✔ a GET mismatch after POST remains stale and never overwrites a draft (0.0995ms)
+✔ rejection confirmation requires the exact successor even when another write has the same memo and decision (0.102375ms)
+✔ unmounted response cannot affect another editor or fire saved callbacks (0.086959ms)
+✔ generic checklist failure/recheck retains the unsaved decision memo (0.128125ms)
+✔ initial read alone does not guard navigation or create a sensitive draft (0.072375ms)
+✔ CAS rejects a change between preflight and POST; no automatic rebase or retry (13.35175ms)
+✔ CAS conflict with latest GET unavailable cannot accept an old version (0.151916ms)
+✔ revision change alone invalidates baseline even with identical memo and decision (0.059792ms)
+✔ unrelated business 409 is not classified as revision conflict (0.08375ms)
+✔ missing read revision fails closed before POST (0.071541ms)
+✔ HTTP error parsing exposes only the supported structured code (109.921542ms)
+✔ transport accepts observed version maps without changing stale tokens (0.119459ms)
+✔ unversioned/invalid transport token undefined fails closed (0.182791ms)
+✔ unversioned/invalid transport token null fails closed (0.038708ms)
+✔ unversioned/invalid transport token 0 fails closed (0.024417ms)
+✔ unversioned/invalid transport token -1 fails closed (0.024ms)
+✔ unversioned/invalid transport token 1.5 fails closed (0.04225ms)
+✔ unversioned/invalid transport token 9007199254740991 fails closed (0.0265ms)
+✔ bulk transport rejects duplicate, extra and missing application tokens (0.047875ms)
+✔ initial 404 and connection failures report a read failure without a write or memo claim (0.172542ms)
+✔ session return paths remain on officer screens (0.999958ms)
+✔ forced mock program registry works without backend requests (161.82825ms)
+✔ public API query link selects the published program (0.528792ms)
+✔ canonical paths preserve program selection on refresh and take priority over stale query (0.112542ms)
+✔ builtin identity and finder routes do not select a generic program (0.0655ms)
+✔ invalid IDs never become generic application codes (0.083042ms)
+✔ tests/receipt-steps.test.ts (230.418542ms)
+✔ every 확인 필요 item becomes one applicant-readable line, without duplicates (2.922334ms)
+✔ picking reasons adds lines under the intro and unpicking removes only that line (0.203167ms)
+✔ save failures keep status distinct and never expose server diagnostics (0.576875ms)
+✔ only actual unauthorized response expires an officer session (0.38425ms)
+✔ real decision HTTP failure preserves status and has a bounded request (33.283292ms)
+✔ tests/upload-estimate.test.ts (232.720791ms)
+✔ percentages require measured transport bytes and reset on retry (0.900917ms)
+✔ a new item waits with nothing sent and remembers its file (0.131917ms)
+✔ nextRunnable returns the first waiting item only when nothing is in flight (0.177167ms)
+✔ the reducer never lets two items be in flight, whatever order actions arrive in (21.359708ms)
+✔ one item per slot: a new file replaces a waiting or failed one, never one in flight (0.534417ms)
+✔ progress only moves forward while sending and is clamped to the total (0.117333ms)
+✔ cancel removes only a waiting item (0.090458ms)
+✔ fail keeps the file and message; retry queues the same file again at the end of the line (0.182625ms)
+✔ succeed removes the item; a finished or unknown id changes nothing (0.092958ms)
+✔ clearSlot drops waiting and failed items of that slot but not one in flight (0.134958ms)
+✔ isActive ignores failed items so a drained queue can be reconciled (0.07075ms)
+✔ the reducer does not mutate the state it is given (0.096708ms)
+✔ multipart contract, real progress and slow processing preserve the pending request (43.741791ms)
+✔ failed and aborted uploads reject without fabricating a result (0.817ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1316.789875
+
+=== savings-applicant 프런트
+
+> demo-frontend@0.0.0 lint
+> oxlint
+
+
+> demo-frontend@0.0.0 build
+> tsc -b && vite build
+
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 84 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pdfjs/cmaps/CNS2-V.bcmap                                0.09 kB
+dist/pdfjs/cmaps/Roman.bcmap                                 0.09 kB
+dist/pdfjs/cmaps/Katakana.bcmap                              0.10 kB
+dist/pdfjs/cmaps/ETenms-B5-H.bcmap                           0.10 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-H.bcmap                      0.11 kB
+dist/pdfjs/cmaps/Hiragana.bcmap                              0.12 kB
+dist/pdfjs/cmaps/Hankaku.bcmap                               0.13 kB
+dist/pdfjs/cmaps/B5-V.bcmap                                  0.14 kB
+dist/pdfjs/cmaps/CNS1-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/B5pc-V.bcmap                                0.14 kB
+dist/pdfjs/cmaps/HKdla-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKdlb-B5-V.bcmap                            0.14 kB
+dist/pdfjs/cmaps/HKgccs-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm314-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/HKm471-B5-V.bcmap                           0.14 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-V.bcmap                        0.15 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-V.bcmap                         0.15 kB
+dist/pdfjs/cmaps/ETHK-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/ETen-B5-V.bcmap                             0.15 kB
+dist/pdfjs/cmaps/HKscs-B5-V.bcmap                            0.15 kB
+dist/pdfjs/cmaps/KSC-V.bcmap                                 0.16 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/KSC-EUC-V.bcmap                             0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF16-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/KSC-Johab-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/KSCpc-EUC-V.bcmap                           0.16 kB
+dist/pdfjs/cmaps/V.bcmap                                     0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF32-V.bcmap                         0.16 kB
+dist/pdfjs/cmaps/78-V.bcmap                                  0.16 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-V.bcmap                        0.16 kB
+dist/pdfjs/cmaps/UniKS-UTF8-V.bcmap                          0.16 kB
+dist/pdfjs/cmaps/EUC-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/RKSJ-V.bcmap                                0.17 kB
+dist/pdfjs/cmaps/ETenms-B5-V.bcmap                           0.17 kB
+dist/pdfjs/cmaps/78-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/78-RKSJ-V.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GB-V.bcmap                                  0.17 kB
+dist/pdfjs/cmaps/GBT-V.bcmap                                 0.17 kB
+dist/pdfjs/cmaps/UniGB-UTF16-V.bcmap                         0.17 kB
+dist/pdfjs/cmaps/UniKS-UCS2-V.bcmap                          0.17 kB
+dist/pdfjs/cmaps/GB-EUC-V.bcmap                              0.17 kB
+dist/pdfjs/cmaps/WP-Symbol.bcmap                             0.17 kB
+dist/pdfjs/cmaps/GBK-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBT-EUC-V.bcmap                             0.18 kB
+dist/pdfjs/cmaps/GBKp-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/GBpc-EUC-V.bcmap                            0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF8-V.bcmap                          0.18 kB
+dist/pdfjs/cmaps/GBTpc-EUC-V.bcmap                           0.18 kB
+dist/pdfjs/cmaps/UniGB-UTF32-V.bcmap                         0.18 kB
+dist/pdfjs/cmaps/UniGB-UCS2-V.bcmap                          0.19 kB
+dist/pdfjs/cmaps/Ext-V.bcmap                                 0.21 kB
+dist/pdfjs/cmaps/Adobe-GB1-0.bcmap                           0.21 kB
+dist/pdfjs/cmaps/Ext-RKSJ-V.bcmap                            0.21 kB
+dist/pdfjs/cmaps/GBK2K-V.bcmap                               0.21 kB
+dist/pdfjs/cmaps/Adobe-Japan1-0.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-1.bcmap                        0.22 kB
+dist/pdfjs/cmaps/Adobe-Japan1-2.bcmap                        0.23 kB
+dist/pdfjs/cmaps/Adobe-Korea1-0.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-Japan1-3.bcmap                        0.24 kB
+dist/pdfjs/cmaps/Adobe-GB1-1.bcmap                           0.25 kB
+dist/pdfjs/cmaps/NWP-V.bcmap                                 0.25 kB
+dist/pdfjs/cmaps/90pv-RKSJ-V.bcmap                           0.26 kB
+dist/pdfjs/cmaps/Add-V.bcmap                                 0.28 kB
+dist/pdfjs/cmaps/Add-RKSJ-V.bcmap                            0.28 kB
+dist/pdfjs/cmaps/78ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90ms-RKSJ-V.bcmap                           0.29 kB
+dist/pdfjs/cmaps/90msp-RKSJ-V.bcmap                          0.29 kB
+dist/pdfjs/cmaps/Adobe-CNS1-0.bcmap                          0.31 kB
+dist/pdfjs/cmaps/Adobe-Japan1-4.bcmap                        0.33 kB
+dist/pdfjs/cmaps/Adobe-CNS1-1.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-CNS1-2.bcmap                          0.37 kB
+dist/pdfjs/cmaps/Adobe-Korea1-1.bcmap                        0.38 kB
+dist/pdfjs/cmaps/Adobe-Korea1-2.bcmap                        0.39 kB
+dist/pdfjs/cmaps/Adobe-CNS1-3.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-4.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-5.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-CNS1-6.bcmap                          0.40 kB
+dist/pdfjs/cmaps/Adobe-Japan1-5.bcmap                        0.43 kB
+dist/pdfjs/cmaps/Adobe-GB1-2.bcmap                           0.46 kB
+dist/pdfjs/cmaps/Adobe-GB1-3.bcmap                           0.47 kB
+dist/pdfjs/cmaps/Adobe-Japan1-6.bcmap                        0.48 kB
+dist/pdfjs/cmaps/CNS2-H.bcmap                                0.50 kB
+dist/pdfjs/cmaps/GB-H.bcmap                                  0.52 kB
+dist/pdfjs/cmaps/RKSJ-H.bcmap                                0.53 kB
+dist/pdfjs/cmaps/GB-EUC-H.bcmap                              0.54 kB
+dist/pdfjs/cmaps/H.bcmap                                     0.55 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_JBIG2                          0.55 kB
+dist/pdfjs/cmaps/GBpc-EUC-H.bcmap                            0.55 kB
+dist/pdfjs/cmaps/EUC-H.bcmap                                 0.57 kB
+dist/pdfjs/cmaps/Adobe-GB1-4.bcmap                           0.60 kB
+dist/pdfjs/cmaps/Adobe-GB1-5.bcmap                           0.62 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-V.bcmap                        0.64 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-V.bcmap                    0.64 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-V.bcmap                         0.66 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-V.bcmap                        0.67 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-V.bcmap                         0.67 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-HW-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-V.bcmap                    0.68 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-V.bcmap                     0.68 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-V.bcmap                   0.68 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-V.bcmap               0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-V.bcmap                      0.68 kB
+dist/pdfjs/cmaps/UniJISPro-UCS2-HW-V.bcmap                   0.70 kB
+dist/pdfjs/cmaps/CNS1-H.bcmap                                0.70 kB
+dist/pdfjs/cmaps/90msp-RKSJ-H.bcmap                          0.71 kB
+dist/pdfjs/cmaps/90ms-RKSJ-H.bcmap                           0.72 kB
+dist/pdfjs/cmaps/UniJISPro-UTF8-V.bcmap                      0.72 kB
+dist/pdfjs/cmaps/83pv-RKSJ-H.bcmap                           0.90 kB
+dist/pdfjs/cmaps/90pv-RKSJ-H.bcmap                           0.98 kB
+dist/pdfjs/cmaps/B5-H.bcmap                                  1.08 kB
+dist/pdfjs/cmaps/B5pc-H.bcmap                                1.09 kB
+dist/pdfjs/wasm/LICENSE_QCMS                                 1.12 kB
+dist/pdfjs/cmaps/ETen-B5-H.bcmap                             1.12 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_OPENJPEG                       1.28 kB
+dist/pdfjs/wasm/LICENSE_PDFJS_QCMS                           1.28 kB
+dist/index.html                                              1.36 kB │ gzip:   0.85 kB
+dist/pdfjs/standard_fonts/LICENSE_FOXIT                      1.55 kB
+dist/pdfjs/cmaps/HKm314-B5-H.bcmap                           1.77 kB
+dist/pdfjs/cmaps/CNS-EUC-H.bcmap                             1.78 kB
+dist/pdfjs/cmaps/KSC-H.bcmap                                 1.83 kB
+dist/pdfjs/cmaps/KSC-EUC-H.bcmap                             1.84 kB
+dist/pdfjs/cmaps/CNS-EUC-V.bcmap                             1.92 kB
+dist/pdfjs/cmaps/KSCpc-EUC-H.bcmap                           2.02 kB
+dist/pdfjs/cmaps/LICENSE                                     2.08 kB
+dist/pdfjs/wasm/LICENSE_OPENJPEG                             2.11 kB
+dist/pdfjs/cmaps/HKm471-B5-H.bcmap                           2.17 kB
+dist/pdfjs/cmaps/HKgccs-B5-H.bcmap                           2.29 kB
+dist/pdfjs/cmaps/78-H.bcmap                                  2.37 kB
+dist/pdfjs/cmaps/78-RKSJ-H.bcmap                             2.39 kB
+dist/pdfjs/cmaps/78-EUC-H.bcmap                              2.40 kB
+dist/pdfjs/cmaps/Add-RKSJ-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/HKdlb-B5-H.bcmap                            2.41 kB
+dist/pdfjs/cmaps/Add-H.bcmap                                 2.41 kB
+dist/pdfjs/cmaps/Ext-H.bcmap                                 2.53 kB
+dist/pdfjs/cmaps/Ext-RKSJ-H.bcmap                            2.54 kB
+dist/pdfjs/cmaps/78ms-RKSJ-H.bcmap                           2.65 kB
+dist/pdfjs/cmaps/HKdla-B5-H.bcmap                            2.65 kB
+dist/pdfjs/cmaps/NWP-H.bcmap                                 2.76 kB
+dist/pdfjs/cmaps/KSCms-UHC-H.bcmap                           2.78 kB
+dist/pdfjs/cmaps/KSCms-UHC-HW-H.bcmap                        2.78 kB
+dist/pdfjs/standard_fonts/LICENSE_LIBERATION                 4.41 kB
+dist/pdfjs/cmaps/ETHK-B5-H.bcmap                             4.42 kB
+dist/pdfjs/cmaps/HKscs-B5-H.bcmap                            4.43 kB
+dist/pdfjs/wasm/quickjs-eval.js                              6.21 kB
+dist/pdfjs/cmaps/GBT-H.bcmap                                 7.26 kB
+dist/pdfjs/cmaps/GBT-EUC-H.bcmap                             7.29 kB
+dist/pdfjs/cmaps/GBTpc-EUC-H.bcmap                           7.29 kB
+dist/pdfjs/LICENSE                                          10.17 kB
+dist/pdfjs/wasm/LICENSE_JBIG2                               12.86 kB
+dist/pdfjs/cmaps/GBKp-EUC-H.bcmap                           14.68 kB
+dist/pdfjs/cmaps/GBK-EUC-H.bcmap                            14.69 kB
+dist/pdfjs/standard_fonts/FoxitSymbol.pfb                   16.72 kB
+dist/pdfjs/cmaps/KSC-Johab-H.bcmap                          16.79 kB
+dist/pdfjs/standard_fonts/FoxitFixed.pfb                    17.59 kB
+dist/pdfjs/standard_fonts/FoxitFixedBold.pfb                18.05 kB
+dist/pdfjs/standard_fonts/FoxitFixedItalic.pfb              18.74 kB
+dist/pdfjs/standard_fonts/FoxitFixedBoldItalic.pfb          19.15 kB
+dist/pdfjs/standard_fonts/FoxitSerifBold.pfb                19.39 kB
+dist/pdfjs/standard_fonts/FoxitSerif.pfb                    19.46 kB
+dist/pdfjs/cmaps/GBK2K-H.bcmap                              19.66 kB
+dist/pdfjs/standard_fonts/FoxitSerifBoldItalic.pfb          20.73 kB
+dist/pdfjs/standard_fonts/FoxitSerifItalic.pfb              21.22 kB
+dist/pdfjs/cmaps/Adobe-Korea1-UCS2.bcmap                    23.29 kB
+dist/pdfjs/cmaps/UniJIS-UCS2-H.bcmap                        25.43 kB
+dist/pdfjs/cmaps/UniKS-UCS2-H.bcmap                         25.78 kB
+dist/pdfjs/cmaps/UniKS-UTF16-H.bcmap                        26.32 kB
+dist/pdfjs/cmaps/UniKS-UTF32-H.bcmap                        26.45 kB
+dist/pdfjs/cmaps/UniKS-UTF8-H.bcmap                         27.79 kB
+dist/pdfjs/standard_fonts/FoxitDingbats.pfb                 29.51 kB
+dist/pdfjs/cmaps/Adobe-GB1-UCS2.bcmap                       33.97 kB
+dist/pdfjs/cmaps/UniJIS-UTF16-H.bcmap                       39.44 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF16-H.bcmap                   39.53 kB
+dist/pdfjs/cmaps/UniJISX0213-UTF32-H.bcmap                  40.51 kB
+dist/pdfjs/cmaps/UniJIS-UTF32-H.bcmap                       40.53 kB
+dist/pdfjs/cmaps/UniJISX02132004-UTF32-H.bcmap              40.60 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF32-H.bcmap                   40.63 kB
+dist/pdfjs/cmaps/Adobe-Japan1-UCS2.bcmap                    40.95 kB
+dist/pdfjs/cmaps/Adobe-CNS1-UCS2.bcmap                      41.19 kB
+dist/pdfjs/cmaps/UniJIS-UTF8-H.bcmap                        41.69 kB
+dist/pdfjs/cmaps/UniJIS2004-UTF8-H.bcmap                    41.77 kB
+dist/pdfjs/cmaps/UniGB-UCS2-H.bcmap                         43.36 kB
+dist/pdfjs/cmaps/UniGB-UTF16-H.bcmap                        44.08 kB
+dist/pdfjs/cmaps/UniGB-UTF32-H.bcmap                        45.73 kB
+dist/pdfjs/cmaps/UniGB-UTF8-H.bcmap                         46.83 kB
+dist/pdfjs/cmaps/UniCNS-UCS2-H.bcmap                        48.28 kB
+dist/pdfjs/cmaps/UniCNS-UTF16-H.bcmap                       50.41 kB
+dist/pdfjs/cmaps/UniCNS-UTF32-H.bcmap                       52.67 kB
+dist/pdfjs/cmaps/UniCNS-UTF8-H.bcmap                        53.62 kB
+dist/pdfjs/wasm/qcms_bg.wasm                                88.83 kB │ gzip:  33.45 kB
+dist/pdfjs/wasm/jbig2.wasm                                 104.85 kB │ gzip:  40.89 kB
+dist/pdfjs/standard_fonts/LiberationSans-BoldItalic.ttf    135.12 kB
+dist/pdfjs/standard_fonts/LiberationSans-Bold.ttf          137.05 kB
+dist/pdfjs/standard_fonts/LiberationSans-Regular.ttf       139.51 kB
+dist/pdfjs/wasm/jbig2_nowasm_fallback.js                   145.70 kB
+dist/pdfjs/standard_fonts/LiberationSans-Italic.ttf        162.03 kB
+dist/assets/NotoSansKR-subset-BRqSTBlF.woff2               166.04 kB
+dist/pdfjs/wasm/openjpeg.wasm                              252.03 kB │ gzip:  83.79 kB
+dist/assets/PretendardGOV-Regular.subset-RgV5jWl6.woff2    263.04 kB
+dist/assets/PretendardGOV-Medium.subset-BnGIyvMz.woff2     265.41 kB
+dist/assets/PretendardGOV-Bold.subset-Crg1ui7b.woff2       267.24 kB
+dist/assets/NotoSerifKR-subset-DTWs18k2.woff2              341.50 kB
+dist/pdfjs/wasm/quickjs-eval.wasm                          432.49 kB │ gzip: 207.41 kB
+dist/pdfjs/wasm/openjpeg_nowasm_fallback.js                451.59 kB
+dist/assets/pdf.worker.min-iDqQPrd3.mjs                  1,232.30 kB
+dist/assets/index-ChT5CWfY.css                              93.27 kB │ gzip:  16.59 kB
+dist/assets/index-8UgdCkkw.js                              807.39 kB │ gzip: 244.55 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.10s
+✔ src/forms/phone.test.ts (414.962083ms)
+✔ applicant mutation 400 uses bounded public copy and retains status (0.624209ms)
+✔ applicant mutation 401 uses bounded public copy and retains status (0.095875ms)
+✔ applicant mutation 403 uses bounded public copy and retains status (0.050584ms)
+✔ applicant mutation 409 uses bounded public copy and retains status (0.063625ms)
+✔ applicant mutation 422 uses bounded public copy and retains status (0.04875ms)
+✔ applicant mutation 503 uses bounded public copy and retains status (0.045083ms)
+✔ 503 is transient and distinct from expired authentication (3.317916ms)
+✔ network, abort and response timeout never assert that a write failed (0.317709ms)
+✔ slot changes are evidence to inspect, never file identity or eligibility (0.306625ms)
+✔ receipt requires acknowledged submitted status and submitted_at (0.157958ms)
+✔ unexpected failures expose only caller-approved copy (0.076916ms)
+✔ upload response timeout is bounded and does not produce a success (39.770875ms)
+✔ upload keeps HTTP 400 for applicant recovery (0.284083ms)
+✔ upload keeps HTTP 401 for applicant recovery (0.185ms)
+✔ upload keeps HTTP 403 for applicant recovery (1.44425ms)
+✔ upload keeps HTTP 409 for applicant recovery (0.39825ms)
+✔ upload keeps HTTP 503 for applicant recovery (0.241417ms)
+✔ neighbourControl walks the dialog controls in order and wraps at both ends (0.645ms)
+✔ a native Tab that drops focus out of the dialog (WebKit default) moves to the next dialog control (32.720916ms)
+✔ the guard leaves native Tab alone when focus stays inside, and ignores Tabs the trap already handled (25.256042ms)
+✔ cleanup removes both listeners (0.197667ms)
+✔ UPLOADED is a neutral "uploaded" state, never a success verdict (2.242166ms)
+✔ confirmed reupload keeps its danger badge and guidance (0.776458ms)
+✔ announcement and review note do not imply approval or reveal an internal verdict (0.297791ms)
+✔ upload cards and progress no longer paint or count uploads as completed approvals (2.493167ms)
+✔ typing an address one character at a time never sends an email the backend rejects (1.609833ms)
+✔ editing a saved address keeps the last savable value until the address is valid again (0.112416ms)
+✔ valid emails pass through unchanged and other fields are kept (1.4305ms)
+✔ savableEmail follows the shared normalization (0.196334ms)
+✔ a server guidance sentence is shown as it is (1.238791ms)
+✔ a failed connection asks the citizen to check the internet connection (0.267708ms)
+✔ server errors, missing applications and other statuses map to fixed sentences (0.212541ms)
+✔ unknown errors use the fallback, and an unsafe fallback is replaced (0.088875ms)
+✔ technical or non-Korean server text is never passed through (56.0265ms)
+✔ isCitizenSafe accepts Korean guidance only (40.281583ms)
+✔ messageForStatus covers connection, server and missing-application statuses only (21.18125ms)
+✔ ApiError keeps status and detail, and its message is already citizen-safe when built by the api layer (0.161875ms)
+✔ every fixed sentence is free of technical wording (0.139584ms)
+✔ fileExtension follows the server rule: last suffix, lower-cased (1.163917ms)
+✔ HEIC photos are stopped with conversion guidance and no probe (1.168708ms)
+✔ formats the server rejects by suffix are stopped (0.188916ms)
+✔ an empty file is stopped before any probe (0.347666ms)
+✔ a password-protected PDF is stopped (2.024167ms)
+✔ a PDF with a text layer is pdf-text, one without is pdf-scan, with the page count (0.237083ms)
+✔ any probe failure other than a password error passes: the server decides (0.363959ms)
+✔ photos pass without a probe (0.260125ms)
+✔ size never blocks; a large file only adds a hint (0.324792ms)
+✔ without a prepared preview address one is created for the file (2.506875ms)
+✔ messages are polite sentences without technical words (0.401583ms)
+✔ formatDate turns an ISO date into the Korean dotted form without zero padding (1.210292ms)
+✔ formatDate returns anything it cannot read unchanged (0.159042ms)
+✔ formatDateTime shows a timestamp without a zone exactly as written, on a 12-hour clock (0.194542ms)
+✔ formatDateTime converts a zoned timestamp to the viewing device and keeps the same instant (5.415167ms)
+✔ formatDateTime falls back to the date form for a date and leaves unreadable input unchanged (1.548458ms)
+✔ formatBytes picks B, KB, MB or GB and drops a trailing .0 (0.332084ms)
+✔ formatBytes returns invalid numbers unchanged as text (0.167291ms)
+✔ formatDuration says seconds below a minute and whole minutes from there (0.178042ms)
+✔ validateName requires something other than spaces (6.083875ms)
+✔ validateBirth asks for all three parts before judging the date (0.6345ms)
+✔ validateBirth accepts real calendar dates with or without zero padding (0.181792ms)
+✔ validateBirth rejects dates that are not on the calendar (3.897125ms)
+✔ validateBirth needs a four-digit year from 1900 onwards (0.500584ms)
+✔ validateBirth rejects a date after today and accepts today itself (0.094833ms)
+✔ todayOf reads the calendar day of the given moment (1.909084ms)
+✔ validatePhone accepts only an 11-digit number starting with 010 (0.148833ms)
+✔ validatePledge and validateSignature require the pledge and a signature (0.070291ms)
+✔ validateIdentity returns nothing for a complete form (0.188417ms)
+✔ validateIdentity reports every problem of an empty form in screen order (0.113167ms)
+✔ validateIdentity reports only the fields that are wrong (0.084584ms)
+✔ every message is a polite Korean sentence without technical wording (0.968333ms)
+✔ the public guidance covers exactly the agreed ten reupload codes (2.061416ms)
+✔ DOCUMENT_ISSUED_TOO_EARLY: only confirmed FAIL appears in reupload guidance (0.443666ms)
+✔ DOCUMENT_ISSUED_AFTER_APPLICATION: only confirmed FAIL appears in reupload guidance (0.196083ms)
+✔ IDENTITY_MISMATCH: only confirmed FAIL appears in reupload guidance (0.166625ms)
+✔ IMAGE_RESOLUTION_TOO_LOW: only confirmed FAIL appears in reupload guidance (1.049708ms)
+✔ LOW_IMAGE_QUALITY: only confirmed FAIL appears in reupload guidance (0.087041ms)
+✔ PAGES_INCOMPLETE: only confirmed FAIL appears in reupload guidance (0.230125ms)
+✔ UNREADABLE_FILE: only confirmed FAIL appears in reupload guidance (0.132708ms)
+✔ MISSING_ADDRESS_DATES: only confirmed FAIL appears in reupload guidance (0.144125ms)
+✔ MISSING_BILLING_MONTHS: only confirmed FAIL appears in reupload guidance (0.214333ms)
+✔ WRONG_DOCUMENT_TYPE: only confirmed FAIL appears in reupload guidance (0.708792ms)
+✔ unknown and other internal failures do not create a public repair reason (0.081417ms)
+✔ a known historical code without severity keeps the server default FAIL policy (0.055875ms)
+✔ mixed repeated findings retain every distinct actionable code in source order (0.04825ms)
+✔ government and insurance issuer deep links use their official home pages (0.176209ms)
+✔ other issuers require a valid HTTPS link and do not match lookalike hosts (0.1055ms)
+✔ without history the defaults apply: text PDF 1s, photo 3s, scanned PDF 4s per page (1.160208ms)
+✔ an unknown or invalid page count counts as one page (0.099208ms)
+✔ history of the same kind blends half and half with the default (0.103583ms)
+✔ history of another kind is ignored (0.056875ms)
+✔ broken observations are skipped (0.115542ms)
+✔ the estimate is clamped to 1..180 seconds (0.181334ms)
+✔ the slow notice starts at 10 seconds or 1.5x the estimate, whichever is later (0.102458ms)
+✔ rememberObservation keeps only the most recent entries and does not mutate (0.33675ms)
+✔ a new item waits with nothing sent and remembers its file (0.745625ms)
+✔ nextRunnable returns the first waiting item only when nothing is in flight (0.714792ms)
+✔ the reducer never lets two items be in flight, whatever order actions arrive in (14.982792ms)
+✔ one item per slot: a new file replaces a waiting or failed one, never one in flight (0.528167ms)
+✔ progress only moves forward while sending and is clamped to the total (0.149542ms)
+✔ cancel removes only a waiting item (0.091417ms)
+✔ fail keeps the file and message; retry queues the same file again at the end of the line (0.18125ms)
+✔ succeed removes the item; a finished or unknown id changes nothing (0.084666ms)
+✔ clearSlot drops waiting and failed items of that slot but not one in flight (0.109041ms)
+✔ isActive ignores failed items so a drained queue can be reconciled (0.109ms)
+✔ the reducer does not mutate the state it is given (0.111042ms)
+ℹ tests 106
+ℹ suites 0
+ℹ pass 106
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 841.764917
+
+=== 신청자 화면 공용 디자인 파일 일치 (youth ↔ savings-applicant)
+공용 파일이 모두 같습니다.
+
+=== 실제 ONNX 판독 (onnx_smoke.sh)
+savings-officer 34c6b75 dirty=40 rows=3
+youth 34c6b75 dirty=41 rows=3
+savings-officer: models == pinned
+  OK  초본-글자층.pdf: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=pdftext/pdftext ocr_calls=0 findings=RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-스캔.png: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=localocr/own ocr_calls=1 findings=ADDRESS_HISTORY_INCOMPLETE,LOW_OCR_CONFIDENCE,PAGES_UNREADABLE,RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-글자층-타인신원.pdf: FAIL (expect FAIL) tier=pdftext/pdftext ocr_calls=0 findings=IDENTITY_MISMATCH
+youth: models == pinned
+  OK  초본-글자층.pdf: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=pdftext/pdftext ocr_calls=0 findings=RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-스캔.png: NEEDS_REVIEW (expect NEEDS_REVIEW) tier=localocr/own ocr_calls=1 findings=ADDRESS_HISTORY_INCOMPLETE,LOW_OCR_CONFIDENCE,PAGES_UNREADABLE,RESIDENT_ABSTRACT_MANUAL_REVIEW
+  OK  초본-글자층-타인신원.pdf: FAIL (expect FAIL) tier=pdftext/pdftext ocr_calls=0 findings=IDENTITY_MISMATCH
+ONNX_SMOKE_OK
+
+=== 요약
+PASS  출처·공통 OCR·모델 고정값 (check_sources.py)
+PASS  합성 대체 서식·로고 (make_synthetic_assets.py --check)
+PASS  savings-officer CI 필수 백엔드 시험
+PASS  youth CI 필수 백엔드 시험
+FAIL  savings-officer 프런트
+PASS  youth 프런트
+PASS  savings-applicant 프런트
+PASS  신청자 화면 공용 디자인 파일 일치 (youth ↔ savings-applicant)
+PASS  실제 ONNX 판독 (onnx_smoke.sh)

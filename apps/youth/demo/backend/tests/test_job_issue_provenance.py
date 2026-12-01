@@ -58,3 +58,11 @@ def test_event_date_does_not_establish_an_unobserved_issue_date(
     observed = replace(ocr, fields={**ocr.fields, "발급일": "2026-04-30",
                                   "판정날짜신뢰도": json.dumps(evidence)})
     assert check_document(slot, observed, None, "pdf", owner).status == "PASS"
+
+
+# Preserve this module's original parser/policy predicate independently of D10-b.
+# The production-default hold is exercised in test_nonresident_text_pdf.
+from demo.backend.tests.text_pdf_hold import text_pdf_hold_off  # noqa: F401,E402
+import pytest as _d10b_pytest
+pytestmark = [*(globals().get("pytestmark", []) if isinstance(globals().get("pytestmark", []), list)
+               else [globals()["pytestmark"]]), _d10b_pytest.mark.usefixtures("text_pdf_hold_off")]

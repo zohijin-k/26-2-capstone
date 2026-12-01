@@ -1,0 +1,4 @@
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/api_browser.py", line 104
+    actors.append(dict(app=app,port=ui,application_id=aid,document_id=target,document_label=doc['label'],source=str(path),expect_blank_original=app=='savings-officer')))
+                                                                                                                                                                        ^
+SyntaxError: unmatched ')'

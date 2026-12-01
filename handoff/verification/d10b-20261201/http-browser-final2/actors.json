@@ -1,0 +1,30 @@
+[
+  {
+    "app": "savings-officer",
+    "port": 8171,
+    "application_id": 12,
+    "document_id": 29,
+    "document_label": "근로확인서류(고용·산재보험 일용근로내역서)",
+    "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/daily-corrected/daily-render3.pdf",
+    "expect_blank_original": true
+  },
+  {
+    "app": "youth",
+    "port": 8181,
+    "application_id": 11,
+    "document_id": 15,
+    "document_label": "면접확인서 — 면접비 1회차",
+    "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/controls/interview-hidden-missing.pdf",
+    "expect_blank_original": false
+  },
+  {
+    "app": "savings-officer",
+    "port": 8171,
+    "application_id": 14,
+    "document_id": 34,
+    "document_label": "근로확인서류(고용·산재보험 일용근로내역서)",
+    "source": "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/demo/storage/documents/DS-2026-000011/work_proof/7b3959ea104443d68eeef0399cc0b2b2/daily-render3.pdf",
+    "expect_blank_original": true,
+    "historical": true
+  }
+]

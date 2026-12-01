@@ -1148,4 +1148,15 @@ def check_document(
             finding.message = finding.message.replace(PHOTO_RETAKE_GUIDANCE, "")
             finding.how_to_fix = finding.how_to_fix.replace(PHOTO_RETAKE_GUIDANCE, "")
     # 11-30 D10: 초본 PASS → 확인필요 (공통 _resident_abstract_hold). 화질 판정 뒤에 둬 확정 FAIL은 그대로 둔다.
-    return _resident_abstract_hold(req, ocr, result)
+    result = _resident_abstract_hold(req, ocr, result)
+    from engine_v2.pipeline.text_layer_trust import needs_text_review
+    if (result.status != "FAIL" and needs_text_review(ocr.detected_doc_type, ocr.tier,
+            ocr.engine, ocr.fallback_reason, file_format)):
+        result.findings.append(CheckFinding(
+            "PDF_TEXT_UNVERIFIED", "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+            how_to_fix="다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+            severity="NEEDS_REVIEW",
+            detail="D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. "
+                   "성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."))
+        result.status = "NEEDS_REVIEW"
+    return result

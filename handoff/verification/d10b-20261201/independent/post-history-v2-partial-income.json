@@ -1,0 +1,184 @@
+{
+  "kind": "adaptive partial historical response regression, not accuracy sample",
+  "projected": {
+    "total": 88,
+    "max_total": 100,
+    "income_status": "UNDETERMINED",
+    "income_over_limit": null,
+    "income_percent": null,
+    "incomplete": true,
+    "notes": [],
+    "tiebreak": [
+      -88,
+      120,
+      -3650,
+      -1825,
+      -700000
+    ],
+    "items": [
+      {
+        "key": "work",
+        "label": "근로기간",
+        "score": 25,
+        "max_score": 25,
+        "band": "장기근로",
+        "basis": "미확인 보조값 기반 심사 기록 — 원본 재확인 필요 · 원본확인된 근로5년",
+        "source_document_id": 1,
+        "source_slot_key": "work_proof",
+        "incomplete": false,
+        "unverified_ocr_source": true,
+        "source_file_url": "/api/files/1",
+        "source_file_format": "pdf"
+      }
+    ],
+    "stored_income": {
+      "income_status": "MET",
+      "income_percent": 120,
+      "income_over_limit": false
+    },
+    "income_unverified": true
+  },
+  "summary": {
+    "program": {
+      "name": "전북청년 함께 두배적금",
+      "selection": null,
+      "rules": [
+        "보완 요청이 없는 사업입니다. 서류가 미비하면 보완 없이 선발에서 제외됩니다.",
+        "AI 제안은 규칙 엔진 결과이며 최종 판단은 담당자가 합니다."
+      ]
+    },
+    "applicant": {
+      "region": null,
+      "age_band": null,
+      "application_form": {}
+    },
+    "ai": {
+      "final_status": "PASS",
+      "final_status_label": "적합 (저장 이력 · 근거 재확인 필요)",
+      "document_check_status": "PASS",
+      "document_check_label": "적합",
+      "eligibility_check_status": "PASS",
+      "eligibility_check_label": "저장된 심사 근거 원본 재확인 필요",
+      "recommended_action": "",
+      "reasons": [
+        {
+          "code": "HISTORICAL_INCOME_SOURCE_REVIEW",
+          "doc_type": "건강보험자격확인서",
+          "message": "저장된 소득 심사의 판독 근거가 미확인입니다. 원본을 재확인해야 합니다."
+        }
+      ]
+    },
+    "documents": [
+      {
+        "slot_key": "work_proof",
+        "label": null,
+        "doc_type": null,
+        "status": null,
+        "status_label": "판정 없음",
+        "findings": [],
+        "facts": {},
+        "facts_status": "UNVERIFIED_OCR",
+        "detected_doc_type": "고용산재보험일용근로내역서",
+        "ocr_confidence": 0.97,
+        "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+      },
+      {
+        "slot_key": "nhis_qualification",
+        "label": null,
+        "doc_type": null,
+        "status": null,
+        "status_label": "판정 없음",
+        "findings": [],
+        "facts": {},
+        "facts_status": "UNVERIFIED_OCR",
+        "detected_doc_type": "건강보험자격확인서",
+        "ocr_confidence": 0.9,
+        "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+      },
+      {
+        "slot_key": "nhis_payment",
+        "label": null,
+        "doc_type": null,
+        "status": null,
+        "status_label": "판정 없음",
+        "findings": [],
+        "facts": {},
+        "detected_doc_type": "건강보험료납부확인서",
+        "ocr_confidence": 0.99,
+        "ocr_fallback_reason": "PDF_RASTER_ONLY"
+      }
+    ],
+    "eligibility": [
+      {
+        "key": "residence",
+        "label": "① 거주지 — 공고일 기준 전북특별자치도 주민등록",
+        "ok": true,
+        "basis": "주소지 전주시"
+      },
+      {
+        "key": "age",
+        "label": "② 연령 — 2025-12-31 기준 만 18~39세",
+        "ok": true,
+        "basis": "신청서 생년월일 1990-01-01 · 허용 출생일 1986-01-01~2007-12-31 (양 끝 포함) → 연령 요건 충족"
+      },
+      {
+        "key": "work",
+        "label": "③ 근로 — 공고일 기준 계속 근로 중",
+        "ok": null,
+        "basis": "저장된 근로 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+        "unverified_ocr_source": true,
+        "evidence_code": "HISTORICAL_WORK_SOURCE_REVIEW"
+      },
+      {
+        "key": "income",
+        "label": "④ 소득 — 가구 기준 중위소득 140% 이하",
+        "ok": null,
+        "basis": "저장된 소득 심사 근거가 미확인입니다. 원본 대조 후 담당자 확인이 필요합니다.",
+        "unverified_ocr_source": true,
+        "evidence_code": "HISTORICAL_INCOME_SOURCE_REVIEW"
+      }
+    ],
+    "exclusions": [],
+    "score_sheet": {
+      "total": null,
+      "max_total": 100,
+      "income_percent": null,
+      "income_status": "UNDETERMINED",
+      "facts_status": "UNVERIFIED_OCR",
+      "incomplete": true,
+      "items": [
+        {
+          "key": "work",
+          "label": "근로기간",
+          "score": null,
+          "max_score": 25,
+          "band": null,
+          "basis": "저장된 심사표의 미확인 판독 근거는 원본 재검토가 필요합니다.",
+          "incomplete": true,
+          "slot_key": "work_proof"
+        }
+      ],
+      "tiebreak": {
+        "residence_days": 3650
+      },
+      "notes": []
+    },
+    "observations": [],
+    "evidence_codes": [
+      {
+        "code": "HISTORICAL_INCOME_SOURCE_REVIEW",
+        "about": "저장된 소득 심사의 판독 근거가 미확인입니다. 원본을 재확인해야 합니다.",
+        "kind": "rule",
+        "label": "저장된 소득 근거 원본 확인 필요"
+      },
+      {
+        "code": "SCORE_WORK_INCOMPLETE",
+        "about": "심사표 근로기간 근거 미완",
+        "kind": "score",
+        "label": "심사표 근로기간 근거 부족"
+      }
+    ]
+  },
+  "input_unchanged": true,
+  "script_sha256": "ce123b8985d70c00534cdf15b5e09e4afe024ba3098002eddf60a87f809cf104"
+}

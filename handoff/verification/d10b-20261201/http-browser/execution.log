@@ -1,0 +1,220 @@
+INFO:     Loading environment from '.env'
+INFO:     Loading environment from '.env'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 1869 ms
+
+  ➜  Local:   http://127.0.0.1:8171/
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+6:41:47 PM [vite] (client) Re-optimizing dependencies because vite config has changed
+
+  VITE v8.3.0  ready in 2363 ms
+
+  ➜  Local:   http://127.0.0.1:8181/
+INFO:     Started server process [98460]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8180 (Press CTRL+C to quit)
+INFO:     Started server process [98458]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53459 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53460 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53461 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53463 - "GET /api/health HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/e2e-smoke/초본-글자층.pdf /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/e2e-smoke/초본-스캔.png 성명=김전북 생년월일=1999-01-01
+INFO:     127.0.0.1:53465 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53466 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53466 - "POST /api/applications/1/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53466 - "PUT /api/applications/1/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:53466 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53466 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /api/applications/2/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "PUT /api/applications/2/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "POST /api/applications/2/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53466 - "GET /api/files/1 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53466 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53468 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53469 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53469 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53469 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53470 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "POST /api/applications/1/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "PUT /api/applications/1/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:53471 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "POST /api/applications/1/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "POST /api/applications/2/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "PUT /api/applications/2/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "POST /api/applications/2/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53471 - "GET /api/files/1 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53471 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53473 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53474 - "GET /api/files/2 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53474 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53474 - "GET /api/files/2 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "PATCH /api/applications/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/self-check HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/consents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "PUT /api/applications/3/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/files/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/files/6 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/files/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53475 - "GET /api/applications/3/final-check HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:53475 - "POST /api/applications/3/submit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53476 - "GET /api/files/8 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53476 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53476 - "GET /api/officer/applications/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53477 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53477 - "GET /api/files/8 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53476 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "PATCH /api/applications/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/self-check HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/consents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/subsidy-items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "GET /api/files/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53478 - "GET /api/applications/3/final-check HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:53478 - "POST /api/applications/3/submit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53479 - "GET /api/files/5 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53479 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53479 - "GET /api/officer/applications/3 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53480 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53480 - "GET /api/files/5 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:53479 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53496 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53498 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53500 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53504 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53520 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53522 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53529 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53536 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53531 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53528 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53532 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53540 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53544 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53548 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53558 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53560 - "GET /api/files/8 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53566 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53578 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53580 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53588 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53586 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53594 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53584 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53598 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53590 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53602 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53606 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53616 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53618 - "GET /api/files/8 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53625 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53635 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53637 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53645 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53647 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53655 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53657 - "GET /api/officer/applications?role=province&program=double_savings&page_size=200&page=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53649 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53644 - "GET /api/officer/applications/3?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53661 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53665 - "GET /api/officer/applications/3/summary?role=province HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53676 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53678 - "GET /api/files/8 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53685 - "GET /api/files/8 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53700 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53701 - "GET /api/officer/session HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:53702 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53720 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53721 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53722 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53723 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53724 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53725 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53738 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53734 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53745 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53739 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53746 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53737 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53740 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53749 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53758 - "GET /api/files/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53759 - "GET /api/files/4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53764 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53768 - "GET /api/files/5 HTTP/1.1" 200 OK
+6:42:02 PM [vite] (client) [console.warn] Warning: ICCBased color space: "NetworkError: Failed to execute 'send' on 'XMLHttpRequest': Failed to load 'http://localhost:8181/pdfjs/wasm/qcms_bg.wasm'.".
+INFO:     127.0.0.1:53785 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53786 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53787 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53788 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53789 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53792 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53805 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53804 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53810 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53806 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53813 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53802 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53807 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53816 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53825 - "GET /api/files/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53826 - "GET /api/files/4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53831 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53834 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53849 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53850 - "GET /api/officer/session HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53851 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53852 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53853 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53854 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53867 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53863 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53872 - "GET /api/officer/roles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53868 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53875 - "GET /api/officer/postings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53866 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53869 - "GET /api/officer/applications/3?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53878 - "GET /api/officer/applications?(생략) HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53888 - "GET /api/files/4 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53889 - "GET /api/files/4 HTTP/1.1" 206 Partial Content
+INFO:     127.0.0.1:53894 - "GET /api/files/5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53897 - "GET /api/files/5 HTTP/1.1" 200 OK
+D10B_PDF_BROWSER_OK 6
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98458]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [98460]

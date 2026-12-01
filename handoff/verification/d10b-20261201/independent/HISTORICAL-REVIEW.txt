@@ -1,0 +1,68 @@
+D10-b 추가 독립 읽기 전용 리뷰 — 과거 심사값의 현재 API 투영
+2026-12-01 Asia/Seoul
+
+상태
+최초 REPORT.txt 이후 별도 요청으로 확인한 추가 결함이다. 이 파일 작성 시점에는
+아래 결함을 재현했고 부모 작업에서 수정할 예정이다. 최초 독립 PDF24개 및
+그 당시의 최종검증 수치에 이 적응형 응답 회귀를 합산하지 않는다. 제품 소스,
+기관 정책, 운영DB, 원래 Review의 판정/점수/리비전/과거 관계는 수정하지 않았다.
+
+재현 방법과 실제 관측
+history_projection.py가 별도 synthetic SQLite에 authored historical Review
+스냅샷을 넣고 실제 인증 로그인 → GET /api/officer/applications/{id}를 호출한다.
+원본 OCR은 기존 부모 발견 daily-hidden-missing 및 독립 generic qualification
+판독값이다. 새로운 실제 행정서류나 새 정확도 표본이 아니다.
+
+두 경우: work MET + income MET, work NOT_MET + income OVER_LIMIT.
+관계 source_document_id는 실제 생성한 합성 Document에 연결했다. source document
+응답에는 PDF_TEXT_UNVERIFIED 또는 PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING이 있다.
+GET 전에 비해 DB raw OCR, score, payload, revision, final_status 변화0을 확인했다.
+
+증거: first-v2-history-savings-officer.json, first-v2-history-youth.json.
+- 양앱 _eligibility.work는 미확인 work source와 연결돼도 ok=true/false 및
+  '서류에서 근로 계속성 요건 충족/불충족을 확인했습니다'를 그대로 반환한다.
+  work score item에 붙은 미확인 표지는 이 eligibility row로 전달되지 않는다.
+- savings summary_payload도 work eligibility를 bool로 다시 보내며 미확인 표지를
+  추가하지 않는다. youth에는 이 외부 요약 모듈이 없어 summary 검사는 N/A다.
+- income eligibility는 미확인 표지와 basis 접두가 있으면서도 과거 MET이면
+  ok=true를 반환한다. score_sheet의 income_status, income_percent,
+  income_over_limit는 과거 확정값을 그대로 보낸다.
+- savings ScoreSheet6.tsx의 income_over_limit 분기는 '신청 상한 140%를
+  초과했습니다. 점수와 무관하게 자격 부적합입니다'를 렌더하도록 작성돼 있다.
+  이 리뷰는 실제 GET의 over_limit=true와 해당 렌더 조건을 확인했다. 이 추가
+  검토에서 별도의 브라우저 스크린샷을 촬영했다고 주장하지 않는다.
+- ai.reasons도 과거 WORK_CONTINUITY_NOT_MET를 '계속 근로 요건 미충족' 제목과
+  확정 문장으로 보낸다. 현재 ReviewDetail은 이 배열을 실제 전체 사유로 표시한다.
+  원본 저장용 stored_reasons와 현재 표시용 reasons를 구분할 필요가 있다.
+- 양앱 API 중 youth 재현은 공유된 double_savings 호환 경로다. 실제 job_package에
+  근로/소득 요건이 있다는 주장이 아니다. 해당 사업 정책은 그대로 유지해야 한다.
+
+가구원 과거 관계 별도 재현
+household_projection.py는 source 신청의 미확인 자격확인서 및 authored historical
+related_applications edge를 별도 synthetic SQLite에 저장한다. source와 target의
+실제 인증 GET200을 실행했다.
+증거: first-household-savings-officer.json, first-household-youth.json.
+- source 문서는 미확인 marker가 있지만 target.ai.reasons는 '가구원 중복이
+  확인되었습니다'를 미확인 표지 없이 보낸다.
+- source raw OCR/과거 edge/Review revision은 변하지 않았다.
+- 새 관계 생성의 document trust 필터와 별개인, 과거 관계의 현재 표시 결함이다.
+
+제안한 최소 수정
+1. 과거 Review/FAIL/점수/순위/CAS는 그대로 두고 응답에서만 현재 확정값과
+   저장 이력을 구분한다.
+2. 미확인 근로/소득 source에 의존하는 eligibility는 ok=None, 원본재확인 basis,
+   미확인 marker를 표시한다. 과거 값은 stored_ok/stored_basis 등에 명시한다.
+3. income의 현재 status/percent/over_limit는 미확인으로 투영하고 과거 원값은
+   별도 stored 필드로 보존한다. frontend null은 불충족 표시가 되어서는 안 된다.
+4. 관련 과거 work/income/household 현재 사유와 incoming household warning은
+   '저장된 연관 기록·근거 미확인·원본 재확인'으로 표시하고 origin/stored_reasons에
+   원문을 남긴다. 링크 자체를 지우거나 원래 FAIL을 자동으로 완화하지 않는다.
+5. savings summary에도 독립적으로 같은 현재 eligibility 투영을 적용한다.
+   부분 detail/직접 호출이 원래 확정 문구를 다시 전달해서는 안 된다.
+6. 수정 후 위 실제 API/DB 회귀, nullable UI 문구/브라우저, 관련 기존 회귀와
+   최종 제품 해시를 다시 검증해야 한다.
+
+실행기 오류 구분
+history_projection 최초 시도는 이전 결과 JSON의 .rows 누락 및 youth에 존재하지
+않는 officer_summary import 때문에 setup 단계에서 실패했다. 제품 결함이나
+시험 통과로 세지 않았다. 해당 입력/분기를 수정한 first-v2 실행이 실제 red 증거다.

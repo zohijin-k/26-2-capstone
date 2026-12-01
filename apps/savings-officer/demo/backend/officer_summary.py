@@ -224,10 +224,16 @@ def summary_payload(detail: Mapping[str, Any], form1: Mapping[str, Any] | None =
     scrub = _Scrubber(_sensitive_literals(detail, form1, identity))
     names = {str(v).strip() for v in (detail.get("name"), form1.get("name"), identity.get("name")) if v}
     birth = _ymd(identity.get("birth")) or _ymd(form1.get("birth"))
-    ai = detail.get("ai") or {}
+    from .rules.ocr_trust import project_eligibility_uncertainty, project_historical_reasons
+    eligibility_rows = project_eligibility_uncertainty(detail.get("eligibility") or [], detail.get("documents") or [])
+    ai = dict(detail.get("ai") or {})
+    ai["reasons"] = project_historical_reasons(ai.get("reasons") or [], eligibility_rows, detail.get("documents") or [])
+    uncertain_eligibility = {row.get("key") for row in eligibility_rows if row.get("unverified_ocr_source")}
     score = project_score_uncertainty(detail.get("score_sheet") or {}, detail.get("documents") or [])
     items = score.get("items") or []
     unverified_score_keys = {item.get("key") for item in items if item.get("unverified_ocr_source")}
+    if score.get("income_unverified"):
+        unverified_score_keys.add("income")
     age_band = next((i.get("band") for i in items if i.get("key") == "age"), None)
 
     evidence: dict[str, dict[str, str]] = {}
@@ -283,7 +289,12 @@ def summary_payload(detail: Mapping[str, Any], form1: Mapping[str, Any] | None =
         documents.append(entry)
 
     eligibility = []
-    for row in detail.get("eligibility") or []:
+    for row in eligibility_rows:
+        if row.get("unverified_ocr_source"):
+            eligibility.append({"key": row.get("key"), "label": row.get("label"), "ok": None,
+                                "basis": scrub.text(row.get("basis")), "unverified_ocr_source": True,
+                                "evidence_code": f"HISTORICAL_{str(row.get('key')).upper()}_SOURCE_REVIEW"})
+            continue
         if row.get("key") == "income" and "income" in unverified_score_keys:
             basis = "저장된 소득 심사 근거가 미확인이므로 원본을 재확인해야 합니다."
             eligibility.append({"key": row.get("key"), "label": row.get("label"), "ok": None,
@@ -345,11 +356,11 @@ def summary_payload(detail: Mapping[str, Any], form1: Mapping[str, Any] | None =
         "ai": {
             "final_status": ai.get("final_status"),
             "final_status_label": (STATUS_LABELS.get(ai.get("final_status") or "", "미심사") +
-                                   (" (저장 이력 · 소득 근거 재확인 필요)" if "income" in unverified_score_keys else "")),
+                                   (" (저장 이력 · 근거 재확인 필요)" if unverified_score_keys or uncertain_eligibility else "")),
             "document_check_status": ai.get("stage1_status"),
             "document_check_label": STATUS_LABELS.get(ai.get("stage1_status") or "", "판정 없음"),
             "eligibility_check_status": ai.get("stage2_status"),
-            "eligibility_check_label": ("저장된 소득 근거 원본 재확인 필요" if "income" in unverified_score_keys else
+            "eligibility_check_label": ("저장된 심사 근거 원본 재확인 필요" if unverified_score_keys or uncertain_eligibility else
                                          STATUS_LABELS.get(ai.get("stage2_status") or "", "판정 없음")),
             "recommended_action": ai.get("recommended_action"),
             "reasons": reasons,

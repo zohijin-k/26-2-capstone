@@ -1,0 +1,122 @@
+[
+  {
+    "kind": "acquisition",
+    "slot": "nhis_acquisition_loss",
+    "category": "직장가입자",
+    "path": "acquisition-normal.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "efa1a003e1efa46befe0f99db1e0ebf67f8234ecd9b9accf45798c2e58f3ac5d"
+  },
+  {
+    "kind": "qualification",
+    "slot": "nhis_qualification",
+    "category": "직장가입자",
+    "path": "qualification-normal.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "42dff878bb1f7ad12570bd339c992a62fabb497ea3e576fea4b6546b543826ea"
+  },
+  {
+    "kind": "insurance",
+    "slot": "work_proof",
+    "category": "직장가입자",
+    "path": "insurance-normal.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "045b12bf31b706e83253ab39a104358f85ad6f356e48147d73ac92c3ba1c6969"
+  },
+  {
+    "kind": "payment",
+    "slot": "nhis_payment",
+    "category": "직장가입자",
+    "path": "payment-normal.pdf",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "73b94801552ff8c7452d20f20b037681bac2627278ba0e0b70934b4459d0ce54"
+  },
+  {
+    "kind": "business",
+    "slot": "work_proof",
+    "category": "사업소득 사업자",
+    "path": "business-normal.pdf",
+    "name": "김가상",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "b38697ca96a049de2629dfaf5160cdd1d7ab2f249380599d87e40b33606e511b"
+  },
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "path": "consent-normal.pdf",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "sha256": "99adef03a0ba40e1fdc3805fa7a7bb7e0368c14b0d913676b3c6719b6dd42378"
+  },
+  {
+    "kind": "acquisition",
+    "slot": "nhis_acquisition_loss",
+    "category": "직장가입자",
+    "path": "acquisition-hidden.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "9ade43bef9e922f239c305b31bebe37828493bd5a4399358a9929f727e6ba0ca"
+  },
+  {
+    "kind": "qualification",
+    "slot": "nhis_qualification",
+    "category": "직장가입자",
+    "path": "qualification-hidden.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "e7611431d88a2d49561600fa0a5fd8afd7c3cbfbdbbd18044398c1cb34821742"
+  },
+  {
+    "kind": "insurance",
+    "slot": "work_proof",
+    "category": "직장가입자",
+    "path": "insurance-hidden.pdf",
+    "name": "가짜이름",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "d7fa18cf75905b627c18c9c0607b6005994cfc1a52c843a98fda614ed6708b4d"
+  },
+  {
+    "kind": "payment",
+    "slot": "nhis_payment",
+    "category": "직장가입자",
+    "path": "payment-hidden.pdf",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "fee6e43996bcaa404e9b37b9030b6e62e6e222b48395a866e2fe2c008ee7851c"
+  },
+  {
+    "kind": "business",
+    "slot": "work_proof",
+    "category": "사업소득 사업자",
+    "path": "business-hidden.pdf",
+    "name": "김가상",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "232cc58e12f1fb177d18383bbc375bd5795bba5718a71cb292f58b9883227a8a"
+  },
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "path": "consent-hidden.pdf",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "hidden",
+    "sha256": "ec8ff44a48a8b57278be6eed3b702bfe4328e568ba700cdc9eb41f26b58ac7dc"
+  }
+]

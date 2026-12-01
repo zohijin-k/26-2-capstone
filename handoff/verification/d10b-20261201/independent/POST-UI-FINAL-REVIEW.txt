@@ -1,0 +1,74 @@
+D10-b 최종 UI 추가 독립 리뷰
+2026-12-01 Asia/Seoul / 온잇 ON:IT / 26-2-capstone
+
+결론
+미확인 source의 과거 PASS가 화면에서 초록 적합으로 보이던 추가 UI 수정 범위를
+독립 검토했다. 최종6개 TS/TSX 변경에서 추가 미해결 material 결함은 발견하지
+못했다. 원래 DB 판정과 확정 FAIL을 바꾸는 코드가 아니라 화면의 표시를 한정하는
+변경이다. 전체 프런트 형식/빌드/lint/Node 및 실제 최종 브라우저 결과는 부모의
+최종 검증으로 확인해야 한다.
+
+제품 범위 확인
+- reviewed-product-post-history-sha256.json의573개 파일과 현재 파일을 실제로
+  다시 열거해 비교했다. 제품 신규/삭제 파일0, Python375개 모두 바이트 동일.
+- 변경은 정확히 다음6개다.
+  apps/savings-officer/demo/frontend/src/api.ts
+  apps/savings-officer/demo/frontend/src/pages/officer/ReviewDetail.tsx
+  apps/savings-officer/demo/frontend/src/pages/officer/ScoreSheet6.tsx
+  apps/savings-officer/demo/frontend/src/pages/officer/ocr-field-caution.ts
+  apps/youth/demo/frontend/src/pages/officer/ReviewDetail.tsx
+  apps/youth/demo/frontend/src/pages/officer/ocr-field-caution.ts
+- 최종573개 전체 해시는 reviewed-product-final-ui-v3-sha256.json에 새 이름으로
+  저장했다. UI 검증 종료 뒤에도 같은 해시임을 확인했다. final-ui-scope-check.json.
+- Python이 같으므로 앞서 완료한 독립 PDF24개/추가 mixed/SQLite/API/가구 관계/
+  부분 소득 검증을 재사용했다. 이 UI 변경 때문에 해당 판독을 다시 실행한 것으로
+  보고하지 않는다. 이전 검증은 POST-HISTORY-FINAL-REVIEW.txt와 완료JSON을 따른다.
+
+독립 수행한 검사
+1. sourceReviewStatus 경계
+   양앱 실제 helper를 import해 각각52개 조합을 검사했다. PASS와 미확인 source는
+   화면에서 NEEDS_REVIEW가 되고, FAIL/기존 NEEDS_REVIEW/null은 유지된다.
+   .85 정상 경계, 정상 raster marker, 잘못 포함된 유사 토큰, 세 종류 미확인
+   사유, 낮은/비유한 confidence를 포함한다. 원래 저장 status 객체는 변하지 않는다.
+   양앱 helper 바이트도 같다.
+2. 실제 연결 코드
+   양앱 문서 탭이 sourceReviewStatus를 사용하며 savings 판독 결과 badge도 같은
+   helper를 쓰는 것을 확인했다. 값을 변경하거나 DB/API 쓰기를 호출하는 경로는 없다.
+3. 저장소 Node 시험
+   양앱 tests/ocr-field-caution.test.ts를 실제 실행해 각각4개 통과했다.
+   final-ui-v3-node-*.log. 이는 부모의 전체 Node 시험을 대신하지 않는다.
+4. 실제 ScoreSheet6 SSR
+   기존 Vite/React로 제품의 실제 TSX와 실제 FormSheet를 번들해 정적 HTML을
+   생성했다. 복제 markup/mock 컴포넌트를 쓰지 않았다.
+   - 정상 소득 상한 초과 대조는 기존 확정 안내와 선택된 구간을 유지한다.
+   - 미확인 소득 구간은 확정 음영을 없애고 합계에 저장 이력을 표시한다.
+   - 원본 재확인 안내가 나오고, 현재 미확인 소득에 확정 상한초과 배너가 없다.
+   - 독립적인 정상 나이 구간의 강조는 유지된다.
+   final-ui-v3-score-normal.html, final-ui-v3-score-history.html.
+
+이 추가 리뷰에서 찾고 수정 확인한 경계
+income score item이 없는 부분 스냅샷은 backend의 income_unverified=true를 받아도
+items.some만 보던 UI에서 저장 합계가 일반 합계로 보이고 재확인 안내가 없었다.
+first-ui-partial-score.json/html에 실제 제품 컴포넌트 SSR 결과를 보존했다.
+최종은 income_unverified 또는 item marker 중 하나라도 있으면 저장 이력으로
+표시한다. optional 타입도 명시됐다. final-ui-v3-score-partial.html에서 실제 note,
+저장 합계, 정상 나이 강조 및 확정 상한초과 문구 부재를 확인했다.
+
+시각 QA와 검사의 범위
+부모의 red screenshot인 http-browser-final2/browser/savings-officer-history-1440.png를
+직접 열어, PDF.js의 빈 원본과 미확인 보조값 안내 옆에 초록 적합 badge가 남아
+있는 것을 확인했다. 이 독립 추가 검토는 최종 화면 전체의 새 브라우저 캡처를
+촬영한 것은 아니다. helper 경계/실제 연결 코드/실제 컴포넌트 SSR을 검증했으며
+최종 PDF.js 화면은 부모의 브라우저 증거를 따른다.
+
+실행기 오류 구분
+최초 SSR 실행은 검사기의 중첩 JS 문자열에서 괄호 정규식의 이스케이프가 사라져
+정상적인 '합 계 (저장 이력)' HTML에 실패했다. 제품 결함으로 세지 않았다.
+원래 검사기는 ui_review.initial.mjs로 보존했고 문자열 포함 검사로 바로잡았다.
+최종 실행은 ui_review.mjs final-ui-v3이며 전체 성공 결과는
+final-ui-v3-independent-review.json에 있다.
+
+남는 제한
+정상 글자층 PDF의 검토량 증가, marker 없는 과거 PDF의 보류, 문서 진위/실제
+행정서류 대표 정확도/모든 FAIL의 정당성 미입증은 이전 보고서와 같다. 화면에서
+검토 대상으로 보이는 것이 담당자의 원본 대조 완료를 뜻하지 않는다.

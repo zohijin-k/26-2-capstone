@@ -1,0 +1,101 @@
+{
+  "kind": "independent review of parent regression; not new sample",
+  "database": "isolated synthetic SQLite; no operational DB",
+  "raw_confidence": 0.97,
+  "projected_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+  "work": {
+    "status": "UNDETERMINED",
+    "reason_code": "WORK_CONTINUITY_UNDETERMINED",
+    "detail_codes": [
+      "WORK_SOURCE_CONFIDENCE_UNCONFIRMED"
+    ],
+    "basis": "잠정 근로 계속성 기준 구간 2025-10-03~2026-03-03 · 근로 계속성을 확정할 서류 근거가 부족합니다. 담당자가 원본을 확인합니다.",
+    "period_start": "2025-10-03",
+    "period_end": "2026-03-03",
+    "evidence": [
+      {
+        "status": "UNDETERMINED",
+        "detail_code": "WORK_SOURCE_CONFIDENCE_UNCONFIRMED",
+        "document_id": 1,
+        "doc_type": "고용산재보험일용근로내역서",
+        "missing_months": []
+      }
+    ],
+    "missing_months": [],
+    "provisional": true
+  },
+  "summary": {
+    "program": {
+      "name": "전북청년 함께 두배적금",
+      "selection": null,
+      "rules": [
+        "보완 요청이 없는 사업입니다. 서류가 미비하면 보완 없이 선발에서 제외됩니다.",
+        "AI 제안은 규칙 엔진 결과이며 최종 판단은 담당자가 합니다."
+      ]
+    },
+    "applicant": {
+      "region": null,
+      "age_band": null,
+      "application_form": {}
+    },
+    "ai": {
+      "final_status": null,
+      "final_status_label": "미심사 (저장 이력 · 근거 재확인 필요)",
+      "document_check_status": null,
+      "document_check_label": "판정 없음",
+      "eligibility_check_status": null,
+      "eligibility_check_label": "저장된 심사 근거 원본 재확인 필요",
+      "recommended_action": null,
+      "reasons": []
+    },
+    "documents": [
+      {
+        "slot_key": "work_proof",
+        "label": "독립 합성 근로증빙",
+        "doc_type": "고용산재보험일용근로내역서",
+        "status": "PASS",
+        "status_label": "적합",
+        "findings": [],
+        "facts": {},
+        "facts_status": "UNVERIFIED_OCR",
+        "ocr_confidence": 0.97,
+        "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+      }
+    ],
+    "eligibility": [],
+    "exclusions": [],
+    "score_sheet": {
+      "total": null,
+      "max_total": null,
+      "income_percent": null,
+      "income_status": null,
+      "facts_status": "UNVERIFIED_OCR",
+      "incomplete": true,
+      "items": [
+        {
+          "key": "work",
+          "label": null,
+          "score": null,
+          "max_score": null,
+          "band": null,
+          "basis": "저장된 심사표의 미확인 판독 근거는 원본 재검토가 필요합니다.",
+          "incomplete": true,
+          "slot_key": "work_proof"
+        }
+      ],
+      "tiebreak": {},
+      "notes": []
+    },
+    "observations": [],
+    "evidence_codes": [
+      {
+        "code": "SCORE_WORK_INCOMPLETE",
+        "about": "심사표 None 근거 미완",
+        "kind": "score",
+        "label": "심사표 None 근거 부족"
+      }
+    ]
+  },
+  "raw_snapshot_unchanged": true,
+  "script_sha256": "45870e0883d4da7154002b7af55b465990f0d771e3e0e78be370b3e7fec76543"
+}

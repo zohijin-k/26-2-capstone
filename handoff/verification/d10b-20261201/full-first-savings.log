@@ -1,0 +1,324 @@
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+........................................................................ [  9%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+......................................FF..........FFFF.................. [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................F............................................... [ 32%]
+.............F.......................................................... [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+.....................................ss................................. [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+........................................................................ [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+...............................................F........................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+..............sss....................................................... [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+_ test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[government24] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-savings/test_L_actual_synthetic_text_p0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f20d5c0>
+form = 'government24'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    def test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review(tmp_path, monkeypatch, form):
+        from demo.backend.ocr import read_document
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        path = text_pdf(tmp_path / "FAKE-insurance.pdf", synthetic_cells(form, [NAME, OTHER, NAME, NAME]))
+        ocr = read_document(str(path))
+        result = check_document(req(), ocr, identity=Identity(PERSON, date(1990, 1, 1)))
+        assert ocr.engine == "pdftext"
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == [contract.CODE]
+E       AssertionError: assert ['INSURANCE_W...T_UNVERIFIED'] == ['INSURANCE_W...INCONSISTENT']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+demo/backend/tests/test_insurance_workplace_consistency.py:91: AssertionError
+___ test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[portal] ____
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-savings/test_L_actual_synthetic_text_p1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x118c83380>
+form = 'portal'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    def test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review(tmp_path, monkeypatch, form):
+        from demo.backend.ocr import read_document
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        path = text_pdf(tmp_path / "FAKE-insurance.pdf", synthetic_cells(form, [NAME, OTHER, NAME, NAME]))
+        ocr = read_document(str(path))
+        result = check_document(req(), ocr, identity=Identity(PERSON, date(1990, 1, 1)))
+        assert ocr.engine == "pdftext"
+        assert result.status == "NEEDS_REVIEW"
+>       assert result.codes == [contract.CODE]
+E       AssertionError: assert ['INSURANCE_W...T_UNVERIFIED'] == ['INSURANCE_W...INCONSISTENT']
+E         
+E         Left contains one more item: 'PDF_TEXT_UNVERIFIED'
+E         Use -v to get more diff
+
+demo/backend/tests/test_insurance_workplace_consistency.py:91: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-government24] _
+
+form = 'government24', acquired = '2020-01-01', expected = 'MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'MET'
+E         
+E         - MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-portal] _
+
+form = 'portal', acquired = '2020-01-01', expected = 'MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'MET'
+E         
+E         - MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-government24] _
+
+form = 'government24', acquired = '2026-01-01', expected = 'NOT_MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'NOT_MET'
+E         
+E         - NOT_MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_ test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-portal] _
+
+form = 'portal', acquired = '2026-01-01', expected = 'NOT_MET'
+
+    @pytest.mark.parametrize("form", ["government24", "portal"])
+    @pytest.mark.parametrize("acquired,expected", [("2020-01-01", "MET"), ("2026-01-01", "NOT_MET")])
+    def test_K_stored_name_only_review_keeps_independent_work_result(form, acquired, expected):
+        doc = fact(acquired, form)
+        assert doc["status"] == "NEEDS_REVIEW"
+        assert [f["code"] for f in doc["findings"]] == [contract.CODE]
+>       assert assess(doc).status == expected
+E       AssertionError: assert 'UNDETERMINED' == 'NOT_MET'
+E         
+E         - NOT_MET
+E         + UNDETERMINED
+
+demo/backend/tests/test_insurance_workplace_work_continuity.py:59: AssertionError
+_________ test_actual_text_pdf_upload_route_checks_printed_total[1/1] __________
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-savings/test_actual_text_pdf_upload_ro0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x122dde120>
+marker = '1/1'
+
+    @pytest.mark.parametrize("marker", ["1/1", "1/2"])
+    def test_actual_text_pdf_upload_route_checks_printed_total(tmp_path, monkeypatch, marker):
+        cells, size = base.payment()
+        cells.append(base.cell(1770, 35, 1930, 82, marker, 1))
+        path = _text_pdf(tmp_path / "FAKE-payment-folio.pdf", cells, size)
+        monkeypatch.setenv("ENGINE_V2_OCR", "off")
+        from demo.backend.rules.doc_types import DocType
+        ocr = read_document(str(path), DocType.NHIS_PAYMENT)
+        verdict = check_document(requirement(), ocr)
+>       assert verdict.status == ("PASS" if marker == "1/1" else "FAIL")
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_payment_paging.py:99: AssertionError
+_ test_real_pdf_routes_share_payment_completeness_policy[None-False-PASS-False] _
+
+tmp_path = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-savings/test_real_pdf_routes_share_pay0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x12742a970>
+image = False, marker = None, broken = False, expected = 'PASS'
+
+    @pytest.mark.parametrize('image',[False,True])
+    @pytest.mark.parametrize('marker,broken,expected',[(None,False,'PASS'),('1/2',False,'FAIL'),('1/1',True,'NEEDS_REVIEW')])
+    def test_real_pdf_routes_share_payment_completeness_policy(tmp_path,monkeypatch,image,marker,broken,expected):
+        from demo.backend.ocr import read_document
+        from demo.backend.rules.doc_types import DocType
+        from demo.backend.tests.test_p2_nhis_uploads import image_pdf,use_own_words
+        from engine_v2.tests import p2_payment_samples as base
+        from engine_v2.tests.test_income_payment_evidence import _text_pdf
+        cells,size=base.payment()
+        if broken:
+            cells=[c for c in cells if not (c[4]=='소득월액' and c[0]>1700)]
+        if marker:
+            cells.append(base.cell(size[0]*.84,size[1]*.93,size[0]*.94,size[1]*.93+28,marker,1))
+        path=tmp_path/'FAKE-policy.pdf'
+        if image:
+            use_own_words(monkeypatch,cells,size)
+            image_pdf(path,size)
+        else:
+            monkeypatch.setenv('ENGINE_V2_OCR','off')
+            _text_pdf(path,cells,size)
+        result=read_document(str(path),DocType.NHIS_PAYMENT)
+        verdict=check_document(requirement(),result)
+>       assert verdict.status==expected
+E       AssertionError: assert 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW
+
+demo/backend/tests/test_payment_paging_refinement.py:122: AssertionError
+_______ test_measure_uses_original_classification_extraction_and_verdict _______
+
+source_pdf = PosixPath('/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/d10b-full-first-savings/test_measure_uses_original_cla0/FAKE-source.pdf')
+fake_own = [('own', 114830, (2480, 3509))]
+
+    def test_measure_uses_original_classification_extraction_and_verdict(source_pdf, fake_own):
+        from engine_v2.tests.nhis_form_samples import NAME, BIRTH
+        result = bench.measure(source_pdf, "nhis_acquisition_loss", {
+            "성명": NAME, "생년월일": BIRTH, "발급일": "2026-03-03", "가입구분": "직장",
+        }, identity={"name": NAME, "birth": BIRTH}, rasterize=True)
+        assert len(fake_own) == 1
+        assert result["failed"] == "X" and result["detected"] == "nhis_acquisition_loss"
+>       assert result["type_match"] == "O" and result["status"] == "PASS"
+E       AssertionError: assert ('O' == 'O'
+E         
+E           O and 'NEEDS_REVIEW' == 'PASS'
+E         
+E         - PASS
+E         + NEEDS_REVIEW)
+
+engine_v2/tests/test_documentai_bench.py:94: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:491
+  <frozen importlib._bootstrap>:491: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+.venv/lib/python3.14/site-packages/fitz/__init__.py:17
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+    warnings.warn(
+
+demo/backend/tests/test_admin_consent_inner_strong.py: 33 warnings
+demo/backend/tests/test_admin_consent_refusal_certainty.py: 15 warnings
+engine_v2/tests/test_classify_recovery_diag.py: 56 warnings
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/demo/backend/ocr/admin_consent_scan.py:43: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    dark = sum(1 for value in diff.getdata() if value > 45)
+
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+demo/backend/tests/test_seed_application.py::test_paper_signature_complete_is_rejected_incomplete_uses_electronic
+  /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/demo/backend/api/forms.py:467: DeprecationWarning: 
+          🚨 You probably want to use `session.exec()` instead of `session.query()`.
+  
+          `session.exec()` is SQLModel's own short version with improved type
+          annotations.
+  
+          Otherwise, you might want to use `session.execute()` instead of
+          `session.query()`.
+          
+    rows = session.query(Document).filter(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED demo/backend/tests/test_insurance_workplace_consistency.py::test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[government24]
+FAILED demo/backend/tests/test_insurance_workplace_consistency.py::test_L_actual_synthetic_text_pdf_routing_delivers_scoped_review[portal]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-government24]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2020-01-01-MET-portal]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-government24]
+FAILED demo/backend/tests/test_insurance_workplace_work_continuity.py::test_K_stored_name_only_review_keeps_independent_work_result[2026-01-01-NOT_MET-portal]
+FAILED demo/backend/tests/test_payment_paging.py::test_actual_text_pdf_upload_route_checks_printed_total[1/1]
+FAILED demo/backend/tests/test_payment_paging_refinement.py::test_real_pdf_routes_share_payment_completeness_policy[None-False-PASS-False]
+FAILED engine_v2/tests/test_documentai_bench.py::test_measure_uses_original_classification_extraction_and_verdict
+9 failed, 5810 passed, 5 skipped, 113 warnings in 390.68s (0:06:30)
+<sys>:0: DeprecationWarning: builtin type swigvarlink has no __module__ attribute

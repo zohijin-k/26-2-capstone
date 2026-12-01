@@ -1,0 +1,19 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+v3i01-normal-prose PASS
+2026-12-01 18:46:57.711 Python[4146:9890778] 2026-12-01 18:46:57.711207 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+v3i02-normal-own-scan PASS
+v3i03-no-event-old-issue FAIL
+v3i04-future-event-old-issue FAIL
+v3i05-event-absent NEEDS_REVIEW
+v3i06-damaged-alternative NEEDS_REVIEW
+v3i07-conflicting-event NEEDS_REVIEW
+v3i08-conflicting-issue NEEDS_REVIEW
+v3i09-other-person-no-event FAIL
+v3i10-one-of-two-pages NEEDS_REVIEW
+v3e01-normal-exam PASS
+v3e02-exam-date-absent FAIL
+v3e03-future-exam-old-issue FAIL
+v3m01-receipt NEEDS_REVIEW
+v3m02-configured-other NEEDS_REVIEW
+v3r01-resident-no-issue NEEDS_REVIEW

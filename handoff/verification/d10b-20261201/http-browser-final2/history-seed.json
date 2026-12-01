@@ -1,0 +1,8 @@
+{
+  "scope": "Authored historical UI record only, not a new inference or independent sample",
+  "application_id": 14,
+  "source_unchanged": true,
+  "stored_income_status": "OVER_LIMIT",
+  "stored_income_over_limit": true,
+  "revision": 1
+}

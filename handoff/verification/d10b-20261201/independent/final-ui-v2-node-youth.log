@@ -1,0 +1,12 @@
+✔ visibility reasons stay explicit even for historical high-confidence rows (0.5715ms)
+✔ ordinary read results and unrelated diagnostic substrings are not visibility warnings (0.117083ms)
+✔ D10-b text trust is distinct from OCR confidence (0.058875ms)
+✔ unverified historical PASS is pending in the UI while independent FAIL stays FAIL (0.063ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.548458

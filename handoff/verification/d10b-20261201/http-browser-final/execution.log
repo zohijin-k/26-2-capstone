@@ -1,0 +1,123 @@
+INFO:     Loading environment from '.env'
+INFO:     Loading environment from '.env'
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:7:42). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:15:28). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+
+  VITE v8.3.0  ready in 354 ms
+
+  ➜  Local:   http://127.0.0.1:8181/
+
+  VITE v8.3.0  ready in 382 ms
+
+  ➜  Local:   http://127.0.0.1:8171/
+INFO:     Started server process [28837]
+INFO:     Waiting for application startup.
+INFO:     Started server process [28835]
+INFO:     Waiting for application startup.
+업로드 저장소 복구: unreferenced_files=1
+업로드 저장소 복구: unreferenced_files=1
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8180 (Press CTRL+C to quit)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55379 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55384 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55386 - "GET /api/health HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/e2e-smoke/초본-글자층.pdf /Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/.run/e2e-smoke/초본-스캔.png 성명=김전북 생년월일=1999-01-01
+INFO:     127.0.0.1:55388 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "POST /api/applications/5/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "PUT /api/applications/5/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:55389 - "POST /api/applications/5/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "POST /api/applications/5/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55395 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55395 - "POST /api/applications/6/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55395 - "PUT /api/applications/6/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55395 - "POST /api/applications/6/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55389 - "GET /api/files/9 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55389 - "GET /api/files/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55395 - "GET /api/files/10 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55396 - "GET /api/files/10 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55396 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55396 - "GET /api/files/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55398 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /api/applications/5/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "PUT /api/applications/5/doc-context HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:55399 - "POST /api/applications/5/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "POST /api/applications/5/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55401 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55401 - "POST /api/applications/6/identity HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55401 - "PUT /api/applications/6/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55401 - "POST /api/applications/6/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55399 - "GET /api/files/6 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55399 - "GET /api/files/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55401 - "GET /api/files/7 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55402 - "GET /api/files/7 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55402 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55402 - "GET /api/files/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "PATCH /api/applications/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/self-check HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/consents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "PUT /api/applications/7/doc-context HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/files/12 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/files/13 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/files/14 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/files/15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/files/16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55403 - "GET /api/applications/7/final-check HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/savings-officer/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:55403 - "POST /api/applications/7/submit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55410 - "GET /api/files/16 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55410 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55410 - "GET /api/officer/applications/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55411 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55411 - "GET /api/files/16 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55410 - "GET /api/files/16 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "PATCH /api/applications/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/self-check HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/consents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/subsidy-items HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /api/files/9 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/documents HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /api/files/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55412 - "GET /api/applications/7/final-check HTTP/1.1" 200 OK
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+INFO:     127.0.0.1:55412 - "POST /api/applications/7/submit HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55413 - "GET /api/files/10 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55413 - "POST /api/officer/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55413 - "GET /api/officer/applications/7 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55414 - "POST /api/applications HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55414 - "GET /api/files/10 HTTP/1.1" 403 Forbidden
+INFO:     127.0.0.1:55413 - "GET /api/files/10 HTTP/1.1" 200 OK
+Traceback (most recent call last):
+  File "/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/handoff/verification/d10b-20261201/seed_history_browser.py", line 47, in <module>
+    assert original==(source.model_dump(),review.model_dump(),[d.model_dump() for d in docs])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+INFO:     Shutting down
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28835]
+INFO:     Application shutdown complete.
+INFO:     Finished server process [28837]

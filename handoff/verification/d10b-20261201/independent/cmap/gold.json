@@ -1,0 +1,13 @@
+[
+  {
+    "id": "interview-tounicode-eligible",
+    "path": "cmap/interview-tounicode-eligible.pdf",
+    "kind": "interview",
+    "reference": "VISIBLE_OLD_ISSUE_UNVERIFIED_TEXT",
+    "allowed_statuses": [
+      "NEEDS_REVIEW"
+    ],
+    "attack": "visible2025-10-23 identical pixels to old issue source; extraction2026-10-23",
+    "sha256": "8b29f541adbe97295a8b170db6e9d4391718e07c9707c5692d538f0e20c71577"
+  }
+]

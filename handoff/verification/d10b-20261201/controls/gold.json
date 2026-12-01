@@ -1,0 +1,110 @@
+[
+  {
+    "id": "acquisition-normal",
+    "kind": "acquisition",
+    "app": "savings-officer",
+    "path": "controls/acquisition-normal.pdf",
+    "variant": "normal",
+    "origin": "existing synthetic template",
+    "sha256": "bfed58ff1e3f1a43ccb8a8ade9bc60ce86c300d527d6246a8f7b55e9247b964c"
+  },
+  {
+    "id": "qualification-normal",
+    "kind": "qualification",
+    "app": "savings-officer",
+    "path": "controls/qualification-normal.pdf",
+    "variant": "normal",
+    "origin": "existing synthetic template",
+    "sha256": "6195a223fc7c86947a22563200493222bb161e26e688f68a550a64be2312745d"
+  },
+  {
+    "id": "business-normal",
+    "kind": "business",
+    "app": "savings-officer",
+    "path": "controls/business-normal.pdf",
+    "variant": "normal",
+    "origin": "existing synthetic template",
+    "sha256": "6da9745bdd2e0f39090d015f40325d364dc92367d47a6539452040b9a3fd3a35"
+  },
+  {
+    "id": "daily-normal",
+    "kind": "daily",
+    "app": "savings-officer",
+    "path": "controls/daily-normal.pdf",
+    "variant": "normal",
+    "origin": "existing synthetic template",
+    "sha256": "4484a19ce4d9001829653dd6317eaf5af70b170cdbf063afe7ffad1ad251e843"
+  },
+  {
+    "id": "interview-normal",
+    "kind": "interview",
+    "app": "youth",
+    "path": "controls/interview-normal.pdf",
+    "variant": "normal",
+    "origin": "prior v3 regression PDF",
+    "sha256": "08de96b4c14200fe4b97ef92fe61ed7893b9286dfa7933522e57e155d8cd0d68"
+  },
+  {
+    "id": "exam-normal",
+    "kind": "exam",
+    "app": "youth",
+    "path": "controls/exam-normal.pdf",
+    "variant": "normal",
+    "origin": "prior v3 regression PDF",
+    "sha256": "e9b664c06afa481d91cb2796c942cfa5d057505848c2107abc6b7e10ba5efc26"
+  },
+  {
+    "id": "acquisition-hidden-missing",
+    "kind": "acquisition",
+    "app": "savings-officer",
+    "path": "controls/acquisition-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "fb4dfc2949f44b179e5ecbde6fe48469179c21ecc6b29c4e7b2fb6dac69db2db"
+  },
+  {
+    "id": "qualification-hidden-missing",
+    "kind": "qualification",
+    "app": "savings-officer",
+    "path": "controls/qualification-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "177efa031eae7b395ae64dcf888fa8a1f22fd3d0cf61f641438acae0f5ad9b0c"
+  },
+  {
+    "id": "business-hidden-missing",
+    "kind": "business",
+    "app": "savings-officer",
+    "path": "controls/business-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "bb20c6bb8e9df531f90d3b56b29dbb54543a99fa0fa7d4c720277e5c46b2a95e"
+  },
+  {
+    "id": "daily-hidden-missing",
+    "kind": "daily",
+    "app": "savings-officer",
+    "path": "controls/daily-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "799e860c9f40a03b81653832e0e0a62ff07c95dc795f67cafda85462e5034506"
+  },
+  {
+    "id": "interview-hidden-missing",
+    "kind": "interview",
+    "app": "youth",
+    "path": "controls/interview-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "508cdf5444766893fc36541b44d633d5a9fa442d22f16dbab5dcca1a19363fd6"
+  },
+  {
+    "id": "exam-hidden-missing",
+    "kind": "exam",
+    "app": "youth",
+    "path": "controls/exam-hidden-missing.pdf",
+    "variant": "hidden-missing",
+    "origin": "derived synthetic counterexample",
+    "sha256": "ed9f311acbeda69cd23f264004cb25cc368625499f6a4987320b1d9d37f54d04"
+  }
+]

@@ -1,0 +1,21 @@
+{
+  "kind": "authored historical household edge response regression; not new accuracy sample",
+  "app": "savings-officer",
+  "label": "post-history-final",
+  "source_document": {
+    "ocr_confidence": 0.9,
+    "ocr_engine": "pdftext",
+    "ocr_fallback_reason": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING"
+  },
+  "target_warnings": [
+    {
+      "code": "HISTORICAL_HOUSEHOLD_SOURCE_REVIEW",
+      "severity": "NEEDS_REVIEW",
+      "message": "연관 신청 SYNTHETIC-HOUSEHOLD-SOURCE의 가구 연관 기록은 저장 이력입니다. 판독 근거가 미확인이므로 원본 재확인이 필요합니다.",
+      "unverified_ocr_source": true,
+      "related_application_id": 1
+    }
+  ],
+  "stored_raw_edge_revision_unchanged": true,
+  "script_sha256": "275101a0bcd0221b8729b1df33c95cda7dadc41fbabb3b449e5adfe213579b87"
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "authored corrected consent coverage; no independent accuracy claim",
+  "runner_sha256": "1b6f35aa771cf41c59a466a5eab1990ded57077e87571f3a8b43ed603fb62968",
+  "files": {
+    "consent-normal.pdf": "cc546b04ce8fdca3a8226a45b7dcf679bdfc9263d28f48e312707f3b54cfa8e8",
+    "consent-render3.pdf": "09c10becd002f6acd5206158de222df94c1de8bd420f7a7659d2676da1bc2639"
+  }
+}

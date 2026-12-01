@@ -1,0 +1,4 @@
+/Users/zohijin/Desktop/전북청년정책-캡스톤/demo-runtime/d10b-nonresident-20261201/apps/youth/.venv/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+2026-12-01 19:01:47.444 Python[19841:9956344] 2026-12-01 19:01:47.444550 [W:onnxruntime:Default, telemetry_1ds.cc:600 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+NEEDS_REVIEW own 0.95 PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING ['LOW_OCR_CONFIDENCE']

@@ -1,0 +1,89 @@
+{
+  "kind": "metadata contract checks; not independent PDF sample",
+  "cases": [
+    {
+      "tier": "fixture",
+      "engine": "fixture",
+      "reason": "",
+      "file_format": "pdf",
+      "projected": "",
+      "unverified": false
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "PDF_RASTER_ONLY",
+      "file_format": "pdf",
+      "projected": "PDF_RASTER_ONLY",
+      "unverified": false
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "PDF_RASTER_ONLY",
+      "file_format": "PDF",
+      "projected": "PDF_RASTER_ONLY",
+      "unverified": false
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "NOT_PDF_RASTER_ONLY",
+      "file_format": "pdf",
+      "projected": "NOT_PDF_RASTER_ONLY / PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+      "unverified": true
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "",
+      "file_format": "png",
+      "projected": "",
+      "unverified": false
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "",
+      "file_format": "pdf",
+      "projected": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+      "unverified": true
+    },
+    {
+      "tier": "localocr",
+      "engine": "",
+      "reason": "",
+      "file_format": "pdf",
+      "projected": "PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+      "unverified": true
+    },
+    {
+      "tier": "localocr",
+      "engine": "pdftext",
+      "reason": "PDF_RASTER_ONLY",
+      "file_format": "pdf",
+      "projected": "PDF_RASTER_ONLY / PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+      "unverified": true
+    },
+    {
+      "tier": "pdftext",
+      "engine": "own",
+      "reason": "PDF_RASTER_ONLY",
+      "file_format": "pdf",
+      "projected": "PDF_RASTER_ONLY / PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING",
+      "unverified": true
+    },
+    {
+      "tier": "localocr",
+      "engine": "own",
+      "reason": "PDF_TEXT_UNVERIFIED:UNCHECKED",
+      "file_format": "pdf",
+      "projected": "PDF_TEXT_UNVERIFIED:UNCHECKED",
+      "unverified": true
+    }
+  ],
+  "direct_legacy_own_row_held": true,
+  "actual_electronic_consent_path_unchanged": true,
+  "resident_hold_separate": true,
+  "script_sha256": "0171cba1a04e9f50acc99cbcbd42ad754ad9e6c59a562f3b196ee4eec210a45a"
+}

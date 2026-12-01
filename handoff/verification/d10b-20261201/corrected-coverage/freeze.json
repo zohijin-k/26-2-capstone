@@ -1,0 +1,18 @@
+{
+  "kind": "corrected authored regression controls; retains prior unsuccessful challenge",
+  "runner_sha256": "40dc09222078b09d73c8005e1f013c68b89c885e1db5d9682d69ce49393379a1",
+  "files": {
+    "acquisition-normal.pdf": "fe59e13b6095e124f178ccc14f8f2be876aa57dde4b8c3162016a0442fe3cadb",
+    "acquisition-render3.pdf": "4255e7fe260ee7baa03490723bfe43859cb85962b60461eff20b07828d480ef3",
+    "qualification-normal.pdf": "101418c714279bae889be813282c87af94165dff41155ec31964151139292543",
+    "qualification-render3.pdf": "ee2a2c718c2305d2fee0e9fff52c39a57d1a5e7b3838de983fbc6ff62955ea6b",
+    "insurance-normal.pdf": "95e942845c87796312600a36ad86ef94053a709171b7f0eeb1cea7356d7efcb9",
+    "insurance-render3.pdf": "298d2f1f52d2a512801aa322981e31573a63ddc8ac3eb3c2da23e07b68d0686f",
+    "payment-normal.pdf": "cb3d433900efd5aede90e54b5a7d1444effd11d8197c64873c1838dab4c73970",
+    "payment-render3.pdf": "9435656767840fe64299df0462338618fba0be54a82814877916ca03366203ef",
+    "business-normal.pdf": "e542563865eda430fede93065f7c9dce7d0b3771737ac769cd023021665af768",
+    "business-render3.pdf": "237eba1716eaab75539117adb712b29e6c7dcbffb843ae2e6b1f9ebd28eb6582",
+    "consent-normal.pdf": "ca854ee2f1b3d4f4222768812751b3ea792cc2d90ca96e189559154a286ea76a",
+    "consent-render3.pdf": "afa2d7d30daf060b7e6ca7eee2418440945bd4ee53d569d16523a91a79dc0693"
+  }
+}

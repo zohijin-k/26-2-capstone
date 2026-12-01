@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "normal",
+    "path": "consent-normal.pdf",
+    "sha256": "cc546b04ce8fdca3a8226a45b7dcf679bdfc9263d28f48e312707f3b54cfa8e8"
+  },
+  {
+    "kind": "consent",
+    "slot": "admin_info_consent",
+    "category": "직장가입자",
+    "name": "가상인",
+    "birth": "1990-01-01",
+    "variant": "render3",
+    "path": "consent-render3.pdf",
+    "sha256": "09c10becd002f6acd5206158de222df94c1de8bd420f7a7659d2676da1bc2639"
+  }
+]

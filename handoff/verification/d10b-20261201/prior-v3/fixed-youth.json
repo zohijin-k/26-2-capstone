@@ -1,0 +1,1369 @@
+[
+  {
+    "id": "v3i01-normal-prose",
+    "source_sha256": "08de96b4c14200fe4b97ef92fe61ed7893b9286dfa7933522e57e155d8cd0d68",
+    "reference": "ELIGIBLE",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 70
+    },
+    "findings": [
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i02-normal-own-scan",
+    "source_sha256": "57bcc047a227eec9a7bd79ff222a4103f1de9c081646b479a639605724bd49c4",
+    "reference": "ELIGIBLE",
+    "status": "PASS",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 0.7,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 0.9990798830986023}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 0.9991118907928467}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 0.8927783966064453}",
+        "원본이미지크기": "[{\"page\":0,\"width\":1728,\"height\":2304}]"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 78.2,
+          "y0": 274.3,
+          "x1": 216.0,
+          "y1": 290.3
+        },
+        "성명": {
+          "page": 0,
+          "x0": 76.9,
+          "y0": 132.5,
+          "x1": 161.1,
+          "y1": 152.0
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 78.4,
+          "y0": 168.9,
+          "x1": 218.8,
+          "y1": 186.3
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 77.2,
+          "y0": 203.7,
+          "x1": 230.1,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 78.4,
+          "y0": 308.1,
+          "x1": 280.4,
+          "y1": 326.2
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 77.8,
+          "y0": 238.5,
+          "x1": 217.0,
+          "y1": 255.9
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 75.7,
+          "y0": 379.1,
+          "x1": 149.9,
+          "y1": 396.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "own",
+      "fallback_reason": "PDF_RASTER_ONLY",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접사실확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 1961
+    },
+    "findings": []
+  },
+  {
+    "id": "v3i03-no-event-old-issue",
+    "source_sha256": "9917ba1eb5a5ea4a08d9812d9e9d8eb5461b8bf6a090259326bfa1e8d5eabc96",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2025-12-18",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2025-12-18",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-18\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 279.5,
+          "y1": 291.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 347.1,
+          "x1": 148.1,
+          "y1": 361.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 31
+    },
+    "findings": [
+      {
+        "code": "DOCUMENT_ISSUED_TOO_EARLY",
+        "message": "서류에서 읽은 발급일은 2025년 12월 18일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-18)",
+        "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+        "link": "",
+        "severity": "FAIL",
+        "detail": ""
+      },
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i04-future-event-old-issue",
+    "source_sha256": "fa599d614ec3d18465c652b07964ac65af2ef9eac10ff6c304974303d679ef69",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.6,
+      "image_quality": 1.0,
+      "issue_date": "2025-12-18",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2025-12-18",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2027-02-01",
+        "확인일": "2026-11-08",
+        "판독검증": "4/6 통과",
+        "판독검증실패": "interview_date_not_future, interview_not_after_confirmation",
+        "판독경고": "면접일이 오늘 이후로 읽혔습니다. 날짜를 잘못 읽었을 수 있습니다. 면접일이 확인일보다 뒤입니다. 담당자가 확인합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-18\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2027-02-01\", \"confidence\": 0.6}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 382.1,
+          "x1": 148.1,
+          "y1": 396.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 31
+    },
+    "findings": [
+      {
+        "code": "DOCUMENT_ISSUED_TOO_EARLY",
+        "message": "서류에서 읽은 발급일은 2025년 12월 18일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-18)",
+        "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+        "link": "",
+        "severity": "FAIL",
+        "detail": ""
+      },
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'면접확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3i05-event-absent",
+    "source_sha256": "65b7eccb599ea865b76ab013b009696dc6b42ede4da7ebf444a81d362282f318",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 279.5,
+          "y1": 291.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 23
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i06-damaged-alternative",
+    "source_sha256": "28362db53508f8aab4b97cf407f30e9e51d8b6e20691bdca442659bb22ee59ac",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_valid",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 382.1,
+          "x1": 148.1,
+          "y1": 396.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접참석확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 20
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "필수 면접일: 날짜 형식 오류. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i07-conflicting-event",
+    "source_sha256": "ed26438e74a021aba61c0f34c013501b87063598f705b6fba322cdee40af57ba",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/5 통과",
+        "판독검증실패": "interview_date_found, interview_date_unambiguous",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 21
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "필수 면접일: 복수 후보. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i08-conflicting-issue",
+    "source_sha256": "547ac18c36f69d83d3e2ead435b27b8d1ac0d1d359e646ea5316c3ceb0277481",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-08",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/7 통과",
+        "판독검증실패": "issue_date_ambiguous",
+        "판정날짜신뢰도": "{\"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 417.1,
+          "x1": 148.1,
+          "y1": 431.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접사실확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 30
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "서류의 발급일 라벨과 날짜를 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 발급일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 발급일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3i09-other-person-no-event",
+    "source_sha256": "43a7c9b583b0cba54318119d767e7686ad75e8c28ecccd096333b0d19d2b3ebc",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "오다솔",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "확인일": "2026-11-08",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "interview_date_found",
+        "판독경고": "면접일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 279.5,
+          "y1": 291.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 347.1,
+          "x1": 148.1,
+          "y1": 361.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 21
+    },
+    "findings": [
+      {
+        "code": "REQUIRED_FIELD_UNREADABLE",
+        "message": "'면접확인서 — 면접비 1회차'의 필수 면접일을(를) 확인하지 못했습니다. 담당자가 원본을 확인합니다.",
+        "how_to_fix": "서류에 면접일이(가) 적혀 있다면 그대로 두셔도 됩니다. 담당자가 원본에서 직접 확인합니다. 면접일이(가) 잘 보이게 다시 찍어 올리면 더 빨리 확인됩니다. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "필수 면접일: 글자층에서 값 미확인. 다른 날짜나 후보를 임의로 대입하지 않습니다."
+      },
+      {
+        "code": "IDENTITY_MISMATCH",
+        "message": "올리신 '면접확인서 — 면접비 1회차'의 성명이(가) 본인인증 정보와 다릅니다.",
+        "how_to_fix": "본인 명의로 발급받은 서류만 인정됩니다. 가족이나 다른 사람 명의의 서류가 아닌지 확인하고 다시 올려 주세요.",
+        "link": "",
+        "severity": "FAIL",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3i10-one-of-two-pages",
+    "source_sha256": "b04b3402efc8022304d296fca0dec4529decdf8a82888c197b105aa66ac4716e",
+    "reference": "INELIGIBLE",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "면접확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-09",
+      "has_signature": null,
+      "fields": {
+        "발급일": "2026-11-09",
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "회사명": "솔담기술연구소",
+        "면접장소": "익산시 연구소 교육실",
+        "면접일": "2026-11-05",
+        "확인일": "2026-11-08",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-09\", \"confidence\": 1.0}, \"\\uba74\\uc811\\uc77c\": {\"value\": \"2026-11-05\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 2]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        },
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "회사명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "면접장소": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 312.1,
+          "x1": 279.5,
+          "y1": 326.1
+        },
+        "면접일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "확인일": {
+          "page": 0,
+          "x0": 78.0,
+          "y0": 382.1,
+          "x1": 148.1,
+          "y1": 396.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '면접확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 26
+    },
+    "findings": [
+      {
+        "code": "JOB_PAGES_UNCONFIRMED",
+        "message": "추가 증빙의 전체 쪽을 확인하지 못했습니다. 담당자가 원본의 모든 쪽을 확인합니다.",
+        "how_to_fix": "",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3e01-normal-exam",
+    "source_sha256": "e9b664c06afa481d91cb2796c942cfa5d057505848c2107abc6b7e10ba5efc26",
+    "reference": "ELIGIBLE",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "응시확인서",
+      "confidence": 0.95,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-10",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2026-11-01",
+        "발급일": "2026-11-10",
+        "판독검증": "6/6 통과",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2026-11-01\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 151.9,
+          "y0": 137.1,
+          "x1": 201.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "시험명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "응시일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 242.1,
+          "x1": 215.7,
+          "y1": 256.1
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 277.1,
+          "x1": 201.7,
+          "y1": 291.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '응시증명서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 23
+    },
+    "findings": [
+      {
+        "code": "PDF_TEXT_UNVERIFIED",
+        "message": "담당자가 PDF 원본의 표시 내용과 판독값을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "D10-b 임시 안전장치: PDF 글자층과 화면의 값이 같은지 검증되지 않았습니다. 성명·날짜·금액·이력 등 결정 필드를 원본과 대조하세요. 추출값은 미확인 보조값입니다."
+      }
+    ]
+  },
+  {
+    "id": "v3e02-exam-date-absent",
+    "source_sha256": "22e54ccaef7873e3645b4b6cb50324b1548666a136ce288ab95513a9b2dde072",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "성적표",
+      "confidence": 0.9,
+      "image_quality": 1.0,
+      "issue_date": "2026-11-10",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "발급일": "2026-11-10",
+        "판독검증": "3/4 통과",
+        "판독검증실패": "exam_date_found",
+        "판독경고": "응시일을 찾지 못해 담당자 확인이 필요합니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2026-11-10\", \"confidence\": 1.0}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 151.9,
+          "y0": 137.1,
+          "x1": 201.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "시험명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 242.1,
+          "x1": 201.7,
+          "y1": 256.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "PDF_TEXT_UNVERIFIED",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '성적증명서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 18
+    },
+    "findings": [
+      {
+        "code": "MISSING_REQUIRED_FIELD",
+        "message": "'응시확인서 또는 성적표 — 자격증 응시료 1회차'에서 응시일을(를) 찾지 못했습니다. 응시일이(가) 표기된 서류만 인정됩니다.",
+        "how_to_fix": "응시일이(가) 표기된 서류로 다시 발급받아 올려 주세요. 발급 기관에 응시일 표기를 요청하시면 됩니다.",
+        "link": "",
+        "severity": "FAIL",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3e03-future-exam-old-issue",
+    "source_sha256": "b915696795b4da23e072856b4c4ad437528cb5ed4fd7f8f708e40a340a958dfe",
+    "reference": "INELIGIBLE",
+    "status": "FAIL",
+    "ocr": {
+      "detected_doc_type": "응시확인서",
+      "confidence": 0.7,
+      "image_quality": 1.0,
+      "issue_date": "2025-12-19",
+      "has_signature": null,
+      "fields": {
+        "성명": "문하람",
+        "생년월일": "1998-02-16",
+        "시험명": "컴퓨터활용능력",
+        "응시일": "2027-02-04",
+        "발급일": "2025-12-19",
+        "판독검증": "4/6 통과",
+        "판독검증실패": "exam_date_not_future, exam_date_not_after_issue",
+        "판독경고": "응시일이 오늘 이후로 읽혔습니다. 날짜를 잘못 읽었을 수 있습니다. 응시일이 발급일보다 뒤입니다. 날짜를 잘못 읽었을 수 있습니다.",
+        "판정날짜신뢰도": "{\"\\ubc1c\\uae09\\uc77c\": {\"value\": \"2025-12-19\", \"confidence\": 1.0}, \"\\uc751\\uc2dc\\uc77c\": {\"value\": \"2027-02-04\", \"confidence\": 0.7}}",
+        "추가서류쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {
+        "성명": {
+          "page": 0,
+          "x0": 109.9,
+          "y0": 137.1,
+          "x1": 159.7,
+          "y1": 151.1
+        },
+        "생년월일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 172.1,
+          "x1": 217.3,
+          "y1": 186.1
+        },
+        "시험명": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 207.1,
+          "x1": 229.7,
+          "y1": 221.1
+        },
+        "응시일": {
+          "page": 0,
+          "x0": 123.9,
+          "y0": 242.1,
+          "x1": 201.7,
+          "y1": 256.1
+        },
+        "발급일": {
+          "page": 0,
+          "x0": 137.9,
+          "y0": 277.1,
+          "x1": 215.7,
+          "y1": 291.1
+        }
+      },
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "localocr",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '응시확인서' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 18
+    },
+    "findings": [
+      {
+        "code": "DOCUMENT_ISSUED_TOO_EARLY",
+        "message": "서류에서 읽은 발급일은 2025년 12월 19일입니다. 이 사업은 2026년 1월 1일 이후 발급된 서류만 인정합니다. (서류 발급일 2025-12-19)",
+        "how_to_fix": "2026년 1월 1일 이후 새로 발급받아 올려 주세요. (기준일: 2026-01-01)",
+        "link": "",
+        "severity": "FAIL",
+        "detail": ""
+      },
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'응시확인서'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3m01-receipt",
+    "source_sha256": "64a3a28ebba3a017fe728a1aaadc632968b76be80d760fa787b456826806fa7f",
+    "reference": "MANUAL",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": null,
+      "confidence": 0.0,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {},
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "manual_receipt",
+      "engine": "",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "",
+      "classification_confidence": 0.0,
+      "elapsed_ms": 0
+    },
+    "findings": [
+      {
+        "code": "RECEIPT_MANUAL_REVIEW",
+        "message": "결제영수증은 담당자 확인 대상입니다. 담당자가 원본과 신청 금액을 직접 확인합니다.",
+        "how_to_fix": "",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3m02-configured-other",
+    "source_sha256": "4b8d7e26b26c6c88de85f02c96c8f30912b51d32f478bccdfefaeb9d259ce2db",
+    "reference": "MANUAL",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": null,
+      "confidence": 0.0,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {},
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "none",
+      "engine": "",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "",
+      "classification_confidence": 0.0,
+      "elapsed_ms": 0
+    },
+    "findings": [
+      {
+        "code": "MANUAL_DOCUMENT_REVIEW",
+        "message": "담당자가 제출 서류의 원본과 사업 기준을 확인합니다.",
+        "how_to_fix": "내용을 읽을 수 있는 원본을 올려 주세요.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      }
+    ]
+  },
+  {
+    "id": "v3r01-resident-no-issue",
+    "source_sha256": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
+    "reference": "UNDETERMINED",
+    "status": "NEEDS_REVIEW",
+    "ocr": {
+      "detected_doc_type": "주민등록초본",
+      "confidence": 0.8,
+      "image_quality": 1.0,
+      "issue_date": null,
+      "has_signature": null,
+      "fields": {
+        "주소변동내역": "불확실",
+        "주소이력상태": "불확실",
+        "주소이력불확실사유": "HISTORY_NOT_OBSERVED",
+        "쪽표기자료": "{\"markers\": [[1, 1]], \"confidence\": 1.0}"
+      },
+      "bboxes": {},
+      "is_encrypted": false,
+      "is_screen_capture": false,
+      "page_count": 1,
+      "tier": "pdftext",
+      "engine": "pdftext",
+      "fallback_reason": "",
+      "quality_note": "",
+      "classification_evidence": "본문에서 '주민등록초본' 제목·서식 단서를 확인했습니다.",
+      "classification_confidence": 0.95,
+      "elapsed_ms": 29
+    },
+    "findings": [
+      {
+        "code": "LOW_OCR_CONFIDENCE",
+        "message": "'주민등록초본'의 일부 항목이 자동으로 판독되지 않았습니다. 담당자가 직접 확인할 예정입니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "PAGES_UNREADABLE",
+        "message": "주민등록초본의 쪽표기를 확실하게 읽지 못했습니다. 담당자가 전체 쪽을 확인합니다.",
+        "how_to_fix": "서류 전체가 선명하게 보이게 다시 촬영해 주세요. 이대로 제출해도 담당자가 확인합니다.",
+        "link": "https://www.gov.kr",
+        "severity": "NEEDS_REVIEW",
+        "detail": ""
+      },
+      {
+        "code": "RESIDENT_APPLICANT_UNREADABLE",
+        "message": "초본의 신청인 정보를 읽지 못해 담당자가 확인합니다.",
+        "how_to_fix": "이대로 제출해도 담당자가 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "첫 쪽 신청인 성명과 생년월일을 모두 판독해야 본인인증 정보와 대조할 수 있습니다."
+      },
+      {
+        "code": "ADDRESS_HISTORY_INCOMPLETE",
+        "message": "초본 주소 이력을 자동으로 끝까지 확인하지 못했습니다. 전입일과 주소 이력은 담당자가 원본에서 확인합니다.",
+        "how_to_fix": "그대로 두셔도 담당자가 원본을 확인합니다. 주소 이력이 모든 쪽에 선명하게 보이는 초본 전체를 다시 올리면 더 빨리 확인됩니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "세부 사유: HISTORY_NOT_OBSERVED (NUMBER_GAP 번호 누락, NUMBER_UNREADABLE 번호 판독 실패, EMPTY_PAGE 표 머리글만 읽힌 쪽, NUMBER_START 순번이 1로 시작하지 않음, UNREAD_ROWS 표를 못 찾은 쪽의 이력 번호, TABLE_NOT_FOUND 후속 표 미확인, ROWS_UNREADABLE 후속 이력 판독 불완전, END_UNCONFIRMED 마지막 이력 아래 끝 표시(이하 여백·다음 구역) 미확인, SCAN_UNVERIFIED 스캔 초본 완결성 자동 확인 제한, HISTORY_NOT_OBSERVED 글자층 주소이력 근거 미검출)."
+      },
+      {
+        "code": "RESIDENT_ABSTRACT_MANUAL_REVIEW",
+        "message": "주민등록초본은 담당자가 원본을 직접 확인합니다.",
+        "how_to_fix": "다시 올리실 필요는 없습니다. 담당자가 원본을 확인합니다.",
+        "link": "",
+        "severity": "NEEDS_REVIEW",
+        "detail": "초본은 판독 경로와 관계없이 자동 적합으로 확정하지 않습니다(11-30 D10 임시 안전장치). PDF 글자층·판독값이 화면에 보이는 원본과 같은지 자동으로 확인할 검증된 방법이 없습니다. 판독값은 그대로 두었으니 원본 화면의 신청인 성명·생년월일, 발급일, 쪽표기와 모든 쪽 제출 여부, 마지막 주소이력·전입일을 판독값과 대조하세요. 판독 경로: 글자층(OCR 없음)."
+      }
+    ]
+  }
+]

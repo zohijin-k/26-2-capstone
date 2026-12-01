@@ -1,0 +1,95 @@
+{
+  "chromium": "159.0.8154.6",
+  "rows": [
+    {
+      "app": "savings-officer",
+      "historical": false,
+      "blank_pdfjs_verified": true,
+      "width": 360,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "savings-officer",
+      "historical": false,
+      "blank_pdfjs_verified": true,
+      "width": 768,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "savings-officer",
+      "historical": false,
+      "blank_pdfjs_verified": true,
+      "width": 1440,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "youth",
+      "historical": false,
+      "blank_pdfjs_verified": false,
+      "width": 360,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "youth",
+      "historical": false,
+      "blank_pdfjs_verified": false,
+      "width": 768,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "youth",
+      "historical": false,
+      "blank_pdfjs_verified": false,
+      "width": 1440,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "savings-officer",
+      "historical": true,
+      "blank_pdfjs_verified": true,
+      "width": 360,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "savings-officer",
+      "historical": true,
+      "blank_pdfjs_verified": true,
+      "width": 768,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    },
+    {
+      "app": "savings-officer",
+      "historical": true,
+      "blank_pdfjs_verified": true,
+      "width": 1440,
+      "caution": true,
+      "unverified_tags": true,
+      "original_equal": true,
+      "overflow": false
+    }
+  ]
+}

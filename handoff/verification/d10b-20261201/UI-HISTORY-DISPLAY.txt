@@ -1,0 +1,8 @@
+Final browser visual QA found historical raw PASS was still green in document tabs/panel,
+although source fields were explicitly unverified and engine reuse was blocked.
+Red screenshot: http-browser-final2/browser/savings-officer-history-1440.png.
+The file bytes of daily-corrected were verified blank in actual PDF.js.
+The final UI derives pending only for a stored PASS with unverified source; original
+DB verdict is unchanged and independent FAIL stays FAIL. Historical score totals
+are labelled as saved history; uncertain bands are not highlighted as confirmed.
+This is display qualification only, not a new eligibility rule or DB rewrite.

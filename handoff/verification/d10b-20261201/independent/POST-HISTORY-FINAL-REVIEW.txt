@@ -1,0 +1,93 @@
+D10-b 최종 추가 독립 리뷰 — 과거 심사값 투영 수정 이후
+2026-12-01 Asia/Seoul / 온잇 ON:IT / 26-2-capstone
+
+최종 결론
+과거 근로·소득·가구원 이력을 현재 확정 사실처럼 다시 표시하던 재현 경로는 최종
+수정 뒤 차단됐다. 이 문서는 REPORT.txt 및 HISTORICAL-REVIEW.txt 이후의 최종
+독립 재검증 기록이다. 미해결 material 결함은 추가로 발견하지 못했다. 전체 pytest,
+브라우저/API 종합시험, CI 및 PR 병합은 부모 작업의 최종 검증이 별도로 필요하다.
+
+확정한 제품 스냅샷
+- reviewed-product-post-history-sha256.json: 제품 Python, 프런트 TS/TSX/CSS,
+  공통 OCR manifest를 포함한573개 파일의 SHA256.
+- final_review.py가 재검증 전 해시를 저장하고15개 별도 프로세스 종료 후 같은
+  해시임을 단언했다. 독립 검토자는 제품 소스를 수정하지 않았다.
+- 전체 완료: post-history-review-completion.json. 모든 실행의 exit=0.
+- 최종 재검증 접두: post-history-v2. 이전 실패·최초 실행·중간 결과는 덮어쓰지 않았다.
+
+재실행한 범위와 결과
+1. 최초 독립 PDF24개
+   youth22개+savings qualification2개 모두 고정된 기대 상태 통과.
+   위험한 표시/추출 표현9개에서 기준 main의 위험 PASS6/9 → 최종0/9.
+   정상 글자층8개는 PASS8/8 → REVIEW8/8. 정상 image-only scan1개는 실제 own
+   ONNX PASS 유지. 독립 옛 발급일/타인 신원2개 FAIL 유지. 원래 분모와 표본 작성
+   오류의 구분은 REPORT.txt를 따른다. 최초24개에 적응형 회귀를 합산하지 않는다.
+2. adaptive mixed/no-folio PDF
+   새 업로드는 REVIEW이고, 과거 own/.95/marker없음/PASS 저장 형태의 재사용도
+   PDF_TEXT_UNVERIFIED:PROVENANCE_MISSING으로 막힌다.
+3. 별도 synthetic SQLite의 근로·요약 재사용
+   assess_work는 UNDETERMINED, summary facts는{} / UNVERIFIED_OCR.
+   원래 Document OCR/PASS 스냅샷은 변하지 않는다.
+4. 양앱의 메타데이터/전자동의 경계
+   모순된 raster-marker+pdftext, literal marker 경계, own/unknown 과거PDF,
+   직접 engine row, 실제 electronic_consent_row, Fixture/초본 분리 계약 통과.
+5. 과거 근로·소득 실제 인증 GET
+   MET 및 NOT_MET, MET 및 OVER_LIMIT authored legacy 스냅샷을 별도 합성DB에
+   넣었다. 양앱 모두 work/income 현재 ok=None, 원본재확인 basis로 투영한다.
+   원래 bool/basis는 stored_ok/stored_basis로 보존한다.
+   현재 income_status=UNDETERMINED, percent/over_limit=None이다. stored_income에는
+   원래 MET/OVER_LIMIT, 120/200 및 False/True가 남는다.
+   savings summary의 근로/소득 eligibility도 모두 None으로 유지한다. youth는
+   이 외부요약 모듈이 없어 해당 요약 검사는 N/A다.
+   현재 work 사유는 HISTORICAL_WORK_SOURCE_REVIEW이며 origin/stored_reasons에
+   원문이 남는다. DB score/payload/raw OCR/revision/final_status 변화0.
+6. 과거 가구 관계 양방향
+   target incoming warning과 source outgoing HEALTH_INSURANCE_HOUSEHOLD_OVERLAP
+   사유 모두 HISTORICAL_HOUSEHOLD_SOURCE_REVIEW/미확인/원본재확인으로 투영한다.
+   source_stored_reasons와 DB edge/revision은 그대로다.
+7. income 항목이 없는 부분 과거 score
+   미확인 qualification/payment와 기존 소득 메타데이터가 있으면 항목 유무와
+   관계없이 현재 소득을 unknown/null로 투영한다. stored_income과 입력은 보존된다.
+   직접 summary 호출도 MET/120을 다시 확정값으로 보내지 않는다.
+8. 시험 격리 복구
+   같은 pytest 프로세스에서 과거 date predicate1개(off) 뒤에 신규 nonresident와
+   역사투영 시험(default on)을 연속 실행했다. 양앱 각각26 passed.
+   module opt-in fixture가 새 안전장치를 전역 해제한다는 증거는 없다.
+
+추가 리뷰 중 발견한 중간 결함과 수정 확인
+- 최초 역사투영 수정은 income row의 기존 unverified marker=True 때문에 ok=None
+  변경을 건너뛰었다. fixed-first-history-*.json에 실제 API red 결과를 보존했다.
+  최종은 기존 marker와 무관하게 None으로 바꾸고 stored 값을 멱등 보존한다.
+- target household 경로만 수정한 중간 버전은 source 측 과거 OVERLAP 이유를
+  단정 문장으로 남겼다. first-household-outgoing-*.json → 최종 post-history-v2
+  결과로 원문 보존과 현재 미확인 투영을 확인했다.
+- income score item 누락 시 top-level MET/percent가 남던 경로는
+  first-partial-income-projection.json → post-history-v2-partial-income.json으로
+  수정 확인했다. 이 부분 스냅샷은 허용된 JSON 계약에 대한 합성 경계이며 실제
+  과거 행정 데이터에서 같은 상태가 발견됐다는 주장은 아니다.
+
+해석과 남는 제한
+- 정상 글자층 PDF와 출처 marker 없는 과거 PDF의 REVIEW 증가는 명시적인 비용이다.
+- 기존 숫자 점수, 최종 FAIL/PASS, 담당자 결정, 순위/CAS 및 raw 스냅샷은 저장
+  이력으로 보존한다. 이 보존이 현재 자료의 사실성이나 FAIL의 행정적 정당성을
+  입증하지 않는다. 화면·요약은 미확인 근거와 저장 이력을 구분해야 한다.
+- 실제 발급 행정서류 정확도, 대표성, 문서/서명 진위, 모든 raster-only 고신뢰도
+  OCR 오독은 검증하지 않았다.
+- 이 추가 독립 검토에서 브라우저 화면을 촬영했다고 주장하지 않는다. 부모의
+  최종 HTTP·브라우저 검증이 nullable 체크리스트/소득 배너/저장이력 안내를
+  실제 렌더 결과로 확인해야 한다.
+- youth의 근로/소득 GET 회귀는 공유 double_savings 호환 경로다. 실제 취업지원
+  패키지에 근로·소득 요건이 있다는 뜻이 아니며 사업 정책을 바꾸지 않았다.
+-573개 제품 파일 이후 내용이 달라지면 해당 변경 범위의 재검증이 필요하다.
+
+추가 표본 분류 정정
+부모의 controls/daily-hidden-missing.pdf도 TextWriter의 0 Tr 재설정 때문에
+원래 글자가 화면에 보였다는 실제 PDF.js 확인 결과를 받았다. 파일명이나 원래
+생성 의도와 달리 이 부모 표본은 정상 글자층 대조군으로 분류해야 한다.
+이 독립 검토의 work-reuse/SQLite/history API 회귀에서 그 OCR raw를 재사용한
+것은 'PDF 글자층 출처가 미확인일 때 확정 근로 facts나 현재 심사값으로 재사용하지
+않음'을 보는 것이다. 이 회귀를 시각적 불일치 증명이나 위험 PASS 분모에 넣지 않는다.
+독립24개의6/9 → 0/9는 별도의 실제 교정 모드3/의미 재대응 입력에서 나온 것으로
+변하지 않는다. 부모가 추가 생성하는 교정 daily 표본은 이24개와 별도로 기록한다.
+이 정정은 이전 보고서에서 해당 부모 표본을 '발견 표본'이라 부른 모든 부분에도
+같이 적용한다. 정정 전 보고서는 pre-classification-correction 사본으로 보존했다.

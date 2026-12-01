@@ -1,0 +1,35 @@
+{
+  "full_pytest": {
+    "youth": {
+      "passed": 4513,
+      "skipped": 5,
+      "log": "full-post-history-youth.log"
+    },
+    "savings-officer": {
+      "passed": 5833,
+      "skipped": 5,
+      "log": "full-post-history-savings.log"
+    }
+  },
+  "additional_own_font_integration": {
+    "youth": {
+      "passed": 3
+    },
+    "savings-officer": {
+      "passed": 3
+    }
+  },
+  "skip_explanation": "Three optional synthetic-font ONNX tests per app were executed separately after pinned OFL fonts were verified; the other two per app are nonapplicable backend-specific feature checks.",
+  "official_harness": "test-all-onnx-final.log: all nine steps PASS",
+  "frontend_final": [
+    "frontend-final-savings-officer.log",
+    "frontend-final-youth.log"
+  ],
+  "browser": "http-browser-final2/browser-post-display2/results.json: nine viewports PASS, corrected daily PDF blank verified in actual PDF.js",
+  "http_sqlite": "http-browser-final2/api-db.json; authored history actor separately identified in history-seed.json",
+  "independent_python_and_history": "independent/post-history-review-completion.json: 15 processes exit 0",
+  "independent_frontend": "independent/final-ui-v3-independent-review.json: 104 boundary cases plus actual component SSR",
+  "source_manifest": "independent/reviewed-product-final-ui-v3-sha256.json",
+  "operational_changes": false,
+  "real_administrative_accuracy_claim": false
+}
