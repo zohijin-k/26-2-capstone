@@ -20,7 +20,7 @@ Capstone Team: **온잇(ON:IT)**.
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–21, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서 01–23, 검증 말뭉치 생성기·실행기(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -39,6 +39,7 @@ apps/savings-officer/.venv/bin/python scripts/e2e_smoke.py   # 실서버 업로�
 scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 ```
 
+- 화면 포트가 사용 중이면 `APPLICANT_UI_PORT=8273 OFFICER_UI_PORT=8274 scripts/run-savings.sh`로 바꿉니다. 두배적금 API는 8000을 유지하고 다른 서버를 종료하지 않습니다.
 - 담당자 비밀번호: 각 앱의 `.env` `OFFICER_PASSWORD`(setup.sh가 임의 값으로 만든다, 저장소에 올리지 않음).
 - 합성 데이터만 씁니다. 실서류·주민번호·운영 DB를 넣지 않습니다. 외부 전송(전북AI OCR·LLM)은 scripts가 항상 끕니다.
 - 다른 OS: 해시 잠금은 macOS arm64 전용입니다. `ONIT_UNLOCKED=1 scripts/setup.sh`는 잠금 없는 설치입니다. Linux 핵심 경로의 별도 검증 범위는 [최종 평가](handoff/13-final-quality-evaluation.md)에 기록합니다.
@@ -102,3 +103,5 @@ OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
 youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정 요청서](handoff/21-institution-decision-request.md)로 확인이 필요합니다.
 기술 인수인계 자료와 합성 데이터 재현 절차를 준비했습니다. 모델·라이선스·기관 자료 권리 검토와 기관 정책 확인은 미완료입니다.
 청년허브센터에 실제 전달·수령 확인 전까지 `DELIVERY_PENDING`입니다([전달·수령 체크리스트](handoff/09-delivery-and-receipt.md)).
+
+2026-12-01 최종 담당자 UX·전체 회귀·저장소 동기화 기준: [23 최종 안정화](handoff/23-final-review-sync.md).

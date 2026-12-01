@@ -12,7 +12,7 @@
 
 | 저장소 | 현재 역할 |
 |---|---|
-| [capstone](../../README.md) | 전체 안내·분리 전 코드와 이력 보관 |
+| [capstone](../../README.md) | 공식 최신 Monorepo·전체 실행 소스·개발 이력 보존 |
 | [officer](https://github.com/zohijin-k/26-2-savings-officer) | 두배적금 공용 백엔드 + 담당자 프런트 |
 | [applicant](https://github.com/zohijin-k/26-2-savings-applicant) | 두배적금 신청자 프런트 |
 | [youth](https://github.com/zohijin-k/26-2-youth) | 취업지원패키지·범용 청년사업의 독립 백엔드 + 신청자·담당자 프런트 |
