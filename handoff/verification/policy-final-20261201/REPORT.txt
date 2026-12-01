@@ -1,0 +1,71 @@
+온잇(ON:IT) — 최종 사업 정책 정합성 및 기술 인수인계 감사
+2026-12-01 (Asia/Seoul), 공식 저장소 zohijin-k/26-2-capstone
+시작 실제 원격 main: 26423701fe5345ec9abbf37f715331e3ff0d046e
+PR: https://github.com/zohijin-k/26-2-capstone/pull/51
+범위: 최신 main 격리 clone·브랜치, 합성 문서와 격리 DB만. 배포/운영 DB/기관 전송 제외.
+이 보고서는 병합 전 검증 원본이다. 최종 병합 main/CI/수령 상태는 병합 후 외부 전달 영수증으로 고정한다. 미래 SHA를 추정하지 않는다.
+
+A. youth 주소이력 정책 불일치 원인과 근거
+DOCUMENTATION_ERROR: required_docs._resident_abstract와 USER_GUIDE가 취업패키지 주소이력 요건 없음을 확정했지만 실제 코드와 충돌했다. 영수증 자동 금액/날짜 판독 안내도 수동 원본 검토 계약과 달랐다.
+POLICY_CONFLICT: youth doc_check._check_document의 초본 주소변동내역 미포함/없음→MISSING_ADDRESS_HISTORY FAIL은 사업·신뢰도 조건이 없고, 통합 import4986d3a부터 존재했다. 앞단 종류/판독불가 조기반환이 없고 이 분기에 도달한 경우에 적용된다. D10은 확정 FAIL을 완화하지 않는다.
+INSUFFICIENT_EVIDENCE: 공식2026-32·2026-134 공고 PDF4쪽씩을 읽고 2쪽 제출표를 렌더 확인했다. 초본 제출·2026-01-01 이후 서류는 명시됐으나 최근5년 이력 포함은 찾지 못했다. 공고 명시 부재만으로 불필요/필수/자동반려 어느 쪽도 확정할 수 없다. policy-sources.json 주소와 SHA가 근거다. 원본은 새로 공개하지 않는다.
+PdfText has_address_history가 이력 힌트 미발견도 false로 반환하고 호출부가 미포함으로 기록한다. 실제 원본의 명시 누락과 OCR 미확인이 같은 원시값으로 합쳐질 수 있다. LocalOcr의 한 건/불완전 표 신호와 다르다. 이를 행정적 누락 증명으로 과장하지 않는다.
+IMPLEMENTATION_DEFECT: 이번 감사에서 정책 판단과 독립적으로 고칠 추가 실행 결함은 입증되지 않았다. 이전 PR50 수정의 재발도 확인되지 않았다.
+
+B. 수정과 기관 결정
+문서·주석만 정정했다. Python2파일은 주석/docstring 제외 AST가 시작 main과 동일하다는 독립 대조가 있다. 새 FAIL 완화·초본 PASS 재허용·DB 소급수정 없음.
+기관 질문 D15: 현재 주소/최근N년/전체 이력 중 요건, 실제 누락/미판독의 처리, 자동FAIL 또는 보완/수동검토, 적용공고·시점·기존건 재검토 범위와 권위있는 근거.
+D16: 공식 신분증 사본·한PDF 제출을 온라인 작성·계좌첨부·개별슬롯으로 대체 가능한지. 공고와 데모가 같은 절차라고 확정하지 않았다.
+P3 미결·P14 공통OCR 기술 동기화·사업별판정·D10 안전장치를 분리했다. savings 규칙을 youth에 복사하지 않았다.
+
+C. 다른 필수항목 판정 감사
+두 앱의 체크리스트·지원 판독기·업로드·저장·엔진·최종심사·담당자 응답을 읽고 독립 검토했다. built-in2사업×근로유형/기간제/종이동의/사업장1·2/기본지원상한96맥락씩을 checklist-inventory에 열거했다. 무한한 사용자정의 공고나 모든 실제양식의 전수OCR 시험은 아니다.
+필수슬롯 누락→submit blocker; 면접 성명/회사명/면접일 미확인→REVIEW; 응시일 확실한 부재와 미판독 구분; 신원·종류·날짜 확정FAIL과 불확실REVIEW 구분; 날짜별 근거가 독립FAIL을 유지한다.
+금액: youth영수증은 reader0 수동원본REVIEW, savings는 NHIS 고지금액·월·산술·표완결성 별도. 미확인 raw가 소득·가구원·점수·교차문서의 확정사실로 재사용되지 않는다.
+쪽: 초본 확실한 folio누락/중복FAIL, 불확실/공유그림REVIEW; youth면접/응시 쪽미확인REVIEW, savings납부표별도. 무표기 실제누락 전부를 알아내는 것은 아니다.
+판독불가·객관적 품질실패·파일형식거부·자원한도 전체REVIEW·정보성경고를 구분했다. 사진/농어업/계약 지원범위 밖 내용은 사업별 수동검토. 상세 독립검토에 파일·함수와 근거가 있다.
+독립 대상 기존 회귀364회 통과는 전체pytest와 겹치는 시험 실행이며 새 정확도 분모에 합산하지 않는다.
+
+D. 정상·비정상 서류 회귀와 분모
+기존 v3: 과거 독립 PDF고유23개/사업24건을 이번에는 회귀로 재사용. 상태와 raw필드24/24 동일. 위험PASS0/20, 정상PASS4/4·정상FAIL0/4, 미확정→FAIL1/11(youth) 그대로. 독립 날짜FAIL3/3 유지. 이전평가와 새로운 성능표본으로 합산하지 않는다.
+새 독립셋: 별도agent가 기존생성기/fixture/template/gold를 읽거나 import하지 않고 새 PDF12개·사업14사례(youth11/savings3)를 만들고 첫 추론 전 gold/input/source/model/evaluator를 동결했다. 동일초본과 동일자격확인서의 사업/슬롯 재적용2건을 고유문서에 더하지 않는다.
+새셋: PASS2/FAIL5/REVIEW7; 위험PASS0/11; 정상FAIL0/3; 정상PASS2/3, 정상REVIEW1/3; 미확정→FAIL2/6; 허용상태위반0/14. youth 정상text/실ONNXscan PASS2/2. savings 정상통보서1건은 지원못한 셀배치로 REVIEW. 미확정FAIL2건은 같은 초본의 양사업 적용이며 정상오FAIL0/3과 다른 분모다. 행정FAIL정당성을 검증했다는 뜻이 아니다.
+확정 신원·발급일·종류FAIL3/3 유지. 빈고해상도스캔/필수면접일·회사명/쪽누락/금액없는수동영수증은 자동PASS되지 않았다.
+통제OcrResult10건은 신뢰도2×이력5값으로 미포함/없음4FAIL·나머지6REVIEW. 실제OCR성능 표본이 아니다.
+실서류 모집단 정확도·행정정답·실담당자·실제업무시간 절감은 측정하지 않았다. agent독립은 독립사람주석이 아니며 작은셋/같은호스트/모델/양식상관 한계가 있다.
+
+E. 코드·주석·문서 상태
+실행소스는 apps/ 세앱, scripts와 root CI 포함. legacy와 applicant보존backend 실행금지, 폴더역할·처리흐름·핵심안전장치·복구·권한·CAS 주석/spec 링크 유지.
+정정: README, handoff03/09/12/19/색인, youth USER_GUIDE/phase7표, doc_check정책경계주석, required_docs미확정설명. 새19에 공식근거·정확조건·기관질문·항목별판정·검증분모·권리/전달을 모았다.
+문서오류 수정 전 audit실패→정정후통과 기록. 실행코드결함 red/green으로 오표시하지 않는다. 기존 최초제품실패·독립gold·freeze는 보존했다.
+
+F. 단일 clone 재현성
+첫 격리검증은 기존 잠금환경 재사용. 별도로62e6b70 단일clone에서 setup.sh의 해시잠금 Python venv2개와 npm ci3개를 새설치했다. 모두실디렉터리/symlink없음·pipcheck통과. 모델은 문서의 --from캐시복사와 SHA검증(새 네트워크다운로드 주장은 안 함).
+tracked product/config/build입력994파일이 이번검증소스와 동일. 새 환경에서 신규14입력·상태·raw필드14/14 동일, 실제API/ONNX 업로드교체권한 E2E 통과. 같은호스트/로컬Git전송/패키지캐시이며 새호스트검증은 아니다.
+기본5173은 타프로젝트가 사용중이라 scripts/run-savings.sh가 정상거부. 기존프로세스 보존, 비어있는 API8000/8010에서 fresh clone API-only E2E. UI3폭 실검증은 첫 격리clone, 새 환경 프런트는 빌드/CI범위다.
+새 clone의 test-all --onnx도9/9 통과했다. 실제 설치/의존성/모델/전체명령 재현 근거는 single-clone-*에 보존했다.
+후속재실행기는 새출력경로를 요구해 기존증거를 덮어쓰지 않는다. README.txt에 공식명령·회귀/독립/전체재실행·모델 절차 제공.
+
+G. 전체 pytest·ONNX·E2E·CI
+전체pytest savings5786 passed/2 skipped, youth4467 passed/2 skipped, 합계10253 passed/4 skipped. skip4는 앱별없는시드·검색·게시/응답투영 범위이며 모델/글꼴부재skip없음.
+기본 full_pytest.sh20GB시작가드는 유지. run_full.py는 pytest성공tmp즉시정리와6GB실시간중단감시로 전체무선택 실행, disk_stoppedFalse. 실패/중단/이전증거는 임의삭제하지 않았다.
+로컬test-all --onnx9/9; CI필수 savings1139/2skip·youth1039/2skip; frontend Node77/153/106, 타입·빌드·lint통과. rootunittest13/13.
+ONNX스모크 두앱×3시나리오6판정(동일본문을다른신원으로재사용 포함), own실제호출/모델고정값검증. 새독립 실제scan PASS1/1 별도.
+기존v3 활성슬롯 실제HTTP23/23: DB판정·raw·원본바이트·사업별신청자응답 일치. 설정전용UNKNOWN1건은 기본슬롯없어 제외. 제출review 면접일누락REVIEW·final비PASS, 담당자API/화면3폭·문서왕복·메모유지·원본·404구분통과(mock0).
+추가 savings 담당자 UI: 공식 합성 시드 CLI로 만든 UI-only FixtureOcr 대조, DB/API5문서 상태일치·360/768/1440 화면·원본·메모·404검사 통과. OCR 성능/독립 분모에서 제외한다.
+권한·CAS·제출불변성·업로드교체·OCR격리·자원한도·복구저널은 두 CI필수/전체회귀의 명시시험으로 검증했다. 운영DB파일은 사용하지 않았다.
+첫 PR검토head62e6b70의GitHub CI6/6 SUCCESS. 최종자료추가head CI와 병합후mainCI는 외부최종영수증에서 실제조회결과로 기록한다.
+
+H. main과 PR
+시작26423701은 실제원격/CI일치. 격리브랜치 audit/final-policy-handoff-20261201, PR51. 원본Git/stash/worktree/태그보존, 강제push/이력재작성/임의삭제없음. 최종병합은 모든로컬검증·독립리뷰·최종headCI성공을 확인한뒤 수행한다. 병합후mainSHA/트리일치/CI는 외부영수증으로고정한다.
+
+I. 기관 결정과 전달 목록
+D15주소이력, D16공식제출대체, D10초본PASS재허용, 지원시험/업종/기간/판독임계값·운영OS/담당자계정/로그/보존·실서류표본, 권리/저장소인수방법을 기관선택지로남겼다.
+PR44 live closed/미병합·head638ea594, 공개포크1개 재확인. 기존R6/R9 공개이력은 그대로며 현재main트리에서 기존원본blob162개중0개. 과거93branch전체재감사는이번에반복하지않았다.
+프로젝트LICENSE미정, PyMuPDF방침미정, 모델가중치표기미확인, R6/R9재사용권리미확정. 새합성PDF내장Droid는 공식MuPDF1.28.6 exact바이트SHA와adjacentApache2NOTICE확인·원문고지동봉. 이 확인은 다른권리전체를확정하지않는다.
+R8: 기존증거연결8개모두대상없음 재확인. USB암호화본/복구키복원근거없고 전달불가유지. 새R8manifest를만들지않았다.
+전달후보목록: 단일Monorepo 소스/테스트/CI·README/handoff01–19/spec·의존성lock·모델주소/해시·합성생성기/gold/freeze/최초/최종결과/독립리뷰·해시목록·버전/CI영수증·기관결정질문/R1–R12표. 모델파일/R7비공개매체는자동동봉이아니다.
+
+J. 기술 인수인계 준비 판정
+검증된 기술자료·합성재현 기준선을 제공한다. 주소이력행정정책과공식제출방식승인은기관결정대기, 권리는 RIGHTS_REVIEW_PENDING, 수령은 DELIVERY_PENDING.
+기관수령확인이없고 기관으로메시지/자료전송을하지않았다. 실제배포·운영DB작업을하지않았다. 기술준비·업무정책승인·권리정리·기관인수완료를혼동하지않는다.

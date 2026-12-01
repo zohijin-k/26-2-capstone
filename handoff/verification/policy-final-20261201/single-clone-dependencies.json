@@ -1,0 +1,479 @@
+{
+  "classification": "Fresh dependencies installed from documented setup.sh in a single isolated monorepo clone. Same host, local Git object source; models copied using documented --from cache and verified. Not a new host or network-model download.",
+  "source_commit": "62e6b7006d31d06fd685df5ac352065cab4aefff",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "apps": {
+    "savings-officer": {
+      "fresh_venv_is_symlink": false,
+      "pip_check": "No broken requirements found.",
+      "installed": [
+        {
+          "name": "annotated-doc",
+          "version": "0.0.5"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.10.23"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1"
+        },
+        {
+          "name": "cloudpickle",
+          "version": "3.1.2"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.162.2"
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9"
+        },
+        {
+          "name": "httptools",
+          "version": "0.9.0"
+        },
+        {
+          "name": "httpx",
+          "version": "0.28.1"
+        },
+        {
+          "name": "idna",
+          "version": "3.20"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.1"
+        },
+        {
+          "name": "joblib",
+          "version": "1.6.0"
+        },
+        {
+          "name": "networkx",
+          "version": "3.7"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.4"
+        },
+        {
+          "name": "ocrmac",
+          "version": "1.0.1"
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.31.1"
+        },
+        {
+          "name": "opencv-python-headless",
+          "version": "4.14.0.94"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2"
+        },
+        {
+          "name": "packaging",
+          "version": "26.3"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0"
+        },
+        {
+          "name": "pip",
+          "version": "26.1.2"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.7.0"
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2"
+        },
+        {
+          "name": "pyclipper",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.3"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.4"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.21.0"
+        },
+        {
+          "name": "pymupdf",
+          "version": "2.1"
+        },
+        {
+          "name": "pymupdf_layout",
+          "version": "2.1"
+        },
+        {
+          "name": "pymupdf4llm",
+          "version": "2.1"
+        },
+        {
+          "name": "pyobjc-core",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Cocoa",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-CoreML",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Quartz",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Vision",
+          "version": "13.0"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4"
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.33"
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.3"
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.7.2"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1"
+        },
+        {
+          "name": "SQLAlchemy",
+          "version": "2.0.57"
+        },
+        {
+          "name": "sqlmodel",
+          "version": "0.0.44"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0"
+        },
+        {
+          "name": "tabulate",
+          "version": "0.10.0"
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.8.0"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.54.0"
+        },
+        {
+          "name": "uvloop",
+          "version": "0.23.0"
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.3.0"
+        },
+        {
+          "name": "websockets",
+          "version": "17.4"
+        }
+      ],
+      "lock_sha256": "434c962dc3c4011528150a25cdb8f58b279486854d490b0a7f083fd22345d766",
+      "python": "Python 3.14.6",
+      "node_modules_is_symlink": false
+    },
+    "youth": {
+      "fresh_venv_is_symlink": false,
+      "pip_check": "No broken requirements found.",
+      "installed": [
+        {
+          "name": "annotated-doc",
+          "version": "0.0.5"
+        },
+        {
+          "name": "annotated-types",
+          "version": "0.8.0"
+        },
+        {
+          "name": "anyio",
+          "version": "4.16.0"
+        },
+        {
+          "name": "certifi",
+          "version": "2026.10.23"
+        },
+        {
+          "name": "click",
+          "version": "8.5.1"
+        },
+        {
+          "name": "cloudpickle",
+          "version": "3.1.2"
+        },
+        {
+          "name": "fastapi",
+          "version": "0.162.2"
+        },
+        {
+          "name": "flatbuffers",
+          "version": "25.12.19"
+        },
+        {
+          "name": "h11",
+          "version": "0.16.0"
+        },
+        {
+          "name": "httpcore",
+          "version": "1.0.9"
+        },
+        {
+          "name": "httptools",
+          "version": "0.9.0"
+        },
+        {
+          "name": "httpx",
+          "version": "0.28.1"
+        },
+        {
+          "name": "idna",
+          "version": "3.20"
+        },
+        {
+          "name": "iniconfig",
+          "version": "2.3.1"
+        },
+        {
+          "name": "joblib",
+          "version": "1.6.0"
+        },
+        {
+          "name": "networkx",
+          "version": "3.7"
+        },
+        {
+          "name": "numpy",
+          "version": "2.5.4"
+        },
+        {
+          "name": "ocrmac",
+          "version": "1.0.1"
+        },
+        {
+          "name": "onnxruntime",
+          "version": "1.31.1"
+        },
+        {
+          "name": "opencv-python-headless",
+          "version": "4.14.0.94"
+        },
+        {
+          "name": "opentelemetry-api",
+          "version": "1.45.2"
+        },
+        {
+          "name": "packaging",
+          "version": "26.3"
+        },
+        {
+          "name": "pillow",
+          "version": "13.0.0"
+        },
+        {
+          "name": "pip",
+          "version": "26.1.2"
+        },
+        {
+          "name": "pluggy",
+          "version": "1.7.0"
+        },
+        {
+          "name": "protobuf",
+          "version": "7.36.2"
+        },
+        {
+          "name": "psutil",
+          "version": "7.2.2"
+        },
+        {
+          "name": "pyclipper",
+          "version": "1.4.0"
+        },
+        {
+          "name": "pydantic",
+          "version": "2.14.3"
+        },
+        {
+          "name": "pydantic_core",
+          "version": "2.50.4"
+        },
+        {
+          "name": "Pygments",
+          "version": "2.21.0"
+        },
+        {
+          "name": "pymupdf",
+          "version": "2.1"
+        },
+        {
+          "name": "pymupdf_layout",
+          "version": "2.1"
+        },
+        {
+          "name": "pymupdf4llm",
+          "version": "2.1"
+        },
+        {
+          "name": "pyobjc-core",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Cocoa",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-CoreML",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Quartz",
+          "version": "13.0"
+        },
+        {
+          "name": "pyobjc-framework-Vision",
+          "version": "13.0"
+        },
+        {
+          "name": "pytest",
+          "version": "9.2.0"
+        },
+        {
+          "name": "python-dotenv",
+          "version": "1.2.4"
+        },
+        {
+          "name": "python-multipart",
+          "version": "0.0.33"
+        },
+        {
+          "name": "PyYAML",
+          "version": "6.0.3"
+        },
+        {
+          "name": "scikit-learn",
+          "version": "1.7.2"
+        },
+        {
+          "name": "scipy",
+          "version": "1.18.1"
+        },
+        {
+          "name": "SQLAlchemy",
+          "version": "2.0.57"
+        },
+        {
+          "name": "sqlmodel",
+          "version": "0.0.44"
+        },
+        {
+          "name": "starlette",
+          "version": "1.10.0"
+        },
+        {
+          "name": "tabulate",
+          "version": "0.10.0"
+        },
+        {
+          "name": "threadpoolctl",
+          "version": "3.8.0"
+        },
+        {
+          "name": "typing_extensions",
+          "version": "4.16.0"
+        },
+        {
+          "name": "typing-inspection",
+          "version": "0.4.5"
+        },
+        {
+          "name": "uvicorn",
+          "version": "0.54.0"
+        },
+        {
+          "name": "uvloop",
+          "version": "0.23.0"
+        },
+        {
+          "name": "watchfiles",
+          "version": "1.3.0"
+        },
+        {
+          "name": "websockets",
+          "version": "17.4"
+        }
+      ],
+      "lock_sha256": "434c962dc3c4011528150a25cdb8f58b279486854d490b0a7f083fd22345d766",
+      "python": "Python 3.14.6",
+      "node_modules_is_symlink": false
+    },
+    "savings-applicant": {
+      "node_modules_is_symlink": false
+    }
+  }
+}

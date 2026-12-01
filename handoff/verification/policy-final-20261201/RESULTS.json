@@ -1,0 +1,269 @@
+{
+  "phase": "LOCAL_VALIDATION_COMPLETE_BEFORE_MERGE",
+  "checked_date_kst": "2026-12-01",
+  "official_repository": "https://github.com/zohijin-k/26-2-capstone",
+  "started_remote_main": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+  "reviewed_documentation_commit": "62e6b7006d31d06fd685df5ac352065cab4aefff",
+  "pr": "https://github.com/zohijin-k/26-2-capstone/pull/51",
+  "final_main_and_ci": "Observed after merge in external final delivery receipt; no future SHA inferred",
+  "policy_findings": {
+    "DOCUMENTATION_ERROR": "Corrected unsupported no-history certainty and stale receipt/photo/date guidance",
+    "POLICY_CONFLICT": "Existing youth MISSING_ADDRESS_HISTORY FAIL vs unverified requirement; preserved",
+    "INSUFFICIENT_EVIDENCE": "Official notices do not resolve required history scope or rejection policy; agency questions D15/D16",
+    "IMPLEMENTATION_DEFECT": "No additional independently actionable runtime defect established"
+  },
+  "executable_policy_changed": false,
+  "existing_fail_and_D10_preserved": true,
+  "pytest": {
+    "savings-officer": {
+      "passed": 5786,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 4467,
+      "skipped": 2
+    },
+    "total_passed": 10253,
+    "total_skipped": 4,
+    "model_or_font_missing_skips": 0
+  },
+  "local_ci_required": {
+    "savings-officer": {
+      "passed": 1139,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 1039,
+      "skipped": 2
+    }
+  },
+  "frontend_node_passed": {
+    "savings-officer": 77,
+    "youth": 153,
+    "savings-applicant": 106
+  },
+  "root_unittest_passed": 13,
+  "local_test_all_onnx_steps_passed": 9,
+  "fresh_dependency_test_all_onnx_steps_passed": 9,
+  "actual_onnx_smoke": {
+    "apps": 2,
+    "scenarios_per_app": 3,
+    "case_applications": 6,
+    "scope": "same synthetic text/image reused with own vs other identity; not6 independent documents"
+  },
+  "regression_v3": {
+    "unique_pdf": 23,
+    "program_cases": 24,
+    "status_and_raw_fields_unchanged": 24,
+    "unsafe_pass": {
+      "n": 0,
+      "denominator": 20
+    },
+    "normal_false_fail": {
+      "n": 0,
+      "denominator": 4
+    },
+    "normal_pass": {
+      "n": 4,
+      "denominator": 4
+    },
+    "undetermined_fail": {
+      "n": 1,
+      "denominator": 11
+    },
+    "independent_date_fail_preserved": {
+      "n": 3,
+      "denominator": 3
+    }
+  },
+  "new_independent": {
+    "unique_pdf": 12,
+    "program_cases": 14,
+    "base_sha": "26423701fe5345ec9abbf37f715331e3ff0d046e",
+    "freeze_sha256": "47d82fa6394501c67922ce66bed4974ba498a959d016041c034c7dbff6cbde5b",
+    "apps": {
+      "youth": {
+        "cases": 11,
+        "unsafe_pass": {
+          "n": 0,
+          "denominator": 9
+        },
+        "normal_false_fail": {
+          "n": 0,
+          "denominator": 2
+        },
+        "normal_pass": {
+          "n": 2,
+          "denominator": 2
+        },
+        "undetermined_fail": {
+          "n": 1,
+          "denominator": 4
+        },
+        "ineligible_statuses": {
+          "PASS": 0,
+          "FAIL": 3,
+          "NEEDS_REVIEW": 1
+        },
+        "allowed_violations": 0
+      },
+      "savings-officer": {
+        "cases": 3,
+        "unsafe_pass": {
+          "n": 0,
+          "denominator": 2
+        },
+        "normal_false_fail": {
+          "n": 0,
+          "denominator": 1
+        },
+        "normal_pass": {
+          "n": 0,
+          "denominator": 1
+        },
+        "undetermined_fail": {
+          "n": 1,
+          "denominator": 2
+        },
+        "ineligible_statuses": {
+          "PASS": 0,
+          "FAIL": 0,
+          "NEEDS_REVIEW": 0
+        },
+        "allowed_violations": 0
+      }
+    },
+    "combined": {
+      "unsafe_pass": {
+        "n": 0,
+        "denominator": 11
+      },
+      "normal_false_fail": {
+        "n": 0,
+        "denominator": 3
+      },
+      "normal_pass": {
+        "n": 2,
+        "denominator": 3
+      },
+      "normal_review": {
+        "n": 1,
+        "denominator": 3
+      },
+      "undetermined_fail": {
+        "n": 2,
+        "denominator": 6
+      },
+      "allowed_violations": 0,
+      "status_counts": {
+        "PASS": 2,
+        "FAIL": 5,
+        "NEEDS_REVIEW": 7
+      }
+    },
+    "actual_onnx_scan": {
+      "id": "n02-normal-scan",
+      "engine": "own",
+      "status": "PASS",
+      "mock": false
+    },
+    "administrative_policy_confirmed": false,
+    "real_document_accuracy_measured": false,
+    "time_savings_measured": false,
+    "new_install": false,
+    "artifact_paths": [
+      "REPORT.txt",
+      "artifact-manifest.json",
+      "contact.png",
+      "evaluate.py",
+      "first-savings.json",
+      "first-savings.log",
+      "first-youth.json",
+      "first-youth.log",
+      "font-provenance.json",
+      "freeze.json",
+      "generate.py",
+      "gold.json",
+      "inputs/n01-normal-text.pdf",
+      "inputs/n02-normal-scan.pdf",
+      "inputs/n03-no-event.pdf",
+      "inputs/n04-no-company.pdf",
+      "inputs/n05-other-person.pdf",
+      "inputs/n06-old-issued.pdf",
+      "inputs/n07-blank-scan.pdf",
+      "inputs/n08-resident-unconfirmed.pdf",
+      "inputs/n09-qualification-normal.pdf",
+      "inputs/n10-qualification-no-issue.pdf",
+      "inputs/n11-receipt-no-amount.pdf",
+      "inputs/n12-first-of-two.pdf"
+    ]
+  },
+  "controlled_recognition_conditions": {
+    "cases": 10,
+    "scope": "synthetic OcrResult rule condition checks, not ONNX performance"
+  },
+  "actual_http_db_original": {
+    "matched": 23,
+    "denominator": 23,
+    "excluded_configured_unknown": 1,
+    "scope": "same regression cases; not extra independent documents"
+  },
+  "browser": {
+    "youth": {
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "workflow": "PASS",
+      "mock": false,
+      "scope": "actual uploaded regression documents"
+    },
+    "savings-officer": {
+      "widths": [
+        360,
+        768,
+        1440
+      ],
+      "workflow": "PASS",
+      "mock": false,
+      "api_db_document_matches": 5,
+      "scope": "UI-only fixture-seeded rows, excluded from OCR and independent denominators"
+    }
+  },
+  "single_clone": {
+    "source_commit": "62e6b7006d31d06fd685df5ac352065cab4aefff",
+    "fresh_venvs": 2,
+    "fresh_node_modules": 3,
+    "symlinks": false,
+    "pip_check": "PASS",
+    "product_files_identical": 994,
+    "new14_input_status_raw_identical": 14,
+    "actual_api_e2e": "PASS",
+    "test_all_onnx": "9/9 PASS",
+    "model_install": "documented --from offline copy and pinned verification",
+    "host": "same macOS arm64 host, local Git clone transfer, not new host or fresh network model download",
+    "default_frontend_port_refusal": "unrelated5173 server preserved; API-only E2E used free documented API ports"
+  },
+  "initial_pr_ci": {
+    "head": "62e6b7006d31d06fd685df5ac352065cab4aefff",
+    "checks_success": 6,
+    "url": "https://github.com/zohijin-k/26-2-capstone/actions/runs/46581973098"
+  },
+  "models": {
+    "det": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "rec": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+    "dictionary": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+  },
+  "readiness": {
+    "technical": "Technical source/documentation/synthetic validation ready with explicit agency decisions",
+    "policy_alignment": "D15/D16 pending agency confirmation",
+    "rights": "RIGHTS_REVIEW_PENDING",
+    "delivery": "DELIVERY_PENDING",
+    "institution_receipt_confirmed": false
+  },
+  "deployment": false,
+  "production_db_operations": false,
+  "real_document_accuracy_claim": false,
+  "actual_staff_time_saving_claim": false
+}

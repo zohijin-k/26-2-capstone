@@ -39,7 +39,7 @@
 
 ## C. 필수 증빙 판정 연결 감사
 
-두 사업의 체크리스트 생성·지원 판독기·최종 판정 경계를 전수 읽었다. 모든 실제 양식과 임의 문구를 전수 시험했다는 뜻은 아니다. 상세 함수·근거·실행 회귀는 [독립 검토](verification/policy-final-20261201/independent-review.txt)에 있다.
+두 사업의 체크리스트 생성·지원 판독기·최종 판정 경계를 전수 읽었다. `audit_requirements.py`로 각 앱의 두 내장 사업·근로유형·기간제·종이동의 분기와 사업장1/2개·기본 지원횟수 상한을 96맥락씩 열거해 `checklist-inventory-{youth,savings}.json`에 기록했다. 임의 개수 사업장·무한한 담당자 정의 공고를 전수 생성했다는 뜻은 아니다. 모든 실제 양식과 임의 문구를 전수 시험했다는 뜻은 아니다. 상세 함수·근거·실행 회귀는 [독립 검토](verification/policy-final-20261201/independent-review.txt)에 있다.
 
 | 검사 | youth | savings |
 |---|---|---|
@@ -56,7 +56,7 @@
 
 ## D–G. 안전 회귀·실행·단일 clone
 
-이번 실행 증거는 [검증 폴더](verification/policy-final-20261201/)에 보존한다. `PLAN.txt`는 범위, `full-*.log`는 전체 pytest, `test-all.log`는 로컬 CI 필수 시험·세 프런트·실ONNX, `api-browser.json`·`browser*/results.json`은 실제 합성 API/SQLite·담당자 화면이다. 최종 실행 상태는 같은 폴더의 `RESULTS.json`과 `REPORT.txt`에 기록한다.
+이번 실행 증거는 [검증 폴더](verification/policy-final-20261201/)에 보존한다. `PLAN.txt`는 범위, `full-*.log`는 전체 pytest, `test-all.log`는 로컬 CI 필수 시험·세 프런트·실ONNX, `api-browser.json`·`browser*/results.json`은 실제 합성 API/SQLite·담당자 화면이다. 최종 로컬 검증은 전체 pytest10,253 passed/4 skipped, 첫 환경과 새 의존성 환경의 `test-all --onnx` 각각9/9, HTTP/DB23/23, 실제 API E2E와 youth 담당자3폭 모두 통과했다. savings 담당자도 공식 합성 시드 UI 전용 대조에서 DB/API5문서와 화면3폭·메모·원본·404 검사를 통과했다(`savings-browser*`). 이 시드 대조는 FixtureOcr이므로 실제 OCR·독립 문서 분모에 넣지 않는다. 상세 상태는 같은 폴더의 `RESULTS.json`과 `REPORT.txt`에 기록한다.
 
 평가셋은 합산하지 않는다.
 
@@ -71,7 +71,7 @@
 
 공식 실행 소스는 `apps/`에 모두 있다. 다른 소스 저장소 없이 루트 [README](../README.md) → [06 실행](06-run-and-verify.md)의 setup·모델검증·test-all·서버·E2E 순서로 실행한다. `legacy/`와 savings-applicant 보존 백엔드는 실행 금지다. [11 폴더 지도](11-code-and-folder-map.md), [02 처리 흐름](02-ocr-and-document-ai.md), [04 안전장치](04-safety-and-invariants.md), [07 복구](07-diagnostics-and-recovery.md)를 함께 인계한다.
 
-이번 로컬 검증은 격리 소스 clone에서 기존 macOS arm64/CPython3.14/Node26의 해시 잠금 의존성·모델·합성 글꼴을 재사용했다. 새 호스트·깨끗한 의존성 설치를 이번에 독립 재현한 것으로 세지 않는다. 전체 pytest는 기존 `full_pytest.sh`의 20GB 시작 가드를 낮추지 않고, 성공 tmp를 즉시 정리하는 보존된 대체 실행기 `run_full.py`로 실행했다(6GB 중단 조건). 이전 증거는 삭제하지 않았다. CI의 Linux 핵심 경로와 macOS 전체/실ONNX/E2E 범위는 구분한다.
+첫 로컬 검증은 격리 소스 clone에서 기존 macOS arm64/CPython3.14/Node26의 해시 잠금 의존성·모델·합성 글꼴을 재사용했다. 이어 `62e6b70` 단일 clone에서 `scripts/setup.sh`로 Python venv2개와 프런트 node_modules3개를 새로 설치했다(기존 폴더 symlink 없음, 양쪽 pip check 통과). 문서의 `fetch-models.sh --from`으로 오프라인 모델을 복사·해시 확인한 뒤 새 독립14사례 입력/상태/raw 필드 일치와 실제 API E2E를 재현했다. 기본 화면 포트5173은 다른 프로젝트가 사용해 공식 서버 스크립트가 정상 거부했고 그 프로세스는 보존했다. 비어 있는 API8000/8010에서 API-only E2E를 수행했다. 첫 clone의 화면3폭 검증과 새 clone의 프런트 빌드/CI 결과는 구분한다. 새 호스트·네트워크 모델 다운로드 재현은 아니다. `single-clone-dependencies.json`·`single-clone-source-equivalence.json`·`single-clone-*` 로그가 이 범위의 근거다. 전체 pytest는 savings5,786/youth4,467 passed·각2 skipped(총10,253 passed/4 skipped)였다. skip은 앱 비적용 기능이며 모델/글꼴 부재는 없다. 기존 `full_pytest.sh`의 20GB 시작 가드를 낮추지 않고, 성공 tmp를 즉시 정리하는 보존된 대체 실행기 `run_full.py`로 실행했다(6GB 중단 조건). 이전 증거는 삭제하지 않았다. CI의 Linux 핵심 경로와 macOS 전체/실ONNX/E2E 범위는 구분한다.
 
 ## H–J. 버전·기관 전달
 

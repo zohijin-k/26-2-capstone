@@ -1,24 +1,15 @@
 {
-  "prior_results_unchanged": {
-    "independent": {
-      "changed_files": []
-    },
-    "independent-final": {
-      "changed_files": []
-    }
-  },
+  "classification": "regression inventory for this directory only; original-artifact-manifest.json is historical provenance",
   "sha256": {
-    "REPORT.txt": "aa6702052d32103e7708db287193ad2945e186efe47be17ef2b91a8a47baeba6",
+    "PROVENANCE.txt": "0ac465d2d6bde293d4b6e9804f123fb9b4f47acacfabdea284213397c99ac4dd",
     "analysis-plan.json": "78ae2bf6581db11a7aea537a9447427718ebcc15c8af48ec355e5e3fad1cf12b",
-    "completion.json": "3dbec175f0e82d0c7bd1849062b3e9d1fd3fa758a22806a90dc2c3229ee19f77",
-    "contact.png": "6051201537236b1a7704aef88ed6569b21e8a174900e5a8ff319d7d9b911af5e",
-    "evaluate.py": "9b3db316f11c5fc20582f7602f9099bb85669af63e30f8c828c60cab7a87bc09",
-    "evaluator-freeze.json": "8b1a743dc1be62b6e7a8bb6a09514cd9a446c91b1beaf875c667a642172e26cf",
-    "execution-freeze.json": "5f56353c1d052a001caba4e1ff1c288c5ca17b57ed48d692c0259cbe2ab2af77",
-    "first-savings.json": "d184e70e666f110621c76b4f7af59cd43430e32f1b7628c764b2449dc0fbd524",
+    "evaluate.py": "2ac0b87ce52500b4c78bc4e8b5f8228bc793c7262be3282b86f9c9b31c97871c",
+    "evaluator-freeze.json": "272518a6b2afbefd1d4328a3fa790ee1b60a4c6107428bbd1e88e3f176af776d",
+    "execution-freeze.json": "13b1331dadd449255e3a865c934ff8952070f0b4835900cf5c8ecb04cbd0cd88",
+    "first-savings.json": "ffc9b28983e4480a596f431f2c453c52783e14982053986096e26414e3300e1b",
     "first-savings.log": "e0e7adb3d9c2b84a77aedf7c38a54259a0e1aebb8d4d23fd49ee3dc5a00b1524",
-    "first-youth.json": "ad2fb9893072811df626720025b311e536cf600d60d17c7b5b531fc1aa0a5e09",
-    "first-youth.log": "b9d0c9a92517c52b170f5ac4e2761088cea96e3463849f1f93db27a1328f2c3b",
+    "first-youth.json": "2ce6b52a576edfcaa49b1a68d3998f38b49f226b1a5f0439fe2e36f9afd1b4d8",
+    "first-youth.log": "fd839756dabf7375431a6a0a696d0b4994cb441a304d23b1047e79ba905d063d",
     "freeze.json": "6709e3a242ff694d8ae0862b3b8d1208fb2b3c8c3cfa460a1cc340b157a94561",
     "generate.py": "90878cf542b1b2fe00bfce472ef7b511c3855d070d93095feed9cc8f7ca7315d",
     "gold.json": "76cf827542a3c315c5b52afed36a5a714b9034fef16ddf19249d070465db6000",
@@ -47,9 +38,8 @@
     "inputs/v3q04-incomplete-member.pdf": "e19bee908cf7441d05137a7e23fd56d66a2b599c41a5f1db08e37bded218cac4",
     "inputs/v3r01-resident-no-issue.pdf": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
     "inputs/v3r02-savings-resident-no-issue.pdf": "531e0f7c813a271563a11a36fd397d11491c1d789e2f394bb5664631c3e70fce",
+    "original-artifact-manifest.json": "63cf14baa9f17349ffb0d39e19c3f795071787c38d7436c72063d586c77f7ba1",
     "raw-reuse-inventory.json": "2c71b355f25dd70b56c213be4db2f221052f2ddcdd161f3135be7b3e866fed7b",
-    "summary.json": "cce49a066c1ddbfaf5d19b3ea425cf12dfeaa8ce962bfd58f19a4f12bd7852a4",
-    "v3i01-normal-prose-preview.png": "fc469a5a61047c9f7905807bbcc8f6f6e398b71d2dd345530ef7ffdf609d170b",
-    "v3q01-complete-preview.png": "a9f49dd8dd1944511680664902af4493c388be04d138f7007267f24811001f8f"
+    "rerun_equivalent.py": "ab1463986119e55c2d34f54964a0af5b422b63fd57ae1cebad478c500e9497c9"
   }
 }

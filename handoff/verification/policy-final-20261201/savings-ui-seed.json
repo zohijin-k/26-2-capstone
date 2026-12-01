@@ -1,0 +1,19 @@
+{
+  "scope": "UI-only official synthetic seed CLI uses FixtureOcr explicitly; excluded from actual OCR and independent denominators",
+  "result": {
+    "applications": {
+      "needs-review": {
+        "application_id": 5,
+        "needs_review": 1,
+        "pass": 4
+      },
+      "pass": {
+        "application_id": 4,
+        "needs_review": 0,
+        "pass": 5
+      }
+    },
+    "created": 2,
+    "existing": 0
+  }
+}
