@@ -66,7 +66,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 
 세 원본 저장소 main도 검증된 최신 앱 스냅샷으로 동기화했습니다. 동기화 SHA·preserve·PR/CI·파일 동일성은 [최종 안정화 기록](handoff/23-final-review-sync.md)에 있습니다. 공식 개발 기준은 계속 capstone/main입니다.
 
-공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `f41910bc14a00a44a32763a173dfe13d53b9f75a69eeed5e2582696703e9f73c`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
+공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)와 그 이력·PR은 그대로 남아 있습니다.
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
