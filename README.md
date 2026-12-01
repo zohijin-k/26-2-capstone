@@ -70,7 +70,9 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 
 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)와 그 이력·PR은 그대로 남아 있습니다.
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
-통합 직전 capstone 상태는 브랜치 `preserve/capstone-pre-monorepo-20261130`(`82c774d`)에, 그 이전 기록은 태그 `archive/*`에 있습니다.
+`main`은 최신 검증 소스이며 공식 개발·기술 인수인계 기준입니다. [`history`](https://github.com/zohijin-k/26-2-capstone/tree/history)는 통합 직전 코드·폴더·README(`82c774d`)를 그대로 보존합니다. 그 이전 태그 `archive/*`도 유지합니다.
+
+미병합 실험·기술 검증 이력은 별도로 검증한 **비공개 Git bundle**, 개발·검토·병합 및 기각 기록은 기존 PR에서 추적합니다. [브랜치·보존·복원 안내](handoff/26-branch-history-preservation.md)를 참고하세요.
 
 ## 4. 개발자 문서와 검토 원칙
 
