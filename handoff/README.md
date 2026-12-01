@@ -75,7 +75,7 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 | OCR 모델 `det.onnx` | `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae` |
 | OCR 모델 `rec.onnx` | `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b` |
 | OCR 사전 `korean_dict.txt` | `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7` |
-| 통합 전 capstone | `82c774d` — 브랜치 `preserve/capstone-pre-monorepo-20261130` |
+| 통합 전 capstone | `82c774d` — 브랜치 `history` (옛 `preserve/capstone-pre-monorepo-20261130`, 동일 SHA) |
 | 검증 환경 | CPython 3.14.6 / macOS 26.6.2 / arm64, Node 26.13.1 / npm 11.20.0 |
 | 최신 서비스 감사 전체 pytest (2026-12-02) | officer **5848 passed / 2 skipped**, youth **4526 passed / 2 skipped**. 프런트363개·타입·build·lint, 실제 ONNX/API, 독립 UI·두 탭 삭제 충돌 재검수 통과. [24](24-service-completeness-audit.md)·[공개 결과](verification/service-audit-20261201/results.json) |
 | 이전 전체 pytest (own 모델·합성 글꼴 있음, 2026-12-01 동기화 당시) | `savings-officer` **5836 passed / 2 skipped**, `youth` **4516 passed / 2 skipped**, 실패 0. skip은 각 앱에 없는 기능. 최종 코드·범위·증거는 [23](23-final-review-sync.md), 이전 회귀·개선 기록은 [17](17-final-regression-audit.md)·[16](16-field-quality-improvements.md) |
@@ -132,3 +132,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 2026-12-01 동기화 당시 담당자 UX·전체 회귀 기준: [23 최종 안정화](23-final-review-sync.md). 이후 감사 범위와 최종 검증 확정 상태: [24 서비스 전체 흐름 감사](24-service-completeness-audit.md).
 
 최신 네 저장소 동기화·파일 동일성·PR/CI·보존 브랜치와 전달 기준선: [25 최종 재동기화 인수인계](25-final-resync-handoff.md). 이전23·24의 검증 범위는 당시 기록으로 유지합니다.
+
+현재 main/history 구분과 비공개 실험 이력 복원: [26 브랜치 정리·보존](26-branch-history-preservation.md).

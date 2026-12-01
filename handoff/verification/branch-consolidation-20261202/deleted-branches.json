@@ -1,0 +1,2232 @@
+[
+  {
+    "repository": "26-2-capstone",
+    "branch": "audit/d10b-nonresident-pdf-20261201",
+    "head_sha": "bcc31e17c2e8084d13321bb2719215bbe084b703",
+    "prs": [
+      {
+        "number": 54,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T10:36:01Z",
+        "head_sha": "bcc31e17c2e8084d13321bb2719215bbe084b703",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/54"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:38.015278+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "audit/field-causes-20261130",
+    "head_sha": "c6595ae3198e5921db4a8ed01957af92d8cf7166",
+    "prs": [
+      {
+        "number": 47,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T08:57:46Z",
+        "head_sha": "c6595ae3198e5921db4a8ed01957af92d8cf7166",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/47"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:41.940271+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "audit/final-policy-handoff-20261201",
+    "head_sha": "a353238053f7f24bcd6b34670ab5e83aa7f128da",
+    "prs": [
+      {
+        "number": 51,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T05:35:50Z",
+        "head_sha": "a353238053f7f24bcd6b34670ab5e83aa7f128da",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/51"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:46.062019+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "audit/service-completeness-20261201",
+    "head_sha": "14055de8dacbbed31a8fa792d558a906b29fa76e",
+    "prs": [
+      {
+        "number": 58,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T15:36:03Z",
+        "head_sha": "14055de8dacbbed31a8fa792d558a906b29fa76e",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/58"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:50.131960+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "chore/phase8-capstone-python-lock-20261123",
+    "head_sha": "d276b4c9125609a734f178c1e522ef56d4580901",
+    "prs": [
+      {
+        "number": 37,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:33:29Z",
+        "head_sha": "d276b4c9125609a734f178c1e522ef56d4580901",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/37"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:54.636542+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "chore/phase8-capstone-technical-status-20261123",
+    "head_sha": "f320f6da89bc010094737dd4031eea99f8d254bb",
+    "prs": [
+      {
+        "number": 38,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:34:16Z",
+        "head_sha": "f320f6da89bc010094737dd4031eea99f8d254bb",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/38"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:46:58.698950+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/capstone-project-context-20261123",
+    "head_sha": "e1a8a59d34e9478bbe924a23996c9b1ffe1e3922",
+    "prs": [
+      {
+        "number": 40,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:19:36Z",
+        "head_sha": "e1a8a59d34e9478bbe924a23996c9b1ffe1e3922",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/40"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:02.978141+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/final-readme-integration-20261201",
+    "head_sha": "d56166065400bb0c1ec82eba642c6b507422da6f",
+    "prs": [
+      {
+        "number": 53,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T07:54:14Z",
+        "head_sha": "d56166065400bb0c1ec82eba642c6b507422da6f",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/53"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:06.937132+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/handoff-final-audit-20261130",
+    "head_sha": "100e466950d701fbffa81c00bff8d0a428a3c15b",
+    "prs": [
+      {
+        "number": 43,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T20:20:05Z",
+        "head_sha": "100e466950d701fbffa81c00bff8d0a428a3c15b",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/43"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:11.599267+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/handoff-hub-20261129",
+    "head_sha": "5e90f83ff14a37588c83135dec662598846c82a5",
+    "prs": [
+      {
+        "number": 42,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T17:17:42Z",
+        "head_sha": "5e90f83ff14a37588c83135dec662598846c82a5",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/42"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:15.764114+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/phase8-final-readme-20261123",
+    "head_sha": "2ddc3aa6365d7812343b94fc01ae09e417fd75dc",
+    "prs": [
+      {
+        "number": 39,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:13:59Z",
+        "head_sha": "2ddc3aa6365d7812343b94fc01ae09e417fd75dc",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/39"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:19.857042+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/phase8-readme-facts",
+    "head_sha": "dcd77dc4188b29520396b5d0fa235e31803f9ef6",
+    "prs": [
+      {
+        "number": 36,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T09:09:23Z",
+        "head_sha": "dcd77dc4188b29520396b5d0fa235e31803f9ef6",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/36"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:23.722807+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "docs/remove-readme-production-status-20261123",
+    "head_sha": "fe00352736b606ff172b5625f9e9876cc34f8025",
+    "prs": [
+      {
+        "number": 41,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:52:25Z",
+        "head_sha": "fe00352736b606ff172b5625f9e9876cc34f8025",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/41"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:27.838504+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/applicant-check",
+    "head_sha": "a9a828f07e14ec8a66a4db0feb8846e9b2b36c3a",
+    "prs": [
+      {
+        "number": 23,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T16:10:25Z",
+        "head_sha": "a9a828f07e14ec8a66a4db0feb8846e9b2b36c3a",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/23"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:31.666966+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/engine-v2",
+    "head_sha": "fffd46d0b31dc90395281903b91ae3807374a30e",
+    "prs": [
+      {
+        "number": 26,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-12T14:00:04Z",
+        "head_sha": "fffd46d0b31dc90395281903b91ae3807374a30e",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/26"
+      },
+      {
+        "number": 25,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-12T12:41:06Z",
+        "head_sha": "bdd3aec8ebf82e01fbc3a09d4fbe7b0d71280f95",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/25"
+      },
+      {
+        "number": 24,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-12T12:00:08Z",
+        "head_sha": "dc17b4d824533d44b2f10d8d542e78b10e47ed98",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/24"
+      },
+      {
+        "number": 20,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T14:06:35Z",
+        "head_sha": "4157d8711a3c5b9db4089c5e5b59d6bfcaced2d7",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/20"
+      },
+      {
+        "number": 17,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T13:44:19Z",
+        "head_sha": "1026fd87111da568365805397136f1b538a68753",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/17"
+      },
+      {
+        "number": 16,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T12:45:43Z",
+        "head_sha": "f317780c8c573036a51ec5a337c5715b3392c56f",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/16"
+      },
+      {
+        "number": 14,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T12:23:34Z",
+        "head_sha": "f58f7e0b23aa328c0d908c0c2a4ca2c1e7ff4df7",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/14"
+      },
+      {
+        "number": 13,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T09:42:12Z",
+        "head_sha": "7a8bf8855049fe4c0e31ff4935b15b50eb37b3d1",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/13"
+      },
+      {
+        "number": 12,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T07:10:34Z",
+        "head_sha": "29f5dcf593f51b256ee03b7c2e210085eb12e7bf",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/12"
+      },
+      {
+        "number": 11,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T03:55:57Z",
+        "head_sha": "4f780319efa5c4c24c2e48c03a53848bc0d45514",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/11"
+      },
+      {
+        "number": 9,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-10T13:02:58Z",
+        "head_sha": "04542058b6f912a3b45e87c3bfd138aa05b19be0",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/9"
+      },
+      {
+        "number": 7,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-10T11:10:58Z",
+        "head_sha": "25546392118ed28aabc5ac3a1aef38a2bf36a6ff",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/7"
+      },
+      {
+        "number": 6,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-10T08:59:58Z",
+        "head_sha": "9925ed7bba2c76d32c50cc2e4cce44d2ccc2df7f",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/6"
+      },
+      {
+        "number": 5,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-10T07:57:03Z",
+        "head_sha": "2ba49004920a7bded65f1c573f0e41f3d5a0fadd",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/5"
+      },
+      {
+        "number": 4,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-10T06:47:22Z",
+        "head_sha": "6964554b4764a8a59b08e6373ba77400f7e859ec",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/4"
+      },
+      {
+        "number": 3,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-09T19:23:08Z",
+        "head_sha": "d5d5d1a41140cb93837b21097442ae0f04d8379c",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/3"
+      },
+      {
+        "number": 2,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-09T18:12:42Z",
+        "head_sha": "4b801970e6e1b1048f518f60d6f3c320cab8b492",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/2"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:36.433104+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/job-docs-align",
+    "head_sha": "2f61f10ca320276022834e30f1a309c7345da26b",
+    "prs": [],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "B",
+    "time": "2026-12-01T16:47:40.129508+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/job-docs-reader",
+    "head_sha": "323f63be4ad2193e93ae5c96e930d66237a98416",
+    "prs": [
+      {
+        "number": 19,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T14:07:36Z",
+        "head_sha": "323f63be4ad2193e93ae5c96e930d66237a98416",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/19"
+      },
+      {
+        "number": 18,
+        "state": "closed",
+        "draft": false,
+        "merged_at": null,
+        "head_sha": "1ce8a1cc650933f7b93f2c15e50e4e922f7bdd1c",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/18"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "B",
+    "time": "2026-12-01T16:47:44.394337+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/merge-demo-dashboard",
+    "head_sha": "d173014a4fb4a535ccf1b5f2006589eb865e98b2",
+    "prs": [],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "B",
+    "time": "2026-12-01T16:47:48.215909+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/monorepo-clean-20261130",
+    "head_sha": "5cdfbb0841b3d92646e67d7b82082500a8be8b2b",
+    "prs": [
+      {
+        "number": 45,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T05:50:16Z",
+        "head_sha": "5cdfbb0841b3d92646e67d7b82082500a8be8b2b",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/45"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:52.025344+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/own-default",
+    "head_sha": "9020028835725aadd86e0d24cb7597633269b9cd",
+    "prs": [
+      {
+        "number": 22,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T15:41:21Z",
+        "head_sha": "9020028835725aadd86e0d24cb7597633269b9cd",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/22"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:47:55.815474+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/own-fix",
+    "head_sha": "b08936f7b8c5c05ff104d562b52355eb2f588e7e",
+    "prs": [
+      {
+        "number": 21,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T14:32:45Z",
+        "head_sha": "b08936f7b8c5c05ff104d562b52355eb2f588e7e",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/21"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:00.365971+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "feat/own-ocr",
+    "head_sha": "5c0fd9ec307a8e3000b930e1ec7058528598992c",
+    "prs": [
+      {
+        "number": 15,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-11T13:18:21Z",
+        "head_sha": "5c0fd9ec307a8e3000b930e1ec7058528598992c",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/15"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:04.458278+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "fix/address-history-certainty-20261201",
+    "head_sha": "1ef481af262bbb8d571114ef4048ddec8fbb8e44",
+    "prs": [
+      {
+        "number": 52,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T07:34:24Z",
+        "head_sha": "1ef481af262bbb8d571114ef4048ddec8fbb8e44",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/52"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:08.907949+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "fix/field-review-reliability-20261130",
+    "head_sha": "f10846a1c37dfb62307c24d009fd4ca7a96ff359",
+    "prs": [
+      {
+        "number": 48,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T09:59:53Z",
+        "head_sha": "f10846a1c37dfb62307c24d009fd4ca7a96ff359",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/48"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:13.590371+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "fix/final-regression-handoff-20261130",
+    "head_sha": "87f8f23bafa5ad504106eb4128f7a51b4a746845",
+    "prs": [
+      {
+        "number": 49,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T10:36:37Z",
+        "head_sha": "87f8f23bafa5ad504106eb4128f7a51b4a746845",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/49"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:17.744204+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "fix/youth-interview-required-date",
+    "head_sha": "08e97c1aefc17d58bc75a0473c0dad657424d4e3",
+    "prs": [
+      {
+        "number": 50,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T00:11:58Z",
+        "head_sha": "08e97c1aefc17d58bc75a0473c0dad657424d4e3",
+        "url": "https://github.com/zohijin-k/26-2-capstone/pull/50"
+      }
+    ],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:22.012746+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-capstone",
+    "branch": "preserve/capstone-pre-monorepo-20261130",
+    "head_sha": "82c774d9d3e7678ccb5a648cc6d107bdcd3c6658",
+    "prs": [],
+    "bundle": "26-2-capstone.bundle",
+    "bundle_sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "group": "A",
+    "time": "2026-12-01T16:48:26.091281+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "chore/archive-unified-backend",
+    "head_sha": "46c25a5d3370c5211b96557a7ab91ad1d741ee35",
+    "prs": [
+      {
+        "number": 17,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-17T13:08:53Z",
+        "head_sha": "46c25a5d3370c5211b96557a7ab91ad1d741ee35",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/17"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:31.841495+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "chore/phase8-officer-pdfjs-notices-20261123",
+    "head_sha": "a7a0229b422f39b9b6973013ee9ad8054c39fb98",
+    "prs": [
+      {
+        "number": 43,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:32:52Z",
+        "head_sha": "a7a0229b422f39b9b6973013ee9ad8054c39fb98",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/43"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:35.797526+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "chore/phase8-officer-python-lock-20261123",
+    "head_sha": "7e53e44842c062fd11fb001e81262c72c2419c1d",
+    "prs": [
+      {
+        "number": 44,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:30:08Z",
+        "head_sha": "7e53e44842c062fd11fb001e81262c72c2419c1d",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/44"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:40.643304+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/capstone-project-context-20261123",
+    "head_sha": "f86431869ef016e70efc58a44685b26f1a8ed310",
+    "prs": [
+      {
+        "number": 46,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:21:56Z",
+        "head_sha": "f86431869ef016e70efc58a44685b26f1a8ed310",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/46"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:44.635625+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/comment-audit-20261130",
+    "head_sha": "54c7a55298e069592d4090ca109706b35a60c520",
+    "prs": [
+      {
+        "number": 63,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T19:42:03Z",
+        "head_sha": "54c7a55298e069592d4090ca109706b35a60c520",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/63"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:48.629929+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/final-readme-integration-20261201",
+    "head_sha": "2888c8a97d4d1d8516a8b0dd4b969818f88c1ae4",
+    "prs": [
+      {
+        "number": 66,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T07:54:19Z",
+        "head_sha": "2888c8a97d4d1d8516a8b0dd4b969818f88c1ae4",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/66"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:53.119963+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/handoff-comments-20261130",
+    "head_sha": "e13feec08f50142de4e4312934378967e20467af",
+    "prs": [
+      {
+        "number": 61,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T17:11:17Z",
+        "head_sha": "e13feec08f50142de4e4312934378967e20467af",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/61"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:48:57.227137+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/phase8-final-readme-20261123",
+    "head_sha": "d96a7bf76d431a4a5557c68978814c3532e6cd7b",
+    "prs": [
+      {
+        "number": 45,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:15:31Z",
+        "head_sha": "d96a7bf76d431a4a5557c68978814c3532e6cd7b",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/45"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:01.163009+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "docs/remove-readme-production-status-20261123",
+    "head_sha": "ee6e438491d5802140f219740be8f9ed725377eb",
+    "prs": [
+      {
+        "number": 47,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:54:45Z",
+        "head_sha": "ee6e438491d5802140f219740be8f9ed725377eb",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/47"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:05.205565+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "feat/access-control",
+    "head_sha": "e1e490771c66be8c392045fc2e2c3addbccc4ba1",
+    "prs": [
+      {
+        "number": 19,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-19T06:12:06Z",
+        "head_sha": "e1e490771c66be8c392045fc2e2c3addbccc4ba1",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/19"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:09.286028+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "feat/officer-ai-summary",
+    "head_sha": "4915ad12bac67f4720548ccd8c49cbf6619de800",
+    "prs": [
+      {
+        "number": 18,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-18T07:17:27Z",
+        "head_sha": "428acb127d5ebde4ea0d88f1d2dc2660fec9b229",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/18"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "B",
+    "time": "2026-12-01T16:49:13.604033+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "feat/unified-backend",
+    "head_sha": "ceae894ba249851289a8ec1b6b389ae1ca6f671f",
+    "prs": [
+      {
+        "number": 16,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-17T12:54:18Z",
+        "head_sha": "ceae894ba249851289a8ec1b6b389ae1ca6f671f",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/16"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:17.587978+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/common-ocr-sync-20261127",
+    "head_sha": "181cb90785a4e1abc5b23216ad605209a302e637",
+    "prs": [
+      {
+        "number": 52,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T11:34:14Z",
+        "head_sha": "181cb90785a4e1abc5b23216ad605209a302e637",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/52"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:21.623074+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/disable-unsafe-auto-upload-main57a2",
+    "head_sha": "c4d5ba8efa4c43dd22e6eb7f35ddd333e24124a1",
+    "prs": [
+      {
+        "number": 26,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-21T14:33:07Z",
+        "head_sha": "c4d5ba8efa4c43dd22e6eb7f35ddd333e24124a1",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/26"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:25.406272+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/file-owner-recheck-20261129",
+    "head_sha": "3d5424416eb69127e09343c434170d5fe49cb63f",
+    "prs": [
+      {
+        "number": 58,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T09:27:05Z",
+        "head_sha": "3d5424416eb69127e09343c434170d5fe49cb63f",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/58"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:29.318769+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/fixture-content-binding-20261126",
+    "head_sha": "8315fa64aed70e1aba9d148fc0f3fd15b7917bc0",
+    "prs": [
+      {
+        "number": 49,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T08:44:29Z",
+        "head_sha": "8315fa64aed70e1aba9d148fc0f3fd15b7917bc0",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/49"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:33.636444+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/mixed-pdf-read-boundary-20261127",
+    "head_sha": "14089d2f6b2aeb7b2610a89a971c06bf22c2328f",
+    "prs": [
+      {
+        "number": 53,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T13:44:11Z",
+        "head_sha": "14089d2f6b2aeb7b2610a89a971c06bf22c2328f",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/53"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:37.608839+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/ocr-concurrency-20261128",
+    "head_sha": "8fae46c45f26502c304fc17a8fbe509e282e8eaa",
+    "prs": [
+      {
+        "number": 55,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-28T10:44:24Z",
+        "head_sha": "8fae46c45f26502c304fc17a8fbe509e282e8eaa",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/55"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:41.608481+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/ocr-isolation-20261128",
+    "head_sha": "1e9dd803ed3264a5675e5fa2cfd85ab6199859ed",
+    "prs": [
+      {
+        "number": 56,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-28T19:57:17Z",
+        "head_sha": "1e9dd803ed3264a5675e5fa2cfd85ab6199859ed",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/56"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:45.579126+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/ocr-lifecycle-20261129",
+    "head_sha": "daab4bf4dcdf67cabae9435ba4964d6455b6b793",
+    "prs": [
+      {
+        "number": 57,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T07:21:36Z",
+        "head_sha": "daab4bf4dcdf67cabae9435ba4964d6455b6b793",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/57"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:49.562433+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/ocr-resource-guard-20261127",
+    "head_sha": "87ee1a7fda32fda16cb5c5e8cb46388bc09a6452",
+    "prs": [
+      {
+        "number": 54,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T17:52:30Z",
+        "head_sha": "87ee1a7fda32fda16cb5c5e8cb46388bc09a6452",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/54"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:49:54.074921+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/officer-pdf-viewer",
+    "head_sha": "665f0132d7030fa3fdc619764ece57dda6db886e",
+    "prs": [
+      {
+        "number": 21,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-19T07:04:32Z",
+        "head_sha": "665f0132d7030fa3fdc619764ece57dda6db886e",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/21"
+      },
+      {
+        "number": 20,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-19T06:27:33Z",
+        "head_sha": "12825e4df6977c6eb8f152746b61b3b958640c6c",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/20"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "B",
+    "time": "2026-12-01T16:49:58.193771+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/post-freeze-insurance-workplace",
+    "head_sha": "aeb76c8458f5674ecad9c2329b944fb85d67bfe7",
+    "prs": [
+      {
+        "number": 24,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-21T08:28:34Z",
+        "head_sha": "aeb76c8458f5674ecad9c2329b944fb85d67bfe7",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/24"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:02.500878+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/resident-auto-pass-hold-20261130",
+    "head_sha": "7ef330d5eb9f40332a6cb960d266124e001229a9",
+    "prs": [
+      {
+        "number": 65,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T03:38:42Z",
+        "head_sha": "7ef330d5eb9f40332a6cb960d266124e001229a9",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/65"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:06.504021+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/resident-scan-completeness-20261126",
+    "head_sha": "18b1bfd3e15a99b6c60e28305c013908e19127c2",
+    "prs": [
+      {
+        "number": 50,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T15:46:50Z",
+        "head_sha": "18b1bfd3e15a99b6c60e28305c013908e19127c2",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/50"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:10.523946+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/rotated-page-marks-20261130",
+    "head_sha": "d9146cc7896069c1cea8e3f72465856e07859908",
+    "prs": [
+      {
+        "number": 64,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T19:36:27Z",
+        "head_sha": "d9146cc7896069c1cea8e3f72465856e07859908",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/64"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:14.440321+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/text-abstract-completeness-20261129",
+    "head_sha": "961132264269c52d2ee2e40e9db19f93a54847f0",
+    "prs": [
+      {
+        "number": 59,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T13:07:19Z",
+        "head_sha": "961132264269c52d2ee2e40e9db19f93a54847f0",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/59"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:18.643407+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/text-ocr-crosscheck-20261130",
+    "head_sha": "e60f4fe69f604cdc25ac26442f82e43875cd0f70",
+    "prs": [
+      {
+        "number": 62,
+        "state": "closed",
+        "draft": true,
+        "merged_at": null,
+        "head_sha": "e60f4fe69f604cdc25ac26442f82e43875cd0f70",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/62"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "B",
+    "time": "2026-12-01T16:50:22.592405+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/text-shown-consistency-20261129",
+    "head_sha": "4469d839006712ed464ceae520466b3123f617b2",
+    "prs": [
+      {
+        "number": 60,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T16:52:26Z",
+        "head_sha": "4469d839006712ed464ceae520466b3123f617b2",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/60"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:26.732008+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "fix/verdict-communication-20261127",
+    "head_sha": "13c18674a6def8072c19f66e3af84ccf58c581a4",
+    "prs": [
+      {
+        "number": 51,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T17:36:12Z",
+        "head_sha": "13c18674a6def8072c19f66e3af84ccf58c581a4",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/51"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:30.726233+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "preserve/pre-final-sync-20261201",
+    "head_sha": "d539e1523ec08b4fd19dfb7e03396a1ef78d2c96",
+    "prs": [],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:34.631078+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "work/classify-recovery",
+    "head_sha": "bdd8aade18cd0885ad7549011af5b21241c344b8",
+    "prs": [
+      {
+        "number": 22,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-20T06:36:55Z",
+        "head_sha": "bdd8aade18cd0885ad7549011af5b21241c344b8",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/22"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:38.471600+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "work/label-tool",
+    "head_sha": "7a958851732d09620a165dbf4462ee8064fc84ab",
+    "prs": [],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:42.390821+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "work/officer-readable-results",
+    "head_sha": "a4e282dbe666d6ad5963f9a558e22c59f0ffc688",
+    "prs": [
+      {
+        "number": 35,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-22T14:15:22Z",
+        "head_sha": "a4e282dbe666d6ad5963f9a558e22c59f0ffc688",
+        "url": "https://github.com/zohijin-k/26-2-savings-officer/pull/35"
+      }
+    ],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "B",
+    "time": "2026-12-01T16:50:46.313523+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "branch": "work/speed",
+    "head_sha": "1bb240685f842a3aa99c80b36e8cb8739353c12f",
+    "prs": [],
+    "bundle": "26-2-savings-officer.bundle",
+    "bundle_sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "group": "A",
+    "time": "2026-12-01T16:50:50.491237+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "chore/phase8-applicant-python-lock-20261123",
+    "head_sha": "212270b71778af013c06e128a8edba0733740aa7",
+    "prs": [
+      {
+        "number": 17,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:33:16Z",
+        "head_sha": "212270b71778af013c06e128a8edba0733740aa7",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/17"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:50:58.187001+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/archive-warnings-20261130",
+    "head_sha": "748a8db84909759970480f310fa9b90bcf602469",
+    "prs": [
+      {
+        "number": 28,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T19:37:07Z",
+        "head_sha": "748a8db84909759970480f310fa9b90bcf602469",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/28"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:03.629480+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/capstone-project-context-20261123",
+    "head_sha": "4e3081e13efe0ba7ab50dcfe35a0fc7d2ed082d0",
+    "prs": [
+      {
+        "number": 19,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:19:47Z",
+        "head_sha": "4e3081e13efe0ba7ab50dcfe35a0fc7d2ed082d0",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/19"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:07.903291+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/final-readme-integration-20261201",
+    "head_sha": "a2aedf9613f21658a7ab71abe77b2ca69d87eb14",
+    "prs": [
+      {
+        "number": 29,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T07:54:24Z",
+        "head_sha": "a2aedf9613f21658a7ab71abe77b2ca69d87eb14",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/29"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:12.206204+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/handoff-pointer-20261130",
+    "head_sha": "7c5bf408cb181cf0e9477716beda7b2743ef544f",
+    "prs": [
+      {
+        "number": 27,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T17:16:27Z",
+        "head_sha": "7c5bf408cb181cf0e9477716beda7b2743ef544f",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/27"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:16.496797+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/phase8-final-readme-20261123",
+    "head_sha": "0876405d75cdc142db28e58b7429536ed55135de",
+    "prs": [
+      {
+        "number": 18,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:14:10Z",
+        "head_sha": "0876405d75cdc142db28e58b7429536ed55135de",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/18"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:20.688731+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "docs/remove-readme-production-status-20261123",
+    "head_sha": "704c4c8c2a796918332df8c41a938bce23704831",
+    "prs": [
+      {
+        "number": 20,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:52:32Z",
+        "head_sha": "704c4c8c2a796918332df8c41a938bce23704831",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/20"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:24.748740+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "feat/access-control",
+    "head_sha": "486e0c96bdc5611e0f975260c50dd634404a5651",
+    "prs": [
+      {
+        "number": 8,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-19T06:11:23Z",
+        "head_sha": "486e0c96bdc5611e0f975260c50dd634404a5651",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/8"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:28.678379+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "feat/linked-run-docs",
+    "head_sha": "e53b03bfc49c744c00fd980a2887d37c966e8f8d",
+    "prs": [
+      {
+        "number": 7,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-17T13:09:34Z",
+        "head_sha": "e53b03bfc49c744c00fd980a2887d37c966e8f8d",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/7"
+      },
+      {
+        "number": 6,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-17T13:00:01Z",
+        "head_sha": "c843e21a6b06b30eaa22a3f483eb6b91b720c799",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/6"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:32.775968+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "fix/verdict-communication-20261127",
+    "head_sha": "79f64ac66a06b029e2c6af2fb3ead8d64054cb10",
+    "prs": [
+      {
+        "number": 26,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T17:36:22Z",
+        "head_sha": "79f64ac66a06b029e2c6af2fb3ead8d64054cb10",
+        "url": "https://github.com/zohijin-k/26-2-savings-applicant/pull/26"
+      }
+    ],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:36.746052+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "branch": "preserve/pre-final-sync-20261201",
+    "head_sha": "0f8f548f9bcfa639fe0acf48eeb77a25ccc6be25",
+    "prs": [],
+    "bundle": "26-2-savings-applicant.bundle",
+    "bundle_sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "group": "A",
+    "time": "2026-12-01T16:51:41.310889+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "chore/archive-llm-tasks",
+    "head_sha": "f9ba6579c754133f88bfb0011a20d38400e805da",
+    "prs": [
+      {
+        "number": 21,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-16T17:27:19Z",
+        "head_sha": "f9ba6579c754133f88bfb0011a20d38400e805da",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/21"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:51:47.464201+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "chore/phase8-youth-python-lock-20261123",
+    "head_sha": "a7c21d1e6d550eb8a0602760cfcd64022306afb3",
+    "prs": [
+      {
+        "number": 39,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T11:33:04Z",
+        "head_sha": "a7c21d1e6d550eb8a0602760cfcd64022306afb3",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/39"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:51:51.820297+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/capstone-project-context-20261123",
+    "head_sha": "486aa1b349a9cad04eb43d40d0f011c04d4f4bdd",
+    "prs": [
+      {
+        "number": 41,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:22:15Z",
+        "head_sha": "486aa1b349a9cad04eb43d40d0f011c04d4f4bdd",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/41"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:51:55.768451+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/comment-audit-20261130",
+    "head_sha": "3843ba684739ca49d030fbfd0967c84557f9f09e",
+    "prs": [
+      {
+        "number": 60,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T19:42:08Z",
+        "head_sha": "3843ba684739ca49d030fbfd0967c84557f9f09e",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/60"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:51:59.956966+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/final-readme-integration-20261201",
+    "head_sha": "5125309509684f95ef53f9221461da655aba958b",
+    "prs": [
+      {
+        "number": 63,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-12-01T07:54:29Z",
+        "head_sha": "5125309509684f95ef53f9221461da655aba958b",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/63"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:04.855513+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/handoff-comments-20261130",
+    "head_sha": "c4af9ff208be184aa29b6e081c43e20442a0e329",
+    "prs": [
+      {
+        "number": 58,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T17:16:23Z",
+        "head_sha": "c4af9ff208be184aa29b6e081c43e20442a0e329",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/58"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:08.958754+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/phase8-final-readme-20261123",
+    "head_sha": "7c9cb0ac0a19209307baaa64ade6b874d82bf10c",
+    "prs": [
+      {
+        "number": 40,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:15:40Z",
+        "head_sha": "7c9cb0ac0a19209307baaa64ade6b874d82bf10c",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/40"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:13.121762+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "docs/remove-readme-production-status-20261123",
+    "head_sha": "f582e7eae3cd339845c7bca14e836320a0ed15e5",
+    "prs": [
+      {
+        "number": 42,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T12:54:53Z",
+        "head_sha": "f582e7eae3cd339845c7bca14e836320a0ed15e5",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/42"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:17.128111+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "feat/ai-reference-suggestions",
+    "head_sha": "74b9054b4a8408dc84b980364c77ce26c7fbf90e",
+    "prs": [
+      {
+        "number": 20,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-16T16:17:17Z",
+        "head_sha": "74b9054b4a8408dc84b980364c77ce26c7fbf90e",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/20"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:21.091446+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "feat/compact-applicant-stepper-20261126",
+    "head_sha": "31d3b2b53ad59b40f7fc201a7cc22c8a8a31b35c",
+    "prs": [
+      {
+        "number": 45,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T10:11:54Z",
+        "head_sha": "31d3b2b53ad59b40f7fc201a7cc22c8a8a31b35c",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/45"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:24.982332+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "feat/jbai-llm-stabilize",
+    "head_sha": "90a69115ea9c394e59d3dcad0419e3a5facd6d23",
+    "prs": [
+      {
+        "number": 19,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-16T15:26:01Z",
+        "head_sha": "90a69115ea9c394e59d3dcad0419e3a5facd6d23",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/19"
+      },
+      {
+        "number": 18,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-16T15:02:53Z",
+        "head_sha": "6a0072f20692a45c0e4b8b1d75325dbb17ac964a",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/18"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:28.852691+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "feat/shared-design-tokens",
+    "head_sha": "6d3c40a579595612f43a5f56b74cca41f20efcba",
+    "prs": [
+      {
+        "number": 43,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-24T00:56:36Z",
+        "head_sha": "6d3c40a579595612f43a5f56b74cca41f20efcba",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/43"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "B",
+    "time": "2026-12-01T16:52:32.809068+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/common-ocr-sync-20261127",
+    "head_sha": "940b9f616c6d0f875943523d7dd833b7b374e58f",
+    "prs": [
+      {
+        "number": 49,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T11:34:18Z",
+        "head_sha": "940b9f616c6d0f875943523d7dd833b7b374e58f",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/49"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:36.895174+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/file-owner-recheck-20261129",
+    "head_sha": "ae76f64f510abbe0ec4ad24473cab656923f6301",
+    "prs": [
+      {
+        "number": 55,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T09:27:09Z",
+        "head_sha": "ae76f64f510abbe0ec4ad24473cab656923f6301",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/55"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:40.853336+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/fixture-content-binding-20261126",
+    "head_sha": "42e32287b2e476b0024a284b54aac8b79f1477f4",
+    "prs": [
+      {
+        "number": 44,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T08:44:32Z",
+        "head_sha": "42e32287b2e476b0024a284b54aac8b79f1477f4",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/44"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:44.908076+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/mixed-pdf-read-boundary-20261127",
+    "head_sha": "79f76b26fcf75079bb51d6a4dd5e417f3ca33f53",
+    "prs": [
+      {
+        "number": 50,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T13:44:15Z",
+        "head_sha": "79f76b26fcf75079bb51d6a4dd5e417f3ca33f53",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/50"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:48.795208+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/ocr-concurrency-20261128",
+    "head_sha": "4c6ee9cb286cbfb467a5beebe3a6d18a723ea32e",
+    "prs": [
+      {
+        "number": 52,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-28T10:44:27Z",
+        "head_sha": "4c6ee9cb286cbfb467a5beebe3a6d18a723ea32e",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/52"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:53.205948+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/ocr-isolation-20261128",
+    "head_sha": "94a08e2a3bfda09b41568e9fdcab9b194ddecd6e",
+    "prs": [
+      {
+        "number": 53,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-28T19:57:06Z",
+        "head_sha": "94a08e2a3bfda09b41568e9fdcab9b194ddecd6e",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/53"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:52:56.965284+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/ocr-lifecycle-20261129",
+    "head_sha": "9270fd99b428907bd1ac471c71c339176e913fe5",
+    "prs": [
+      {
+        "number": 54,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T07:21:40Z",
+        "head_sha": "9270fd99b428907bd1ac471c71c339176e913fe5",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/54"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:00.830869+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/ocr-resource-guard-20261127",
+    "head_sha": "bdb0aa781cf0f84951ba347b17ff06ddb57c15d7",
+    "prs": [
+      {
+        "number": 51,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-27T17:52:33Z",
+        "head_sha": "bdb0aa781cf0f84951ba347b17ff06ddb57c15d7",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/51"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:04.800150+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/resident-auto-pass-hold-20261130",
+    "head_sha": "32655c305c04532a1d817db1c907bcd502eb3156",
+    "prs": [
+      {
+        "number": 62,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-30T03:38:47Z",
+        "head_sha": "32655c305c04532a1d817db1c907bcd502eb3156",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/62"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:08.833630+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/resident-scan-completeness-20261126",
+    "head_sha": "9d545286045819ed44ab2268830e52d711a5dbe3",
+    "prs": [
+      {
+        "number": 47,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T15:46:54Z",
+        "head_sha": "9d545286045819ed44ab2268830e52d711a5dbe3",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/47"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:13.399287+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/rotated-page-marks-20261130",
+    "head_sha": "d51be5c7827bde09d544888f05ad228da526812b",
+    "prs": [
+      {
+        "number": 61,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T19:36:32Z",
+        "head_sha": "d51be5c7827bde09d544888f05ad228da526812b",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/61"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:17.354547+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/text-abstract-completeness-20261129",
+    "head_sha": "f671e0df54aec193ebb20a07da42ccad48cad65f",
+    "prs": [
+      {
+        "number": 56,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T13:07:22Z",
+        "head_sha": "f671e0df54aec193ebb20a07da42ccad48cad65f",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/56"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:21.589687+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/text-ocr-crosscheck-20261130",
+    "head_sha": "c913705a0767d9489728cbb83e5ec3d6b795a210",
+    "prs": [
+      {
+        "number": 59,
+        "state": "closed",
+        "draft": true,
+        "merged_at": null,
+        "head_sha": "c913705a0767d9489728cbb83e5ec3d6b795a210",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/59"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "B",
+    "time": "2026-12-01T16:53:26.204946+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/text-shown-consistency-20261129",
+    "head_sha": "7b69841281db62ff0f7177eeac639193bdae1771",
+    "prs": [
+      {
+        "number": 57,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-29T16:52:31Z",
+        "head_sha": "7b69841281db62ff0f7177eeac639193bdae1771",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/57"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:30.686684+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/verdict-communication-20261127",
+    "head_sha": "67ec0ed33772c46f8dfbd662f8fff36e52b7f05d",
+    "prs": [
+      {
+        "number": 48,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-26T17:36:17Z",
+        "head_sha": "67ec0ed33772c46f8dfbd662f8fff36e52b7f05d",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/48"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:34.966575+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "fix/windows-file-lock",
+    "head_sha": "0520bf75ccb1811ed7155d394b6f02800aa73140",
+    "prs": [
+      {
+        "number": 34,
+        "state": "closed",
+        "draft": false,
+        "merged_at": "2026-11-23T06:39:50Z",
+        "head_sha": "0520bf75ccb1811ed7155d394b6f02800aa73140",
+        "url": "https://github.com/zohijin-k/26-2-youth/pull/34"
+      }
+    ],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "B",
+    "time": "2026-12-01T16:53:39.156923+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  },
+  {
+    "repository": "26-2-youth",
+    "branch": "preserve/pre-final-sync-20261201",
+    "head_sha": "b9a0b90c46347dff90e8f64121a506fccda91e36",
+    "prs": [],
+    "bundle": "26-2-youth.bundle",
+    "bundle_sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "group": "A",
+    "time": "2026-12-01T16:53:43.057496+00:00",
+    "push_exit_code": 0,
+    "absent_after": true
+  }
+]

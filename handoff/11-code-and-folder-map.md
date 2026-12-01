@@ -69,7 +69,7 @@
 | `README.md`, `scripts/`, `.github/workflows/monorepo-ci.yml`, `apps/SOURCES.json` | CURRENT | 설치·모델·실행·회귀·출처 검사, 통합 CI, 원본 SHA·트리 기록 |
 | `handoff/` | CURRENT | 이 허브. `handoff/verification/`은 공개 검증 생성기·실행기 |
 | `apps/*/.github/workflows/` | HISTORICAL | 원본 저장소용 CI 정의. 하위 폴더라 GitHub가 실행하지 않는다(`.github/ci/` 시험 묶음은 통합 CI가 그대로 부른다) |
-| `legacy/capstone-pre-split/{demo,engine,engine_v2,demo_run.py,dashboard,docs,.trellis/spec}` | HISTORICAL | 분리 전(2026-11 초) 코드·문서. 태그 `archive/main-before-split` 등 9개, 통합 직전 상태는 브랜치 `preserve/capstone-pre-monorepo-20261130` |
+| `legacy/capstone-pre-split/{demo,engine,engine_v2,demo_run.py,dashboard,docs,.trellis/spec}` | HISTORICAL | 분리 전(2026-11 초) 코드·문서. 태그 `archive/main-before-split` 등 9개, 통합 직전 상태는 브랜치 `history` (옛 `preserve/capstone-pre-monorepo-20261130`, 동일 SHA) |
 | `legacy/capstone-pre-split/{docs/phase8-technical-finalization.md,.trellis/tasks,.trellis/workspace}` | EVIDENCE | |
 | `.run/` | GENERATED (Git 무시) | scripts의 로그·pid·시험 임시 폴더 |
 

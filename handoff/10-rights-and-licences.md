@@ -52,7 +52,7 @@
 |---|---|
 | 지금 main의 작업 트리(`apps/`, `legacy/` 포함) | **없음** — `scripts/check_sources.py`가 매번 확인(제외한 blob 162개 중 현재 트리에 있는 것 0) |
 | 통합 PR(#45)이 새로 더한 커밋 | **없음** — 새 커밋이 들여온 제외 blob 0 |
-| 통합 **전** capstone 이력(옛 main 커밋, 태그 `archive/*`, 브랜치 `preserve/capstone-pre-monorepo-20261130`) | R6 10개 — 루트 `demo/fixtures/templates/`의 서식 PDF 8개·HWP 2개. 분리 전부터 있던 것이며, 이력 재작성 금지에 따라 그대로 둠 |
+| 통합 **전** capstone 이력(옛 main 커밋, 태그 `archive/*`, 브랜치 `history` (옛 `preserve/capstone-pre-monorepo-20261130`, 동일 SHA)) | R6 10개 — 루트 `demo/fixtures/templates/`의 서식 PDF 8개·HWP 2개. 분리 전부터 있던 것이며, 이력 재작성 금지에 따라 그대로 둠 |
 | 대체된 브랜치 `feat/monorepo-20261130`과 PR #44(11-30에 올렸다가 병합하지 않음) | **R6·R9 전부**(제외 blob 162개: 서식 PDF·HWP·로고, youth 화면 캡처 210개) — 이 공개 저장소에 남아 있다. 브랜치 삭제 여부는 소유자 결정(D14). GitHub는 브랜치를 지워도 PR 참조(`refs/pull/44/head`)를 남기므로 완전히 없애려면 GitHub 지원 요청이 필요하다 |
 | 원본 세 저장소 | R6·R9 원본 그대로(삭제·이력 변경 없음) |
 

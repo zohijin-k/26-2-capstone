@@ -1,0 +1,58 @@
+[
+  {
+    "repository": "26-2-capstone",
+    "bundle": "26-2-capstone.bundle",
+    "bytes": 72123000,
+    "sha256": "c4388ff6f994809d88b49431ebc68f0d9dd99c884891a253e6f5d46c0ed249be",
+    "verify": true,
+    "independent_restore": true,
+    "refs_equal": true,
+    "commit_graph_equal": true,
+    "unique_commits": 16,
+    "fsck": true,
+    "alternates": false,
+    "mode": "0o600"
+  },
+  {
+    "repository": "26-2-savings-officer",
+    "bundle": "26-2-savings-officer.bundle",
+    "bytes": 9861230,
+    "sha256": "bbbacefef47d0918f3da6f7bff2af6624da1e6933477380d8808a60a8356d768",
+    "verify": true,
+    "independent_restore": true,
+    "refs_equal": true,
+    "commit_graph_equal": true,
+    "unique_commits": 11,
+    "fsck": true,
+    "alternates": false,
+    "mode": "0o600"
+  },
+  {
+    "repository": "26-2-savings-applicant",
+    "bundle": "26-2-savings-applicant.bundle",
+    "bytes": 6086067,
+    "sha256": "45f62e319e4721a2d66d27fe5df6c1a6cafcbc95e918ea6eba014a467c2ba46b",
+    "verify": true,
+    "independent_restore": true,
+    "refs_equal": true,
+    "commit_graph_equal": true,
+    "unique_commits": 0,
+    "fsck": true,
+    "alternates": false,
+    "mode": "0o600"
+  },
+  {
+    "repository": "26-2-youth",
+    "bundle": "26-2-youth.bundle",
+    "bytes": 27192992,
+    "sha256": "088c456380dd486fd1b36b09fde89fc008f95ebc7a90099dd5b85e19375a8661",
+    "verify": true,
+    "independent_restore": true,
+    "refs_equal": true,
+    "commit_graph_equal": true,
+    "unique_commits": 8,
+    "fsck": true,
+    "alternates": false,
+    "mode": "0o600"
+  }
+]

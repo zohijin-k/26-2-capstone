@@ -1,5 +1,7 @@
 # 25 최종 재동기화·GitHub 인수인계 기준선
 
+> 이 문서는 당시 기준선 기록입니다. 2026-12-02 후속 브랜치 정리에서 preserve 참조를 같은 SHA의 history로 통합했습니다. 현재 브랜치 구성·비공개 복원 기준은 [26번 안내](26-branch-history-preservation.md)를 따릅니다.
+
 [← START HERE](README.md)
 
 개발팀 온잇(ON:IT), 기준일 2026-12-02 KST. 기관 전달 소스는 **capstone/main**입니다.

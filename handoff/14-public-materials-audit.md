@@ -13,7 +13,7 @@
 | 시작 main `fd841504405a87671662ecf697b0ddb86fb639a8` | 제외 대상으로 기록된 원본 blob 162개 중 현재 트리에는 0개 |
 | [PR 44](https://github.com/zohijin-k/26-2-capstone/pull/44), head `638ea594d45bafd4e3c2f7f4519b568660eeb36c` | 미병합 종료. R6·R9 경로 245개가 원본과 같은 blob. 중복 제외 162개 |
 | `feat/monorepo-20261130` | 같은 원본 blob 162개가 공개 branch head에 있음 |
-| `preserve/capstone-pre-monorepo-20261130` | R6 PDF 8개·HWP 2개가 공개 상태로 남음 |
+| `history` (옛 `preserve/capstone-pre-monorepo-20261130`, 동일 SHA) | R6 PDF 8개·HWP 2개가 공개 상태로 남음 |
 | 원본 세 저장소 main | officer R6 12개, applicant R6 12개, youth R6 11개·R9 PNG 210개. 합계 245개 경로 모두 출처 blob과 일치 |
 | 확인 가능한 공개 포크 [hcw889/2026-2-capstone](https://github.com/hcw889/2026-2-capstone) | main에서 기존 R6 PDF·HWP 10개 확인 |
 
