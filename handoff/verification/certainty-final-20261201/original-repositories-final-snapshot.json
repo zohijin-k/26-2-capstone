@@ -1,0 +1,46 @@
+{
+  "scope": "Read-only final observation. Initial local capstone status was clean main behind2; its first log used --all and is not a start-HEAD assertion. No unobserved before-snapshot equality inferred. All audit mutations used two NEW clones and a NEW remote branch only. No original worktree/stash/tag rewrite, force push, deployment or production DB work.",
+  "repositories": {
+    "26-2-capstone": {
+      "head": "1b198c34d01601b96790f11bb8fecfc7e10192f0",
+      "status": "## main...origin/main [behind 2]",
+      "worktrees": "worktree /Users/zohijin/Desktop/전북청년정책-캡스톤/repositories/26-2-capstone\nHEAD 1b198c34d01601b96790f11bb8fecfc7e10192f0\nbranch refs/heads/main",
+      "stash": "",
+      "tags": [
+        "archive/feat/applicant-check",
+        "archive/feat/engine-v2",
+        "archive/feat/job-docs-align",
+        "archive/feat/job-docs-reader",
+        "archive/feat/merge-demo-dashboard",
+        "archive/feat/own-default",
+        "archive/feat/own-fix",
+        "archive/feat/own-ocr",
+        "archive/main-before-split"
+      ]
+    },
+    "26-2-savings-officer": {
+      "head": "b0148ffc2842c4a617a1d4f9466a29f7002c26fe",
+      "status": "## main...origin/main [behind 52]",
+      "worktrees": "worktree /Users/zohijin/Desktop/26-2-savings-officer\nHEAD b0148ffc2842c4a617a1d4f9466a29f7002c26fe\nbranch refs/heads/main",
+      "stash": "",
+      "tags": [
+        "engine-freeze-1120",
+        "submission-20261124"
+      ]
+    },
+    "26-2-savings-applicant": {
+      "head": "e1d03c84ea11467178e5314fffc6b8092eace422",
+      "status": "## main...origin/main [behind 10]",
+      "worktrees": "worktree /Users/zohijin/Desktop/26-2-savings-applicant\nHEAD e1d03c84ea11467178e5314fffc6b8092eace422\nbranch refs/heads/main",
+      "stash": "",
+      "tags": []
+    },
+    "26-2-youth": {
+      "head": "5c9b56d07dfdececee889136795910c2c5630593",
+      "status": "## main...origin/main [behind 58]",
+      "worktrees": "worktree /Users/zohijin/Desktop/26-2-youth\nHEAD 5c9b56d07dfdececee889136795910c2c5630593\nbranch refs/heads/main",
+      "stash": "",
+      "tags": []
+    }
+  }
+}

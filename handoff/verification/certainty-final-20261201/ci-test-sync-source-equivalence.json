@@ -1,0 +1,23 @@
+{
+  "runtime_changes_after_full_suites": [],
+  "source_paths_checked": 1627,
+  "unchanged_paths": 1625,
+  "test_only_changes": [
+    {
+      "path": "apps/savings-officer/demo/backend/tests/test_ocr_isolation.py",
+      "before_sha256": "bd9dc2508f84b44e67df6a2996e26a84590d24f4ebebafdeee67b20763e9809b",
+      "after_sha256": "0ec4ed8db3a62dc457a2aa43d38b0b358ece467cf094ce85da493e722fb2d990"
+    },
+    {
+      "path": "apps/youth/demo/backend/tests/test_ocr_isolation.py",
+      "before_sha256": "bd9dc2508f84b44e67df6a2996e26a84590d24f4ebebafdeee67b20763e9809b",
+      "after_sha256": "0ec4ed8db3a62dc457a2aa43d38b0b358ece467cf094ce85da493e722fb2d990"
+    }
+  ],
+  "reason": "Require actual worker dispatch before cancellation; all exit/cleanup/PID/time assertions unchanged",
+  "post_change_isolation_suites": {
+    "youth": 30,
+    "savings-officer": 30
+  },
+  "independent_delay_control": "RED before; actual modified helper GREEN without candidate override"
+}

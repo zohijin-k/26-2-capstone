@@ -1,0 +1,99 @@
+{
+  "review": "independent final local gate review",
+  "reviewed_git_head_before_final_evidence_commit": "06a7516b860036f6382365e4c38a0675faff18f9",
+  "reviewed_source_inventory_sha256": "10a9277a2d77969f467a412560b5094589036401a7792a91fefe3cc849fc4476",
+  "reviewed_source_files": 1627,
+  "source_hashes_match_current": true,
+  "runtime_changes_after_completed_full_suites": [],
+  "post_full_test_only_changes": [
+    "apps/savings-officer/demo/backend/tests/test_ocr_isolation.py",
+    "apps/youth/demo/backend/tests/test_ocr_isolation.py"
+  ],
+  "unchanged_paths": 1625,
+  "pytest": {
+    "savings-officer": {
+      "passed": 5804,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 4485,
+      "skipped": 2
+    }
+  },
+  "total_passed": 10289,
+  "total_skipped": 4,
+  "model_or_font_missing_skips": 0,
+  "post_change_isolation_suites": {
+    "youth": 30,
+    "savings-officer": 30
+  },
+  "ci_readiness_control": "deterministic preparation delay RED with old helper; actual strengthened helper GREEN; no exit/cleanup/PID/time assertion weakened",
+  "old_evidence_tracked_changes": [],
+  "prior14": {
+    "program_cases": 14,
+    "unique_pdfs": 12,
+    "before_counts": {
+      "PASS": 2,
+      "FAIL": 5,
+      "NEEDS_REVIEW": 7
+    },
+    "after_counts": {
+      "PASS": 2,
+      "FAIL": 3,
+      "NEEDS_REVIEW": 9
+    },
+    "undetermined_fail_before": 2,
+    "undetermined_fail_after": 0,
+    "undetermined_denominator": 6,
+    "confirmed_fail_preserved": 3,
+    "confirmed_fail_denominator": 3
+  },
+  "prior24": {
+    "program_cases": 24,
+    "unique_pdfs": 23,
+    "before_counts": {
+      "PASS": 4,
+      "FAIL": 7,
+      "NEEDS_REVIEW": 13
+    },
+    "after_counts": {
+      "PASS": 4,
+      "FAIL": 6,
+      "NEEDS_REVIEW": 14
+    },
+    "undetermined_fail_before": 1,
+    "undetermined_fail_after": 0,
+    "undetermined_denominator": 11,
+    "confirmed_fail_preserved": 6,
+    "confirmed_fail_denominator": 6
+  },
+  "new_controls": {
+    "classification": "authored correlated synthetic controls, not new independent population samples",
+    "unique_pdfs": 8,
+    "program_cases": 16,
+    "counts_per_app": {
+      "PASS": 0,
+      "FAIL": 2,
+      "NEEDS_REVIEW": 6
+    }
+  },
+  "local_ci_bundle_passed": 9,
+  "fresh_remote_clone_bundle_passed": 9,
+  "root_unittest_passed": 13,
+  "browser_initial_clone_cases": 6,
+  "browser_fresh_clone_cases": 6,
+  "api_address_cases_per_clone": 4,
+  "savings_support_scope": "one actual resident reading and four fixture support rows; no five-document OCR claim",
+  "documents": "20/21, README, agency decisions and historical-note corrections reviewed; technical facts separate from institutional policy/rights/receipt",
+  "blocking_local_findings": [],
+  "pending_external_gates": [
+    "final PR head CI 6/6",
+    "merge receipt with final main SHA and tested-tree/source equivalence",
+    "post-merge main CI"
+  ],
+  "rights": "RIGHTS_REVIEW_PENDING",
+  "delivery": "DELIVERY_PENDING",
+  "deployment": false,
+  "production_db_operations": false,
+  "conclusion": "Reviewed local technical gates complete; commit/PR CI/merge evidence remains a separate external gate. No institutional rights, permanent policy or production readiness approval inferred."
+}

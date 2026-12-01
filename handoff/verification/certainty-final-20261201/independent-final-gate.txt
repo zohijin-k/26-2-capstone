@@ -1,0 +1,57 @@
+독립 최종 로컬 게이트 — 2026-12-01
+판정: 검토한 로컬 기술 변경·회귀·문서에서 병합 차단 결함을 발견하지 못했다.
+최종 PR head CI6개, 병합main SHA/동일성 영수증, 병합후main CI는 아직 별도 외부 게이트다.
+기관 정책·권리·수령 또는 실운영 준비를 승인하는 판정이 아니다.
+
+검토한 변경
+주소이력 helper삼상태/국소부재 판독과 raw불확실 신호, 주소부재 finding한정 신뢰guard,
+공통OCR manifests/CI시험, 기존 부재진단 기대코드 정정, savings 파괴PDF proxy 재사용 방지,
+실제worker dispatch를 기다리는 격리시험helper, 문서20/21·README·과거기록 안내를 확인했다.
+실행제품 gate/worker의 종료로직을 바꾸거나 FAIL/PASS/REVIEW를 일괄 완화하지 않았다.
+기존 부재진단 시험은 REVIEW상태를 그대로 유지하며 잘못된 누락코드 대신 불확실 근거와 누락코드 부재를 요구한다.
+시험helper는 실제실행중이라는 사전조건을 강화했고 종료·PID·파일/저널정리·8초 단언은 유지했다.
+
+최종 소스·보존
+final-product-source-sha256.json의1627개 파일 해시가 현재제품/시험/설정과 모두 일치했다.
+완료한 전체시험·단일clone 기준 product-source와1625개가같고 격리시험helper2개만 달랐다.
+기존 전체시험freeze는 덮어쓰지 않았다. full-source873개에는 첫 officer실패 전 진단시험기대도 포함되므로,
+최종1627 기준과의 관계는 성공한 전체회귀 이후2개helper차이를 기록한 별도 비교표로 해석한다.
+원래 policy-final/interview-safety 증거의 추적파일은 시작main과git diff가없었다.
+원본Git·태그·worktree·운영DB에 새 작업을 가하지 않았다는 범위와 기관미수령 상태를 문서에 유지한다.
+
+주소이력 영향과 평가 분모
+prior14는 기존 고유PDF12/사업14 재실행: PASS2/FAIL5/REVIEW7 ->2/3/9,
+미확정FAIL2/6->0/6. n08양사업만 상태변경; 확정FAIL3/3 및 정상PASS2 유지.
+prior24는 기존 고유PDF23/사업24 재실행:4/7/13->4/6/14,
+미확정FAIL1/11->0/11. youth v3r01만 상태변경; 확정FAIL6/6 및 정상PASS4 유지.
+첫after와최종동결 재실행의id/status/raw가같은것도 직접 확인했다.
+새통제는 구현자가 만든 고유PDF8/사업16이며 각각FAIL2/REVIEW6/PASS0이다.
+정상초본scan은 실제ONNX를 호출했지만 표불완전/신뢰.4 REVIEW이며 정상자동화 성공으로 세지 않는다.
+텍스트/scan 상관관계와 기존재실행·새통제·API/UI분모를 구분한다.
+
+검증 증거 확인
+전체officer5804passed/2skip, youth4485passed/2skip ->10289passed/4skip.
+최종skip4개는 앱비적용이며 모델·합성글꼴 부재skip은없다.
+이후helper2파일 변경에는 양사업격리파일 전체30건씩 및 독립준비지연actualGREEN을 추가했다.
+당시CI스택이 없어 세부원인을100%단정하지 않는 표현과 실패로그 보존을 확인했다.
+기존clone묶음9/9 및 새remoteclone묶음9/9, rootunittest13/13 로그를 확인했다.
+새clone은 새venv2/npm3/pipcheck/고정모델복사이며 같은호스트·로컬Chromium캐시 범위를 명시했다.
+두clone의 실제HTTP주소4건·smoke/권한·담당자투영 및 브라우저6행씩을 구분했다.
+savings주소누락DB FAIL은 신청자UPLOADED로투영하는 기존allowlist계약을 문서에 정확히 반영했다.
+savingsUI 보조4행은Fixture이며 실제resident1행만 실제판독이다.
+뷰어RED캡처와GREEN원본canvas·오류0·메모보존·넘침없음을 독립시각검토/로그대조했다.
+최종문서링크검사459개/0실패를 확인했다.
+
+기관 요청서·인수인계
+온잇은 팀명이며 루트README에 과거운영상태 배지없이 실제운영미검증 사실을 설명한다.
+20은 기술수정/기존저장결과 무변경/교체업로드의과거행보존한계를 구분한다.
+21은 youth요건, 미확인처리, 공식제출대체, D10수동검토, 프로젝트/PyMuPDF/가중치권리,
+R6/R9·PR44 공개이력, R8전달불가, 보존기간, 실제인증·조직감사 결정을 기관에 요청한다.
+과거raw미포함의원인정보가없어 무조건적 과거FAIL정정을 약속하지 않는다.
+프로젝트LICENSE없음·R8누락·PR44닫힘/미병합 관측과 현재원본제외/과거공개참조잔존을 구분한다.
+RIGHTS_REVIEW_PENDING / DELIVERY_PENDING. 기관전송·배포·운영DB작업없음.
+
+남은 외부 게이트
+검토받은최종소스를commit한 PR head의CI6/6을 확인한뒤 병합하고,
+병합main SHA/검증제품동일성/증거해시와main CI를별도영수증으로 고정해야한다.
+본REPORT와RESULTS는 완료한로컬게이트를 기록하며 아직없는최종main을 주장하지 않는다.

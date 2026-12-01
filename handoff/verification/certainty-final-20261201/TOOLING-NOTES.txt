@@ -42,3 +42,13 @@ Execution and first-failure evidence, 2026-12-01 KST
   and skipped3 model tests due missing synthetic fonts. Fixed source-independent
   diagnostic expectation and fetched immutable fonts/OFL notices with fixed hashes;
   final full runs and remaining feature-only skips recorded in REPORT/RESULTS.
+
+- Remote youth CI failed an existing cancellation test: outer gate active was
+  insufficient proof of actual worker dispatch. Independent 0.6s durability
+  preparation delay reproduces the same failure (files/journal cleaned, idle
+  worker correctly retained). The original CI stack at cancellation was not
+  captured; do not assert its exact cause with certainty. Both test helpers now
+  await worker=reading. All PID/exit/cleanup/time assertions stay unchanged.
+  Same delay actual-source GREEN; complete isolation files30/30 each pass.
+  Runtime source unchanged after full suites. Preserve original/final inventories
+  and disclose the two test-only differences instead of overwriting old freezes.

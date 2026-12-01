@@ -1,0 +1,31 @@
+{
+  "scope": "fresh remote PR clone on same host; standard new setup, no dependency dedup/hardlink transformation used in this clone",
+  "head": "53157aa0653b3cec973139010e3ec903157214cd",
+  "apps": {
+    "savings-officer": {
+      "app_directory_symlink": false,
+      "node_modules_present": true,
+      "node_modules_symlink": false,
+      "venv_present": true,
+      "venv_symlink": false,
+      "pip_check": "No broken requirements found."
+    },
+    "youth": {
+      "app_directory_symlink": false,
+      "node_modules_present": true,
+      "node_modules_symlink": false,
+      "venv_present": true,
+      "venv_symlink": false,
+      "pip_check": "No broken requirements found."
+    },
+    "savings-applicant": {
+      "app_directory_symlink": false,
+      "node_modules_present": true,
+      "node_modules_symlink": false
+    }
+  },
+  "runtime_test_config_files_matched": 1627,
+  "source_differences": [],
+  "post_tooling_fast_forward_head": "06a7516b860036f6382365e4c38a0675faff18f9",
+  "post_tooling_source_differences": []
+}

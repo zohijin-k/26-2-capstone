@@ -1,0 +1,78 @@
+{
+  "protocol": "scripted synthetic UI checks; includes deliberate document switches; no human review, time-saving or minimum-click claim",
+  "chromium": "159.0.8154.6",
+  "rows": [
+    {
+      "app": "youth",
+      "width": 360,
+      "application_id": 5,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "youth",
+      "width": 768,
+      "application_id": 5,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "youth",
+      "width": 1440,
+      "application_id": 5,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "savings-officer",
+      "width": 360,
+      "application_id": 1,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "savings-officer",
+      "width": 768,
+      "application_id": 1,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    },
+    {
+      "app": "savings-officer",
+      "width": 1440,
+      "application_id": 1,
+      "scripted_clicks": 3,
+      "scripted_document_switches": 3,
+      "original_access_probes": 1,
+      "original_bytes": 1703673,
+      "memo_preserved": true,
+      "no_horizontal_page_overflow": true,
+      "initial_404_copy_correct": true
+    }
+  ]
+}

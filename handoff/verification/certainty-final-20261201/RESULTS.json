@@ -1,0 +1,118 @@
+{
+  "phase": "LOCAL_VERIFICATION_COMPLETE",
+  "start_remote_main": "17f73c1432a71aa59a09000bb3ce9951c14c6a2f",
+  "pr": "https://github.com/zohijin-k/26-2-capstone/pull/52",
+  "pytest": {
+    "savings-officer": {
+      "passed": 5804,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 4485,
+      "skipped": 2
+    }
+  },
+  "total_passed": 10289,
+  "total_skipped": 4,
+  "model_or_font_missing_skips": 0,
+  "final_runtime_test_config_files_sha256": 1627,
+  "post_full_test_only_sync": {
+    "runtime_changes_after_full_suites": [],
+    "source_paths_checked": 1627,
+    "unchanged_paths": 1625,
+    "test_only_changes": [
+      {
+        "path": "apps/savings-officer/demo/backend/tests/test_ocr_isolation.py",
+        "before_sha256": "bd9dc2508f84b44e67df6a2996e26a84590d24f4ebebafdeee67b20763e9809b",
+        "after_sha256": "0ec4ed8db3a62dc457a2aa43d38b0b358ece467cf094ce85da493e722fb2d990"
+      },
+      {
+        "path": "apps/youth/demo/backend/tests/test_ocr_isolation.py",
+        "before_sha256": "bd9dc2508f84b44e67df6a2996e26a84590d24f4ebebafdeee67b20763e9809b",
+        "after_sha256": "0ec4ed8db3a62dc457a2aa43d38b0b358ece467cf094ce85da493e722fb2d990"
+      }
+    ],
+    "reason": "Require actual worker dispatch before cancellation; all exit/cleanup/PID/time assertions unchanged",
+    "post_change_isolation_suites": {
+      "youth": 30,
+      "savings-officer": 30
+    },
+    "independent_delay_control": "RED before; actual modified helper GREEN without candidate override"
+  },
+  "regression": {
+    "prior14": {
+      "cases": 14,
+      "status_counts": {
+        "PASS": 2,
+        "NEEDS_REVIEW": 9,
+        "FAIL": 3
+      },
+      "status_changes": [
+        {
+          "app": "youth",
+          "id": "n08-resident-unconfirmed",
+          "before": "FAIL",
+          "after": "NEEDS_REVIEW"
+        },
+        {
+          "app": "savings",
+          "id": "n08-resident-unconfirmed-savings",
+          "before": "FAIL",
+          "after": "NEEDS_REVIEW"
+        }
+      ],
+      "undetermined_fail": {
+        "n": 0,
+        "denominator": 6
+      },
+      "normal_pass": 2
+    },
+    "prior24": {
+      "cases": 24,
+      "status_counts": {
+        "PASS": 4,
+        "FAIL": 6,
+        "NEEDS_REVIEW": 14
+      },
+      "status_changes": [
+        {
+          "app": "youth",
+          "id": "v3r01-resident-no-issue",
+          "before": "FAIL",
+          "after": "NEEDS_REVIEW"
+        }
+      ],
+      "undetermined_fail": {
+        "n": 0,
+        "denominator": 11
+      },
+      "normal_pass": 4
+    },
+    "new_controls": {
+      "unique_pdfs": 8,
+      "program_cases": 16,
+      "counts_by_app": {
+        "youth": {
+          "NEEDS_REVIEW": 6,
+          "FAIL": 2
+        },
+        "savings-officer": {
+          "NEEDS_REVIEW": 6,
+          "FAIL": 2
+        }
+      },
+      "classification": "new authored controls; not independent population samples"
+    }
+  },
+  "ci_bundle": "9/9; same fresh network clone bundle 9/9",
+  "http_db_auth": "PASS; new unknown/explicit4 + existing smoke6 decisions; officer projections match",
+  "browser": "two apps x three widths6; original canvas/error0/unsaved memo/overflow/404 checks PASS",
+  "single_clone": "fresh remote clone, new2venvs/3npm, offline pinned-model copy, same host; actual API+browser PASS",
+  "policy": "Agency decisions pending; no requirements changed",
+  "rights": "RIGHTS_REVIEW_PENDING",
+  "delivery": "DELIVERY_PENDING",
+  "deployment": false,
+  "production_db_operations": false,
+  "completion_scope": "Local technical verification only; final commit/CI/merge receipts are in GitHub PR52 and post-merge receipt, separate from agency approval",
+  "git_head_at_report_before_final_evidence_commit": "06a7516b860036f6382365e4c38a0675faff18f9"
+}
