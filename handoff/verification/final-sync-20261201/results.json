@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-01",
+  "scope": "Synthetic technical verification; not real administrative accuracy, workload, operating deployment or institutional receipt",
+  "base_main": "4531bc5d45c58366c31ae8e4078f995e87af4b35",
+  "full_pytest": {
+    "savings-officer": {
+      "passed": 5836,
+      "skipped": 2,
+      "seconds": 404.91
+    },
+    "youth": {
+      "passed": 4516,
+      "skipped": 2,
+      "seconds": 322.19
+    }
+  },
+  "full_pytest_protection": {
+    "one_app_at_a_time": true,
+    "tmp_path_retention_policy": "failed",
+    "free_space_stop_GiB": 6,
+    "poll_seconds": 1,
+    "own_basetemp_cleanup": true,
+    "minimum_free_bytes": 6878859264
+  },
+  "official_test_all_onnx": "9/9 PASS",
+  "critical_backend_tests": {
+    "savings-officer": {
+      "passed": 1189,
+      "skipped": 2
+    },
+    "youth": {
+      "passed": 1088,
+      "skipped": 2
+    }
+  },
+  "node_tests": {
+    "savings-officer": 79,
+    "youth": 155,
+    "savings-applicant": 106
+  },
+  "root_unittest": 13,
+  "handoff_links_before_new_summary": 484,
+  "python": "3.14.6",
+  "node": "26.13.1",
+  "npm": "11.20.0",
+  "chromium": "159.0.8154.6",
+  "browser": {
+    "built_in_and_historical_originals": 9,
+    "review_switch_memo_and_404": 6,
+    "generic_before": 3,
+    "generic_after": 3,
+    "widths": [
+      360,
+      768,
+      1440
+    ],
+    "finding": "API extracted fields absent in generic detail before; visible with explicit uncertainty and original action after",
+    "mocked_network": false
+  },
+  "official_http_e2e": "E2E_SMOKE_OK",
+  "model_manifest_sha256": "e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
+  "models": {
+    "det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+    "korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7",
+    "rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b"
+  },
+  "confirmed_new_P0_P1": 0,
+  "automatic_PASS_reenabled": false,
+  "operations_db_or_deployment_changed": false,
+  "rights": "RIGHTS_REVIEW_PENDING",
+  "delivery": "DELIVERY_PENDING",
+  "evidence_retained": "Full logs, before/after screenshots, synthetic HTTP/SQLite snapshots and source manifests retained in private working evidence; not copied into individual repositories."
+}

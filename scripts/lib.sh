@@ -5,8 +5,8 @@ OFFICER="$APPS/savings-officer"
 APPLICANT="$APPS/savings-applicant"
 YOUTH="$APPS/youth"
 RUN_DIR="${ONIT_RUN_DIR:-$ROOT/.run}"          # 로그·pid (Git 무시)
-# 공식 개발 포트 (handoff/06). 바꾸면 신청자·담당자 화면 프록시도 함께 바뀌어야 하므로 두배적금 API는 8000 고정이다.
-OFFICER_API_PORT=8000; OFFICER_UI_PORT=5174; APPLICANT_UI_PORT=5173
+# 공식 개발 포트 (handoff/06). 두배적금 API는 8000 고정; 화면 포트만 환경변수로 바꿀 수 있다.
+OFFICER_API_PORT=8000; OFFICER_UI_PORT=${OFFICER_UI_PORT:-5174}; APPLICANT_UI_PORT=${APPLICANT_UI_PORT:-5173}
 YOUTH_API_PORT=${YOUTH_API_PORT:-8010}; YOUTH_UI_PORT=${YOUTH_UI_PORT:-5183}
 # 외부 전송 기능은 언제나 끈다 (합성 데이터 개발 환경).
 export JBAI_API_KEY= JBAI_ALLOW_REAL_DOCS=false PROGRAM_LLM_ENABLED=false
