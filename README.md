@@ -1,20 +1,20 @@
 # 전북 청년정책 신청서류 검토 시스템
 
-개발 팀: **온잇(ON:IT)**. 온잇은 팀 이름입니다.
+Capstone Team: **온잇(ON:IT)**.
 
-> **이 저장소 하나로 전체 시스템을 받습니다.** 두배적금(신청자·담당자)과 청년 취업지원패키지·범용 청년사업(youth)의 실행 코드가
+> **공식 단일 Monorepo: 이 저장소 하나로 전체 시스템을 받습니다.** 두배적금(신청자·담당자)과 청년 취업지원패키지·범용 청년사업(youth)의 실행 코드가
 > 모두 `apps/` 아래에 있습니다. 다른 저장소를 더 받을 필요가 없습니다. 인수인계 문서는 [handoff/README.md](handoff/README.md)에서 시작하세요.
 
 전북대학교 캡스톤디자인 교과목에서 전북특별자치도청과 협력해 수행한 학생 팀 프로젝트입니다. 신청자의 서식 작성·서류 업로드와
 담당자의 원본·판독 근거 검토를 OCR·Document AI와 명시적 규칙으로 연결합니다. 도청 공식 운영 시스템으로 배포되었거나 운영 승인을
-받은 서비스가 아닙니다. 업무 시간 절감률이나 실서류 전체 정확도를 입증했다고 주장하지 않습니다.
+받은 서비스가 아닙니다. 실제 행정 운영과 업무 시간 절감 효과는 검증하지 않았으며, 실서류에 대한 일반화 성능은 입증되지 않았습니다.
 최종 전달 대상: 청년허브센터.
 
 ## 1. 폴더 구조
 
 ```
 26-2-capstone/
-├─ apps/                      공식 실행 코드 (2026-11-30 통합, 아래 '출처')
+├─ apps/                      공식 실행 코드 (2026-11-30 통합, 아래 '원본 개발 이력 및 보존용 저장소')
 │  ├─ savings-officer/        두배적금 공용 백엔드(신청자·담당자 API, OCR·Document AI) + 담당자 화면
 │  ├─ savings-applicant/      두배적금 신청자 화면 (안의 demo/backend는 분리 당시 보존 사본 — 실행 금지)
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
@@ -44,14 +44,18 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 - 다른 OS: 해시 잠금은 macOS arm64 전용입니다. `ONIT_UNLOCKED=1 scripts/setup.sh`는 잠금 없는 설치입니다. Linux 핵심 경로의 별도 검증 범위는 [최종 평가](handoff/13-final-quality-evaluation.md)에 기록합니다.
 - 자세한 절차·기대 결과·문제 해결: [handoff/06 실행과 검증](handoff/06-run-and-verify.md).
 
-## 3. 출처 (통합 전 저장소)
+## 3. 원본 개발 이력 및 보존용 저장소
+
+아래 세 저장소는 기존 분리 개발 이력·팀원 기여·소스 출처를 보존합니다. **설치·실행을 위해 추가 clone하지 않습니다.**
+최신 통합 개발·기술 인수인계 기준은 이 Monorepo의 main이며, 각 원본 SHA는 가져온 시점의 고정 출처입니다.
+원본 저장소의 README가 이후 바뀌어 main SHA가 달라져도 아래 통합 출처 SHA는 바꾸지 않습니다.
 
 `apps/`의 세 앱은 각 원본 저장소의 검증된 main을 가져온 것입니다. 가져온 트리 = 원본 SHA의 트리에서 **권리 미확정 파일만 뺀 것**이고
 (뺀 파일의 경로·blob id는 [apps/SOURCES.json](apps/SOURCES.json) `excluded` — 이 기록만으로 원본 트리 해시를 오프라인으로 다시 만들어 맞춰 본다),
 통합 직후의 수정은 `post_import_changes`에 기록되어 있습니다. 이후의 기능·시험·문서 수정은 현재 main의 개발 이력으로 구분합니다
 (`python3 scripts/check_sources.py`가 출처·통합 수정·현재 공통 OCR 일치를 확인 — CI 첫 작업).
 
-| 앱 | 원본 저장소 | 원본 SHA | 비고 |
+| 앱 | 원본 저장소 | 통합 당시 원본 SHA | 비고 |
 |---|---|---|---|
 | `apps/savings-officer` | [26-2-savings-officer](https://github.com/zohijin-k/26-2-savings-officer) | `39bdb38ed08f13b35393a18f9a822dc9c84e3ae2` | main after PR #65 (D10 초본 auto-PASS hold) |
 | `apps/savings-applicant` | [26-2-savings-applicant](https://github.com/zohijin-k/26-2-savings-applicant) | `a4fb1c59a9bcd321744e285111f1014e3b01088c` | main after PR #28 (unchanged in this integration) |
@@ -63,14 +67,23 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
 통합 직전 capstone 상태는 브랜치 `preserve/capstone-pre-monorepo-20261130`(`82c774d`)에, 그 이전 기록은 태그 `archive/*`에 있습니다.
 
-## 4. 안전장치 요약
+## 4. 개발자 문서와 검토 원칙
+
+- [기술 인수인계 시작점](handoff/README.md): 구조·기준 버전·문서 읽는 순서.
+- [저장소와 아키텍처](handoff/01-repositories-and-architecture.md), [OCR·Document AI](handoff/02-ocr-and-document-ai.md): 신청자·담당자·백엔드·판독 흐름.
+- [사업별 판정 정책](handoff/03-program-policies.md): 공통 OCR을 공유하되 두배적금과 youth의 Document AI 정책은 분리합니다.
+- [실행·시험·문제 해결](handoff/06-run-and-verify.md), [합성 검증 도구와 증거](handoff/verification/README.md).
+- [코드·폴더 지도](handoff/11-code-and-folder-map.md): 각 앱의 개발 문서와 상세 설계로 이어집니다.
+
+`FAIL`은 신뢰할 수 있는 근거로 확인한 부적합, `NEEDS_REVIEW`는 판독 불확실성·수동 검토 필요를 뜻합니다.
+불확실성을 부적합으로 단정하지 않습니다. 담당자는 원본과 판독 근거를 대조해야 하며, 시스템의 서류 판정이 자동 최종 심사를 뜻하지 않습니다.
 
 판독은 별도 작업 프로세스에서 한 건씩, 작업량 한도 안에서만 돕니다. 읽지 못하거나 불확실하면 부적합으로 단정하지 않고 담당자 확인으로
 보냅니다. **주민등록초본은 어떤 실제 판독 경로로도 자동 적합(PASS)이 되지 않습니다**(2026-11-30 D10 임시 안전장치 — 화면과 다른 글자층을
 짜 맞춘 PDF로 다른 사람의 초본이 자동 적합되던 것이 재현됐고, 이를 자동으로 가려낼 검증된 방법이 없음). 확정 부적합은 그대로입니다.
 전체 목록과 이유: [handoff/04](handoff/04-safety-and-invariants.md), 남은 한계: [handoff/08](handoff/08-limitations-and-decisions.md).
 
-## 5. 권리·라이선스
+## 5. 권리·라이선스 및 전달 상태
 
 프로젝트 라이선스는 **정해지지 않았습니다**(LICENSE 파일 없음). PyMuPDF(AGPL-3.0/상용 이중), OCR 가중치 표기 등은 미확정입니다.
 **현재 main의 작업 트리에는 R6·R9 원본을 포함하지 않습니다.** 서식 PDF·로고는 직접 만든 합성 대체본입니다(`scripts/make_synthetic_assets.py`).
@@ -87,4 +100,5 @@ OCR 모델 파일은 저장소에 없고 고정 주소·해시로 받습니다.
 최신 판독 확실성 감사와 검증: [20 주소이력 판독 확실성 감사](handoff/20-reading-certainty-audit.md).
 주소이력 미검출은 담당자 확인으로 구분하며, 신뢰할 수 있는 명시 누락의 기존 FAIL은 유지합니다.
 youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정 요청서](handoff/21-institution-decision-request.md)로 확인이 필요합니다.
-기관 수령 확인 전까지 `DELIVERY_PENDING`입니다.
+기술 인수인계 자료와 합성 데이터 재현 절차를 준비했습니다. 모델·라이선스·기관 자료 권리 검토와 기관 정책 확인은 미완료입니다.
+청년허브센터에 실제 전달·수령 확인 전까지 `DELIVERY_PENDING`입니다([전달·수령 체크리스트](handoff/09-delivery-and-receipt.md)).
