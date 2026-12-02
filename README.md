@@ -20,7 +20,7 @@ Capstone Team: **온잇(ON:IT)**.
 │  ├─ youth/                  취업지원패키지·범용 청년사업 독립 백엔드 + 신청자·담당자 화면
 │  └─ SOURCES.json            각 앱의 원본 저장소·SHA·트리, 모델 해시, 공통 OCR manifest
 ├─ scripts/                   설치·모델·실행·회귀 시험 (아래 '빠른 시작')
-├─ handoff/                   인수인계 문서 01–25, 검증 말뭉치 생성기·실행기(handoff/verification/)
+├─ handoff/                   인수인계 문서·최신 감사 색인(handoff/README.md), 검증 도구(handoff/verification/)
 ├─ legacy/capstone-pre-split/ 분리 전 코드·문서 보관본 — 실행 금지(최신 안전장치 없음)
 └─ .github/workflows/         통합 CI (apps/*/.github/workflows는 하위 폴더라 GitHub가 실행하지 않음)
 ```
@@ -66,7 +66,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 
 2026-12-01에는 세 원본 저장소 main을 당시 검증된 앱 스냅샷으로 동기화했습니다. 그때의 SHA·preserve·PR/CI·파일 동일성은 [최종 안정화 기록](handoff/23-final-review-sync.md)에 있습니다. 공식 개발 기준은 계속 capstone/main이며, 이후 서비스 흐름 감사는 [24번 문서](handoff/24-service-completeness-audit.md)에서 구분합니다.
 
-공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
+공통 OCR manifest(`apps/savings-officer` = `apps/youth`) sha256 `de4ce5d84f80f374c97c6018af08c95e95723af0688fa1125b0080beaa0fe47e`. OCR 모델: det `4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae`, rec `cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b`, 사전 `a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7`.
 
 원본 저장소(GitHub `zohijin-k/26-2-savings-officer`, `-savings-applicant`, `-youth`)와 그 이력·PR은 그대로 남아 있습니다.
 **현재 통합 capstone main이 공식 개발 기준입니다.** 원본 저장소의 보관(archive) 여부와 기관 관리 계정은 별도 결정 사항입니다([handoff/12](handoff/12-institution-decisions.md)).
@@ -88,6 +88,7 @@ scripts/stop.sh             # 위 스크립트가 띄운 서버 끄기
 판독은 별도 작업 프로세스에서 한 건씩, 작업량 한도 안에서만 돕니다. 읽지 못하거나 불확실하면 부적합으로 단정하지 않고 담당자 확인으로
 보냅니다. **주민등록초본은 어떤 실제 판독 경로로도 자동 적합(PASS)이 되지 않습니다**(2026-11-30 D10 임시 안전장치 — 화면과 다른 글자층을
 짜 맞춘 PDF로 다른 사람의 초본이 자동 적합되던 것이 재현됐고, 이를 자동으로 가려낼 검증된 방법이 없음). 확정 부적합은 그대로입니다.
+비초본 PDF도 글자층이 있거나 출처를 확인할 수 없으면 자동 PASS를 보류합니다(D10-b, [감사와 적용 범위](handoff/22-nonresident-pdf-safety.md)).
 전체 목록과 이유: [handoff/04](handoff/04-safety-and-invariants.md), 남은 한계: [handoff/08](handoff/08-limitations-and-decisions.md).
 
 ## 5. 권리·라이선스 및 전달 상태
