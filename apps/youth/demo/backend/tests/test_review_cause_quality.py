@@ -89,3 +89,31 @@ def test_recognized_nonaccepted_titles_are_not_unknown_or_payment_receipts(title
 def test_real_payment_receipt_keywords_keep_their_existing_type(title):
     from demo.backend.ocr.pdftext import classify
     assert classify(title) == DocType.PAYMENT_RECEIPT
+
+
+@pytest.mark.parametrize("doc_type", ["건강보험자격확인서", "건강보험료납부확인서"])
+@pytest.mark.parametrize("fields", [{"발급일": "2026-10-15"}, {"성명": "합성가입자", "가구원목록": "[]"}])
+def test_nhis_identity_review_guides_original_birth_check_without_changing_evidence(doc_type, fields):
+    from demo.backend.review_reasons import project_reasons
+
+    stored = {"code": "NHIS_SUBSCRIBER_IDENTITY_REVIEW", "severity": "NEEDS_REVIEW",
+              "message": "가입자 명의 확인이 필요해 담당자가 확인합니다.",
+              "detail": "건강보험 서류의 가입자 성명을 읽지 못했습니다."}
+    reasons = [{"stage": "stage1_document", "code": "LOW_OCR_CONFIDENCE",
+                "message": "합성 엔진 사유", "doc_type": doc_type}]
+    document = {"document_id": 42, "slot_key": "nhis_qualification", "status": "NEEDS_REVIEW",
+                "detected_doc_type": doc_type, "ocr_confidence": .8,
+                "findings": [stored], "extracted": fields}
+    before = deepcopy((reasons, document))
+    [view] = annotate_findings(document["findings"], fields)
+    [reason] = project_reasons(reasons, [document])
+    for item in (view, reason):
+        assert "생년월일" in item["explanation"] and "성명" in item["explanation"]
+        assert "원본" in item["explanation"] and "피부양자" in item["explanation"]
+        assert "가구원" in " ".join(item["details"])
+        assert item["code"] == stored["code"] and item["severity"] == stored["severity"]
+        assert item["stored_message"] == stored["message"]
+    assert view["message"] == stored["message"] and view["detail"] == stored["detail"]
+    assert reason["document_id"] == 42 and reason["message"] == view["explanation"]
+    assert reason["origin"] == {"code": "LOW_OCR_CONFIDENCE", "message": "합성 엔진 사유"}
+    assert (reasons, document) == before
