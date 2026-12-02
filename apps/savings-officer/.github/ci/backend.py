@@ -6,7 +6,7 @@ shared = ["generated_state_sequences", "db_write_failures", "db_write_transactio
 shared += ["document_version", "nonresident_text_pdf", "nonresident_text_pdf_api", "nonresident_history_projection", "job_evidence_trust", "manual_evidence_review", "address_history_certainty"]
 shared += ["accepted_types_final_review", "quality_assessment_parity"]
 names = shared + (['security_access', 'generic_access', 'generic_officer', 'generic_submitted_documents', 'auto_upload_policy', 'ocr_gate_bypass'] if (root / 'demo/backend/api/generic_officer.py').exists() else ['access_control', 'officer_forms_access', 'auto_upload_rejection', 'applicant_submission_policy', 'issue_date_source', 'issue_date_never_optional'])
-names += ['service_audit_summary']
+names += ['service_audit_summary', 'review_cause_quality', 'officer_reason_projection']
 revision = root / 'demo/backend/tests/test_review_revision.py'
 if os.environ.get('REQUIRE_CAS') == 'true' and not revision.is_file():
     raise SystemExit('CAS PR source is missing required regression tests')

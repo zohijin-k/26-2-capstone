@@ -115,4 +115,6 @@ youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정
 
 2026-12-02 PR #58 변경의 세 저장소 재동기화·최종 소스/CI·브랜치 보존 기준선: [25 최종 재동기화 인수인계](handoff/25-final-resync-handoff.md). 기관 전달 소스는 capstone/main이며 수령 전에는 DELIVERY_PENDING입니다.
 
-최신 제출 오류 안내와 합성 성능 마감: [27 최종 평가](handoff/27-final-submission-guidance-and-performance.md). 확정 오류 차단과 원본 검토를 구분하고, 새 독립 표본의 탐지·필드 추출 한계도 함께 공개합니다.
+기존 제출 오류 안내와 합성 성능 마감: [27 최종 평가](handoff/27-final-submission-guidance-and-performance.md). 확정 오류 차단과 원본 검토를 구분하고, 새 독립 표본의 탐지·필드 추출 한계도 함께 공개합니다.
+
+최신 오류 원인·REVIEW 사유·필드 지원 범위와 독립 재평가: [28 Document AI 품질 평가](handoff/28-document-cause-quality-and-independent-evaluation.md). 기존 8/28을 보존하고 새 24건의 미탐지와 정책·미지원 한계를 구분합니다.
