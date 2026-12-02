@@ -157,7 +157,7 @@ Associate an isolated ordinal with a law-change annotation only when adjacency i
 
 ## 12. Independent file quality
 
-Reading/identity/history uncertainty does not downgrade a separately measured original-resolution defect. The demo upload boundary treats LOW_IMAGE_QUALITY as FAIL while keeping LOW_OCR_CONFIDENCE review-only. Scalable text pages and unknown measurements cannot establish that defect. Preserve additional-page form scope and all other certain findings; see failure-filtering.md sections10–11 for daily selected-history completeness, quality provenance and full blocker-message contracts. This does not modify engine/ rules or income/age/work thresholds.
+Resolution measurements are proxies, not proof that required information is absent. Since the user-approved December 2 youth safeguard, LOW_IMAGE_QUALITY and IMAGE_RESOLUTION_TOO_LOW remain NEEDS_REVIEW even with OCR nonrecognition. Raw measurements and the 0.6 threshold stay unchanged. Upload and final engine stage one must agree; independently confirmed type, identity, date, page and file violations remain FAIL. Savings policy is unchanged. See failure-filtering.md section 11 and its December 2 safeguard. No income, age or work threshold changes are authorized.
 
 
 ## Account attachment boundary

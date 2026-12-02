@@ -270,7 +270,7 @@ def _replacement(reason: Mapping[str, Any], documents: list[Mapping[str, Any]], 
 
 #: 엔진 1단계(engine/stage1_document_check.py)가 확인필요로만 내는 코드.
 _ENGINE_REVIEW_CODES = frozenset({"LOW_OCR_CONFIDENCE", "DECLARED_DATE_UNCERTAIN"})
-#: 화질 등급에 따라 부적합·확인필요가 갈리는 코드. 저장 사유가 없으면 등급을 지어내지 않는다.
+#: 과거 저장 화질 등급은 보존한다. 새 판독은 REVIEW이며, 저장 사유가 없는 과거 등급은 지어내지 않는다.
 _ENGINE_GRADED_CODES = frozenset({"LOW_IMAGE_QUALITY"})
 
 

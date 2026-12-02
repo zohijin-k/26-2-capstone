@@ -8,7 +8,7 @@ shared += ["interview_required_evidence", "interview_api_consistency", "accepted
 names = shared + (['security_access', 'generic_access', 'generic_officer', 'generic_submitted_documents', 'auto_upload_policy', 'ocr_gate_bypass'] if (root / 'demo/backend/api/generic_officer.py').exists() else ['access_control', 'officer_forms_access', 'auto_upload_rejection', 'applicant_submission_policy'])
 if (root / 'demo/backend/receipt_review.py').is_file():
     names += ['receipt_manual_review']
-names += ['service_audit_generic_history', 'review_cause_quality', 'officer_reason_projection']
+names += ['service_audit_generic_history', 'review_cause_quality', 'officer_reason_projection', 'exam_review_specificity', 'quality_uncertainty_safety']
 revision = root / 'demo/backend/tests/test_review_revision.py'
 if os.environ.get('REQUIRE_CAS') == 'true' and not revision.is_file():
     raise SystemExit('CAS PR source is missing required regression tests')
