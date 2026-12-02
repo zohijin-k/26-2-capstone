@@ -1,0 +1,308 @@
+{
+  "baseline_main": "ebfc8f693129dc6339b0de2e8002ab298301e3e3",
+  "original12": {
+    "n": 12,
+    "before": {
+      "wrong_document_confirmed_block": {
+        "n": 2,
+        "d": 4
+      },
+      "invalid_cause_code_match": {
+        "n": 2,
+        "d": 4
+      },
+      "field_exact": {
+        "n": 8,
+        "d": 28
+      },
+      "review_reason_original_metric": {
+        "n": 2,
+        "d": 5
+      },
+      "valid_false_block": {
+        "n": 0,
+        "d": 4
+      }
+    },
+    "after": {
+      "wrong_document_confirmed_block": {
+        "n": 3,
+        "d": 4
+      },
+      "invalid_cause_code_match": {
+        "n": 3,
+        "d": 4
+      },
+      "field_exact": {
+        "n": 8,
+        "d": 28
+      },
+      "original_five_reason_target_code_inclusion_including_now_FAIL": {
+        "n": 3,
+        "d": 5
+      },
+      "current_review_reason_code_match_changed_denominator": {
+        "n": 2,
+        "d": 4
+      },
+      "valid_false_block": {
+        "n": 0,
+        "d": 4
+      },
+      "supported_field_diagnostic": {
+        "n": 8,
+        "d": 13,
+        "excluded_count": 15,
+        "rule": "Nominal field-key support, irrespective of success/path: all 9 issue dates, 2 resident name/birth fields, 3 business fields (issue date counted once). Unsupported layouts BI01/BI03 stay as failures; exclude only 15 generic/unknown/unsupported-document identity fields. Not a replacement for 8/28.",
+        "diagnostic_revision": "v1 8/11 limited to active generic reader paths; final more conservative nominal field-key scope 8/13 also counts BI01 resident name/birth failures. Original headline remains8/28."
+      }
+    }
+  },
+  "new24": {
+    "wrong_document_detection": {
+      "numerator": 5,
+      "denominator": 10,
+      "rate": 0.5,
+      "definition": "INVALID_CONFIRMED cases detected by FAIL or target upload HTTP 4xx"
+    },
+    "invalid_cause_detection": {
+      "n": 5,
+      "d": 10
+    },
+    "all_reason_target_contract": {
+      "numerator": 11,
+      "denominator": 19,
+      "rate": 0.5789473684210527
+    },
+    "review_state_reason_contract_including_5_controls": {
+      "numerator": 11,
+      "denominator": 14,
+      "rate": 0.7857142857142857
+    },
+    "uncertain_only_review_reason_contract": {
+      "n": 6,
+      "d": 9
+    },
+    "field_accuracy": {
+      "overall": {
+        "numerator": 40,
+        "denominator": 91,
+        "rate": 0.43956043956043955
+      },
+      "per_key": {
+        "가맹점": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "가입구분": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "가입일": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "개업일": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "결제금액": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "결제일": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "메모": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "면접일": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "발급일": {
+          "numerator": 16,
+          "denominator": 19,
+          "rate": 0.8421052631578947
+        },
+        "사업자등록번호": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "사업장": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "상호": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "생년월일": {
+          "numerator": 7,
+          "denominator": 20,
+          "rate": 0.35
+        },
+        "성명": {
+          "numerator": 6,
+          "denominator": 20,
+          "rate": 0.3
+        },
+        "시험명": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "응시일": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "자격": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "점수": {
+          "numerator": 0,
+          "denominator": 1,
+          "rate": 0.0
+        },
+        "주소": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "회사명": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        }
+      }
+    },
+    "supported_fields": {
+      "n": 40,
+      "d": 58
+    },
+    "unsupported_fields": {
+      "n": 0,
+      "d": 33
+    },
+    "valid_target_false_block": {
+      "numerator": 0,
+      "denominator": 5,
+      "rate": 0.0
+    },
+    "first_full_flow_valid_false_block": {
+      "n": 2,
+      "d": 5,
+      "cause": "unrelated support documents had another synthetic identity"
+    },
+    "corrected_support_full_flow_valid_false_block": {
+      "n": 0,
+      "d": 5
+    },
+    "invalid_missed_as_confirmed": [
+      "S02",
+      "S05",
+      "S10",
+      "Y02",
+      "Y10"
+    ],
+    "auto_verdict_distribution": {
+      "FAIL": 5,
+      "NEEDS_REVIEW": 19
+    },
+    "unwarned_PASS": {
+      "overall": {
+        "numerator": 0,
+        "denominator": 24,
+        "rate": 0.0
+      },
+      "per_gold": {
+        "INVALID_CONFIRMED": {
+          "numerator": 0,
+          "denominator": 10,
+          "rate": 0.0
+        },
+        "UNCERTAIN_REVIEW_REQUIRED": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "VALID": {
+          "numerator": 0,
+          "denominator": 5,
+          "rate": 0.0
+        }
+      }
+    },
+    "unwarned_invalid_submission": {
+      "n": 0,
+      "d": 10
+    }
+  },
+  "limits": "AI authored synthetic, requirement-informed, no real administrative documents/population accuracy or SLA claim; repeated workflow/performance observations add n0.",
+  "performance": {
+    "savings-officer": {
+      "readable_docs": 11,
+      "warm_n": 55,
+      "warm_mean_s": 0.497400030272018,
+      "warm_p95_s": 0.7100629589986056,
+      "cpu_mean_s": 0.6479010727272726,
+      "peak_rss_bytes": 773259264,
+      "scan_docs": 2,
+      "scan_warm_mean_s": 0.3334061331988778,
+      "scan_cer": {
+        "edits": 30,
+        "reference_characters": 228
+      }
+    },
+    "youth": {
+      "readable_docs": 9,
+      "warm_n": 45,
+      "warm_mean_s": 0.49198748426796457,
+      "warm_p95_s": 0.6147916250047274,
+      "cpu_mean_s": 0.6856856444444444,
+      "peak_rss_bytes": 747814912,
+      "scan_docs": 2,
+      "scan_warm_mean_s": 0.3405008793983143,
+      "scan_cer": {
+        "edits": 20,
+        "reference_characters": 240
+      }
+    },
+    "normalized_scan_cer": {
+      "documents": 4,
+      "edits": 50,
+      "reference_characters": 468,
+      "rate": 0.10683760683760683
+    }
+  },
+  "api_warm": [
+    {
+      "app": "savings-officer",
+      "mean_s": 0.33377688359469176,
+      "p95_s": 0.3866921669978183,
+      "sampled_peak_rss_bytes": 982712320
+    },
+    {
+      "app": "youth",
+      "mean_s": 0.32196644160430876,
+      "p95_s": 0.32691624999279156,
+      "sampled_peak_rss_bytes": 1006075904
+    }
+  ]
+}

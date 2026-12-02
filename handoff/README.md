@@ -135,4 +135,6 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 
 현재 main/history 구분과 비공개 실험 이력 복원: [26 브랜치 정리·보존](26-branch-history-preservation.md).
 
-최신 제출 오류 안내와 성능 자료: [27 최종 평가](27-final-submission-guidance-and-performance.md). 기존 회귀와 대화 독립 합성 평가를 분리하며 실제 발급 서류·GPU·업무시간 근거로 일반화하지 않습니다.
+기존 제출 오류 안내와 성능 자료: [27 최종 평가](27-final-submission-guidance-and-performance.md). 기존 회귀와 대화 독립 합성 평가를 분리하며 실제 발급 서류·GPU·업무시간 근거로 일반화하지 않습니다.
+
+최신 원인 추적과 사유 품질: [28 Document AI 독립 평가](28-document-cause-quality-and-independent-evaluation.md). 원래 12건/62건 회귀와 새 독립 24건, 엄격 분모와 미지원 필드, OCR/API 자원과 독립 리뷰를 분리합니다.
