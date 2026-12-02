@@ -20,7 +20,7 @@ def finding(code, severity="NEEDS_REVIEW"):
 @pytest.mark.parametrize("code,public_code", [
     ("RESIDENT_APPLICANT_UNREADABLE", "IDENTITY_CHECK_REQUIRED"),
     ("IDENTITY_UNCERTAIN", "IDENTITY_CHECK_REQUIRED"),
-    ("NHIS_SUBSCRIBER_IDENTITY_REVIEW", "IDENTITY_CHECK_REQUIRED"),
+    ("NHIS_SUBSCRIBER_IDENTITY_REVIEW", "DOCUMENT_CHECK_REQUIRED"),
     ("REQUIRED_FIELD_UNREADABLE", "FIELDS_CHECK_REQUIRED"),
     ("DECLARED_DATE_UNCERTAIN", "DATE_CHECK_REQUIRED"),
     ("LOW_OCR_CONFIDENCE", "DOCUMENT_CHECK_REQUIRED"),
@@ -104,6 +104,24 @@ def test_confirmed_missing_field_requires_repair_but_uncertain_reading_does_not(
     assert shown["findings"] == [{key: source[key] for key in ("code", "severity", "message", "how_to_fix")}]
     assert "detail" not in str(shown)
     assert doc.stage1_status == "FAIL" and doc.findings_json == [source]
+
+
+def test_subscriber_review_does_not_tell_a_legitimate_dependent_to_replace_the_insured_document():
+    # An insured subscriber can legitimately differ from the dependent applicant.
+    # A reading-review source must not assert that the applicant needs a self-name
+    # replacement document. No household relationship or name is exposed either.
+    source = [finding("NHIS_SUBSCRIBER_IDENTITY_REVIEW")]
+    doc = models.Document(application_id=1, slot_key="nhis_qualification", file_path="FAKE.pdf",
+                          file_format="pdf", stage1_status="NEEDS_REVIEW", findings_json=source,
+                          ocr_json={"fields": {"가입자성명": "합성가입자", "피부양자": "합성신청자"}})
+    shown = document_dict(doc)
+    assert shown["status"] == "REVIEW_REQUIRED" and shown["findings"] == []
+    assert shown["review_notices"][0]["code"] == "DOCUMENT_CHECK_REQUIRED"
+    assert "본인 서류" not in str(shown["review_notices"])
+    assert "다른 사람" not in str(shown["review_notices"])
+    assert "합성가입자" not in str(shown) and "합성신청자" not in str(shown)
+    assert "이대로 제출" in shown["review_notices"][0]["how_to_fix"]
+    assert doc.stage1_status == "NEEDS_REVIEW" and doc.findings_json == source
 
 
 @pytest.mark.parametrize("code", ["RESIDENT_APPLICANT_UNREADABLE", "REQUIRED_FIELD_UNREADABLE",
