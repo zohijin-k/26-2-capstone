@@ -1,5 +1,16 @@
 # Document OCR and Form Contracts
 
+## Accepted alternatives at final review
+
+The published slot's `accepted_doc_types` applies to upload and final review.
+The engine's single-type `RequiredDocumentSpec` must select an allowed observed
+type from that exact slot, preserving required/date/signature/slot constraints.
+Do not rewrite `Document.doc_type` or borrow another slot's alternative to fill
+missing evidence. A transcript in `certificate_1_exam` is allowed; an interview
+document there is not. Low trust stays REVIEW, and an independently established
+old issue date stays FAIL. `test_accepted_types_final_review.py` covers these
+boundaries. Original OCR/model/receipt policies are unchanged.
+
 ## 1. Scope and trigger
 
 Use this contract when changing OCR/text ingestion, resident-number redaction, NHIS acquisition-loss/qualification/payment, insurance portal, NTS business-proof or resident-history readers and their demo verdict adapters. Form selection uses body text and coordinates. Preserve the existing government24 and generic qualification entry points.
