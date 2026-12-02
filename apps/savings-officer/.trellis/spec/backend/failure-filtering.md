@@ -49,7 +49,7 @@ Apply when changing upload certainty, mixed-document PDF handling, daily-work re
 | Contract-only, summaries-only, partial table or identity uncertainty | UNDETERMINED |
 | Work/income not required | No corresponding internal contribution or work checklist |
 | Same document FAIL + NEEDS_REVIEW + INFO | Applicant retains only allowlisted FAIL; storage/officer retain all three |
-| NEEDS_REVIEW without FAIL | Applicant sees UPLOADED without internal guidance |
+| NEEDS_REVIEW without public FAIL | Allowlisted reading uncertainty gives safe REVIEW_REQUIRED notices; other internal guidance remains hidden; neither blocks submission |
 | Missing severity on historical finding + NEEDS_REVIEW | Known allowlist code keeps historical FAIL default; unknown/message-only entries are hidden |
 
 **Unopenable-file reason carries no path (11-28)**: the stored `판독실패` reason of a file that could not be opened is `파일을 열 수 없습니다 (<exception class>).` / `이미지를 열 수 없습니다 (<exception class>).`. The library's exception text is never stored: it contains the full server storage path (storage root, application number, account name) and was returned to officers in `extracted` and kept in the DB. Applicants never received it (`APPLICANT_VISIBLE_FIELDS`). Rows stored before the fix are not rewritten; the officer document view drops the exception text at response time (`ocr.base.without_open_error_text` in `officer._document_view`). Test: `test_unreadable_reason_privacy.py`.
@@ -74,7 +74,7 @@ Wrong: type score .95 proves title glyphs were read confidently; a known receipt
 
 Wrong: seed a historical review merely to bypass internal eligibility. Correct: submit normally when required inputs/uploads are complete, then assert the original FAIL/NEEDS_REVIEW and reasons in the persisted Review/officer response.
 
-Wrong: delete reading warnings from stored findings. Correct: filter only the applicant projection to the ten-code FAIL allowlist, retaining complete officer data.
+Wrong: delete reading warnings from stored findings. Correct: filter only the applicant projection to the twelve-code FAIL allowlist, retaining complete officer data.
 
 ## 8. Read-only upload verification
 

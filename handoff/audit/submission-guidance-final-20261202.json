@@ -1,0 +1,683 @@
+{
+  "validated_product_commit": "dd9c4c62d9b0ff48deb0908efd4d68dc6c12a0a4",
+  "validated_test_commit": "11d615ce7cbeccdc5bc439e84f4d8a1528877749",
+  "baseline_main": "19016986b8e2ee45f328987e4c93df4c5b3432b0",
+  "pr": "https://github.com/zohijin-k/26-2-capstone/pull/62",
+  "scope": "synthetic CPU; no real issued documents, institution GPU or actual work-time claims",
+  "regression": {
+    "savings-officer": {
+      "n": 27,
+      "gold_distribution": {
+        "VALID": 14,
+        "INVALID_CONFIRMED": 9,
+        "UNCERTAIN_REVIEW_REQUIRED": 2,
+        "UNREADABLE": 2
+      },
+      "wrong_document_detection": {
+        "n": 9,
+        "d": 9,
+        "rate": 1.0
+      },
+      "no_individual_notice_acceptance": {
+        "n": 0,
+        "d": 9,
+        "rate": 0.0
+      },
+      "individual_guidance": {
+        "n": 9,
+        "d": 9,
+        "rate": 1.0
+      },
+      "confirmed_correction_or_http_rejection": {
+        "n": 7,
+        "d": 9,
+        "rate": 0.7777777777777778
+      },
+      "uncertain_individual_notice": 2,
+      "valid_false_block": {
+        "n": 0,
+        "d": 14,
+        "rate": 0.0
+      },
+      "valid_final_false_fail": {
+        "n": 0,
+        "d": 14,
+        "rate": 0.0
+      },
+      "valid_stored_distribution": {
+        "NEEDS_REVIEW": 14
+      },
+      "review_reason_agreement": {
+        "n": 8,
+        "d": 8,
+        "rate": 1.0
+      },
+      "officer_review_reason_agreement": {
+        "n": 8,
+        "d": 8,
+        "rate": 1.0
+      },
+      "uncertain_review": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "uncertain_submit_allowed": {
+        "n": 2,
+        "d": 2,
+        "rate": 1.0
+      },
+      "fields_by_type": {
+        "주민등록초본": {
+          "exact": {
+            "n": 4,
+            "d": 8,
+            "rate": 0.5
+          },
+          "samples": 4
+        }
+      }
+    },
+    "youth": {
+      "n": 35,
+      "gold_distribution": {
+        "VALID": 13,
+        "INVALID_CONFIRMED": 13,
+        "UNCERTAIN_REVIEW_REQUIRED": 6,
+        "UNREADABLE": 2,
+        "POLICY_UNRESOLVED": 1
+      },
+      "wrong_document_detection": {
+        "n": 13,
+        "d": 13,
+        "rate": 1.0
+      },
+      "no_individual_notice_acceptance": {
+        "n": 0,
+        "d": 13,
+        "rate": 0.0
+      },
+      "individual_guidance": {
+        "n": 13,
+        "d": 13,
+        "rate": 1.0
+      },
+      "confirmed_correction_or_http_rejection": {
+        "n": 11,
+        "d": 13,
+        "rate": 0.8461538461538461
+      },
+      "uncertain_individual_notice": 0,
+      "valid_false_block": {
+        "n": 0,
+        "d": 13,
+        "rate": 0.0
+      },
+      "valid_final_false_fail": {
+        "n": 0,
+        "d": 13,
+        "rate": 0.0
+      },
+      "valid_stored_distribution": {
+        "NEEDS_REVIEW": 10,
+        "PASS": 3
+      },
+      "review_reason_agreement": {
+        "n": 18,
+        "d": 18,
+        "rate": 1.0
+      },
+      "officer_review_reason_agreement": {
+        "n": 18,
+        "d": 18,
+        "rate": 1.0
+      },
+      "uncertain_review": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "uncertain_submit_allowed": {
+        "n": 6,
+        "d": 6,
+        "rate": 1.0
+      },
+      "fields_by_type": {
+        "주민등록초본": {
+          "exact": {
+            "n": 4,
+            "d": 8,
+            "rate": 0.5
+          },
+          "samples": 4
+        },
+        "면접확인서": {
+          "exact": {
+            "n": 12,
+            "d": 12,
+            "rate": 1.0
+          },
+          "samples": 3
+        },
+        "응시확인서": {
+          "exact": {
+            "n": 9,
+            "d": 9,
+            "rate": 1.0
+          },
+          "samples": 3
+        },
+        "성적표": {
+          "exact": {
+            "n": 3,
+            "d": 3,
+            "rate": 1.0
+          },
+          "samples": 3
+        }
+      }
+    }
+  },
+  "informed_additional": {
+    "n": 12,
+    "gold_distribution": {
+      "VALID": 3,
+      "INVALID_CONFIRMED": 7,
+      "UNCERTAIN_REVIEW_REQUIRED": 2
+    },
+    "wrong_document_detection": {
+      "n": 7,
+      "d": 7,
+      "rate": 1.0
+    },
+    "no_individual_notice_acceptance": {
+      "n": 0,
+      "d": 7,
+      "rate": 0.0
+    },
+    "individual_guidance": {
+      "n": 7,
+      "d": 7,
+      "rate": 1.0
+    },
+    "confirmed_correction_or_http_rejection": {
+      "n": 4,
+      "d": 7,
+      "rate": 0.5714285714285714
+    },
+    "uncertain_individual_notice": 3,
+    "valid_false_block": {
+      "n": 0,
+      "d": 3,
+      "rate": 0.0
+    },
+    "valid_final_false_fail": {
+      "n": 0,
+      "d": 3,
+      "rate": 0.0
+    },
+    "valid_stored_distribution": {
+      "NEEDS_REVIEW": 3
+    },
+    "review_reason_agreement": {
+      "n": 5,
+      "d": 5,
+      "rate": 1.0
+    },
+    "officer_review_reason_agreement": {
+      "n": 5,
+      "d": 5,
+      "rate": 1.0
+    },
+    "uncertain_review": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "uncertain_submit_allowed": {
+      "n": 2,
+      "d": 2,
+      "rate": 1.0
+    },
+    "fields_by_type": {
+      "주민등록초본": {
+        "exact": {
+          "n": 1,
+          "d": 2,
+          "rate": 0.5
+        },
+        "samples": 2
+      },
+      "건강보험자격확인서": {
+        "exact": {
+          "n": 1,
+          "d": 1,
+          "rate": 1.0
+        },
+        "samples": 1
+      }
+    }
+  },
+  "clean_context_independent": {
+    "n": 12,
+    "gold_distribution": {
+      "VALID": 4,
+      "INVALID_CONFIRMED": 4,
+      "UNCERTAIN_REVIEW_REQUIRED": 4
+    },
+    "wrong_document_detection": {
+      "n": 2,
+      "d": 4,
+      "rate": 0.5
+    },
+    "no_individual_notice_acceptance": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "individual_guidance": {
+      "n": 4,
+      "d": 4,
+      "rate": 1.0
+    },
+    "confirmed_correction_or_http_rejection": {
+      "n": 2,
+      "d": 4,
+      "rate": 0.5
+    },
+    "uncertain_individual_notice": 2,
+    "valid_false_block": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "valid_final_false_fail": {
+      "n": 0,
+      "d": 4,
+      "rate": 0.0
+    },
+    "valid_stored_distribution": {
+      "NEEDS_REVIEW": 4
+    },
+    "review_reason_agreement": {
+      "n": 2,
+      "d": 5,
+      "rate": 0.4
+    },
+    "officer_review_reason_agreement": {
+      "n": 2,
+      "d": 5,
+      "rate": 0.4
+    },
+    "uncertain_review": {
+      "n": 3,
+      "d": 4,
+      "rate": 0.75
+    },
+    "uncertain_submit_allowed": {
+      "n": 3,
+      "d": 4,
+      "rate": 0.75
+    },
+    "fields_by_type": {
+      "주민등록초본": {
+        "exact": {
+          "n": 2,
+          "d": 4,
+          "rate": 0.5
+        },
+        "samples": 2
+      },
+      "건강보험자격확인서": {
+        "exact": {
+          "n": 4,
+          "d": 14,
+          "rate": 0.2857142857142857
+        },
+        "samples": 5
+      },
+      "사업자등록증명": {
+        "exact": {
+          "n": 0,
+          "d": 3,
+          "rate": 0.0
+        },
+        "samples": 1
+      },
+      "가족관계증명서": {
+        "exact": {
+          "n": 1,
+          "d": 3,
+          "rate": 0.3333333333333333
+        },
+        "samples": 1
+      },
+      "근로소득 원천징수영수증": {
+        "exact": {
+          "n": 1,
+          "d": 3,
+          "rate": 0.3333333333333333
+        },
+        "samples": 1
+      },
+      "미분류": {
+        "exact": {
+          "n": 0,
+          "d": 1,
+          "rate": 0.0
+        },
+        "samples": 1
+      }
+    }
+  },
+  "performance": {
+    "savings-officer": {
+      "source": "performance-final/performance-savings-officer.json",
+      "documents": 13,
+      "warm_repetitions_per_document": 5,
+      "warm_n": 65,
+      "warm_mean_s": 0.25061959803032763,
+      "warm_p95_s": 0.9561060419946443,
+      "max_rss_bytes": 1507115008,
+      "cpu_total_s": 50.184136999999986,
+      "cpu_mean_percent_one_core": 182.50306492750187,
+      "cpu_max_percent_one_core": 345.805993768474,
+      "scan_cer": {
+        "n": 0,
+        "d": 733,
+        "rate": 0.0
+      },
+      "scan_documents": 4,
+      "per_document": [
+        {
+          "id": "savings-officer-resident-text",
+          "warm_mean_s": 0.019255400000838564,
+          "warm_p95_s": 0.020231542002875358,
+          "first_read_s": 0.12361120802233927,
+          "warm_cpu_mean_s": 0.019237999999999995
+        },
+        {
+          "id": "savings-officer-resident-scan",
+          "warm_mean_s": 0.620648849994177,
+          "warm_p95_s": 0.636310957983369,
+          "first_read_s": 0.8260962089989334,
+          "warm_cpu_mean_s": 1.8906502
+        },
+        {
+          "id": "savings-officer-resident-mixed",
+          "warm_mean_s": 0.9791041417978704,
+          "warm_p95_s": 1.0246056670148391,
+          "first_read_s": 1.1092217919940595,
+          "warm_cpu_mean_s": 3.302551800000001
+        },
+        {
+          "id": "savings-officer-qualification",
+          "warm_mean_s": 0.016915650200098754,
+          "warm_p95_s": 0.01899987499928102,
+          "first_read_s": 0.01723041699733585,
+          "warm_cpu_mean_s": 0.016954200000000696
+        },
+        {
+          "id": "savings-officer-qualification-scan",
+          "warm_mean_s": 0.5202607164043002,
+          "warm_p95_s": 0.5227226660063025,
+          "first_read_s": 0.5242002919840161,
+          "warm_cpu_mean_s": 1.5175623999999999
+        },
+        {
+          "id": "savings-officer-acquisition",
+          "warm_mean_s": 0.011837441602256148,
+          "warm_p95_s": 0.011975041008554399,
+          "first_read_s": 0.01316979099647142,
+          "warm_cpu_mean_s": 0.011836999999998455
+        },
+        {
+          "id": "savings-officer-payment",
+          "warm_mean_s": 0.04559437499847263,
+          "warm_p95_s": 0.04578454198781401,
+          "first_read_s": 0.04912012501154095,
+          "warm_cpu_mean_s": 0.04559019999999805
+        },
+        {
+          "id": "savings-officer-payment-scan",
+          "warm_mean_s": 0.5263598829973489,
+          "warm_p95_s": 0.5325629579892848,
+          "first_read_s": 0.5236417499836534,
+          "warm_cpu_mean_s": 1.672226400000001
+        },
+        {
+          "id": "savings-officer-insurance",
+          "warm_mean_s": 0.00887249139486812,
+          "warm_p95_s": 0.008963875006884336,
+          "first_read_s": 0.00944862500182353,
+          "warm_cpu_mean_s": 0.008870399999999279
+        },
+        {
+          "id": "savings-officer-insurance-scan",
+          "warm_mean_s": 0.4715584416000638,
+          "warm_p95_s": 0.4785371249890886,
+          "first_read_s": 0.467099125002278,
+          "warm_cpu_mean_s": 1.5137110000000007
+        },
+        {
+          "id": "savings-officer-business",
+          "warm_mean_s": 0.009078091802075505,
+          "warm_p95_s": 0.00915458399686031,
+          "first_read_s": 0.009868124994682148,
+          "warm_cpu_mean_s": 0.009076999999999202
+        },
+        {
+          "id": "savings-officer-farm",
+          "warm_mean_s": 0.014443058200413361,
+          "warm_p95_s": 0.014667375013232231,
+          "first_read_s": 0.014459790982073173,
+          "warm_cpu_mean_s": 0.014440399999999442
+        },
+        {
+          "id": "savings-officer-fishery",
+          "warm_mean_s": 0.014126233401475475,
+          "warm_p95_s": 0.014343999995617196,
+          "first_read_s": 0.014372291014296934,
+          "warm_cpu_mean_s": 0.014118399999999554
+        }
+      ]
+    },
+    "youth": {
+      "source": "performance-final/performance-youth.json",
+      "documents": 12,
+      "warm_repetitions_per_document": 5,
+      "warm_n": 60,
+      "warm_mean_s": 0.3944733104139838,
+      "warm_p95_s": 0.9668615410046186,
+      "max_rss_bytes": 1458995200,
+      "cpu_total_s": 70.09733000000003,
+      "cpu_mean_percent_one_core": 229.31012530314024,
+      "cpu_max_percent_one_core": 345.7776800701185,
+      "scan_cer": {
+        "n": 0,
+        "d": 613,
+        "rate": 0.0
+      },
+      "scan_documents": 4,
+      "per_document": [
+        {
+          "id": "youth-resident-text",
+          "warm_mean_s": 0.019016783399274574,
+          "warm_p95_s": 0.01919462499790825,
+          "first_read_s": 0.10099774997797795,
+          "warm_cpu_mean_s": 0.0190162
+        },
+        {
+          "id": "youth-resident-scan",
+          "warm_mean_s": 0.6322900084021967,
+          "warm_p95_s": 0.6816955410176888,
+          "first_read_s": 0.8112120419973508,
+          "warm_cpu_mean_s": 1.9327532
+        },
+        {
+          "id": "youth-resident-mixed",
+          "warm_mean_s": 0.969518541789148,
+          "warm_p95_s": 0.9777542089868803,
+          "first_read_s": 1.10041166600422,
+          "warm_cpu_mean_s": 3.3100444
+        },
+        {
+          "id": "youth-interview-text",
+          "warm_mean_s": 0.017387441598111765,
+          "warm_p95_s": 0.017465250013628975,
+          "first_read_s": 0.01928566599963233,
+          "warm_cpu_mean_s": 0.017420399999998892
+        },
+        {
+          "id": "youth-interview-scan",
+          "warm_mean_s": 0.5348713584069629,
+          "warm_p95_s": 0.5382681250048336,
+          "first_read_s": 0.5377501250186469,
+          "warm_cpu_mean_s": 1.5615965999999986
+        },
+        {
+          "id": "youth-interview-mixed",
+          "warm_mean_s": 0.5520412250014488,
+          "warm_p95_s": 0.5533013330132235,
+          "first_read_s": 0.5531197919917759,
+          "warm_cpu_mean_s": 1.5788356000000008
+        },
+        {
+          "id": "youth-exam-text",
+          "warm_mean_s": 0.01565401679254137,
+          "warm_p95_s": 0.015816207975149155,
+          "first_read_s": 0.016316583001753315,
+          "warm_cpu_mean_s": 0.015647200000002214
+        },
+        {
+          "id": "youth-exam-scan",
+          "warm_mean_s": 0.4862785499950405,
+          "warm_p95_s": 0.4898652079864405,
+          "first_read_s": 0.485352541989414,
+          "warm_cpu_mean_s": 1.3836684000000006
+        },
+        {
+          "id": "youth-exam-mixed",
+          "warm_mean_s": 0.5023392166011036,
+          "warm_p95_s": 0.5052245419938117,
+          "first_read_s": 0.5275766669947188,
+          "warm_cpu_mean_s": 1.3996703999999993
+        },
+        {
+          "id": "youth-transcript-text",
+          "warm_mean_s": 0.01549826660193503,
+          "warm_p95_s": 0.015560416999505833,
+          "first_read_s": 0.0159863329899963,
+          "warm_cpu_mean_s": 0.01549840000000131
+        },
+        {
+          "id": "youth-transcript-scan",
+          "warm_mean_s": 0.48738049978855996,
+          "warm_p95_s": 0.49540204100776464,
+          "first_read_s": 0.48653941601514816,
+          "warm_cpu_mean_s": 1.3872150000000005
+        },
+        {
+          "id": "youth-transcript-mixed",
+          "warm_mean_s": 0.5014038165914826,
+          "warm_p95_s": 0.503745791997062,
+          "first_read_s": 0.5005192499957047,
+          "warm_cpu_mean_s": 1.3981002000000018
+        }
+      ]
+    }
+  },
+  "load": {
+    "savings-officer": {
+      "n": 12,
+      "http_distribution": {
+        "200": 9,
+        "503": 3
+      },
+      "success_mean_s": 3.380614157549442,
+      "success_p95_s": 6.092814083996927,
+      "all_request_mean_s": 2.5405359793270086,
+      "all_request_p95_s": 6.092814083996927,
+      "gate_success_n": 9,
+      "gate_wait_mean_s": 2.674958120329797,
+      "gate_wait_p95_s": 5.358809166995343,
+      "recovery_http": 200,
+      "recovery_wait_s": 0.00015891599468886852,
+      "max_group_rss_bytes": 1150271488,
+      "max_sampled_group_cpu_s": 18.933066864,
+      "note": "success wall n9; gate n9 excluding recovery; no exact isolated parser timing; RSS sum sampled100ms may double count shared pages"
+    },
+    "youth": {
+      "n": 12,
+      "http_distribution": {
+        "200": 9,
+        "503": 3
+      },
+      "success_mean_s": 3.3302354861128456,
+      "success_p95_s": 5.877404750004644,
+      "all_request_mean_s": 2.5024175590006053,
+      "all_request_p95_s": 5.877404750004644,
+      "gate_success_n": 9,
+      "gate_wait_mean_s": 2.652606828545686,
+      "gate_wait_p95_s": 5.185134457977256,
+      "recovery_http": 200,
+      "recovery_wait_s": 0.00014733299030922353,
+      "max_group_rss_bytes": 1154613248,
+      "max_sampled_group_cpu_s": 18.764143232,
+      "note": "success wall n9; gate n9 excluding recovery; no exact isolated parser timing; RSS sum sampled100ms may double count shared pages"
+    }
+  },
+  "environment": {
+    "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu": "Apple M2",
+    "physical_memory_bytes": 17179869184,
+    "logical_cpus": 8,
+    "python": "3.14.6 (main, Jun 10 2026, 10:03:53) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "node": "v26.13.1",
+    "npm": "11.20.0",
+    "packages": {
+      "onnxruntime": "1.31.1",
+      "numpy": "2.5.4",
+      "pymupdf": "2.1",
+      "fastapi": "0.162.2",
+      "sqlmodel": "0.0.44",
+      "pytest": "9.2.0",
+      "psutil": "7.2.2",
+      "httpx": "0.28.1",
+      "opencv-python-headless": "4.14.0.94"
+    },
+    "onnx_provider": "CPUExecutionProvider",
+    "reuse": "existing repository evaluation venv/node_modules; model copies hash verified",
+    "network_ocr": false,
+    "llm_enabled": false,
+    "scope": "local CPU synthetic; no institution GPU measurements",
+    "model_sha256": {
+      "own/det.onnx": "4d97c44a20d30a81aad087d6a396b08f786c4635742afc391f6621f5c6ae78ae",
+      "own/rec.onnx": "cd6e2ea50f6943ca7271eb8c56a877a5a90720b7047fe9c41a2e541a25773c9b",
+      "own/korean_dict.txt": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7"
+    }
+  },
+  "local_tests": {
+    "status": "PASS",
+    "공통 OCR·모델·출처": "PASS / e8f1aa3d89b14c1bba32ca739c1ce98f575fd6ab3c1999cf6d295bdb58753328",
+    "전체 pytest 두배적금": "5885 passed, 2 skipped, 113 warnings",
+    "전체 pytest youth": "4533 passed, 2 skipped, 9 warnings",
+    "CI 필수 백엔드": "두배적금1264 passed/2skip, youth1105 passed/2skip",
+    "프런트 타입·빌드·lint·Node": "두배적금 담당자81, youth167, 신청자120 passed",
+    "실제 ONNX": "2앱 각3건, 스캔 own 호출 확인, D10 보류·확정 신원 FAIL 유지",
+    "권한·CAS·DB·브라우저 E2E": "전체/필수 시험 및 Chrome lifecycle PASS",
+    "로컬 환경 재시도": "officer PDF.js Node 서버 sandbox EPERM → 같은 공식 명령 권한 확장 재실행 PASS",
+    "공식 CI": "PR62 exact-head 및 최종 main은 final-state.json에서 별도 확인"
+  },
+  "evidence_bundle": "submission-guidance-20261202",
+  "previous_evidence_sha256": {
+    "REPORT.html": "b8780bcc49d9a0d89771ef7d1d9a8ee5eaaeb587737bdd2b4af050bf40e00cd9",
+    "artifact-manifest.json": "3eb225ccf22820bf4ac1950d264189f65cf1639778b8e9880b8760aae07f7cd0",
+    "http-results.json": "0e44c30af0bf68bbdecf0ab1aaddd47392da1d2fe7be4a0b229df7c76f262290",
+    "complete-results.json": "d14fcb4007496b79e2993abb9c539343623b97de30df74264e00652b7800cfd2",
+    "gold.json": "7906f2f88d5f44f7f3796c624c2474f1b3816f5872dbb0bbc45905b3dea406a1",
+    "freeze.json": "c912edce1d7be797173c3f9ff3d34bcf7d858ea0238b3032b61e103b955b8b70",
+    "final-state.json": "3b6f4ddbfdbedbd8fbc4258c943cb57b5e9849afc85e3dca3c2181efe6d3290c"
+  }
+}

@@ -109,7 +109,8 @@ def run(name: str, target: dict) -> None:
         check(all("detail" not in finding for finding in body.get("findings", [])), f"{file}: 신청자 응답에 담당자 근거 없음")
         check("D10" not in findings_text and "글자층" not in findings_text, f"{file}: 신청자 안내 문구에 안전장치 설명 없음")
         if name == "savings":
-            check(body["status"] == "UPLOADED" and body["findings"] == [], f"{file}: 두배적금 신청자 상태 {body['status']}")
+            check(body["status"] == "REVIEW_REQUIRED" and body["findings"] == [] and bool(body["review_notices"]),
+                  f"{file}: 두배적금 신청자 상태 {body['status']}")
         else:
             check(body["status"] == "NEEDS_REVIEW", f"{file}: youth 신청자 상태 {body['status']}")
     other, other_aid = new_application(base, program, "나다른")

@@ -114,3 +114,5 @@ youth 주소이력 요건과 실제 누락의 업무 처리는 [21 기관 결정
 2026-12-02 실제 신청·담당자 흐름과 삭제 충돌 방지 감사: [24 서비스 전체 흐름 감사](handoff/24-service-completeness-audit.md). 고정 구현의 전체 회귀·독립 UI 검수는 문서와 결과 파일에, 정확한 head CI·최종 반영은 PR #58과 main 검사에 연결합니다.
 
 2026-12-02 PR #58 변경의 세 저장소 재동기화·최종 소스/CI·브랜치 보존 기준선: [25 최종 재동기화 인수인계](handoff/25-final-resync-handoff.md). 기관 전달 소스는 capstone/main이며 수령 전에는 DELIVERY_PENDING입니다.
+
+최신 제출 오류 안내와 합성 성능 마감: [27 최종 평가](handoff/27-final-submission-guidance-and-performance.md). 확정 오류 차단과 원본 검토를 구분하고, 새 독립 표본의 탐지·필드 추출 한계도 함께 공개합니다.

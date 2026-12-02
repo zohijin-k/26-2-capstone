@@ -134,3 +134,5 @@ officer와 youth는 **공통 OCR 기술**(PDF 판독 경계, PP-OCRv5 ONNX 판�
 최신 네 저장소 동기화·파일 동일성·PR/CI·보존 브랜치와 전달 기준선: [25 최종 재동기화 인수인계](25-final-resync-handoff.md). 이전23·24의 검증 범위는 당시 기록으로 유지합니다.
 
 현재 main/history 구분과 비공개 실험 이력 복원: [26 브랜치 정리·보존](26-branch-history-preservation.md).
+
+최신 제출 오류 안내와 성능 자료: [27 최종 평가](27-final-submission-guidance-and-performance.md). 기존 회귀와 대화 독립 합성 평가를 분리하며 실제 발급 서류·GPU·업무시간 근거로 일반화하지 않습니다.
