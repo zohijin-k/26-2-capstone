@@ -40,12 +40,15 @@ jobs:
         run: |
           python -m engine_v2.tools.fetch_synth_fonts
           python -m engine_v2.tools.fetch_own_models
-      - name: Full synthetic pytest with bounded temporary retention
+      - name: Full synthetic pytest with the disk-protection runner
         working-directory: apps/${{ matrix.app }}
         env:
           CI_SYNTHETIC_ROOT: ${{ runner.temp }}/full-synthetic
           PYTHONPATH: ${{ github.workspace }}/apps/${{ matrix.app }}/.github/ci/safety:${{ github.workspace }}/apps/${{ matrix.app }}
           TMPDIR: ${{ runner.temp }}/full-synthetic/tmp
+          ONIT_RUN_DIR: ${{ runner.temp }}/full-synthetic
         run: |
           mkdir -p "$TMPDIR"
-          python -m pytest -q -p no:cacheprovider -rs -o tmp_path_retention_policy=failed --basetemp="$CI_SYNTHETIC_ROOT/pytest"
+          mkdir -p .venv/bin
+          ln -s "$(command -v python)" .venv/bin/python
+          python ../../scripts/bounded_full_pytest.py "${{ matrix.app }}"
