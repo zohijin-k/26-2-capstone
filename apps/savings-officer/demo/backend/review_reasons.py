@@ -146,6 +146,13 @@ def describe(code: str, extracted: Mapping[str, Any] | None = None) -> dict[str,
     if code == "RESIDENT_ABSTRACT_MANUAL_REVIEW":
         out["explanation"] = RESIDENT_HOLD_EXPLANATION
         out["details"] = list(RESIDENT_HOLD_DETAILS)
+    if code == "NHIS_SUBSCRIBER_IDENTITY_REVIEW":
+        # 명의 판독 실패만으로 생년월일·피부양자 관계 확인을 마친 것처럼 안내하지 않는다.
+        # 추출 지원 여부나 신원 판정을 바꾸지 않는 담당자용 원본 대조 업무다.
+        out["explanation"] = ("건강보험 서류 원본에서 가입자 명의와 신청자의 성명·생년월일을 확인하세요. "
+                              "피부양자라면 자격확인서 가구원 목록도 함께 대조하세요.")
+        out["details"] = ["가입자 명의와 신청자 성명·생년월일 원본 대조",
+                          "피부양자는 납부확인서·자격확인서 가입자 명의 및 가구원 목록 함께 확인"]
     if code == "ADDRESS_HISTORY_INCOMPLETE":
         sub = address_uncertain_codes(extracted)
         out["details"] = [ADDRESS_UNCERTAIN_LABELS.get(item, "그 밖의 사유") for item in dict.fromkeys(sub)]
