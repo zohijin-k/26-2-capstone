@@ -56,12 +56,12 @@ type Stage =
   | 'complete'
   | 'mypage'
 
+/** 접수 예정·마감일 때만 보인다. 접수 중에는 안내하지 않는다(12-17 사용자 요청: 화면 위를 차지할 만큼 필요하지 않음). */
 function IntakeNotice({ intake }: { intake: Intake }) {
-  const open = intake.phase === 'open'
-  const title = open ? '접수 중' : intake.phase === 'upcoming' ? '접수 예정' : '접수 마감'
-  return <Notice tone={open ? 'info' : 'warning'} role="status" title={title}>
+  if (intake.phase === 'open') return null
+  return <Notice tone="warning" role="status" title={intake.phase === 'upcoming' ? '접수 예정' : '접수 마감'}>
     {intake.starts_at.replace('T', ' ')} ~ {intake.ends_at.replace('T', ' ')} (한국 시간)
-    {!open && <p>접수 기간에만 새 신청과 최종 제출이 가능합니다.</p>}
+    <p>접수 기간에만 새 신청과 최종 제출이 가능합니다.</p>
   </Notice>
 }
 

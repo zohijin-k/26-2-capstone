@@ -88,3 +88,7 @@ A 409 means the window closed or the officer acted: show that the current docume
 `verifyIdentity` returns `{identity, resumed}`. When `resumed` is set, the blank application this tab created is already gone: `ApplyFlow.reopen` writes the resumed id to `ACTIVE_APPLICATION_KEY`, routes to `/apply/forms` (draft) or `/apply/mypage?from=identity` (any other status) with replace, stores a one-shot `applicant.resumedNotice`, and asks App to remount the flow (`onReopen`) so everything is restored from the server. The info notice shows once on that stage and can be closed.
 
 Only the device that verified last can write. A 403 on any save sets `ownershipLost`: a warning says "다른 기기에서 이 신청을 이어 쓰고 있습니다." with "다시 본인 확인", which runs the header's new-start path (`onRestart` → `goToHome`). Do not change the shared 403 copy in `lib/applicant-mutation.ts` for this. The identity page tells applicants they can continue on another window or device by verifying with the same name, birth date and phone.
+
+## Intake period notice (12-17)
+
+`IntakeNotice` in `ApplyFlow` renders only for `upcoming` and `closed` (warning, with "접수 기간에만 새 신청과 최종 제출이 가능합니다."). While the phase is `open` it renders nothing: the user decided the "접수 중" banner did not need to take the top of every step.
