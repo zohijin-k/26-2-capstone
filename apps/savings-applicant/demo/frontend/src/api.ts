@@ -190,7 +190,15 @@ export interface Blocker {
   goto: 'form1' | 'consent' | 'upload'
 }
 
+export interface FormDifference {
+  field: 'householdSize' | 'transferIn' | 'employedAt'
+  current: string
+  proposed: string
+  version: string
+}
+
 export interface FinalCheck {
+  form_differences?: FormDifference[]
   intake_message?: string | null
   application_no: string
   program_code: string
@@ -350,7 +358,7 @@ export const fetchApplicationConsents = (id: number) =>
 
 export const patchApplication = (
   id: number,
-  body: { form1?: unknown; self_check?: unknown; form5?: unknown },
+  body: { form1?: unknown; self_check?: unknown; form5?: unknown; form_correction?: FormDifference },
 ) =>
   json<ApplicationRow>(`/api/applications/${id}`, {
     method: 'PATCH',

@@ -218,7 +218,7 @@ export default function ApplyFlow({ headerHost, footerHost, onProgressChange, on
   const saveFailed = useRef(false)
   const flushPending = useRef<Promise<void> | null>(null)
   const [flushing, setFlushing] = useState(false)
-  const navigation = useSaveBeforeLeave(!submitted && (stage === 'forms' || savePhase === 'failed'), () => flushForms(), uploadBusy || formContinuing || workspaceBusy)
+  const navigation = useSaveBeforeLeave(!submitted && (stage === 'forms' || savePhase === 'failed'), () => flushForms(), uploadBusy || formContinuing || workspaceBusy || finalBusy)
   const body = useRef<HTMLDivElement>(null)
   const focusedStage = useRef<Stage | null>(null)
   const showLoading = useDelayedFlag(restoring && !error)
@@ -798,6 +798,21 @@ export default function ApplyFlow({ headerHost, footerHost, onProgressChange, on
             onBack={() => jumpTo('upload')}
             onForms={() => jumpTo('forms')}
             onBusyChange={setFinalBusy}
+            onCorrect={async (choice) => {
+              await saveQueue.current
+              const syncForm = (row: ApplicationRow) => {
+                const updated = { ...EMPTY_FORM1, ...row.form1_json } as Form1Value
+                setForm1(updated)
+                savableEmailRef.current = savableEmail(updated.email, '')
+              }
+              try {
+                syncForm(await patchApplication(appId, { form_correction: choice }))
+              } catch (problem) {
+                // A lost response does not mean the write failed. Never resend the old draft.
+                await fetchApplication(appId).then(syncForm)
+                throw problem
+              }
+            }}
             onBeforeSubmit={async () => { await saveQueue.current }}
             onSubmitted={(result) => {
               setSubmitted(result)

@@ -15,6 +15,7 @@ import {
   type Blocker,
   type Checklist,
   type FinalCheck as FinalCheckData,
+  type FormDifference,
   type SubmitResult,
 } from '../../api.ts'
 import ConfirmDialog from '../../components/ConfirmDialog.tsx'
@@ -36,6 +37,12 @@ import './final-check.css'
 const LOAD_FAILED_COPY = '신청 내용을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.'
 const SUBMIT_FAILED_COPY = '신청을 제출하지 못했습니다. 잠시 후 다시 시도해 주세요.'
 
+const comparisonLabels = {
+  householdSize: ['가구원 수', '건강보험 자격확인서', '건강보험 자격확인서에 기재된 인원을 확인해 주세요.'],
+  transferIn: ['전입일', '주민등록초본', '전북 안에서 이사했다면 전북에 계속 거주하기 시작한 날짜를 확인해 주세요.'],
+  employedAt: ['현 직장 입사일', '4대보험 자격취득일', '자격취득일은 입사일과 다를 수 있습니다. 실제 입사일과 같을 때만 변경해 주세요.'],
+} as const
+
 interface Loaded {
   check: FinalCheckData
   forms: ApplicantFormSummary[]
@@ -48,13 +55,14 @@ interface Viewing {
   kind: PreviewKind
 }
 
-export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms, onBeforeSubmit, onSubmitted, onBusyChange }: {
+export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms, onCorrect, onBeforeSubmit, onSubmitted, onBusyChange }: {
   applicationId: number
   intakeOpen: boolean
   /** 3단계 서류 업로드로 돌아간다. */
   onBack: () => void
   /** 2단계 서식 작성으로 돌아간다. */
   onForms: () => void
+  onCorrect: (choice: FormDifference) => Promise<void>
   /** 제출 직전에 아직 보내지 않은 서식 저장을 마친다. */
   onBeforeSubmit: () => Promise<void>
   onSubmitted: (result: SubmitResult) => void
@@ -68,7 +76,11 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
   const submission = useApplicantSubmission(applicationId, onSubmitted)
-  const busy = submitting || submission.busy
+  const [correcting, setCorrecting] = useState<FormDifference['field'] | null>(null)
+  const [kept, setKept] = useState<string[]>([])
+  const [correctionNotice, setCorrectionNotice] = useState('')
+  const [correctionError, setCorrectionError] = useState('')
+  const busy = submitting || submission.busy || correcting !== null
   const showSkeleton = useDelayedFlag(!data && !loadError)
   useBeforeUnload(busy)
 
@@ -95,6 +107,27 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
   useEffect(() => {
     if (!intakeOpen) setConfirming(false)
   }, [intakeOpen])
+
+  const correct = async (choice: FormDifference) => {
+    if (busy || submission.unknown || !intakeOpen) return
+    setCorrecting(choice.field)
+    setCorrectionNotice('')
+    setCorrectionError('')
+    try {
+      await onCorrect(choice)
+      setCorrectionNotice(`신청서에 ${comparisonLabels[choice.field][0]} 변경을 저장했습니다.`)
+    } catch (problem) {
+      setCorrectionError(mutationError(problem, '저장 결과를 확인할 수 없습니다. 신청서 내용을 다시 확인해 주세요.'))
+    }
+    try {
+      setData(await load())
+    } catch {
+      setData(null)
+      setLoadError(LOAD_FAILED_COPY)
+    } finally {
+      setCorrecting(null)
+    }
+  }
 
   const submit = async () => {
     if (busy) return
@@ -154,6 +187,7 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
   const uploaded = checklist.items
     .filter((item) => item.documents.length > 0)
     .flatMap((item) => item.documents.map((doc) => ({ item, doc })))
+  const differences = check.form_differences ?? []
   const blockers = check.blockers
   const canSubmit = intakeOpen && check.can_submit && !check.already_submitted
   const goTo = (blocker: Blocker) => (blocker.goto === 'upload' ? onBack() : onForms())
@@ -162,6 +196,62 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
     <div className="fcheck">
       <h2 className="fcheck__title" tabIndex={-1}>확인 및 제출</h2>
       <p className="fcheck__lead">제출하기 전에 작성한 서식과 올린 서류를 확인해 주세요. 항목을 누르면 미리 볼 수 있습니다.</p>
+
+      {correctionNotice && <Notice tone="success" role="status">{correctionNotice}</Notice>}
+      {correctionError && <Notice tone="danger" role="alert">{correctionError}</Notice>}
+      {differences.length > 0 && !check.already_submitted && (
+        <section className="card fcheck__group" aria-labelledby="fcheck-diff-title">
+          <div className="fcheck__group-head">
+            <h3 id="fcheck-diff-title">신청서와 서류가 다른 항목</h3>
+            <span className="fcheck__count">{differences.length}건</span>
+          </div>
+          <p className="fcheck__lead">원본을 확인하고 바꿀 항목만 선택해 주세요. 변경하지 않은 항목은 입력한 그대로 제출됩니다.</p>
+          <ul className="fcheck__list">
+            {differences.map((choice) => {
+              const { field, current, proposed, version } = choice
+              const [label, source, hint] = comparisonLabels[field]
+              const unit = field === 'householdSize' ? '명' : ''
+              const key = [field, version, current, proposed].join('/')
+              if (kept.includes(key)) {
+                return (
+                  <li key={key} className="fcheck__difference">
+                    <div className="fcheck__group-head">
+                      <strong>{label} · {current}{unit} 유지</strong>
+                      <button type="button" className="btn btn--quiet btn--small" disabled={busy}
+                        aria-label={`${label} 다시 비교`} onClick={() => setKept(previous => previous.filter(item => item !== key))}>
+                        다시 비교
+                      </button>
+                    </div>
+                  </li>
+                )
+              }
+              return (
+                <li key={key} className="fcheck__difference" aria-labelledby={`diff-${field}`}>
+                  <h4 id={`diff-${field}`}>{label}</h4>
+                  <dl>
+                    <div><dt>신청서 입력</dt><dd>{current}{unit}</dd></div>
+                    <div><dt>{source}</dt><dd>{proposed}{unit}</dd></div>
+                  </dl>
+                  <p className="fcheck__lead">{hint}</p>
+                  <div className="fcheck__notice-actions">
+                    <button type="button" className="btn btn--small btn--primary"
+                      disabled={busy || submission.unknown || !intakeOpen}
+                      aria-label={`${label} ${proposed}${unit} 서식에 반영`}
+                      onClick={() => void correct(choice)}>
+                      {correcting === field ? '저장 중' : `${proposed}${unit} 서식에 반영`}
+                    </button>
+                    <button type="button" className="btn btn--small" disabled={busy || submission.unknown || !intakeOpen}
+                      aria-label={`${label} 기존 입력 유지`}
+                      onClick={() => setKept(previous => [...previous, key])}>
+                      기존 입력 유지
+                    </button>
+                  </div>
+                </li>
+              )
+            })}
+          </ul>
+        </section>
+      )}
 
       <section className="card fcheck__group" aria-labelledby="fcheck-forms-title">
         <div className="fcheck__group-head">
@@ -264,7 +354,7 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
             onClick={() => setConfirming(true)}
           >
             {busy && <Spinner small />}
-            {busy ? '제출하는 중' : check.already_submitted ? '이미 제출된 신청입니다' : '신청 제출'}
+            {correcting ? '서식 저장 중' : busy ? '제출하는 중' : check.already_submitted ? '이미 제출된 신청입니다' : '신청 제출'}
           </button>
         </div>
       </section>
@@ -282,6 +372,7 @@ export default function FinalCheck({ applicationId, intakeOpen, onBack, onForms,
           onCancel={() => setConfirming(false)}
           onConfirm={() => void submit()}
         >
+          {differences.length > 0 && <p>다음 항목은 신청서에 입력한 그대로 제출됩니다. {differences.map(item => comparisonLabels[item.field][0]).join(', ')}</p>}
           <dl className="fcheck__confirm">
             <div><dt>서식</dt><dd>{writtenForms.length}건 작성</dd></div>
             <div><dt>서류</dt><dd>{uploaded.length}건 업로드</dd></div>

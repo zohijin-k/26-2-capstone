@@ -22,6 +22,7 @@ from sqlmodel import select
 from engine_v2.pipeline.privacy import mask_data
 
 from ..models import transactional_write
+from .form_comparison import form_differences
 from .intake import current_intake, require_open, unavailable_message
 from ..application_writes import serialized_application_write
 from ..engine_adapter import (
@@ -502,6 +503,7 @@ def final_check(application_id: int) -> dict[str, Any]:
         "blockers": blockers,
         "warnings": _warnings(app, documents),
         "form_summary": _form_summary(app),
+        "form_differences": form_differences(app, documents),
         "documents": [document_dict(d) for d in documents],
     }
 

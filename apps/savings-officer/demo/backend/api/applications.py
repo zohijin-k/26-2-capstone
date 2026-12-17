@@ -25,6 +25,7 @@ from ..forms.email import is_valid_email, normalize_email
 from ..rules.criteria import latest as latest_criteria
 from ..rules.programs import get_program
 from ..rules.self_check import evaluate
+from .form_comparison import form_differences
 from .intake import require_open
 
 router = APIRouter(prefix="/api/applications", tags=["applications"])
@@ -38,6 +39,7 @@ class CreateRequest(BaseModel):
 
 
 class PatchRequest(BaseModel):
+    form_correction: dict[str, str] | None = None
     form1: dict[str, Any] | None = None
     self_check: dict[str, Any] | None = None
     form5: dict[str, Any] | None = None
@@ -258,6 +260,24 @@ def patch(application_id: int, body: PatchRequest) -> dict[str, Any]:
         if app is None:
             raise HTTPException(404, "신청 건을 찾을 수 없습니다.")
         _require_draft(app)
+        if body.form_correction is not None:
+            require_open(app.program_code)
+            if any(value is not None for value in (body.form1, body.form5, body.self_check)):
+                raise HTTPException(400, "한 번에 한 항목만 수정해 주세요.")
+            # Recheck the current source and entered value under the same write lock.
+            docs = s.exec(select(Document).where(Document.application_id == application_id)).all()
+            choice = body.form_correction
+            if choice not in form_differences(app, docs):
+                raise HTTPException(409, "서식이나 서류가 변경되었습니다. 다시 확인해 주세요.")
+            key, value = choice["field"], choice["proposed"]
+            changed = dict(app.form1_json)
+            if key == "householdSize":
+                large = int(value) >= 10
+                changed.update(householdSize="10인 이상" if large else value + "인",
+                               householdSizeCount=value if large else "")
+            else:
+                changed[key] = _ymd(date.fromisoformat(value))
+            app.form1_json = changed
         if body.form1 is not None:
             from ..rules.facts import parse_ymd
             _validate_period_dates(body.form1, parse_ymd((app.identity_json or {}).get("birth")))

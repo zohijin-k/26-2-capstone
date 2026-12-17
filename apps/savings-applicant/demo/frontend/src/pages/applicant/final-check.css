@@ -162,6 +162,24 @@
   margin-top: var(--sp-3);
 }
 
+/* 제출 전 항목별 대조 */
+.fcheck__difference {
+  margin-top: var(--sp-3);
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.fcheck__difference dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-6);
+  margin: var(--sp-3) 0;
+}
+
+.fcheck__difference dt { font-size: var(--fs-15); color: var(--color-text-subtle); }
+.fcheck__difference dd { margin: 0; font-weight: var(--fw-bold); font-variant-numeric: tabular-nums; }
+.fcheck__difference .fcheck__group-head { flex-wrap: wrap; margin-bottom: 0; }
+
 /* ── 제출 ─────────────────────────────────────────────────────────────── */
 .fcheck__submit {
   display: grid;
